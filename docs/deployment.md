@@ -5,7 +5,7 @@
 ## 1. بناء الصورة
 
 ```bash
-export GITHUB_TOKEN=...      # فقط ما دام مستودع shifa-erp خاصاً
+export GITHUB_TOKEN=...      # فقط ما دام مستودع Shifaerp خاصاً
 ./docker/build.sh shifa:latest
 ```
 

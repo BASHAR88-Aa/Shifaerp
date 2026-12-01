@@ -35,3 +35,537 @@ msgstr "يجب أن تختلف العملة الأساسية عن العملة �
 
 msgid "Exchange rate cannot be negative"
 msgstr "لا يمكن أن يكون سعر الصرف سالباً"
+
+msgid "A Negative"
+msgstr "A سالب"
+
+msgid "A Positive"
+msgstr "A موجب"
+
+msgid "AB Negative"
+msgstr "AB سالب"
+
+msgid "AB Positive"
+msgstr "AB موجب"
+
+msgid "B Negative"
+msgstr "B سالب"
+
+msgid "B Positive"
+msgstr "B موجب"
+
+msgid "O Negative"
+msgstr "O سالب"
+
+msgid "O Positive"
+msgstr "O موجب"
+
+msgid "Abdomen"
+msgstr "البطن"
+
+msgid "Admission Scheduled"
+msgstr "الرقود مجدول"
+
+msgid "Admitted"
+msgstr "راقد"
+
+msgid "Alcohol Consumption (Past)"
+msgstr "تناول الكحول (سابقاً)"
+
+msgid "Alcohol Consumption (Present)"
+msgstr "تناول الكحول (حالياً)"
+
+msgid "Allergies"
+msgstr "الحساسية"
+
+msgid "Allergies, Medical and Surgical History"
+msgstr "الحساسية والتاريخ المرضي والجراحي"
+
+msgid "Allow Booking For"
+msgstr "السماح بالحجز لـ"
+
+msgid "Appointment Based On Check In"
+msgstr "الموعد حسب وقت الحضور"
+
+msgid "Appointment Datetime"
+msgstr "تاريخ ووقت الموعد"
+
+msgid "Appointment End Datetime"
+msgstr "تاريخ ووقت انتهاء الموعد"
+
+msgid "Appointment For"
+msgstr "الموعد لـ"
+
+msgid "Appointment Notes"
+msgstr "ملاحظات الموعد"
+
+msgid "Appointment Type"
+msgstr "نوع الموعد"
+
+msgid "Appointment Type Service Items"
+msgstr "خدمات نوع الموعد"
+
+msgid "Appointments"
+msgstr "المواعيد"
+
+msgid "BMI"
+msgstr "مؤشر كتلة الجسم"
+
+msgid "Basic Details"
+msgstr "المعلومات الأساسية"
+
+msgid "Billing Item"
+msgstr "مادة الفوترة"
+
+msgid "Bloated"
+msgstr "منتفخ"
+
+msgid "Blood Pressure"
+msgstr "ضغط الدم"
+
+msgid "Blood Pressure (diastolic)"
+msgstr "ضغط الدم (الانبساطي)"
+
+msgid "Blood Pressure (systolic)"
+msgstr "ضغط الدم (الانقباضي)"
+
+msgid "Body Temperature"
+msgstr "درجة حرارة الجسم"
+
+msgid "Charges"
+msgstr "الأجور"
+
+msgid "Checked In"
+msgstr "حضر"
+
+msgid "Checked Out"
+msgstr "غادر"
+
+msgid "Clinical Notes"
+msgstr "الملاحظات السريرية"
+
+msgid "Clinical Procedure Template"
+msgstr "قالب الإجراء الطبي"
+
+msgid "Clinical Procedures"
+msgstr "الإجراءات الطبية"
+
+msgid "Coated"
+msgstr "مغلّف"
+
+msgid "Codification Table"
+msgstr "جدول الترميز"
+
+msgid "Constipated"
+msgstr "إمساك"
+
+msgid "Coverage Status"
+msgstr "حالة التغطية"
+
+msgid "Cuts"
+msgstr "جروح"
+
+msgid "Date of birth"
+msgstr "تاريخ الميلاد"
+
+msgid "Default Duration (In Minutes)"
+msgstr "المدة الافتراضية (بالدقائق)"
+
+msgid "Diagnosis"
+msgstr "التشخيص"
+
+msgid "Direct"
+msgstr "مباشر"
+
+msgid "Discharge Scheduled"
+msgstr "الخروج مجدول"
+
+msgid "Drug Prescription"
+msgstr "الوصفة الدوائية"
+
+msgid "Duration (In Minutes)"
+msgstr "المدة (بالدقائق)"
+
+msgid "Emergency Record"
+msgstr "سجل الطوارئ"
+
+msgid "Employee and User Details"
+msgstr "بيانات الموظف والمستخدم"
+
+msgid "Enable Free Follow-ups"
+msgstr "تفعيل المراجعات المجانية"
+
+msgid "Encounter Date"
+msgstr "تاريخ الكشف"
+
+msgid "Encounter Details"
+msgstr "تفاصيل الكشف"
+
+msgid "Encounter Impression"
+msgstr "انطباع الطبيب"
+
+msgid "Encounter Time"
+msgstr "وقت الكشف"
+
+msgid "External Referral"
+msgstr "إحالة خارجية"
+
+msgid "Fee Validity"
+msgstr "صلاحية أجور الكشف"
+
+msgid "Fluid"
+msgstr "سوائل"
+
+msgid "Free Followup Details"
+msgstr "تفاصيل المراجعة المجانية"
+
+msgid "Furry"
+msgstr "مكسو"
+
+msgid "Get Applicable Treatment Plans"
+msgstr "جلب خطط العلاج المناسبة"
+
+msgid "Get Orders"
+msgstr "جلب الطلبات"
+
+msgid "Get Prescribed Clinical Procedures"
+msgstr "جلب الإجراءات الموصوفة"
+
+msgid "Get Prescribed Therapies"
+msgstr "جلب العلاجات الموصوفة"
+
+msgid "Healthcare Practitioner"
+msgstr "الطبيب"
+
+msgid "Heart Rate / Pulse"
+msgstr "النبض"
+
+msgid "Height (In Meter)"
+msgstr "الطول (بالمتر)"
+
+msgid "Hospital"
+msgstr "المستشفى"
+
+msgid "Hyper"
+msgstr "مفرط"
+
+msgid "Identification Number (UID)"
+msgstr "رقم التعريف"
+
+msgid "In print"
+msgstr "في الطباعة"
+
+msgid "Inpatient Record"
+msgstr "سجل الرقود"
+
+msgid "Inpatient Status"
+msgstr "حالة الرقود"
+
+msgid "Inpatient Visit Charge"
+msgstr "أجور زيارة الراقد"
+
+msgid "Inpatient Visit Charge Item"
+msgstr "مادة أجور زيارة الراقد"
+
+msgid "Insurance "
+msgstr "التأمين "
+
+msgid "Insurance Coverage"
+msgstr "التغطية التأمينية"
+
+msgid "Insurance Payor"
+msgstr "جهة التأمين"
+
+msgid "Insurance Policy"
+msgstr "وثيقة التأمين"
+
+msgid "Investigations"
+msgstr "الفحوصات"
+
+msgid "Invoiced"
+msgstr "تمت الفوترة"
+
+msgid "Lab Tests"
+msgstr "التحاليل المختبرية"
+
+msgid "Max number of visit"
+msgstr "أقصى عدد للزيارات"
+
+msgid "Medical Codes"
+msgstr "الرموز الطبية"
+
+msgid "Medical Coding"
+msgstr "الترميز الطبي"
+
+msgid "Medical Department"
+msgstr "القسم الطبي"
+
+msgid "Medical History"
+msgstr "التاريخ المرضي"
+
+msgid "Medication"
+msgstr "الدواء"
+
+msgid "Medications"
+msgstr "الأدوية"
+
+msgid "Middle Name (optional)"
+msgstr "اسم الأب (اختياري)"
+
+msgid "No Show"
+msgstr "لم يحضر"
+
+msgid "Normal"
+msgstr "طبيعي"
+
+msgid "Number of Patient Encounters in Valid Days"
+msgstr "عدد الكشوفات خلال مدة الصلاحية"
+
+msgid "Nutrition Values"
+msgstr "القيم الغذائية"
+
+msgid "Occupation"
+msgstr "المهنة"
+
+msgid "Occupational Hazards and Environmental Factors"
+msgstr "المخاطر المهنية والبيئية"
+
+msgid "One Sided"
+msgstr "جانب واحد"
+
+msgid "Order History"
+msgstr "سجل الطلبات"
+
+msgid "Other Risk Factors"
+msgstr "عوامل خطر أخرى"
+
+msgid "Out Patient Consulting Charge"
+msgstr "أجور كشف العيادة الخارجية"
+
+msgid "Out Patient Consulting Charge Item"
+msgstr "مادة أجور كشف العيادة الخارجية"
+
+msgid "Patient"
+msgstr "المريض"
+
+msgid "Patient Age"
+msgstr "عمر المريض"
+
+msgid "Patient Appointment"
+msgstr "موعد المريض"
+
+msgid "Patient Care Type"
+msgstr "نوع الرعاية"
+
+msgid "Patient Demographics"
+msgstr "البيانات الشخصية للمريض"
+
+msgid "Patient Details"
+msgstr "تفاصيل المريض"
+
+msgid "Patient Encounter"
+msgstr "كشف المريض"
+
+msgid "Patient Name"
+msgstr "اسم المريض"
+
+msgid "Patient Relation"
+msgstr "أقارب المريض"
+
+msgid "Personal and Social History"
+msgstr "التاريخ الشخصي والاجتماعي"
+
+msgid "Phone (Office)"
+msgstr "هاتف العمل"
+
+msgid "Phone (R)"
+msgstr "هاتف المنزل"
+
+msgid "Portal Image"
+msgstr "صورة البوابة"
+
+msgid "Position In Queue"
+msgstr "الدور في الطابور"
+
+msgid "Practitioner"
+msgstr "الطبيب"
+
+msgid "Practitioner Name"
+msgstr "اسم الطبيب"
+
+msgid "Practitioner Primary Address"
+msgstr "العنوان الأساسي للطبيب"
+
+msgid "Practitioner Primary Contact"
+msgstr "جهة الاتصال الأساسية للطبيب"
+
+msgid "Practitioner Schedules"
+msgstr "جداول دوام الطبيب"
+
+msgid "Practitioner Type"
+msgstr "نوع الطبيب"
+
+msgid "Procedure Prescription"
+msgstr "وصفة الإجراء"
+
+msgid "Procedures"
+msgstr "الإجراءات"
+
+msgid "Reference Sales Invoice"
+msgstr "فاتورة البيع المرتبطة"
+
+msgid "Reference Visits"
+msgstr "الزيارات المرتبطة"
+
+msgid "Referral"
+msgstr "إحالة"
+
+msgid "Referring Practitioner"
+msgstr "الطبيب المحيل"
+
+msgid "Reflexes"
+msgstr "المنعكسات"
+
+msgid "Rehabilitation"
+msgstr "التأهيل"
+
+msgid "Report Preference"
+msgstr "طريقة استلام التقارير"
+
+msgid "Respiratory rate"
+msgstr "معدل التنفس"
+
+msgid "Review Details"
+msgstr "تفاصيل المراجعة"
+
+msgid "Risk Factors"
+msgstr "عوامل الخطر"
+
+msgid "Service Request"
+msgstr "طلب خدمة"
+
+msgid "Service Unit"
+msgstr "وحدة الخدمة"
+
+msgid "Show in Portal"
+msgstr "إظهار في البوابة"
+
+msgid "Submit Orders on Save"
+msgstr "اعتماد الطلبات عند الحفظ"
+
+msgid "Surgical History"
+msgstr "التاريخ الجراحي"
+
+msgid "Symptoms"
+msgstr "الأعراض"
+
+msgid "Template DocName"
+msgstr "اسم القالب"
+
+msgid "Template DocType"
+msgstr "نوع القالب"
+
+msgid "Therapies"
+msgstr "العلاجات"
+
+msgid "Therapy"
+msgstr "العلاج"
+
+msgid "Therapy Plan"
+msgstr "خطة العلاج"
+
+msgid "Tobacco Consumption (Past)"
+msgstr "التدخين (سابقاً)"
+
+msgid "Tobacco Consumption (Present)"
+msgstr "التدخين (حالياً)"
+
+msgid "Tongue"
+msgstr "اللسان"
+
+msgid "Valid Number of Days"
+msgstr "عدد أيام الصلاحية"
+
+msgid "Very Coated"
+msgstr "مغلّف جداً"
+
+msgid "Very Hyper"
+msgstr "مفرط جداً"
+
+msgid "Visits Completed"
+msgstr "الزيارات المنجزة"
+
+msgid "Vital Signs"
+msgstr "العلامات الحيوية"
+
+msgid "Weight (In Kilogram)"
+msgstr "الوزن (بالكيلوغرام)"
+
+msgid "Widow"
+msgstr "أرمل"
+
+msgid "Iraqi Identity"
+msgstr "الهوية العراقية"
+
+msgid "National ID Number"
+msgstr "رقم البطاقة الوطنية"
+
+msgid "12-digit Iraqi unified national card number"
+msgstr "رقم البطاقة الوطنية الموحدة (12 رقماً)"
+
+msgid "Mother's Name"
+msgstr "اسم الأم"
+
+msgid "Governorate"
+msgstr "المحافظة"
+
+msgid "District / Area"
+msgstr "القضاء / المنطقة"
+
+msgid "National ID Number must be exactly {0} digits"
+msgstr "يجب أن يتكون رقم البطاقة الوطنية من {0} رقماً بالضبط"
+
+msgid "Invalid National ID"
+msgstr "رقم بطاقة وطنية غير صحيح"
+
+msgid "This National ID Number is already registered for patient {0} ({1})"
+msgstr "رقم البطاقة الوطنية هذا مسجل مسبقاً للمريض {0} ({1})"
+
+msgid "Duplicate Patient"
+msgstr "مريض مكرر"
+
+msgid "Daily Outpatient Register"
+msgstr "سجل المراجعين اليومي"
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Queue No."
+msgstr "رقم الدور"
+
+msgid "Appointment"
+msgstr "الموعد"
+
+msgid "Paid Amount"
+msgstr "المبلغ المدفوع"
+
+msgid "Invoice"
+msgstr "الفاتورة"
+
+msgid "Patients Seen"
+msgstr "المرضى المكشوف عليهم"
+
+msgid "Total Collected"
+msgstr "إجمالي المقبوض"
+
+msgid "Not Set"
+msgstr "غير محدد"
+
+msgid "Mode of Payment"
+msgstr "طريقة الدفع"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Date"
+msgstr "التاريخ"
