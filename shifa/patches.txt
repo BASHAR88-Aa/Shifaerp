@@ -2,3 +2,4 @@
 
 [post_model_sync]
 shifa.patches.v0_2.add_outpatient_setup
+shifa.patches.v0_3.setup_pharmacy_and_lab
