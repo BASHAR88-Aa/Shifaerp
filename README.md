@@ -21,7 +21,7 @@ bench init --frappe-branch version-16 frappe-bench && cd frappe-bench
 bench get-app --branch version-16 erpnext
 bench get-app --branch version-16 hrms
 bench get-app --branch version-16 https://github.com/earthians/marley
-bench get-app https://github.com/BASHAR88-Aa/shifa-erp
+bench get-app https://github.com/BASHAR88-Aa/Shifaerp
 bench new-site hospital.local
 bench --site hospital.local install-app erpnext hrms healthcare shifa
 ```
