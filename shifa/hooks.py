@@ -10,14 +10,18 @@ required_apps = ["frappe/erpnext", "frappe/hrms", "healthcare"]
 
 app_include_css = "/assets/shifa/css/shifa.css"
 
+doctype_js = {"Inpatient Record": "public/js/inpatient_record.js"}
+
 after_install = "shifa.setup.install.after_install"
 
-# Re-apply Iraqi defaults after the ERPNext setup wizard, which overwrites
-# currency, country and language with whatever the user picked.
+# Create clinic, pharmacy and ward masters once the wizard has made the company.
 setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
 
 doc_events = {
 	"Patient": {
 		"validate": "shifa.overrides.patient.validate",
+	},
+	"Sales Invoice": {
+		"validate": "shifa.overrides.sales_invoice.validate",
 	},
 }

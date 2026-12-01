@@ -9,7 +9,9 @@
   "foreign_currency",
   "column_break_rate",
   "exchange_rate",
-  "rate_date"
+  "rate_date",
+  "inpatient_section",
+  "round_up_bed_days"
  ],
  "fields": [
   {
@@ -49,6 +51,18 @@
    "fieldtype": "Date",
    "label": "Rate Date",
    "read_only": 1
+  },
+  {
+   "fieldname": "inpatient_section",
+   "fieldtype": "Section Break",
+   "label": "Inpatient"
+  },
+  {
+   "default": "1",
+   "fieldname": "round_up_bed_days",
+   "fieldtype": "Check",
+   "label": "Bill a Started Day as a Full Day",
+   "description": "When on, 26 hours in a bed is invoiced as 2 days, not 1.08."
   }
  ],
  "issingle": 1,

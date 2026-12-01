@@ -66,7 +66,19 @@ PATIENT_FIELDS = {
 			"label": "District / Area",
 			"insert_after": "shifa_governorate",
 		},
-	]
+	],
+	"Payment Entry": [
+		{
+			"fieldname": "shifa_inpatient_record",
+			"fieldtype": "Link",
+			"label": "Inpatient Record",
+			"options": "Inpatient Record",
+			"insert_after": "party_name",
+			"read_only": 1,
+			"search_index": 1,
+			"description": "Set when this payment is an admission deposit",
+		},
+	],
 }
 
 

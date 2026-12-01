@@ -2,6 +2,7 @@
 
 import frappe
 
+from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.outpatient import setup_outpatient
 from shifa.setup.patient_fields import setup_patient_fields
@@ -22,6 +23,7 @@ def after_install():
 	setup_outpatient()
 	setup_pharmacy()
 	setup_laboratory()
+	setup_inpatient()
 	frappe.db.commit()
 
 
@@ -31,6 +33,7 @@ def after_setup_wizard(args=None):
 	Language, country and currency are left as the user chose them in the wizard."""
 	setup_outpatient()
 	setup_pharmacy()
+	setup_inpatient()
 
 
 def setup_currencies():
