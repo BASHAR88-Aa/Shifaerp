@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Shifa"
+msgstr "شفاء"
+
+msgid "Shifa Settings"
+msgstr "إعدادات شفاء"
+
+msgid "Currencies"
+msgstr "العملات"
+
+msgid "Base Currency"
+msgstr "العملة الأساسية"
+
+msgid "Foreign Currency"
+msgstr "العملة الأجنبية"
+
+msgid "Today's Exchange Rate"
+msgstr "سعر الصرف اليوم"
+
+msgid "Rate Date"
+msgstr "تاريخ السعر"
+
+msgid "How many units of the base currency one unit of the foreign currency buys today. Saving creates today's Currency Exchange records used by invoices and payments."
+msgstr "كم يساوي دولار واحد بالدينار اليوم. عند الحفظ يُسجَّل سعر اليوم ويُستخدم تلقائياً في الفواتير والدفعات."
+
+msgid "Last exchange rate update: {0}"
+msgstr "آخر تحديث لسعر الصرف: {0}"
+
+msgid "Base Currency and Foreign Currency must be different"
+msgstr "يجب أن تختلف العملة الأساسية عن العملة الأجنبية"
+
+msgid "Exchange rate cannot be negative"
+msgstr "لا يمكن أن يكون سعر الصرف سالباً"

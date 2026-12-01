@@ -1,0 +1,11 @@
+/* Arabic-first typography for the desk. Frappe already flips layout for RTL languages. */
+html[dir="rtl"] body {
+	font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Keep numbers, amounts and codes left-to-right inside RTL pages. */
+html[dir="rtl"] .control-value.like-disabled-input[data-fieldtype="Currency"],
+html[dir="rtl"] .ellipsis[data-fieldtype="Currency"] {
+	direction: ltr;
+	unicode-bidi: plaintext;
+}

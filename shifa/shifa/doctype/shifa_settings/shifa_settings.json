@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "creation": "2026-12-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "currency_section",
+  "base_currency",
+  "foreign_currency",
+  "column_break_rate",
+  "exchange_rate",
+  "rate_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "currency_section",
+   "fieldtype": "Section Break",
+   "label": "Currencies"
+  },
+  {
+   "default": "IQD",
+   "fieldname": "base_currency",
+   "fieldtype": "Link",
+   "label": "Base Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "USD",
+   "fieldname": "foreign_currency",
+   "fieldtype": "Link",
+   "label": "Foreign Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_rate",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "How many units of the base currency one unit of the foreign currency buys today. Saving creates today's Currency Exchange records used by invoices and payments.",
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Today's Exchange Rate",
+   "precision": "2"
+  },
+  {
+   "fieldname": "rate_date",
+   "fieldtype": "Date",
+   "label": "Rate Date",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Shifa Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

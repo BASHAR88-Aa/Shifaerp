@@ -1,0 +1,62 @@
+"""Iraqi defaults applied when Shifa is installed on a site."""
+
+import frappe
+
+BASE_CURRENCY = "IQD"
+FOREIGN_CURRENCY = "USD"
+COUNTRY = "Iraq"
+TIME_ZONE = "Asia/Baghdad"
+LANGUAGE = "ar"
+
+
+def after_install():
+	setup_currencies()
+	apply_regional_defaults()
+	create_settings()
+	frappe.db.commit()
+
+
+def after_setup_wizard(args=None):
+	"""The ERPNext setup wizard overwrites regional defaults; put ours back."""
+	apply_regional_defaults()
+
+
+def setup_currencies():
+	for code, symbol in ((BASE_CURRENCY, "د.ع"), (FOREIGN_CURRENCY, "$")):
+		if not frappe.db.exists("Currency", code):
+			frappe.get_doc({"doctype": "Currency", "currency_name": code, "symbol": symbol}).insert(
+				ignore_permissions=True
+			)
+		currency = frappe.get_doc("Currency", code)
+		currency.enabled = 1
+		if code == BASE_CURRENCY:
+			currency.symbol = symbol
+			currency.fraction = "Fils"
+			currency.fraction_units = 1000
+		currency.save(ignore_permissions=True)
+
+
+def apply_regional_defaults():
+	_set_single_if_field_exists(
+		"System Settings",
+		{"language": LANGUAGE, "time_zone": TIME_ZONE, "country": COUNTRY},
+	)
+	_set_single_if_field_exists(
+		"Global Defaults",
+		{"default_currency": BASE_CURRENCY, "country": COUNTRY},
+	)
+
+
+def create_settings():
+	settings = frappe.get_single("Shifa Settings")
+	settings.base_currency = settings.base_currency or BASE_CURRENCY
+	settings.foreign_currency = settings.foreign_currency or FOREIGN_CURRENCY
+	settings.save(ignore_permissions=True)
+
+
+def _set_single_if_field_exists(doctype, values):
+	"""Only touch fields this Frappe version actually has, so upgrades don't break install."""
+	meta = frappe.get_meta(doctype)
+	for fieldname, value in values.items():
+		if meta.has_field(fieldname):
+			frappe.db.set_single_value(doctype, fieldname, value)
