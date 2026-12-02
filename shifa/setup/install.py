@@ -2,6 +2,7 @@
 
 import frappe
 
+from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.outpatient import setup_outpatient
@@ -28,6 +29,7 @@ def after_install():
 	setup_inpatient()
 	setup_usd_cash()
 	setup_hospital_stores()
+	setup_hr()
 	frappe.db.commit()
 
 
@@ -40,6 +42,7 @@ def after_setup_wizard(args=None):
 	setup_inpatient()
 	setup_usd_cash()
 	setup_hospital_stores()
+	setup_hr()
 
 
 def setup_currencies():

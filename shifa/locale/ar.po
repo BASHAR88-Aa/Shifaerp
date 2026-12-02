@@ -1628,3 +1628,132 @@ msgstr "تنبيهات إعادة الطلب"
 
 msgid "Department Consumption"
 msgstr "استهلاك الأقسام"
+
+msgid "Add each employed doctor's share for this period to their next salary slip?"
+msgstr "إضافة حصة كل طبيب موظف عن هذه الفترة إلى راتبه القادم؟"
+
+msgid "Additional Salary"
+msgstr "راتب إضافي"
+
+msgid "Already posted for this period"
+msgstr "مُرحّلة سابقاً لهذه الفترة"
+
+msgid "Amended From"
+msgstr "معدّل من"
+
+msgid "Amount cannot be negative"
+msgstr "لا يمكن أن يكون المبلغ سالباً"
+
+msgid "Choose a company first"
+msgstr "اختر الشركة أولاً"
+
+msgid "Day Duty"
+msgstr "خفارة نهارية"
+
+msgid "Day On-Call Rate"
+msgstr "أجر الخفارة النهارية"
+
+msgid "Deducted from the employee's basic salary. Used when the hospital salary structure is created."
+msgstr "تُستقطع من الراتب الأساسي للموظف. تُستخدم عند إنشاء هيكل رواتب المستشفى."
+
+msgid "Default pay for one day on-call duty."
+msgstr "الأجر الافتراضي لخفارة نهارية واحدة."
+
+msgid "Default pay for one night on-call duty. A full-day duty pays day plus night."
+msgstr "الأجر الافتراضي لخفارة ليلية واحدة. خفارة 24 ساعة = نهارية + ليلية."
+
+msgid "Department"
+msgstr "القسم"
+
+msgid "Duties"
+msgstr "الخفارات"
+
+msgid "Duty Date"
+msgstr "تاريخ الخفارة"
+
+msgid "Duty Type"
+msgstr "نوع الخفارة"
+
+msgid "Employee"
+msgstr "الموظف"
+
+msgid "Employee Name"
+msgstr "اسم الموظف"
+
+msgid "Employee Social Security %"
+msgstr "نسبة ضمان الموظف %"
+
+msgid "Employee is not active"
+msgstr "الموظف غير فعّال"
+
+msgid "Employer Social Security %"
+msgstr "نسبة ضمان المستشفى %"
+
+msgid "24-Hour Duty"
+msgstr "خفارة 24 ساعة"
+
+msgid "In Payroll"
+msgstr "في الرواتب"
+
+msgid "Joined after the payroll date"
+msgstr "باشر بعد تاريخ الراتب"
+
+msgid "Left empty, it is taken from the on-call rates in Shifa Settings."
+msgstr "إذا تُرك فارغاً يؤخذ من أجور الخفارات في إعدادات شفاء."
+
+msgid "Night Duty"
+msgstr "خفارة ليلية"
+
+msgid "Night On-Call Rate"
+msgstr "أجر الخفارة الليلية"
+
+msgid "No salary structure assigned"
+msgstr "لا يوجد هيكل رواتب مخصص"
+
+msgid "Not Posted"
+msgstr "غير مُرحّلة"
+
+msgid "Not linked to an employee"
+msgstr "غير مربوط بموظف"
+
+msgid "On Call Duty"
+msgstr "خفارة"
+
+msgid "On Call Summary"
+msgstr "ملخص الخفارات"
+
+msgid "Paid by the hospital on top of the basic salary. Used when the hospital salary structure is created."
+msgstr "يدفعها المستشفى فوق الراتب الأساسي. تُستخدم عند إنشاء هيكل رواتب المستشفى."
+
+msgid "Payroll"
+msgstr "الرواتب"
+
+msgid "Payroll Date"
+msgstr "تاريخ الراتب"
+
+msgid "Post"
+msgstr "ترحيل"
+
+msgid "Post On-Call Duties to Payroll"
+msgstr "ترحيل الخفارات إلى الرواتب"
+
+msgid "Post to Payroll"
+msgstr "ترحيل إلى الرواتب"
+
+msgid "Posted: {0}"
+msgstr "تم ترحيل: {0}"
+
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgid "Set when the duty is posted to payroll."
+msgstr "يُملأ عند ترحيل الخفارة إلى الرواتب."
+
+msgid "The salary slip month the pay is added to. Defaults to To Date."
+msgstr "شهر الراتب الذي يضاف إليه الأجر. الافتراضي: تاريخ النهاية."
+
+msgid "This duty is already in payroll. Cancel Additional Salary {0} first."
+msgstr "هذه الخفارة مُرحّلة للرواتب. ألغِ الراتب الإضافي {0} أولاً."
+
+msgid "{0} already has an on-call duty on this date: {1}"
+msgstr "لدى {0} خفارة في هذا التاريخ: {1}"
