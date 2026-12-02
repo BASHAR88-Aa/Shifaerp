@@ -7,6 +7,7 @@ from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.outpatient import setup_outpatient
 from shifa.setup.patient_fields import setup_patient_fields
 from shifa.setup.pharmacy import setup_pharmacy
+from shifa.setup.stores import setup_hospital_stores
 from shifa.setup.usd_cash import setup_usd_cash
 
 BASE_CURRENCY = "IQD"
@@ -26,6 +27,7 @@ def after_install():
 	setup_laboratory()
 	setup_inpatient()
 	setup_usd_cash()
+	setup_hospital_stores()
 	frappe.db.commit()
 
 
@@ -37,6 +39,7 @@ def after_setup_wizard(args=None):
 	setup_pharmacy()
 	setup_inpatient()
 	setup_usd_cash()
+	setup_hospital_stores()
 
 
 def setup_currencies():
