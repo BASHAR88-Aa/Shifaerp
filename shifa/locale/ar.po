@@ -1493,3 +1493,96 @@ msgstr "استلام"
 
 msgid "Payment {0} recorded"
 msgstr "تم تسجيل الدفعة {0}"
+
+msgid "Payer Contract"
+msgstr "الشركة المتعاقدة"
+
+msgid "Contract Name"
+msgstr "اسم العقد"
+
+msgid "Billed Customer"
+msgstr "الجهة المُطالَبة"
+
+msgid "The company or insurer that is billed for its share."
+msgstr "الشركة أو جهة التأمين التي تُطالَب بحصتها."
+
+msgid "Valid From"
+msgstr "صالح من"
+
+msgid "Valid To"
+msgstr "صالح إلى"
+
+msgid "Terms"
+msgstr "الشروط"
+
+msgid "Discount %"
+msgstr "نسبة الخصم %"
+
+msgid "Discount the hospital gives this contract on its prices."
+msgstr "الخصم الذي يمنحه المستشفى لهذا العقد على أسعاره."
+
+msgid "Patient Share %"
+msgstr "نسبة تحمّل المريض %"
+
+msgid "Part of the discounted bill the patient pays in cash; the rest is billed to the customer above."
+msgstr "الجزء الذي يدفعه المريض نقداً من الفاتورة بعد الخصم، والباقي يُطالَب به الجهة أعلاه."
+
+msgid "{0} must be between 0 and 100"
+msgstr "يجب أن تكون {0} بين 0 و 100"
+
+msgid "Valid To cannot be before Valid From"
+msgstr "لا يمكن أن يسبق تاريخ الانتهاء تاريخ البدء"
+
+msgid "Only a draft invoice can be split"
+msgstr "يمكن تقسيم الفاتورة وهي مسودة فقط"
+
+msgid "This invoice is already split"
+msgstr "هذه الفاتورة مقسّمة مسبقاً"
+
+msgid "This invoice has no patient"
+msgstr "هذه الفاتورة ليس فيها مريض"
+
+msgid "This patient is not linked to a contract"
+msgstr "هذا المريض غير مرتبط بشركة متعاقدة"
+
+msgid "Contract {0} is not active on {1}"
+msgstr "العقد {0} غير ساري بتاريخ {1}"
+
+msgid "Company or insurer that covers this patient. Leave empty for cash patients."
+msgstr "الشركة أو جهة التأمين التي تغطي هذا المريض. اتركه فارغاً للمرضى النقديين."
+
+msgid "Member ID"
+msgstr "رقم المنتسب"
+
+msgid "Contract Role"
+msgstr "دور الفاتورة في العقد"
+
+msgid "Patient Share"
+msgstr "حصة المريض"
+
+msgid "Contract Share"
+msgstr "حصة الشركة"
+
+msgid "Paired Invoice"
+msgstr "الفاتورة المقابلة"
+
+msgid "Split with {0}"
+msgstr "تقسيم مع {0}"
+
+msgid "Contract share moved to {0}"
+msgstr "نُقلت حصة الشركة إلى {0}"
+
+msgid "Contract Claims"
+msgstr "مطالبات الشركات المتعاقدة"
+
+msgid "Patient Invoice"
+msgstr "فاتورة المريض"
+
+msgid "Claimed"
+msgstr "المُطالَب به"
+
+msgid "Visits"
+msgstr "الزيارات"
+
+msgid "Received"
+msgstr "المستلم"
