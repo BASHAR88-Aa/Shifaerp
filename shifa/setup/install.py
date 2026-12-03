@@ -2,6 +2,7 @@
 
 import frappe
 
+from shifa.portal import setup_portal
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
@@ -34,6 +35,7 @@ def after_install():
 	setup_hr()
 	setup_emergency()
 	setup_radiology()
+	setup_portal()
 	frappe.db.commit()
 
 

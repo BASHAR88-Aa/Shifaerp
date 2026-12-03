@@ -1880,3 +1880,75 @@ msgstr "طبيب الأشعة"
 
 msgid "Signature and Stamp"
 msgstr "التوقيع والختم"
+
+msgid "My Health"
+msgstr "ملفي الصحي"
+
+msgid "Your account is not linked to a patient file yet. Please ask the hospital reception."
+msgstr "حسابك غير مربوط بملف مريض بعد. راجع استعلامات المستشفى."
+
+msgid "Upcoming Appointments"
+msgstr "المواعيد القادمة"
+
+msgid "No upcoming appointments"
+msgstr "لا توجد مواعيد قادمة"
+
+msgid "Results"
+msgstr "النتائج"
+
+msgid "View Result"
+msgstr "عرض النتيجة"
+
+msgid "No results yet"
+msgstr "لا توجد نتائج بعد"
+
+msgid "Past Appointments"
+msgstr "المواعيد السابقة"
+
+msgid "Change Password"
+msgstr "تغيير كلمة المرور"
+
+msgid "Result"
+msgstr "النتيجة"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Print"
+msgstr "طباعة"
+
+msgid "Laboratory"
+msgstr "المختبر"
+
+msgid "Radiology"
+msgstr "الأشعة"
+
+msgid "Give Portal Access"
+msgstr "إنشاء دخول لبوابة المريض"
+
+msgid "Reset Portal Password"
+msgstr "إعادة تعيين كلمة مرور البوابة"
+
+msgid "Website"
+msgstr "الموقع"
+
+msgid "Login"
+msgstr "اسم الدخول"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Patient Portal Login"
+msgstr "دخول بوابة المريض"
+
+msgid "Give this to the patient now. The password is not shown again."
+msgstr "سلّم هذه المعلومات للمريض الآن. كلمة المرور لا تظهر مرة ثانية."
+
+msgid "Add the patient's mobile number first"
+msgstr "أضف رقم موبايل المريض أولاً"
+
+msgid "Another user already has this email or mobile: {0}"
+msgstr "يوجد مستخدم آخر بنفس البريد أو الموبايل: {0}"
+
+msgid "This result is not ready yet"
+msgstr "هذه النتيجة غير جاهزة بعد"
