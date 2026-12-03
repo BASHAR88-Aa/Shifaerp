@@ -1,0 +1,64 @@
+# Runs docker-compose.yml exactly as a hospital would on its own machine, with the published
+# image, and checks that the new site has every app installed and answers on port 8080.
+name: Compose smoke test
+
+on:
+  pull_request:
+    paths: [docker-compose.yml, docs/try-it.md, .github/workflows/compose-smoke-test.yml]
+  workflow_run:
+    workflows: [Docker image]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Shifa
+        run: docker compose up -d
+
+      - name: Wait for the site to be created
+        run: |
+          timeout 40m docker compose wait create-site || true
+          docker compose logs create-site --tail 200
+          code=$(docker inspect -f '{{.State.ExitCode}}' "$(docker compose ps -aq create-site)")
+          echo "create-site exited with $code"
+          test "$code" = "0"
+
+      - name: Restarting finishes a half-installed site
+        run: |
+          # A machine switched off mid-install leaves the site without some apps.
+          # Simulate that, then check that starting again installs them.
+          docker compose exec -T backend bench --site frontend uninstall-app shifa --yes --no-backup
+          docker compose up -d create-site
+          timeout 20m docker compose wait create-site || true
+          docker compose logs create-site --tail 30
+
+      - name: Check installed apps
+        run: |
+          apps=$(docker compose exec -T backend bench --site frontend list-apps)
+          echo "$apps"
+          for app in frappe erpnext hrms healthcare shifa; do
+            echo "$apps" | grep -q "^$app " || { echo "::error::$app is not installed on the site"; exit 1; }
+          done
+
+      - name: Check the web server
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:8080/api/method/ping && exit 0
+            sleep 10
+          done
+          docker compose logs --tail 100 frontend backend
+          exit 1
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 300
