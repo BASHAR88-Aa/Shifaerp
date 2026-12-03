@@ -10,6 +10,17 @@ required_apps = ["frappe/erpnext", "frappe/hrms", "healthcare"]
 
 app_include_css = "/assets/shifa/css/shifa.css"
 
+# The Shifa tile on the desk's apps screen. It opens the hospital management workspace.
+add_to_apps_screen = [
+	{
+		"name": app_name,
+		"logo": "/assets/shifa/images/shifa-logo.svg",
+		"title": app_title,
+		"route": "/desk/hospital-management",
+		"has_permission": "erpnext.check_app_permission",
+	}
+]
+
 doctype_js = {
 	"Inpatient Record": "public/js/inpatient_record.js",
 	"Sales Invoice": "public/js/sales_invoice.js",
