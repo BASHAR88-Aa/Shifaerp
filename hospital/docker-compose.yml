@@ -155,7 +155,7 @@ services:
         echo "Restored $$1"
         SCRIPT
         chmod +x /usr/local/bin/backup-now /usr/local/bin/restore-backup
-        chown frappe:frappe /home/frappe/backups
+        chown "$$(id -u frappe):$$(id -g frappe)" /home/frappe/backups
         echo "Daily backup at $$BACKUP_TIME, keeping $$BACKUP_KEEP_DAYS days"
         while true; do
           now=$$(date +%s)
