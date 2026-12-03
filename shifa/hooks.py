@@ -13,6 +13,7 @@ app_include_css = "/assets/shifa/css/shifa.css"
 doctype_js = {
 	"Inpatient Record": "public/js/inpatient_record.js",
 	"Sales Invoice": "public/js/sales_invoice.js",
+	"Patient": "public/js/patient.js",
 }
 
 after_install = "shifa.setup.install.after_install"
@@ -35,3 +36,9 @@ doc_events = {
 scheduler_events = {
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }
+
+get_website_user_home_page = "shifa.portal.get_website_user_home_page"
+
+standard_portal_menu_items = [
+	{"title": "My Health", "route": "/my-health", "role": "Patient"},
+]
