@@ -7556,3 +7556,60 @@ msgstr "راقد"
 msgctxt "Inpatient Record"
 msgid "Discharge Scheduled"
 msgstr "خروج مجدول"
+
+msgid "Add Staff Member"
+msgstr "إضافة موظف"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "Username"
+msgstr "اسم الدخول"
+
+msgid "English letters or numbers, for example ali.hassan"
+msgstr "حروف إنجليزية أو أرقام، مثلاً ali.hassan"
+
+msgid "Job"
+msgstr "الوظيفة"
+
+msgid "Mobile"
+msgstr "الموبايل"
+
+msgid "Doctor Record"
+msgstr "سجل الطبيب"
+
+msgid "Link the login to the doctor so their appointments and patients open for them"
+msgstr "يربط الحساب بالطبيب حتى تظهر له مواعيده ومرضاه"
+
+msgid "Create"
+msgstr "إنشاء"
+
+msgid "Staff Login"
+msgstr "دخول الموظف"
+
+msgid "Give this to the staff member now. The password is not shown again. They can change it from My Settings."
+msgstr "سلّم هذه الورقة للموظف الآن. كلمة المرور لا تظهر مرة ثانية، ويقدر يغيّرها من «إعداداتي»."
+
+msgid "Give New Password"
+msgstr "إعطاء كلمة مرور جديدة"
+
+msgid "Make a new password for {0}? Their old password stops working."
+msgstr "إنشاء كلمة مرور جديدة لـ {0}؟ كلمة المرور القديمة تتوقف."
+
+msgid "Staff Accounts"
+msgstr "حسابات الموظفين"
+
+msgid "Username must be English letters or numbers, for example ali.hassan"
+msgstr "اسم الدخول لازم يكون حروف إنجليزية أو أرقام، مثلاً ali.hassan"
+
+msgid "Unknown job: {0}"
+msgstr "وظيفة غير معروفة: {0}"
+
+msgid "Username {0} is already taken"
+msgstr "اسم الدخول {0} مستخدم من قبل"
+
+msgid "Another user already has this mobile: {0}"
+msgstr "رقم الموبايل هذا مسجّل لمستخدم آخر: {0}"
+
+msgid "Change this password from the user's own settings"
+msgstr "غيّر كلمة المرور هذه من إعدادات المستخدم نفسه"

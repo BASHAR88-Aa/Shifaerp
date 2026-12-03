@@ -33,3 +33,32 @@ $(document).on("app_ready", () => {
 		for (const m of mutations) m.addedNodes.forEach((node) => node.nodeType === 1 && translate(node));
 	}).observe(document.body, { childList: true, subtree: true });
 });
+
+// The login slip handed to a staff member, from the users list or a user's form.
+window.shifa_staff_slip = function (full_name, job, { login, password }) {
+	const esc = frappe.utils.escape_html;
+	const slip = `
+		<div dir="rtl" style="font-size:15px; line-height:2">
+			<div><b>${esc(full_name)}</b> (${esc(job)})</div>
+			<div>${__("Website")}: <span dir="ltr">${esc(window.location.origin)}</span></div>
+			<div>${__("Login")}: <b dir="ltr">${esc(login)}</b></div>
+			<div>${__("Password")}: <b dir="ltr" style="font-family:monospace">${esc(password)}</b></div>
+		</div>`;
+	const d = new frappe.ui.Dialog({
+		title: __("Staff Login"),
+		fields: [
+			{ fieldtype: "HTML", options: slip },
+			{
+				fieldtype: "HTML",
+				options: `<p class="text-muted small">${__("Give this to the staff member now. The password is not shown again. They can change it from My Settings.")}</p>`,
+			},
+		],
+		primary_action_label: __("Print"),
+		primary_action() {
+			const w = window.open("", "_blank");
+			w.document.write(`<html dir="rtl"><body onload="window.print()">${slip}</body></html>`);
+			w.document.close();
+		},
+	});
+	d.show();
+};

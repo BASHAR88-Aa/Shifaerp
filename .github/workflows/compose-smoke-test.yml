@@ -4,7 +4,7 @@ name: Compose smoke test
 
 on:
   pull_request:
-    paths: [docker-compose.yml, docs/try-it.md, .github/workflows/compose-smoke-test.yml]
+    paths: [docker-compose.yml, hospital/**, docs/try-it.md, .github/workflows/compose-smoke-test.yml]
   workflow_run:
     workflows: [Docker image]
     types: [completed]

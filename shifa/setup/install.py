@@ -11,6 +11,7 @@ from shifa.setup.outpatient import setup_outpatient
 from shifa.setup.patient_fields import setup_patient_fields
 from shifa.setup.pharmacy import setup_pharmacy
 from shifa.setup.radiology import setup_radiology
+from shifa.setup.staff import setup_staff_profiles
 from shifa.setup.stores import setup_hospital_stores
 from shifa.setup.usd_cash import setup_usd_cash
 
@@ -36,6 +37,7 @@ def after_install():
 	setup_emergency()
 	setup_radiology()
 	setup_portal()
+	setup_staff_profiles()
 	frappe.db.commit()
 
 

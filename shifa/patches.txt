@@ -10,3 +10,4 @@ shifa.patches.v0_7.setup_hospital_stores
 shifa.patches.v0_8.setup_hr
 shifa.patches.v0_9.setup_emergency_radiology
 shifa.patches.v0_10.setup_portal
+shifa.patches.v0_11.setup_staff_profiles
