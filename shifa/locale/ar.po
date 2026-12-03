@@ -1586,3 +1586,45 @@ msgstr "الزيارات"
 
 msgid "Received"
 msgstr "المستلم"
+
+msgid "Alert"
+msgstr "تنبيه"
+
+msgid "Company"
+msgstr "الشركة"
+
+msgid "Highest: {0}"
+msgstr "الأعلى: {0}"
+
+msgid "In Stock"
+msgstr "الرصيد الحالي"
+
+msgid "Out of Stock"
+msgstr "نفد من المخزن"
+
+msgid "Projected Qty"
+msgstr "الكمية المتوقعة"
+
+msgid "Reorder"
+msgstr "إعادة طلب"
+
+msgid "Reorder Level"
+msgstr "حد إعادة الطلب"
+
+msgid "Reorder Qty"
+msgstr "كمية إعادة الطلب"
+
+msgid "Show Items"
+msgstr "عرض المواد"
+
+msgid "Total Consumption"
+msgstr "إجمالي الاستهلاك"
+
+msgid "Value"
+msgstr "القيمة"
+
+msgid "Reorder Alerts"
+msgstr "تنبيهات إعادة الطلب"
+
+msgid "Department Consumption"
+msgstr "استهلاك الأقسام"
