@@ -120,6 +120,10 @@ bench --site hospital.local set-config allow_tests true
 bench --site hospital.local run-tests --app shifa
 ```
 
+## التشغيل الفعلي بالمستشفى
+
+ملف تشغيل جاهز بكلمات سر خاصة، يشتغل وحده بعد إعادة التشغيل، ويسوي نسخة احتياطية كاملة كل يوم، مع حسابات وصلاحيات جاهزة لكل وظيفة (استقبال، كاشير، طبيب، ممرض، مختبر، أشعة، صيدلية، مخزن، حسابات، موارد بشرية، مدير). الخطوات في [docs/hospital-setup.md](docs/hospital-setup.md).
+
 ## التنصيب بـ Docker (المستشفى أو السحابة)
 
 ```bash

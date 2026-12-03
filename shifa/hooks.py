@@ -26,6 +26,11 @@ doctype_js = {
 	"Inpatient Record": "public/js/inpatient_record.js",
 	"Sales Invoice": "public/js/sales_invoice.js",
 	"Patient": "public/js/patient.js",
+	"User": "public/js/user.js",
+}
+
+doctype_list_js = {
+	"User": "public/js/user_list.js",
 }
 
 after_install = "shifa.setup.install.after_install"

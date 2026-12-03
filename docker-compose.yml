@@ -95,6 +95,7 @@ services:
             bench --site frontend install-app $$app || exit 1;
           fi;
         done;
+        bench --site frontend migrate || exit 1;
         echo "Shifa is ready on http://localhost:8080";
 
   db:

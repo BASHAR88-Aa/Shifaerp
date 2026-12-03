@@ -1,0 +1,222 @@
+# Shifa for real use in a hospital: one machine on the hospital network, staff open it in the browser.
+# Before the first start, copy env-example.txt to .env and set the passwords there. Then:
+#   docker compose up -d
+# Daily backups land in the "backups" folder next to this file. Full guide: docs/hospital-setup.md
+name: shifa
+
+x-shifa: &shifa
+  image: ${SHIFA_IMAGE:-ghcr.io/bashar88-aa/shifaerp:latest}
+  restart: unless-stopped
+  networks: [shifa]
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+  environment: &env
+    TZ: Asia/Baghdad
+  depends_on:
+    configurator:
+      condition: service_completed_successfully
+
+services:
+  configurator:
+    <<: *shifa
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: [bash, -c]
+    command:
+      - >
+        ls -1 apps > sites/apps.txt;
+        bench set-config -g db_host db;
+        bench set-config -gp db_port 3306;
+        bench set-config -g redis_cache "redis://redis-cache:6379";
+        bench set-config -g redis_queue "redis://redis-queue:6379";
+        bench set-config -g redis_socketio "redis://redis-queue:6379";
+        bench set-config -gp socketio_port 9000;
+
+  # Creates the site on the first start. On later starts (and after an update) it backs up first,
+  # then installs any missing app and applies the update's database changes.
+  create-site:
+    <<: *shifa
+    restart: "no"
+    environment:
+      <<: *env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in the .env file}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - ./backups:/home/frappe/backups
+    entrypoint: [bash, -c]
+    command:
+      - |
+        set -e
+        wait-for-it -t 120 db:3306
+        wait-for-it -t 120 redis-cache:6379
+        wait-for-it -t 120 redis-queue:6379
+        if [ -d sites/frontend ]; then
+          echo "Site exists: backing up before checking for updates"
+          bench --site frontend backup --with-files --backup-path "/home/frappe/backups/before-update-$$(date +%F-%H%M%S)"
+        else
+          bench new-site --mariadb-user-host-login-scope='%' --admin-password="$$ADMIN_PASSWORD" \
+            --db-root-username=root --db-root-password="$$DB_PASSWORD" --set-default frontend
+        fi
+        for app in erpnext hrms healthcare shifa; do
+          bench --site frontend list-apps | grep -q "^$$app " || bench --site frontend install-app $$app
+        done
+        bench --site frontend migrate
+        bench --site frontend scheduler enable
+        bench --site frontend set-maintenance-mode off
+        echo "Shifa is ready"
+
+  # Sized for about 100 staff on a 16 GB machine: more web workers than the image's default 2.
+  backend:
+    <<: *shifa
+    command:
+      - /home/frappe/frappe-bench/env/bin/gunicorn
+      - --chdir=/home/frappe/frappe-bench/sites
+      - --bind=0.0.0.0:8000
+      - --threads=4
+      - --workers=${WEB_WORKERS:-6}
+      - --worker-class=gthread
+      - --worker-tmp-dir=/dev/shm
+      - --timeout=120
+      - --preload
+      - frappe.app:application
+
+  frontend:
+    <<: *shifa
+    depends_on: [backend, websocket]
+    command: [nginx-entrypoint.sh]
+    stop_signal: SIGQUIT
+    environment:
+      <<: *env
+      BACKEND: backend:8000
+      FRAPPE_SITE_NAME_HEADER: frontend
+      SOCKETIO: websocket:9000
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: 120
+      CLIENT_MAX_BODY_SIZE: 50m
+    ports:
+      - "${HTTP_PORT:-80}:8080"
+
+  websocket:
+    <<: *shifa
+    command: [node, /home/frappe/frappe-bench/apps/frappe/socketio.js]
+
+  queue-long:
+    <<: *shifa
+    command: [bench, worker, --queue, "long,default,short"]
+
+  queue-short:
+    <<: *shifa
+    command: [bench, worker, --queue, "short,default"]
+
+  scheduler:
+    <<: *shifa
+    command: [bench, schedule]
+
+  # Every day at BACKUP_TIME the database and all attached files go to ./backups/<date-time>,
+  # and backups older than BACKUP_KEEP_DAYS days are deleted.
+  # Back up right now:  docker compose exec backup backup-now
+  # Restore a backup, replacing ALL current data:  docker compose exec backup restore-backup <folder name>
+  backup:
+    <<: *shifa
+    user: root
+    environment:
+      <<: *env
+      BACKUP_TIME: ${BACKUP_TIME:-02:00}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - ./backups:/home/frappe/backups
+    entrypoint: [bash, -c]
+    command:
+      - |
+        cat > /usr/local/bin/backup-now <<'SCRIPT'
+        #!/bin/bash
+        set -e
+        dest="/home/frappe/backups/$$(date +%F-%H%M%S)"
+        cd /home/frappe/frappe-bench
+        runuser -u frappe -- bench --site frontend backup --with-files --backup-path "$$dest"
+        find /home/frappe/backups -mindepth 1 -mtime +"$$BACKUP_KEEP_DAYS" -delete
+        echo "Backup saved in backups/$$(basename "$$dest")"
+        SCRIPT
+        cat > /usr/local/bin/restore-backup <<'SCRIPT'
+        #!/bin/bash
+        set -e
+        dir="/home/frappe/backups/$$1"
+        db=$$(ls "$$dir"/*-database.sql.gz 2>/dev/null | sort | tail -1 || true)
+        if [ -z "$$1" ] || [ -z "$$db" ]; then
+          echo "Usage: restore-backup <folder name>. Backups:"; ls /home/frappe/backups; exit 1
+        fi
+        args=()
+        public=$$(ls "$$dir"/*-files.tar 2>/dev/null | grep -v private-files | sort | tail -1 || true)
+        private=$$(ls "$$dir"/*-private-files.tar 2>/dev/null | sort | tail -1 || true)
+        if [ -n "$$public" ]; then args+=(--with-public-files "$$public"); fi
+        if [ -n "$$private" ]; then args+=(--with-private-files "$$private"); fi
+        cd /home/frappe/frappe-bench
+        runuser -u frappe -- bench --site frontend restore "$$db" "$${args[@]}" \
+          --db-root-username root --db-root-password "$$DB_PASSWORD" --force
+        runuser -u frappe -- bench --site frontend migrate
+        echo "Restored $$1"
+        SCRIPT
+        chmod +x /usr/local/bin/backup-now /usr/local/bin/restore-backup
+        chown "$$(id -u frappe):$$(id -g frappe)" /home/frappe/backups
+        echo "Daily backup at $$BACKUP_TIME, keeping $$BACKUP_KEEP_DAYS days"
+        while true; do
+          now=$$(date +%s)
+          next=$$(date -d "today $$BACKUP_TIME" +%s)
+          if [ "$$next" -le "$$now" ]; then next=$$(date -d "tomorrow $$BACKUP_TIME" +%s); fi
+          sleep $$((next - now))
+          backup-now || echo "BACKUP FAILED at $$(date)"
+        done
+
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    networks: [shifa]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 5s
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+      - --innodb-buffer-pool-size=${DB_MEMORY:-2G}
+      - --max-connections=300
+    environment:
+      TZ: Asia/Baghdad
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    volumes:
+      - db-data:/var/lib/mysql
+
+  redis-queue:
+    image: redis:6.2-alpine
+    restart: unless-stopped
+    networks: [shifa]
+    volumes:
+      - redis-queue-data:/data
+
+  redis-cache:
+    image: redis:6.2-alpine
+    restart: unless-stopped
+    networks: [shifa]
+
+volumes:
+  db-data:
+  redis-queue-data:
+  sites:
+  logs:
+
+networks:
+  shifa:
