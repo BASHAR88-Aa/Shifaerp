@@ -37,7 +37,7 @@ scheduler_events = {
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }
 
-role_home_page = {"Patient": "my-health"}
+get_website_user_home_page = "shifa.portal.get_website_user_home_page"
 
 standard_portal_menu_items = [
 	{"title": "My Health", "route": "/my-health", "role": "Patient"},

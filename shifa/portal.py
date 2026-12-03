@@ -197,3 +197,14 @@ def _patient_role_without_desk():
 	if frappe.db.get_value("Role", PATIENT_ROLE, "desk_access"):
 		frappe.db.set_value("Role", PATIENT_ROLE, "desk_access", 0)
 		frappe.clear_cache()
+
+
+def get_website_user_home_page(user):
+	"""Patients land on their health page; any other website user keeps what other apps give them."""
+	if frappe.db.get_value("User", user, "user_type") == "Website User" and PATIENT_ROLE in frappe.get_roles(user):
+		return "my-health"
+	for method in frappe.get_hooks("get_website_user_home_page"):
+		if method != "shifa.portal.get_website_user_home_page":
+			home_page = frappe.get_attr(method)(user)
+			if home_page:
+				return home_page

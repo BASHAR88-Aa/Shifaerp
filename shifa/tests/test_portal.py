@@ -117,3 +117,10 @@ class TestPatientPortal(IntegrationTestCase):
 
 		frappe.set_user("Guest")
 		self.assertIn(get_response("my-health").status_code, (301, 302))
+
+	def test_only_patients_land_on_portal(self):
+		from shifa.portal import get_website_user_home_page
+
+		user = create_portal_access(make_patient(random_mobile()).name)["user"]
+		self.assertEqual(get_website_user_home_page(user), "my-health")
+		self.assertNotEqual(get_website_user_home_page("Administrator"), "my-health")
