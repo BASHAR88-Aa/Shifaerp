@@ -4,3 +4,4 @@
 shifa.patches.v0_2.add_outpatient_setup
 shifa.patches.v0_3.setup_pharmacy_and_lab
 shifa.patches.v0_4.setup_inpatient
+shifa.patches.v0_5.setup_usd_cash

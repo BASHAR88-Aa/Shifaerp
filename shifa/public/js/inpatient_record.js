@@ -17,7 +17,6 @@ function collect_deposit(frm) {
 	const dialog = new frappe.ui.Dialog({
 		title: __("Collect Deposit"),
 		fields: [
-			{ fieldname: "amount", fieldtype: "Currency", label: __("Amount"), reqd: 1 },
 			{
 				fieldname: "mode_of_payment",
 				fieldtype: "Link",
@@ -25,7 +24,9 @@ function collect_deposit(frm) {
 				label: __("Mode of Payment"),
 				default: "Cash",
 				reqd: 1,
+				description: __("Choose the dollar cash box to take dollars; they are converted at today's rate."),
 			},
+			{ fieldname: "amount", fieldtype: "Float", label: __("Amount (in the cash box currency)"), reqd: 1 },
 			{ fieldname: "reference_no", fieldtype: "Data", label: __("Receipt No.") },
 		],
 		primary_action_label: __("Collect"),

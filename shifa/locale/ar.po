@@ -1388,3 +1388,108 @@ msgstr "عند التفعيل تُحتسب 26 ساعة على السرير يو�
 
 msgid "Set when this payment is an admission deposit"
 msgstr "يُحدَّد عندما تكون هذه الدفعة سلفة رقود"
+
+msgid "Doctor Share Rule"
+msgstr "قاعدة حصة الطبيب"
+
+msgid "Applies To"
+msgstr "تُطبق على"
+
+msgid "All Services"
+msgstr "كل الخدمات"
+
+msgid "Share"
+msgstr "الحصة"
+
+msgid "Share Type"
+msgstr "نوع الحصة"
+
+msgid "Percentage"
+msgstr "نسبة مئوية"
+
+msgid "Fixed Amount"
+msgstr "مبلغ ثابت"
+
+msgid "Share Value"
+msgstr "قيمة الحصة"
+
+msgid "Percentage of the net amount, or a fixed amount per unit (in company currency)."
+msgstr "نسبة من صافي المبلغ، أو مبلغ ثابت لكل خدمة (بعملة الشركة)."
+
+msgid "Notes"
+msgstr "ملاحظات"
+
+msgid "Enabled"
+msgstr "مفعّل"
+
+msgid "Share Value cannot be negative"
+msgstr "لا يمكن أن تكون قيمة الحصة سالبة"
+
+msgid "A percentage share cannot be more than 100"
+msgstr "لا يمكن أن تزيد النسبة على 100"
+
+msgid "An enabled rule for the same doctor and service already exists: {0}"
+msgstr "توجد قاعدة مفعّلة لنفس الطبيب والخدمة: {0}"
+
+msgid "Doctor Shares"
+msgstr "حصص الأطباء"
+
+msgid "Net Amount"
+msgstr "صافي المبلغ"
+
+msgid "Share Rule"
+msgstr "القاعدة"
+
+msgid "Doctor Share"
+msgstr "حصة الطبيب"
+
+msgid "Services"
+msgstr "الخدمات"
+
+msgid "Hospital Share"
+msgstr "حصة المستشفى"
+
+msgid "Fixed"
+msgstr "ثابت"
+
+msgid "No Rule"
+msgstr "بلا قاعدة"
+
+msgid "Lines Without a Rule"
+msgstr "خدمات بلا قاعدة"
+
+msgid "From Date"
+msgstr "من تاريخ"
+
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+msgid "Totals per Doctor"
+msgstr "الإجمالي لكل طبيب"
+
+msgid "Amount must be greater than zero"
+msgstr "يجب أن يكون المبلغ أكبر من صفر"
+
+msgid "Enter today's {0} exchange rate in Shifa Settings first"
+msgstr "أدخل سعر صرف {0} لليوم في إعدادات شفاء أولاً"
+
+msgid "No Exchange Rate"
+msgstr "لا يوجد سعر صرف"
+
+msgid "Choose the dollar cash box to take dollars; they are converted at today's rate."
+msgstr "اختر صندوق الدولار لاستلام دولارات، وتُحوَّل بسعر اليوم."
+
+msgid "Amount (in the cash box currency)"
+msgstr "المبلغ (بعملة الصندوق)"
+
+msgid "Receive Payment (IQD / USD)"
+msgstr "استلام دفعة (دينار / دولار)"
+
+msgid "Receive Payment"
+msgstr "استلام دفعة"
+
+msgid "Receive"
+msgstr "استلام"
+
+msgid "Payment {0} recorded"
+msgstr "تم تسجيل الدفعة {0}"
