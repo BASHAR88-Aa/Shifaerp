@@ -15,3 +15,9 @@ after_install = "shifa.setup.install.after_install"
 # Re-apply Iraqi defaults after the ERPNext setup wizard, which overwrites
 # currency, country and language with whatever the user picked.
 setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
+
+doc_events = {
+	"Patient": {
+		"validate": "shifa.overrides.patient.validate",
+	},
+}

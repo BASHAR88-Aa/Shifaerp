@@ -1,0 +1,80 @@
+import frappe
+from frappe.tests import IntegrationTestCase
+from frappe.utils import nowdate
+
+from shifa.setup.outpatient import APPOINTMENT_TYPES, CONSULTATION_ITEM, setup_outpatient
+from shifa.shifa.report.daily_outpatient_register.daily_outpatient_register import execute
+
+
+def make_patient(first_name, national_id=None):
+	patient = frappe.new_doc("Patient")
+	patient.first_name = first_name
+	patient.sex = "Male"
+	patient.shifa_national_id = national_id
+	patient.shifa_governorate = "بغداد"
+	patient.insert(ignore_permissions=True)
+	return patient
+
+
+class TestPatientNationalId(IntegrationTestCase):
+	def test_arabic_digits_are_normalised(self):
+		patient = make_patient("أحمد", "١٩٩٠١٢٣٤٥٦٧٨")
+		self.assertEqual(patient.shifa_national_id, "199012345678")
+
+	def test_wrong_length_rejected(self):
+		self.assertRaises(frappe.ValidationError, make_patient, "علي", "12345")
+
+	def test_duplicate_rejected(self):
+		make_patient("حسين", "200011112222")
+		self.assertRaises(frappe.ValidationError, make_patient, "حسن", "200011112222")
+
+	def test_blank_allowed(self):
+		patient = make_patient("زينب")
+		self.assertIsNone(patient.shifa_national_id)
+
+
+class TestOutpatientSetup(IntegrationTestCase):
+	def test_masters_created_and_idempotent(self):
+		setup_outpatient()
+		setup_outpatient()
+		self.assertTrue(frappe.db.exists("Item", CONSULTATION_ITEM))
+		for name, duration, _color in APPOINTMENT_TYPES:
+			self.assertEqual(frappe.db.get_value("Appointment Type", name, "default_duration"), duration)
+		self.assertEqual(
+			frappe.db.get_single_value("Healthcare Settings", "op_consulting_charge_item"), CONSULTATION_ITEM
+		)
+
+
+class TestDailyOutpatientRegister(IntegrationTestCase):
+	def test_register_lists_todays_appointments(self):
+		setup_outpatient()
+		company = frappe.db.get_value("Company", {}, "name")
+		practitioner = frappe.get_doc(
+			{
+				"doctype": "Healthcare Practitioner",
+				"first_name": "د. سارة",
+				"op_consulting_charge_item": CONSULTATION_ITEM,
+				"op_consulting_charge": 25000,
+			}
+		).insert(ignore_permissions=True)
+		patient = make_patient("مريم")
+		appointment = frappe.get_doc(
+			{
+				"doctype": "Patient Appointment",
+				"patient": patient.name,
+				"practitioner": practitioner.name,
+				"appointment_type": APPOINTMENT_TYPES[0][0],
+				"appointment_date": nowdate(),
+				"appointment_time": "09:00:00",
+				"duration": 15,
+				"company": company,
+			}
+		)
+		appointment.flags.ignore_mandatory = True
+		appointment.insert(ignore_permissions=True)
+
+		columns, rows, _message, _chart, summary = execute({"date": nowdate(), "practitioner": practitioner.name})
+		self.assertEqual([r.appointment for r in rows], [appointment.name])
+		self.assertEqual(rows[0].patient_name, patient.patient_name)
+		self.assertEqual(summary[0]["value"], 1)
+		self.assertIn("paid_amount", [c["fieldname"] for c in columns])

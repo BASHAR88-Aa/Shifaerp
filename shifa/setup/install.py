@@ -2,6 +2,9 @@
 
 import frappe
 
+from shifa.setup.outpatient import setup_outpatient
+from shifa.setup.patient_fields import setup_patient_fields
+
 BASE_CURRENCY = "IQD"
 FOREIGN_CURRENCY = "USD"
 COUNTRY = "Iraq"
@@ -13,12 +16,16 @@ def after_install():
 	setup_currencies()
 	apply_regional_defaults()
 	create_settings()
+	setup_patient_fields()
+	setup_outpatient()
 	frappe.db.commit()
 
 
 def after_setup_wizard(args=None):
-	"""The ERPNext setup wizard overwrites regional defaults; put ours back."""
-	apply_regional_defaults()
+	"""Create the outpatient masters that need the company and item groups the wizard made.
+
+	Language, country and currency are left as the user chose them in the wizard."""
+	setup_outpatient()
 
 
 def setup_currencies():
