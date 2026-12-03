@@ -1952,3 +1952,108 @@ msgstr "يوجد مستخدم آخر بنفس البريد أو الموبايل
 
 msgid "This result is not ready yet"
 msgstr "هذه النتيجة غير جاهزة بعد"
+
+msgid "Hospital Management"
+msgstr "إدارة المستشفى"
+
+msgid "Hospital Overview"
+msgstr "نظرة عامة على المستشفى"
+
+msgid "Service Line"
+msgstr "نوع الخدمة"
+
+msgid "Invoices"
+msgstr "الفواتير"
+
+msgid "Revenue"
+msgstr "الإيرادات"
+
+msgid "Share %"
+msgstr "النسبة %"
+
+msgid "Cash Received"
+msgstr "النقد المستلم"
+
+msgid "Owed by Patients"
+msgstr "ديون المرضى"
+
+msgid "Owed by Contracts"
+msgstr "ديون الشركات المتعاقدة"
+
+msgid "New Patients"
+msgstr "مرضى جدد"
+
+msgid "Outpatient Visits"
+msgstr "مراجعات العيادات"
+
+msgid "Emergency Visits"
+msgstr "مراجعات الطوارئ"
+
+msgid "Admissions"
+msgstr "حالات الرقود"
+
+msgid "Discharges"
+msgstr "حالات الخروج"
+
+msgid "Beds Occupied Now"
+msgstr "الأسرّة المشغولة الآن"
+
+msgid "Consultations"
+msgstr "الكشفيات"
+
+msgid "Rooms and Beds"
+msgstr "الغرف والأسرّة"
+
+msgid "Operations"
+msgstr "العمليات"
+
+msgid "Pharmacy and Supplies"
+msgstr "الصيدلية والمستلزمات"
+
+msgid "Other Services"
+msgstr "خدمات أخرى"
+
+msgid "Revenue This Month"
+msgstr "إيرادات هذا الشهر"
+
+msgid "Unpaid Invoices"
+msgstr "فواتير غير مسددة"
+
+msgid "Patients Today"
+msgstr "مرضى اليوم"
+
+msgid "Emergency Visits Today"
+msgstr "مراجعات الطوارئ اليوم"
+
+msgid "Inpatients Now"
+msgstr "الراقدون الآن"
+
+msgid "Daily Revenue"
+msgstr "الإيراد اليومي"
+
+msgid "Daily Patient Visits"
+msgstr "المراجعات اليومية"
+
+msgid "Revenue by Service Line"
+msgstr "الإيرادات حسب نوع الخدمة"
+
+msgid "Patients and Clinics"
+msgstr "المرضى والعيادات"
+
+msgid "Finance"
+msgstr "المالية"
+
+msgid "Stores"
+msgstr "المخازن"
+
+msgid "Staff"
+msgstr "الموظفون"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Home"
+msgstr "الرئيسية"
