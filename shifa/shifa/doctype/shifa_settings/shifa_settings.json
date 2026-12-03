@@ -11,7 +11,13 @@
   "exchange_rate",
   "rate_date",
   "inpatient_section",
-  "round_up_bed_days"
+  "round_up_bed_days",
+  "hr_section",
+  "employee_social_security_rate",
+  "employer_social_security_rate",
+  "column_break_hr",
+  "on_call_day_rate",
+  "on_call_night_rate"
  ],
  "fields": [
   {
@@ -63,11 +69,48 @@
    "fieldtype": "Check",
    "label": "Bill a Started Day as a Full Day",
    "description": "When on, 26 hours in a bed is invoiced as 2 days, not 1.08."
+  },
+  {
+   "fieldname": "hr_section",
+   "fieldtype": "Section Break",
+   "label": "Payroll"
+  },
+  {
+   "default": "5",
+   "description": "Deducted from the employee's basic salary. Used when the hospital salary structure is created.",
+   "fieldname": "employee_social_security_rate",
+   "fieldtype": "Percent",
+   "label": "Employee Social Security %"
+  },
+  {
+   "default": "12",
+   "description": "Paid by the hospital on top of the basic salary. Used when the hospital salary structure is created.",
+   "fieldname": "employer_social_security_rate",
+   "fieldtype": "Percent",
+   "label": "Employer Social Security %"
+  },
+  {
+   "fieldname": "column_break_hr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Default pay for one day on-call duty.",
+   "fieldname": "on_call_day_rate",
+   "fieldtype": "Currency",
+   "label": "Day On-Call Rate",
+   "options": "base_currency"
+  },
+  {
+   "description": "Default pay for one night on-call duty. A full-day duty pays day plus night.",
+   "fieldname": "on_call_night_rate",
+   "fieldtype": "Currency",
+   "label": "Night On-Call Rate",
+   "options": "base_currency"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-01 00:00:00.000000",
+ "modified": "2026-12-03 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

@@ -28,3 +28,7 @@ doc_events = {
 		"validate": "shifa.overrides.sales_invoice.validate",
 	},
 }
+
+scheduler_events = {
+	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
+}

@@ -7,3 +7,4 @@ shifa.patches.v0_4.setup_inpatient
 shifa.patches.v0_5.setup_usd_cash
 shifa.patches.v0_6.add_contract_fields
 shifa.patches.v0_7.setup_hospital_stores
+shifa.patches.v0_8.setup_hr
