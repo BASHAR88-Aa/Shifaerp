@@ -9,10 +9,10 @@
   .shifa-portal .muted { color: var(--text-muted, #6b7280); }
   .shifa-portal section { margin-top: 1.75rem; }
   .shifa-portal h2 { font-size: 1.1rem; margin-bottom: .75rem; }
-  .shifa-portal .card { border: 1px solid var(--border-color, #e5e7eb); border-radius: 10px; padding: .85rem 1rem; margin-bottom: .6rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
-  .shifa-portal .card > div { flex: 1 1 12rem; }
-  .shifa-portal .card .main { font-weight: 600; }
-  .shifa-portal .card .sub { font-size: .875rem; }
+  .shifa-portal .sp-item { border: 1px solid var(--border-color, #e5e7eb); border-radius: 10px; padding: .85rem 1rem; margin-bottom: .6rem; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .shifa-portal .sp-item > div { flex: 1 1 12rem; }
+  .shifa-portal .sp-item .main { font-weight: 600; }
+  .shifa-portal .sp-item .sub { font-size: .875rem; }
   .shifa-portal .tag { font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; background: var(--bg-light-gray, #f3f4f6); white-space: nowrap; }
   .shifa-portal .soon { border-color: #2563eb; }
   .shifa-portal .btn-result { white-space: nowrap; }
@@ -30,7 +30,7 @@
   <section>
     <h2>{{ _("Upcoming Appointments") }}</h2>
     {% for a in data.upcoming %}
-    <div class="card soon">
+    <div class="sp-item soon">
       <div>
         <div class="main">{{ frappe.utils.formatdate(a.appointment_date) }}{% if a.appointment_time %} · {{ frappe.utils.format_time(a.appointment_time, "HH:mm") }}{% endif %}</div>
         <div class="sub muted">{{ a.practitioner_name or "" }}{% if a.department %} · {{ a.department }}{% endif %}{% if data.patients|length > 1 %} · {{ a.patient_name }}{% endif %}</div>
@@ -45,7 +45,7 @@
   <section>
     <h2>{{ _("Results") }}</h2>
     {% for r in data.results %}
-    <div class="card">
+    <div class="sp-item">
       <div>
         <div class="main">{{ r.title }}</div>
         <div class="sub muted">{{ r.kind }}{% if r.date %} · {{ frappe.utils.formatdate(r.date) }}{% endif %}{% if data.patients|length > 1 %} · {{ r.patient_name }}{% endif %}</div>
@@ -61,7 +61,7 @@
   <section>
     <h2>{{ _("Past Appointments") }}</h2>
     {% for a in data.past %}
-    <div class="card">
+    <div class="sp-item">
       <div>
         <div class="main">{{ frappe.utils.formatdate(a.appointment_date) }}</div>
         <div class="sub muted">{{ a.practitioner_name or "" }}{% if a.department %} · {{ a.department }}{% endif %}</div>
