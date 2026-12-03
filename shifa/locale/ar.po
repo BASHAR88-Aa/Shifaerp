@@ -1037,3 +1037,354 @@ msgstr "مجموعة المواد"
 
 msgid "Shifa Lab Result"
 msgstr "نتيجة التحليل (شفاء)"
+
+msgid "Actual End Datetime"
+msgstr "وقت الانتهاء الفعلي"
+
+msgid "Actual Start Datetime"
+msgstr "وقت البدء الفعلي"
+
+msgid "Admission Instructions"
+msgstr "تعليمات الرقود"
+
+msgid "Admission Nursing Checklist Template"
+msgstr "قائمة مهام التمريض عند الرقود"
+
+msgid "Admission Order"
+msgstr "أمر الرقود"
+
+msgid "Admission Ordered For"
+msgstr "الرقود مطلوب لـ"
+
+msgid "Admission Schedule Date"
+msgstr "تاريخ الرقود المجدول"
+
+msgid "Admission Service Unit Type"
+msgstr "نوع وحدة الرقود"
+
+msgid "Admitted Datetime"
+msgstr "تاريخ ووقت الدخول"
+
+msgid "Advice on Discharge"
+msgstr "إرشادات الخروج"
+
+msgid "Allow Appointments"
+msgstr "السماح بالمواعيد"
+
+msgid "Allow Overlap"
+msgstr "السماح بالتداخل"
+
+msgid "Allow Stock Consumption"
+msgstr "السماح بصرف المخزون"
+
+msgid "Billables"
+msgstr "المستحقات"
+
+msgid "Change in Item"
+msgstr "تغيير في المادة"
+
+msgid "Chief Complaint"
+msgstr "الشكوى الرئيسية"
+
+msgid "Claim Status"
+msgstr "حالة المطالبة"
+
+msgid "Clinical Procedure"
+msgstr "العملية / الإجراء الطبي"
+
+msgid "Completed Orders"
+msgstr "الطلبات المنجزة"
+
+msgid "Consumable Total Amount"
+msgstr "إجمالي المستهلكات"
+
+msgid "Consumption Details"
+msgstr "تفاصيل الاستهلاك"
+
+msgid "Consumption Invoiced"
+msgstr "تمت فوترة المستهلكات"
+
+msgid "Contact & Address"
+msgstr "الاتصال والعنوان"
+
+msgid "Current Issues"
+msgstr "المشاكل الحالية"
+
+msgid "Default Duration"
+msgstr "المدة الافتراضية"
+
+msgid "Diet Adviced"
+msgstr "النظام الغذائي الموصى به"
+
+msgid "Discharge"
+msgstr "الخروج"
+
+msgid "Discharge Date"
+msgstr "تاريخ الخروج"
+
+msgid "Discharge Details"
+msgstr "تفاصيل الخروج"
+
+msgid "Discharge Instructions"
+msgstr "تعليمات الخروج"
+
+msgid "Discharge Notes"
+msgstr "ملاحظات الخروج"
+
+msgid "Discharge Nursing Checklist Template"
+msgstr "قائمة مهام التمريض عند الخروج"
+
+msgid "Discharge Ordered Date"
+msgstr "تاريخ أمر الخروج"
+
+msgid "Discharge Summary"
+msgstr "ملخص الخروج"
+
+msgid "Discharged"
+msgstr "خرج"
+
+msgid "Discharging Practitioner"
+msgstr "الطبيب المخرِج"
+
+msgid "Expected Discharge"
+msgstr "الخروج المتوقع"
+
+msgid "Expected Length of Stay"
+msgstr "مدة الرقود المتوقعة"
+
+msgid "Follow Up Date"
+msgstr "تاريخ المراجعة"
+
+msgid "Followup Date"
+msgstr "تاريخ المراجعة"
+
+msgid "Healthcare Practitioner (Primary)"
+msgstr "الطبيب المعالج"
+
+msgid "Healthcare Practitioner (Secondary)"
+msgstr "الطبيب المساعد"
+
+msgid "Healthcare Service Unit"
+msgstr "وحدة الخدمة (ردهة / سرير)"
+
+msgid "Healthcare Service Unit Type"
+msgstr "نوع وحدة الخدمة"
+
+msgid "Inpatient Billables"
+msgstr "مستحقات الراقد"
+
+msgid "Inpatient Medication Order"
+msgstr "أمر أدوية الراقد"
+
+msgid "Inpatient Occupancy"
+msgstr "إشغال السرير"
+
+msgid "Invoice Consumables Separately"
+msgstr "فوترة المستهلكات بشكل منفصل"
+
+msgid "Is OT"
+msgstr "صالة عمليات"
+
+msgid "Medication Orders"
+msgstr "أوامر الأدوية"
+
+msgid "Minimum Billable Quantity"
+msgstr "أقل كمية تُفوتر"
+
+msgid "Nursing"
+msgstr "التمريض"
+
+msgid "Nursing Snapshot"
+msgstr "ملخص التمريض"
+
+msgid "Occupancy Status"
+msgstr "حالة الإشغال"
+
+msgid "Occupied"
+msgstr "مشغول"
+
+msgid "Order Details"
+msgstr "تفاصيل الطلب"
+
+msgid "Orders Html"
+msgstr "الطلبات"
+
+msgid "Parent Service Unit"
+msgstr "الوحدة الأم"
+
+msgid "Physical Examination"
+msgstr "الفحص السريري"
+
+msgid "Planned End Datetime"
+msgstr "وقت الانتهاء المخطط"
+
+msgid "Post-op Nursing Checklist Template"
+msgstr "مهام التمريض بعد العملية"
+
+msgid "Pre-op Nursing Checklist Template"
+msgstr "مهام التمريض قبل العملية"
+
+msgid "Prescriptions"
+msgstr "الوصفات"
+
+msgid "Procedure Template"
+msgstr "قالب العملية"
+
+msgid "Rate / UOM"
+msgstr "السعر / الوحدة"
+
+msgid "Sample UOM"
+msgstr "وحدة العينة"
+
+msgid "Scheduled Billing Time"
+msgstr "وقت الفوترة المجدول"
+
+msgid "Service Unit Capacity"
+msgstr "سعة الوحدة"
+
+msgid "Service Unit Type"
+msgstr "نوع الوحدة"
+
+msgid "Stock Consumption"
+msgstr "صرف المخزون"
+
+msgid "Template Name"
+msgstr "اسم القالب"
+
+msgid "Total Orders"
+msgstr "إجمالي الطلبات"
+
+msgid "Transferred For Procedure"
+msgstr "منقول لإجراء عملية"
+
+msgid "Treatment Done"
+msgstr "العلاج المقدم"
+
+msgid "UOM Conversion in Hours"
+msgstr "عدد الساعات لكل وحدة"
+
+msgid "Vacant"
+msgstr "شاغر"
+
+msgid "Number of beds must be between 1 and {0}"
+msgstr "يجب أن يكون عدد الأسرّة بين 1 و {0}"
+
+msgid "{0} is not an inpatient bed type"
+msgstr "{0} ليس نوع سرير رقود"
+
+msgid "Bed"
+msgstr "سرير"
+
+msgid "Deposit amount must be greater than zero"
+msgstr "يجب أن يكون مبلغ السلفة أكبر من صفر"
+
+msgid "Cannot take a deposit for a {0} admission"
+msgstr "لا يمكن استلام سلفة لرقود حالته {0}"
+
+msgid "Admission deposit for {0} ({1})"
+msgstr "سلفة رقود للمريض {0} ({1})"
+
+msgid "Set a default cash account for {0} in Mode of Payment {1}"
+msgstr "حدد حساب الصندوق الافتراضي لـ {0} في طريقة الدفع {1}"
+
+msgid "Deposits are taken in the company currency; account {0} is in {1}"
+msgstr "تُستلم السلف بعملة الشركة، والحساب {0} بعملة {1}"
+
+msgid "Inpatient Statement"
+msgstr "كشف حساب الراقد"
+
+msgid "Bed Occupancy"
+msgstr "إشغال الأسرّة"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Reference"
+msgstr "المرجع"
+
+msgid "Days"
+msgstr "الأيام"
+
+msgid "Rate"
+msgstr "السعر"
+
+msgid "Amount"
+msgstr "المبلغ"
+
+msgid "Outstanding"
+msgstr "المتبقي"
+
+msgid "Credit Note"
+msgstr "إشعار دائن"
+
+msgid "Sales Invoice"
+msgstr "فاتورة مبيعات"
+
+msgid "Deposit"
+msgstr "سلفة"
+
+msgid "Current"
+msgstr "حالي"
+
+msgid "Not Invoiced"
+msgstr "غير مفوتر"
+
+msgid "Unallocated"
+msgstr "غير مخصص"
+
+msgid "Settled"
+msgstr "مسوّى"
+
+msgid "Bed Days Not Invoiced"
+msgstr "أيام سرير غير مفوترة"
+
+msgid "Deposits Received"
+msgstr "السلف المستلمة"
+
+msgid "Balance Due"
+msgstr "المبلغ المستحق"
+
+msgid "Refund Due"
+msgstr "مبلغ مستحق الإرجاع"
+
+msgid "Ward"
+msgstr "الردهة"
+
+msgid "Admitted On"
+msgstr "تاريخ الدخول"
+
+msgid "Beds"
+msgstr "الأسرّة"
+
+msgid "Occupancy %"
+msgstr "نسبة الإشغال %"
+
+msgid "Billing"
+msgstr "الحسابات"
+
+msgid "Collect Deposit"
+msgstr "استلام سلفة"
+
+msgid "Collect"
+msgstr "استلام"
+
+msgid "Receipt No."
+msgstr "رقم الوصل"
+
+msgid "Deposit {0} recorded"
+msgstr "تم تسجيل السلفة {0}"
+
+msgid "Inpatient"
+msgstr "الرقود"
+
+msgid "Bill a Started Day as a Full Day"
+msgstr "احتساب اليوم الذي بدأ يوماً كاملاً"
+
+msgid "When on, 26 hours in a bed is invoiced as 2 days, not 1.08."
+msgstr "عند التفعيل تُحتسب 26 ساعة على السرير يومين وليس 1.08 يوم."
+
+msgid "Set when this payment is an admission deposit"
+msgstr "يُحدَّد عندما تكون هذه الدفعة سلفة رقود"
