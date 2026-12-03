@@ -569,3 +569,471 @@ msgstr "الحالة"
 
 msgid "Date"
 msgstr "التاريخ"
+
+msgid "Add New Line"
+msgstr "إضافة سطر جديد"
+
+msgid "Add Test"
+msgstr "إضافة تحليل"
+
+msgid "Allow Blank"
+msgstr "السماح بالفراغ"
+
+msgid "Approved Date"
+msgstr "تاريخ المصادقة"
+
+msgid "Change In Item"
+msgstr "تغيير في المادة"
+
+msgid "Collected"
+msgstr "تم السحب"
+
+msgid "Collected By"
+msgstr "سُحبت بواسطة"
+
+msgid "Collected On"
+msgstr "تاريخ السحب"
+
+msgid "Collection Details"
+msgstr "تفاصيل السحب"
+
+msgid "Collection Point"
+msgstr "نقطة السحب"
+
+msgid "Combinations"
+msgstr "التركيبات"
+
+msgid "Compound"
+msgstr "مركّب"
+
+msgid "Compound Test Result"
+msgstr "نتيجة التحليل المركّب"
+
+msgid "Consume Stock"
+msgstr "استهلاك من المخزون"
+
+msgid "Custom Result"
+msgstr "نتيجة مخصصة"
+
+msgid "Default Interval"
+msgstr "الفاصل الافتراضي"
+
+msgid "Default Interval UOM"
+msgstr "وحدة الفاصل الافتراضية"
+
+msgid "Default Prescription Dosage"
+msgstr "الجرعة الافتراضية"
+
+msgid "Default Prescription Duration"
+msgstr "مدة العلاج الافتراضية"
+
+msgid "Description "
+msgstr "الوصف "
+
+msgid "Descriptive"
+msgstr "وصفي"
+
+msgid "Descriptive Result"
+msgstr "النتيجة الوصفية"
+
+msgid "Descriptive Test"
+msgstr "تحليل وصفي"
+
+msgid "Descriptive Test Result"
+msgstr "نتيجة التحليل الوصفي"
+
+msgid "Descriptive Toggle"
+msgstr "عرض الوصفي"
+
+msgid "Dosage"
+msgstr "الجرعة"
+
+msgid "Dosage Form"
+msgstr "الشكل الدوائي"
+
+msgid "Dosage by Time Interval"
+msgstr "الجرعة حسب الفاصل الزمني"
+
+msgid "Drug Code"
+msgstr "رمز الدواء"
+
+msgid "Drug Name / Description"
+msgstr "اسم الدواء / الوصف"
+
+msgid "Employee (Lab Technician)"
+msgstr "الموظف (فني المختبر)"
+
+msgid "Expected Result Date"
+msgstr "تاريخ النتيجة المتوقع"
+
+msgid "Expected Result Time"
+msgstr "وقت النتيجة المتوقع"
+
+msgid "Generic Name"
+msgstr "الاسم العلمي"
+
+msgid "Group Tests"
+msgstr "تحاليل المجموعة"
+
+msgid "Grouped"
+msgstr "مجمّع"
+
+msgid "Imaging"
+msgstr "الأشعة"
+
+msgid "Imaging Toggle"
+msgstr "عرض الأشعة"
+
+msgid "Intent"
+msgstr "الغرض"
+
+msgid "Interval UOM"
+msgstr "وحدة الفاصل"
+
+msgid "Is Combination"
+msgstr "تركيبة"
+
+msgid "Is Orderable"
+msgstr "قابل للطلب"
+
+msgid "Italic"
+msgstr "مائل"
+
+msgid "Lab Prescription"
+msgstr "طلب تحليل"
+
+msgid "Lab Routine"
+msgstr "روتين المختبر"
+
+msgid "Lab Technician Designation"
+msgstr "صفة فني المختبر"
+
+msgid "Lab Technician Name"
+msgstr "اسم فني المختبر"
+
+msgid "Lab Test"
+msgstr "التحليل المختبري"
+
+msgid "Lab Test Group Template"
+msgstr "قالب مجموعة التحاليل"
+
+msgid "Lab Test Name"
+msgstr "اسم التحليل"
+
+msgid "Lab Test Template"
+msgstr "قالب التحليل"
+
+msgid "Lab Test UOM"
+msgstr "وحدة قياس التحليل"
+
+msgid "Link existing Item"
+msgstr "ربط بمادة موجودة"
+
+msgid "Linked Item"
+msgstr "المادة المرتبطة"
+
+msgid "Linked Items"
+msgstr "المواد المرتبطة"
+
+msgid "Medication Class"
+msgstr "صنف الدواء"
+
+msgid "Medication Item"
+msgstr "مادة الدواء"
+
+msgid "Medication Request"
+msgstr "طلب دواء"
+
+msgid "National Drug Code"
+msgstr "الرمز الوطني للدواء"
+
+msgid "No Result"
+msgstr "بلا نتيجة"
+
+msgid "No. of prints"
+msgstr "عدد مرات الطباعة"
+
+msgid "Normal Range"
+msgstr "المدى الطبيعي"
+
+msgid "Normal Test Result"
+msgstr "نتيجة التحليل"
+
+msgid "Normal Test Template"
+msgstr "قالب التحليل العادي"
+
+msgid "Normal Toggle"
+msgstr "عرض العادي"
+
+msgid "Number Of Repeats Allowed"
+msgstr "عدد مرات التكرار المسموح"
+
+msgid "Nursing Checklist Template"
+msgstr "قالب مهام التمريض"
+
+msgid "Observation"
+msgstr "الملاحظة"
+
+msgid "Observation Sample Collection"
+msgstr "سحب عينة الملاحظة"
+
+msgid "Occurrence Time"
+msgstr "وقت الحدوث"
+
+msgid "Order Description"
+msgstr "وصف الطلب"
+
+msgid "Order Group (Encounter)"
+msgstr "مجموعة الطلب (الكشف)"
+
+msgid "Order Item Code"
+msgstr "رمز مادة الطلب"
+
+msgid "Order Source"
+msgstr "مصدر الطلب"
+
+msgid "Order Specifications"
+msgstr "مواصفات الطلب"
+
+msgid "Order Time"
+msgstr "وقت الطلب"
+
+msgid "Ordered by Practitioner"
+msgstr "طلبه الطبيب"
+
+msgid "Organism Test Result"
+msgstr "نتيجة الزرع"
+
+msgid "Partly Collected"
+msgstr "سُحب جزئياً"
+
+msgid "Partly Invoiced"
+msgstr "فوتر جزئياً"
+
+msgid "Practitioner Email"
+msgstr "بريد الطبيب"
+
+msgid "Prescription"
+msgstr "الوصفة"
+
+msgid "Prescription Dosage"
+msgstr "الجرعة"
+
+msgid "Prescription Duration"
+msgstr "مدة العلاج"
+
+msgid "Print Position"
+msgstr "موضع الطباعة"
+
+msgid "Printed"
+msgstr "طُبع"
+
+msgid "Printed on"
+msgstr "تاريخ الطباعة"
+
+msgid "Quantity Invoiced"
+msgstr "الكمية المفوترة"
+
+msgid "Reason Reference"
+msgstr "مرجع السبب"
+
+msgid "Reason Reference DocType"
+msgstr "نوع مرجع السبب"
+
+msgid "Reference URL"
+msgstr "الرابط المرجعي"
+
+msgid "Referred to Practitioner"
+msgstr "محال إلى الطبيب"
+
+msgid "Request Details"
+msgstr "تفاصيل الطلب"
+
+msgid "Requesting Department"
+msgstr "القسم الطالب"
+
+msgid "Requesting Practitioner"
+msgstr "الطبيب الطالب"
+
+msgid "Requesting Practitioner Name"
+msgstr "اسم الطبيب الطالب"
+
+msgid "Require Result Value"
+msgstr "إلزامية قيمة النتيجة"
+
+msgid "Result Date"
+msgstr "تاريخ النتيجة"
+
+msgid "Result Format"
+msgstr "شكل النتيجة"
+
+msgid "Result Legend"
+msgstr "دليل النتيجة"
+
+msgid "Result Legend Print"
+msgstr "طباعة دليل النتيجة"
+
+msgid "Result Value"
+msgstr "قيمة النتيجة"
+
+msgid "SMS Sent"
+msgstr "أُرسلت رسالة SMS"
+
+msgid "Sample Collection"
+msgstr "سحب العينة"
+
+msgid "Sample Details"
+msgstr "تفاصيل العينة"
+
+msgid "Sample HTML"
+msgstr "عرض العينة"
+
+msgid "Sample ID"
+msgstr "رقم العينة"
+
+msgid "Samples"
+msgstr "العينات"
+
+msgid "Secondary UOM"
+msgstr "الوحدة الثانوية"
+
+msgid "Secondary UOM Result"
+msgstr "النتيجة بالوحدة الثانوية"
+
+msgid "Sensitivity"
+msgstr "الحساسية"
+
+msgid "Sensitivity Test Result"
+msgstr "نتيجة فحص الحساسية"
+
+msgid "Sensitivity Toggle"
+msgstr "عرض الحساسية"
+
+msgid "Sequence in Order Group"
+msgstr "الترتيب في مجموعة الطلب"
+
+msgid "Service Request Defaults"
+msgstr "افتراضيات طلب الخدمة"
+
+msgid "Staff Role"
+msgstr "دور الموظف"
+
+msgid "Strength"
+msgstr "التركيز"
+
+msgid "Strength UOM"
+msgstr "وحدة التركيز"
+
+msgid "Submitted Date"
+msgstr "تاريخ الاعتماد"
+
+msgid "Test"
+msgstr "التحليل"
+
+msgid "Test Created"
+msgstr "تم إنشاء التحليل"
+
+msgid "Test Group"
+msgstr "مجموعة التحليل"
+
+msgid "Test Name"
+msgstr "اسم التحليل"
+
+msgid "Test Template"
+msgstr "قالب التحليل"
+
+msgid "Total Dispensable Quantity"
+msgstr "إجمالي الكمية القابلة للصرف"
+
+msgid "Underline"
+msgstr "تسطير"
+
+msgid "Update Schedule"
+msgstr "تحديث الجدول"
+
+msgid "Worksheet & Legend"
+msgstr "ورقة العمل والدليل"
+
+msgid "Worksheet Instructions"
+msgstr "تعليمات ورقة العمل"
+
+msgid "Worksheet Print"
+msgstr "طباعة ورقة العمل"
+
+msgid "Draft: not approved yet"
+msgstr "مسودة: لم تُعتمد بعد"
+
+msgid "Laboratory Report"
+msgstr "تقرير المختبر"
+
+msgid "Age"
+msgstr "العمر"
+
+msgid "Gender"
+msgstr "الجنس"
+
+msgid "Comments"
+msgstr "ملاحظات"
+
+msgid "Lab Technician"
+msgstr "فني المختبر"
+
+msgid "Laboratory Supervisor"
+msgstr "مسؤول المختبر"
+
+msgid "Item"
+msgstr "المادة"
+
+msgid "Item Name"
+msgstr "اسم المادة"
+
+msgid "Batch"
+msgstr "الوجبة"
+
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Days Left"
+msgstr "الأيام المتبقية"
+
+msgid "Expiry Status"
+msgstr "حالة الصلاحية"
+
+msgid "Warehouse"
+msgstr "المخزن"
+
+msgid "Qty"
+msgstr "الكمية"
+
+msgid "UOM"
+msgstr "الوحدة"
+
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+msgid "Urgent"
+msgstr "عاجل"
+
+msgid "Expiring Soon"
+msgstr "قريب الانتهاء"
+
+msgid "Expiring within {0} days"
+msgstr "ينتهي خلال {0} يوماً"
+
+msgid "Batches Listed"
+msgstr "عدد الوجبات"
+
+msgid "Near Expiry Medicines"
+msgstr "الأدوية القريبة من انتهاء الصلاحية"
+
+msgid "Expiring Within (Days)"
+msgstr "تنتهي خلال (أيام)"
+
+msgid "Include Expired"
+msgstr "تضمين المنتهية"
+
+msgid "Item Group"
+msgstr "مجموعة المواد"
+
+msgid "Shifa Lab Result"
+msgstr "نتيجة التحليل (شفاء)"

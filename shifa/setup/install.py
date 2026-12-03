@@ -2,8 +2,10 @@
 
 import frappe
 
+from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.outpatient import setup_outpatient
 from shifa.setup.patient_fields import setup_patient_fields
+from shifa.setup.pharmacy import setup_pharmacy
 
 BASE_CURRENCY = "IQD"
 FOREIGN_CURRENCY = "USD"
@@ -18,6 +20,8 @@ def after_install():
 	create_settings()
 	setup_patient_fields()
 	setup_outpatient()
+	setup_pharmacy()
+	setup_laboratory()
 	frappe.db.commit()
 
 
@@ -26,6 +30,7 @@ def after_setup_wizard(args=None):
 
 	Language, country and currency are left as the user chose them in the wizard."""
 	setup_outpatient()
+	setup_pharmacy()
 
 
 def setup_currencies():
