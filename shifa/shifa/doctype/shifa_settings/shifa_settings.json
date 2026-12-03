@@ -17,7 +17,9 @@
   "employer_social_security_rate",
   "column_break_hr",
   "on_call_day_rate",
-  "on_call_night_rate"
+  "on_call_night_rate",
+  "emergency_section",
+  "emergency_item"
  ],
  "fields": [
   {
@@ -106,11 +108,23 @@
    "fieldtype": "Currency",
    "label": "Night On-Call Rate",
    "options": "base_currency"
+  },
+  {
+   "fieldname": "emergency_section",
+   "fieldtype": "Section Break",
+   "label": "Emergency"
+  },
+  {
+   "description": "Billed on every Emergency Record that has no consultation item. Its price comes from the standard selling price list.",
+   "fieldname": "emergency_item",
+   "fieldtype": "Link",
+   "label": "Emergency Fee Item",
+   "options": "Item"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-03 00:00:00.000000",
+ "modified": "2026-12-03 01:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",
