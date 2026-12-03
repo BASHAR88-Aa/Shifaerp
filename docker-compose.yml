@@ -84,10 +84,18 @@ services:
         done;
         echo "sites/common_site_config.json found";
         if [ -d "sites/frontend" ]; then
-          echo "Site frontend already exists, skipping creation";
+          echo "Site frontend already exists, checking its apps";
         else
-          bench new-site --mariadb-user-host-login-scope='%' --admin-password=admin --db-root-username=root --db-root-password=admin --install-app erpnext --install-app hrms --install-app healthcare --install-app shifa --set-default frontend;
+          bench new-site --mariadb-user-host-login-scope='%' --admin-password=admin --db-root-username=root --db-root-password=admin --set-default frontend || exit 1;
         fi;
+        for app in erpnext hrms healthcare shifa; do
+          if bench --site frontend list-apps | grep -q "^$$app "; then
+            echo "$$app is installed";
+          else
+            bench --site frontend install-app $$app || exit 1;
+          fi;
+        done;
+        echo "Shifa is ready on http://localhost:8080";
 
   db:
     image: mariadb:11.8

@@ -4,7 +4,7 @@ name: Compose smoke test
 
 on:
   pull_request:
-    paths: [docker-compose.yml, .github/workflows/compose-smoke-test.yml]
+    paths: [docker-compose.yml, docs/try-it.md, .github/workflows/compose-smoke-test.yml]
   workflow_run:
     workflows: [Docker image]
     types: [completed]
@@ -27,10 +27,20 @@ jobs:
 
       - name: Wait for the site to be created
         run: |
-          code=$(timeout 40m docker compose wait create-site || echo timeout)
-          echo "create-site finished with: $code"
+          timeout 40m docker compose wait create-site || true
           docker compose logs create-site --tail 200
+          code=$(docker inspect -f '{{.State.ExitCode}}' "$(docker compose ps -aq create-site)")
+          echo "create-site exited with $code"
           test "$code" = "0"
+
+      - name: Restarting finishes a half-installed site
+        run: |
+          # A machine switched off mid-install leaves the site without some apps.
+          # Simulate that, then check that starting again installs them.
+          docker compose exec -T backend bench --site frontend uninstall-app shifa --yes --no-backup
+          docker compose up -d create-site
+          timeout 20m docker compose wait create-site || true
+          docker compose logs create-site --tail 30
 
       - name: Check installed apps
         run: |
