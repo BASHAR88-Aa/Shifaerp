@@ -70,8 +70,20 @@ services:
         bench --site frontend set-maintenance-mode off
         echo "Shifa is ready"
 
+  # Sized for about 100 staff on a 16 GB machine: more web workers than the image's default 2.
   backend:
     <<: *shifa
+    command:
+      - /home/frappe/frappe-bench/env/bin/gunicorn
+      - --chdir=/home/frappe/frappe-bench/sites
+      - --bind=0.0.0.0:8000
+      - --threads=4
+      - --workers=${WEB_WORKERS:-6}
+      - --worker-class=gthread
+      - --worker-tmp-dir=/dev/shm
+      - --timeout=120
+      - --preload
+      - frappe.app:application
 
   frontend:
     <<: *shifa
@@ -180,6 +192,8 @@ services:
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
       - --innodb-snapshot-isolation=OFF
+      - --innodb-buffer-pool-size=${DB_MEMORY:-2G}
+      - --max-connections=300
     environment:
       TZ: Asia/Baghdad
       MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}

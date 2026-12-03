@@ -15,5 +15,9 @@ HTTP_PORT=80
 BACKUP_TIME=02:00
 BACKUP_KEEP_DAYS=14
 
+# Machine size. These suit about 100 staff on a 16 GB machine. On an 8 GB machine use WEB_WORKERS=3 and DB_MEMORY=1G.
+WEB_WORKERS=6
+DB_MEMORY=2G
+
 # The Shifa version to run. "latest" follows every update; updates only happen when you run "docker compose pull".
 SHIFA_IMAGE=ghcr.io/bashar88-aa/shifaerp:latest
