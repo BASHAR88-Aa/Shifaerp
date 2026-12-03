@@ -1,0 +1,42 @@
+import frappe
+from frappe.tests import IntegrationTestCase
+
+from shifa.home import DEPARTMENTS, get_home
+
+KANBAN_BOARDS = ["Appointments Board", "Lab Tests Board", "Emergency Board", "Admissions Board"]
+
+
+class TestDepartmentScreens(IntegrationTestCase):
+	def test_each_department_has_a_workspace_and_sidebar(self):
+		for name, *_ in DEPARTMENTS:
+			self.assertTrue(frappe.db.exists("Workspace", name), name)
+			self.assertTrue(frappe.db.exists("Sidebar", name), name)
+
+	def test_department_workspaces_live_in_their_own_module(self):
+		# The desk picks a workspace's sidebar by module, so two departments must never share one.
+		modules = [frappe.db.get_value("Workspace", name, "module") for name, *_ in DEPARTMENTS]
+		self.assertEqual(len(modules), len(set(modules)))
+
+	def test_kanban_boards_are_standard(self):
+		for name in KANBAN_BOARDS:
+			self.assertEqual(frappe.db.get_value("Kanban Board", name, "is_standard"), "Yes", name)
+
+	def test_home_lists_departments_for_administrator(self):
+		frappe.set_user("Administrator")
+		home = get_home()
+		labels = [d["label"] for d in home["departments"]]
+		self.assertIn("Reception", labels)
+		self.assertIn("Hospital Management", labels)
+		self.assertTrue(all(d["route"].startswith("/desk/") for d in home["departments"]))
+
+	def test_home_hides_departments_without_permission(self):
+		user = "shifa-no-roles@example.com"
+		if not frappe.db.exists("User", user):
+			frappe.get_doc({"doctype": "User", "email": user, "first_name": "No Roles", "send_welcome_email": 0}).insert(
+				ignore_permissions=True
+			)
+		frappe.set_user(user)
+		try:
+			self.assertEqual(get_home()["departments"], [])
+		finally:
+			frappe.set_user("Administrator")

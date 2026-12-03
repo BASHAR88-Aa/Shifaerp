@@ -9,14 +9,15 @@ app_license = "GPL-3.0-or-later"
 required_apps = ["frappe/erpnext", "frappe/hrms", "healthcare"]
 
 app_include_css = "/assets/shifa/css/shifa.css"
+app_include_js = "/assets/shifa/js/shifa_desk.js"
 
-# The Shifa tile on the desk's apps screen. It opens the hospital management workspace.
+# The Shifa tile on the desk's apps screen. It opens the hospital home, with one tile per department.
 add_to_apps_screen = [
 	{
 		"name": app_name,
 		"logo": "/assets/shifa/images/shifa-logo.svg",
 		"title": app_title,
-		"route": "/desk/hospital-management",
+		"route": "/desk/hospital",
 		"has_permission": "erpnext.check_app_permission",
 	}
 ]

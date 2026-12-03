@@ -1,0 +1,59 @@
+{
+ "creation": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-03 21:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "Radiology",
+ "name": "Radiology",
+ "doctype": "Workspace",
+ "app": "shifa",
+ "label": "Radiology",
+ "title": "Radiology",
+ "icon": "scan-line",
+ "indicator_color": "gray",
+ "public": 1,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "sequence_id": 5.0,
+ "type": "Workspace",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Radiology Worklist\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Imaging Results\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Exams\", \"col\": 4}}]",
+ "charts": [],
+ "custom_blocks": [],
+ "links": [],
+ "roles": [],
+ "number_cards": [],
+ "shortcuts": [
+  {
+   "label": "Radiology Worklist",
+   "type": "Report",
+   "link_to": "Radiology Worklist",
+   "doc_view": "",
+   "kanban_board": "",
+   "color": "Blue",
+   "icon": "list-checks"
+  },
+  {
+   "label": "Imaging Results",
+   "type": "DocType",
+   "link_to": "Observation",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "scan-line"
+  },
+  {
+   "label": "Exams",
+   "type": "DocType",
+   "link_to": "Observation Template",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "file-text"
+  }
+ ],
+ "quick_lists": []
+}

@@ -1,0 +1,83 @@
+{
+ "creation": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-03 21:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "Emergency Room",
+ "name": "Emergency Room",
+ "doctype": "Workspace",
+ "app": "shifa",
+ "label": "Emergency Room",
+ "title": "Emergency Room",
+ "icon": "siren",
+ "indicator_color": "red",
+ "public": 1,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "sequence_id": 6.0,
+ "type": "Workspace",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Emergency Patient\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Board\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Records\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Times\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-in_emergency_now\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"In Emergency Now\", \"col\": 6}}, {\"id\": \"card-emergency_visits_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Emergency Visits Today\", \"col\": 6}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"In Emergency Now\", \"col\": 12}}]",
+ "charts": [],
+ "custom_blocks": [],
+ "links": [],
+ "roles": [],
+ "number_cards": [
+  {
+   "number_card_name": "In Emergency Now",
+   "label": "In Emergency Now"
+  },
+  {
+   "number_card_name": "Emergency Visits Today",
+   "label": "Emergency Visits Today"
+  }
+ ],
+ "shortcuts": [
+  {
+   "label": "New Emergency Patient",
+   "type": "DocType",
+   "link_to": "Emergency Record",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Red",
+   "icon": "siren"
+  },
+  {
+   "label": "Emergency Board",
+   "type": "DocType",
+   "link_to": "Emergency Record",
+   "doc_view": "Kanban",
+   "kanban_board": "Emergency Board",
+   "color": "Orange",
+   "icon": "square-kanban"
+  },
+  {
+   "label": "Emergency Records",
+   "type": "DocType",
+   "link_to": "Emergency Record",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "clipboard-list"
+  },
+  {
+   "label": "Emergency Times",
+   "type": "Report",
+   "link_to": "Emergency Times",
+   "doc_view": "",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "timer"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Emergency Record",
+   "label": "In Emergency Now",
+   "quick_list_filter": "[[\"Emergency Record\", \"status\", \"in\", [\"Registered\", \"Triaged\", \"In Treatment\", \"Awaiting Disposition\"]]]"
+  }
+ ]
+}

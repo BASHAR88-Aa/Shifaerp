@@ -7333,3 +7333,226 @@ msgstr "{} معلق"
 
 msgid "{} Vacant"
 msgstr "{} شاغر"
+
+# Department screens, hospital home and kanban boards.
+
+msgid "Admissions Board"
+msgstr "لوحة الدخول والخروج"
+
+msgid "Admissions Scheduled"
+msgstr "دخول مجدول"
+
+msgid "Appointments Board"
+msgstr "لوحة المواعيد"
+
+msgid "Appointments Left Today"
+msgstr "مواعيد باقية اليوم"
+
+msgid "Book Appointment"
+msgstr "حجز موعد"
+
+msgid "Cashier"
+msgstr "الصندوق"
+
+msgid "Collect Payment"
+msgstr "استلام مبلغ"
+
+msgid "Collected Today"
+msgstr "مقبوضات اليوم"
+
+msgid "Discharges Scheduled"
+msgstr "خروج مجدول"
+
+msgid "Dispense / Sell"
+msgstr "صرف / بيع"
+
+msgid "Doctor Clinic"
+msgstr "عيادة الطبيب"
+
+msgid "Emergency Board"
+msgstr "لوحة الطوارئ"
+
+msgid "Emergency Records"
+msgstr "سجلات الطوارئ"
+
+msgid "Emergency Room"
+msgstr "الطوارئ"
+
+msgid "Encounters"
+msgstr "الكشوفات"
+
+msgid "Exams"
+msgstr "الفحوصات"
+
+msgid "Exchange Rate"
+msgstr "سعر الصرف"
+
+msgid "Imaging Results"
+msgstr "نتائج الأشعة"
+
+msgid "In Emergency Now"
+msgstr "بالطوارئ الآن"
+
+msgid "Inpatients"
+msgstr "الراقدون"
+
+msgid "Invoices Today"
+msgstr "فواتير اليوم"
+
+msgid "Lab Tests Board"
+msgstr "لوحة التحاليل"
+
+msgid "Lab Tests In Progress"
+msgstr "تحاليل قيد العمل"
+
+msgid "Lab Tests To Approve"
+msgstr "تحاليل بانتظار المصادقة"
+
+msgid "My Patients Today"
+msgstr "مرضاي اليوم"
+
+msgid "New Emergency Patient"
+msgstr "مريض طوارئ جديد"
+
+msgid "New Encounter"
+msgstr "كشف جديد"
+
+msgid "New Lab Test"
+msgstr "تحليل جديد"
+
+msgid "New Patient"
+msgstr "مريض جديد"
+
+msgid "No data yet"
+msgstr "لا توجد بيانات بعد"
+
+msgid "Open Encounters"
+msgstr "كشوفات مفتوحة"
+
+msgid "Optional"
+msgstr "اختياري"
+
+msgid "Patients"
+msgstr "المرضى"
+
+msgid "Pharmacy"
+msgstr "الصيدلية"
+
+msgid "Quick Actions"
+msgstr "إجراءات سريعة"
+
+msgid "Recent Encounters"
+msgstr "آخر الكشوفات"
+
+msgid "Reception"
+msgstr "الاستقبال"
+
+msgid "Results To Approve"
+msgstr "نتائج بانتظار المصادقة"
+
+msgid "Samples To Collect"
+msgstr "عينات بانتظار السحب"
+
+msgid "Test Templates"
+msgstr "قوالب التحاليل"
+
+msgid "Today's Appointments"
+msgstr "مواعيد اليوم"
+
+msgid "Waiting For Doctor"
+msgstr "ينتظرون الطبيب"
+
+msgid "Wards"
+msgstr "الردهات"
+
+msgid "Welcome, {0}"
+msgstr "أهلاً {0}"
+
+msgid "You do not have access to any hospital department yet."
+msgstr "ما عندك صلاحية على أي قسم بالمستشفى بعد."
+
+msgid "{0} of {1} steps done"
+msgstr "{0} من {1} خطوات مكتملة"
+
+msgid "{} Unpaid"
+msgstr "{} غير مسددة"
+
+msgid "Setup"
+msgstr "الإعدادات"
+
+msgid "Payment Entry"
+msgstr "سند قبض / دفع"
+
+msgid "Stock Entry"
+msgstr "حركة مخزنية"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "All Departments"
+msgstr "كل الأقسام"
+
+msgid "New Invoice"
+msgstr "فاتورة جديدة"
+
+# Kanban column names, per board (msgctxt is the doctype).
+
+msgctxt "Patient Appointment"
+msgid "Scheduled"
+msgstr "محجوز"
+
+msgctxt "Patient Appointment"
+msgid "Open"
+msgstr "مفتوح"
+
+msgctxt "Patient Appointment"
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgctxt "Patient Appointment"
+msgid "Checked In"
+msgstr "وصل وينتظر"
+
+msgctxt "Patient Appointment"
+msgid "Checked Out"
+msgstr "انتهى"
+
+msgctxt "Lab Test"
+msgid "Draft"
+msgstr "قيد العمل"
+
+msgctxt "Lab Test"
+msgid "Completed"
+msgstr "جاهز للمصادقة"
+
+msgctxt "Lab Test"
+msgid "Approved"
+msgstr "مُصادق"
+
+msgctxt "Emergency Record"
+msgid "Registered"
+msgstr "مسجّل"
+
+msgctxt "Emergency Record"
+msgid "Triaged"
+msgstr "تم الفرز"
+
+msgctxt "Emergency Record"
+msgid "In Treatment"
+msgstr "قيد العلاج"
+
+msgctxt "Emergency Record"
+msgid "Awaiting Disposition"
+msgstr "بانتظار القرار"
+
+msgctxt "Inpatient Record"
+msgid "Admission Scheduled"
+msgstr "دخول مجدول"
+
+msgctxt "Inpatient Record"
+msgid "Admitted"
+msgstr "راقد"
+
+msgctxt "Inpatient Record"
+msgid "Discharge Scheduled"
+msgstr "خروج مجدول"
