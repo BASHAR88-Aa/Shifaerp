@@ -2,12 +2,14 @@
 
 import frappe
 
+from shifa.setup.emergency import setup_emergency
 from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.outpatient import setup_outpatient
 from shifa.setup.patient_fields import setup_patient_fields
 from shifa.setup.pharmacy import setup_pharmacy
+from shifa.setup.radiology import setup_radiology
 from shifa.setup.stores import setup_hospital_stores
 from shifa.setup.usd_cash import setup_usd_cash
 
@@ -30,6 +32,8 @@ def after_install():
 	setup_usd_cash()
 	setup_hospital_stores()
 	setup_hr()
+	setup_emergency()
+	setup_radiology()
 	frappe.db.commit()
 
 
@@ -43,6 +47,8 @@ def after_setup_wizard(args=None):
 	setup_usd_cash()
 	setup_hospital_stores()
 	setup_hr()
+	setup_emergency()
+	setup_radiology()
 
 
 def setup_currencies():

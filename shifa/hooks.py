@@ -27,6 +27,9 @@ doc_events = {
 	"Sales Invoice": {
 		"validate": "shifa.overrides.sales_invoice.validate",
 	},
+	"Emergency Record": {
+		"before_validate": "shifa.overrides.emergency_record.before_validate",
+	},
 }
 
 scheduler_events = {

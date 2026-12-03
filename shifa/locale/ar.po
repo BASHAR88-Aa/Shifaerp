@@ -1757,3 +1757,126 @@ msgstr "هذه الخفارة مُرحّلة للرواتب. ألغِ الرات
 
 msgid "{0} already has an on-call duty on this date: {1}"
 msgstr "لدى {0} خفارة في هذا التاريخ: {1}"
+
+msgid "Ambulance"
+msgstr "إسعاف"
+
+msgid "Arrival"
+msgstr "الوصول"
+
+msgid "Arrival Mode"
+msgstr "طريقة الوصول"
+
+msgid "Average Hours in ED"
+msgstr "متوسط ساعات البقاء في الطوارئ"
+
+msgid "Average Minutes to Triage"
+msgstr "متوسط الدقائق حتى الفرز"
+
+msgid "Awaiting Disposition"
+msgstr "بانتظار القرار"
+
+msgid "Awaiting Exam"
+msgstr "بانتظار الفحص"
+
+msgid "Awaiting Report"
+msgstr "بانتظار التقرير"
+
+msgid "Billed on every Emergency Record that has no consultation item. Its price comes from the standard selling price list."
+msgstr "تُضاف إلى كل سجل طوارئ ليس فيه بند كشفية. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Deceased"
+msgstr "متوفى"
+
+msgid "Disposition"
+msgstr "القرار النهائي"
+
+msgid "Emergency"
+msgstr "طوارئ"
+
+msgid "Emergency Fee Item"
+msgstr "بند كشفية الطوارئ"
+
+msgid "Emergency Times"
+msgstr "أوقات الطوارئ"
+
+msgid "Exam"
+msgstr "الفحص"
+
+msgid "From Emergency"
+msgstr "من الطوارئ"
+
+msgid "Hours in ED"
+msgstr "ساعات في الطوارئ"
+
+msgid "In Treatment"
+msgstr "قيد العلاج"
+
+msgid "Left Without Being Seen"
+msgstr "غادر قبل المعاينة"
+
+msgid "Minutes to Triage"
+msgstr "دقائق حتى الفرز"
+
+msgid "Non-urgent"
+msgstr "غير عاجل"
+
+msgid "Not Triaged"
+msgstr "بدون فرز"
+
+msgid "Ordered"
+msgstr "مطلوب"
+
+msgid "Outpatient"
+msgstr "عيادة خارجية"
+
+msgid "Police"
+msgstr "شرطة"
+
+msgid "Radiology Worklist"
+msgstr "قائمة عمل الأشعة"
+
+msgid "Registered"
+msgstr "مسجل"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Stage"
+msgstr "المرحلة"
+
+msgid "Transferred"
+msgstr "محوّل"
+
+msgid "Triage Level"
+msgstr "مستوى الفرز"
+
+msgid "Triaged"
+msgstr "تم الفرز"
+
+msgid "Waiting"
+msgstr "بالانتظار"
+
+msgid "Waiting Hours"
+msgstr "ساعات الانتظار"
+
+msgid "Walk-in"
+msgstr "حضور مباشر"
+
+msgid "Findings"
+msgstr "النتائج"
+
+msgid "Impression"
+msgstr "الانطباع"
+
+msgid "Radiology Report"
+msgstr "تقرير الأشعة"
+
+msgid "Radiologist"
+msgstr "طبيب الأشعة"
+
+msgid "Signature and Stamp"
+msgstr "التوقيع والختم"
