@@ -7613,3 +7613,84 @@ msgstr "رقم الموبايل هذا مسجّل لمستخدم آخر: {0}"
 
 msgid "Change this password from the user's own settings"
 msgstr "غيّر كلمة المرور هذه من إعدادات المستخدم نفسه"
+
+msgid "{0} days"
+msgstr "{0} يوم"
+
+msgid "{0} months"
+msgstr "{0} شهر"
+
+msgid "{0} years"
+msgstr "{0} سنة"
+
+msgid "No patient or sample found for barcode {0}"
+msgstr "لا يوجد مريض أو عينة بهذا الباركود: {0}"
+
+msgid "Not Found"
+msgstr "غير موجود"
+
+msgid "Sample to collect: {0}"
+msgstr "عينة لم تُسحب بعد: {0}"
+
+msgid "Pending"
+msgstr "معلّق"
+
+msgid "Unpaid"
+msgstr "غير مدفوعة"
+
+msgid "Print Wristband"
+msgstr "طباعة سوار المريض"
+
+msgid "Print Sample Label"
+msgstr "طباعة ملصق العينة"
+
+msgid "Finding {0}"
+msgstr "جاري البحث عن {0}"
+
+msgid "Scanned: {0}"
+msgstr "تمت القراءة: {0}"
+
+msgid "Scan Wristband"
+msgstr "قراءة سوار المريض"
+
+msgid "Patient ID or sample number"
+msgstr "رقم المريض أو رقم العينة"
+
+msgid "Scan the barcode or type the number, then press Enter."
+msgstr "امسح الباركود أو اكتب الرقم، ثم اضغط Enter."
+
+msgid "Medicines"
+msgstr "الأدوية"
+
+msgid "Doctor Visits"
+msgstr "زيارات الطبيب"
+
+msgid "Patient Card"
+msgstr "بطاقة المريض"
+
+msgid "Blood Group"
+msgstr "فصيلة الدم"
+
+msgid "National ID"
+msgstr "البطاقة الوطنية"
+
+msgid "Nothing here"
+msgstr "لا يوجد شيء"
+
+msgid "Patient File"
+msgstr "ملف المريض"
+
+msgid "Date of Birth"
+msgstr "تاريخ الميلاد"
+
+msgid "Scan a wristband or type the patient ID, then press Enter"
+msgstr "امسح سوار المريض أو اكتب رقمه ثم اضغط Enter"
+
+msgid "Shifa Wristband"
+msgstr "سوار المريض (شفاء)"
+
+msgid "Shifa Sample Label"
+msgstr "ملصق العينة (شفاء)"
+
+msgid "File Number"
+msgstr "رقم الملف"

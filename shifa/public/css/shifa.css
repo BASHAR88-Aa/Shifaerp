@@ -327,3 +327,64 @@ html[dir="rtl"] .ellipsis[data-fieldtype="Currency"] {
 	direction: ltr;
 	unicode-bidi: plaintext;
 }
+
+/* ---------------------------------------------------------------- wristband scanning */
+
+.shifa-scan-box {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: 560px;
+	margin: 0 0 20px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--card-bg, #fff);
+	box-shadow: var(--shifa-card-shadow);
+	border: 1px dashed var(--shifa-brand);
+}
+.shifa-scan-box svg { color: var(--shifa-brand); flex: none; }
+.shifa-scan-box input { flex: 1; border: 0; background: transparent; font-size: 15px; outline: none; }
+
+.shifa-card-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.shifa-card-name { font-size: 20px; font-weight: 700; }
+.shifa-card-id { color: var(--text-muted); margin-top: 2px; }
+.shifa-card-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--text-color); }
+.shifa-card-admission {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--shifa-brand-soft);
+	color: var(--shifa-brand-ink);
+	font-weight: 600;
+	cursor: pointer;
+}
+.shifa-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.shifa-card-allergy {
+	margin-top: 12px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	background: var(--bg-red, #fee2e2);
+	color: var(--text-on-red, #991b1b);
+	font-weight: 600;
+}
+.shifa-card-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+.shifa-card-section { border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; }
+.shifa-card-section-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 6px; }
+.shifa-card-section-head svg { color: var(--shifa-brand); }
+.shifa-card-item {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0 8px;
+	padding: 6px 4px;
+	border-top: 1px solid var(--border-color);
+	color: var(--text-color);
+	cursor: pointer;
+}
+.shifa-card-item:hover { background: var(--subtle-fg); text-decoration: none; }
+.shifa-card-item-title { font-weight: 600; }
+.shifa-card-item-sub { grid-column: 1; color: var(--text-muted); font-size: 12px; }
+.shifa-card-item .indicator-pill { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.shifa-card-none { color: var(--text-muted); font-size: 12px; padding: 4px; }

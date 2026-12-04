@@ -9,7 +9,7 @@ app_license = "GPL-3.0-or-later"
 required_apps = ["frappe/erpnext", "frappe/hrms", "healthcare"]
 
 app_include_css = "/assets/shifa/css/shifa.css"
-app_include_js = "/assets/shifa/js/shifa_desk.js"
+app_include_js = ["/assets/shifa/js/shifa_desk.js", "/assets/shifa/js/shifa_scan.js"]
 
 # The Shifa tile on the desk's apps screen. It opens the hospital home, with one tile per department.
 add_to_apps_screen = [
@@ -27,10 +27,21 @@ doctype_js = {
 	"Sales Invoice": "public/js/sales_invoice.js",
 	"Patient": "public/js/patient.js",
 	"User": "public/js/user.js",
+	"Emergency Record": "public/js/emergency_record.js",
+	"Sample Collection": "public/js/sample_collection.js",
 }
 
 doctype_list_js = {
 	"User": "public/js/user_list.js",
+}
+
+# Wristbands and sample labels print a barcode; these build it inside the print formats.
+jinja = {
+	"methods": [
+		"shifa.barcode.shifa_wristband",
+		"shifa.barcode.shifa_sample_label",
+		"shifa.barcode.shifa_barcode",
+	]
 }
 
 after_install = "shifa.setup.install.after_install"
