@@ -388,3 +388,296 @@ html[dir="rtl"] .ellipsis[data-fieldtype="Currency"] {
 .shifa-card-item-sub { grid-column: 1; color: var(--text-muted); font-size: 12px; }
 .shifa-card-item .indicator-pill { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .shifa-card-none { color: var(--text-muted); font-size: 12px; padding: 4px; }
+
+/* ------------------------------------------------------------------ forms and lists
+ * Every form and list inside the desk gets the same look as the department screens:
+ * the grey canvas, the record on a white sheet in the middle, labels beside their values
+ * on wide screens, read-only values as plain text, and lists as one white card.
+ */
+
+body[data-route^="Form/"] .page-container,
+body[data-route^="Form/"] .page-body,
+body[data-route^="Form/"] .layout-main-section-wrapper,
+body[data-route^="List/"] .page-container,
+body[data-route^="List/"] .page-body,
+body[data-route^="List/"] .layout-main-section-wrapper,
+body[data-route^="Tree/"] .page-container,
+body[data-route^="Tree/"] .page-body,
+body[data-route^="query-report/"] .page-container,
+body[data-route^="query-report/"] .page-body {
+	background: var(--shifa-canvas);
+}
+body[data-route^="Form/"] .page-body,
+body[data-route^="List/"] .page-body {
+	min-height: calc(100vh - var(--page-head-height, 48px));
+}
+body[data-route^="Form/"] .page-head,
+body[data-route^="List/"] .page-head {
+	background: var(--card-bg);
+	box-shadow: 0 1px 0 var(--border-color);
+}
+body[data-route^="Form/"] .layout-main-section,
+body[data-route^="List/"] .layout-main-section {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+/* The status next to the title reads as a chip, like a stage on a board. */
+.page-head .page-indicator-pill,
+.page-head .indicator-pill {
+	border-radius: 999px;
+	padding-inline: 10px;
+	font-weight: 600;
+}
+
+/* The record itself: one white sheet with rounded corners. */
+.std-form-layout > .form-layout {
+	padding: 16px 12px 8px;
+}
+.std-form-layout > .form-layout > .form-page {
+	background: var(--card-bg);
+	border-radius: 14px;
+	box-shadow: var(--shifa-card-shadow);
+	overflow: hidden;
+}
+.std-form-layout .form-message-container:not(.hidden) {
+	margin: 0 0 10px;
+	border-radius: 10px;
+	overflow: hidden;
+}
+.std-form-layout .form-message {
+	border-radius: 10px;
+}
+.form-section.card-section,
+.form-dashboard-section {
+	border-bottom-color: var(--subtle-fg, var(--border-color));
+}
+
+/* Section titles: a short brand bar in front, like a heading on the home screens. */
+.std-form-layout .form-section .section-head {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--heading-color, var(--text-color));
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.std-form-layout .form-section .section-head::before {
+	content: "";
+	flex: none;
+	width: 4px;
+	height: 16px;
+	border-radius: 2px;
+	background: var(--shifa-brand);
+}
+.std-form-layout .form-section .section-head .collapse-indicator {
+	margin-inline-start: auto;
+}
+.std-form-layout .form-column .column-label {
+	color: var(--shifa-brand-ink);
+}
+
+/* Tabs: the open one is underlined in the brand colour. */
+.form-tabs-list {
+	background: var(--card-bg);
+	border-radius: 14px 14px 0 0;
+}
+.form-tabs-list .form-tabs .nav-item .nav-link {
+	font-weight: 600;
+}
+.form-tabs-list .form-tabs .nav-item .nav-link.active {
+	color: var(--shifa-brand);
+	border-bottom-color: var(--shifa-brand) !important;
+	box-shadow: inset 0 -2px 0 var(--shifa-brand);
+}
+
+/* Fields: a line under each input instead of a grey box, and the brand colour on focus. */
+.std-form-layout .form-control,
+.std-form-layout .awesomplete > input,
+.std-form-layout .ql-editor.read-mode {
+	background-color: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--border-color);
+	border-radius: 0;
+	box-shadow: none;
+	padding-inline: 2px;
+}
+.std-form-layout select.form-control {
+	padding-inline-end: 24px;
+}
+.std-form-layout .form-control:hover:not(:disabled):not([readonly]) {
+	border-bottom-color: var(--gray-500, #9ca3af);
+}
+.std-form-layout .form-control:focus,
+.std-form-layout .awesomplete > input:focus {
+	background-color: transparent;
+	border-bottom-color: var(--shifa-brand);
+	box-shadow: 0 1px 0 var(--shifa-brand);
+}
+.std-form-layout textarea.form-control,
+.std-form-layout .ql-container,
+.std-form-layout .ace_editor {
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	padding-inline: 8px;
+}
+.std-form-layout .ql-container.ql-snow,
+.std-form-layout .ql-toolbar.ql-snow {
+	border-color: var(--border-color);
+}
+.std-form-layout .frappe-control[data-fieldtype="Check"] .form-control,
+.std-form-layout .frappe-control[data-fieldtype="Check"] input {
+	border: 1px solid var(--gray-400, #cbd5e1);
+	border-radius: 4px;
+	padding: 0;
+}
+.std-form-layout .frappe-control[data-fieldtype="Check"] input:checked {
+	background-color: var(--shifa-brand);
+	border-color: var(--shifa-brand);
+}
+
+/* Read-only values are text, not empty-looking boxes. */
+.std-form-layout .like-disabled-input,
+.std-form-layout .control-value {
+	background: transparent;
+	border: 0;
+	padding-inline: 2px;
+	min-height: 0;
+}
+.std-form-layout .control-value a {
+	color: var(--shifa-brand);
+}
+.std-form-layout .control-label {
+	color: var(--text-muted);
+	font-weight: 500;
+}
+.std-form-layout .control-label.reqd::after {
+	color: var(--red-500, #ef4444);
+}
+
+/* Wide screens: the label sits beside its value, one line per field, in sections of one or two
+   columns. Three-column sections are too narrow for it, and long text and tables stay stacked. */
+@media (min-width: 992px) {
+	.std-form-layout .form-column:is(.col-sm-6, .col-sm-12) .frappe-control:is(
+		[data-fieldtype="Data"], [data-fieldtype="Link"], [data-fieldtype="Dynamic Link"],
+		[data-fieldtype="Select"], [data-fieldtype="Date"], [data-fieldtype="Datetime"],
+		[data-fieldtype="Time"], [data-fieldtype="Int"], [data-fieldtype="Float"],
+		[data-fieldtype="Currency"], [data-fieldtype="Percent"], [data-fieldtype="Read Only"],
+		[data-fieldtype="Phone"], [data-fieldtype="Duration"], [data-fieldtype="Autocomplete"],
+		[data-fieldtype="Rating"]
+	) > .form-group {
+		display: grid;
+		grid-template-columns: minmax(110px, min(38%, 200px)) minmax(0, 1fr);
+		column-gap: 12px;
+		align-items: start;
+		margin-bottom: 6px;
+	}
+	.std-form-layout .form-column:is(.col-sm-6, .col-sm-12) .frappe-control:is(
+		[data-fieldtype="Data"], [data-fieldtype="Link"], [data-fieldtype="Dynamic Link"],
+		[data-fieldtype="Select"], [data-fieldtype="Date"], [data-fieldtype="Datetime"],
+		[data-fieldtype="Time"], [data-fieldtype="Int"], [data-fieldtype="Float"],
+		[data-fieldtype="Currency"], [data-fieldtype="Percent"], [data-fieldtype="Read Only"],
+		[data-fieldtype="Phone"], [data-fieldtype="Duration"], [data-fieldtype="Autocomplete"],
+		[data-fieldtype="Rating"]
+	) > .form-group > .clearfix .control-label {
+		margin: 0;
+		padding-top: 7px;
+		line-height: 1.4;
+	}
+	.std-form-layout .frappe-control > .form-group > .control-input-wrapper {
+		min-width: 0;
+	}
+}
+
+/* Child tables: a rounded box with a tinted header row. */
+.std-form-layout .form-grid {
+	border-radius: 10px;
+	border-color: var(--border-color);
+	overflow: hidden;
+}
+.std-form-layout .form-grid .grid-heading-row {
+	background: var(--shifa-canvas);
+	font-weight: 600;
+	color: var(--text-color);
+}
+.std-form-layout .form-grid .grid-body .grid-row:hover {
+	background: var(--shifa-brand-soft);
+}
+.std-form-layout .grid-footer .grid-add-row,
+.std-form-layout .grid-footer .btn {
+	border-radius: 8px;
+}
+
+/* Links to related records at the top of the sheet, as small cards. */
+.form-dashboard-section.form-links .document-link {
+	border-radius: 10px;
+}
+.form-dashboard-section.form-links .document-link .badge-link,
+.form-dashboard-section.form-links .document-link .btn {
+	border-radius: 8px;
+}
+
+/* The side panel (assign, attachments, tags) and the activity under the sheet sit on the canvas as cards. */
+body[data-route^="Form/"] .layout-side-section .form-sidebar {
+	margin: 16px 0 0;
+	padding: 4px 12px;
+	background: var(--card-bg);
+	border-radius: 14px;
+	box-shadow: var(--shifa-card-shadow);
+}
+body[data-route^="Form/"] .layout-side-section {
+	background: transparent;
+	border: 0;
+}
+body[data-route^="Form/"] .form-footer {
+	margin: 8px 12px 24px;
+	padding: 4px 16px 16px;
+	background: var(--card-bg);
+	border-radius: 14px;
+	box-shadow: var(--shifa-card-shadow);
+}
+
+/* Lists: filters on the canvas, the rows on one white card. */
+body[data-route^="List/"] .page-form.list-page-form {
+	background: transparent;
+	border: 0;
+	padding: 14px 16px 6px;
+}
+body[data-route^="List/"] .page-form .form-control,
+body[data-route^="List/"] .page-form .es-button {
+	background: var(--card-bg);
+	border-radius: 8px;
+	box-shadow: var(--shifa-card-shadow);
+}
+body[data-route^="List/"] .page-form .form-control:focus {
+	box-shadow: 0 0 0 2px var(--shifa-brand-soft), 0 0 0 1px var(--shifa-brand);
+}
+body[data-route^="List/"] .frappe-list {
+	margin: 8px 16px 24px;
+	background: var(--card-bg);
+	border-radius: 14px;
+	box-shadow: var(--shifa-card-shadow);
+	overflow: hidden;
+}
+body[data-route^="List/"] .frappe-list .list-row-head {
+	background: var(--shifa-canvas);
+	font-weight: 600;
+	color: var(--text-color);
+}
+body[data-route^="List/"] .frappe-list .list-row-container .list-row {
+	border-radius: 0;
+}
+body[data-route^="List/"] .frappe-list .list-row:hover {
+	background: var(--shifa-brand-soft);
+}
+body[data-route^="List/"] .frappe-list .list-row .list-subject a,
+body[data-route^="List/"] .frappe-list .list-row .bold a {
+	font-weight: 600;
+}
+body[data-route^="List/"] .frappe-list .list-paging-area {
+	border-top: 1px solid var(--border-color);
+}
+body[data-route^="List/"] .frappe-list .no-result {
+	padding: 56px 16px;
+}

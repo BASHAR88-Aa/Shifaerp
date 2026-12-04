@@ -3,6 +3,18 @@ from frappe.tests import IntegrationTestCase
 
 from shifa.home import DEPARTMENTS, get_home
 
+HOME_SIDEBAR = {
+	"Patient": "Reception",
+	"Patient Appointment": "Reception",
+	"Patient Encounter": "Doctor Clinic",
+	"Lab Test": "Laboratory",
+	"Sample Collection": "Laboratory",
+	"Medication Request": "Pharmacy",
+	"Emergency Record": "Emergency Room",
+	"Inpatient Record": "Wards",
+	"Nursing Task": "Wards",
+}
+
 KANBAN_BOARDS = ["Appointments Board", "Lab Tests Board", "Emergency Board", "Admissions Board"]
 
 
@@ -16,6 +28,17 @@ class TestDepartmentScreens(IntegrationTestCase):
 		# The desk picks a workspace's sidebar by module, so two departments must never share one.
 		modules = [frappe.db.get_value("Workspace", name, "module") for name, *_ in DEPARTMENTS]
 		self.assertEqual(len(modules), len(set(modules)))
+
+	def test_hospital_records_open_in_their_department(self):
+		# A record opened from a link, a scan or a reload lands in the department's sidebar, not in
+		# the Healthcare app's own (Lab Test used to open under "Diagnostics").
+		for doctype, sidebar in HOME_SIDEBAR.items():
+			claims = frappe.get_all(
+				"Sidebar Item",
+				filters={"link_type": "DocType", "link_to": doctype, "is_default_module": 1},
+				pluck="parent",
+			)
+			self.assertEqual(claims, [sidebar], doctype)
 
 	def test_kanban_boards_are_standard(self):
 		for name in KANBAN_BOARDS:
