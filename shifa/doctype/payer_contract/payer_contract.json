@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "autoname": "field:contract_name",
+ "creation": "2026-12-02 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contract_name",
+  "customer",
+  "enabled",
+  "column_break_a",
+  "valid_from",
+  "valid_to",
+  "section_terms",
+  "discount_percentage",
+  "column_break_b",
+  "patient_share_percentage",
+  "notes"
+ ],
+ "fields": [
+  {"fieldname": "contract_name", "fieldtype": "Data", "in_list_view": 1, "label": "Contract Name", "reqd": 1, "unique": 1},
+  {"description": "The company or insurer that is billed for its share.", "fieldname": "customer", "fieldtype": "Link", "in_list_view": 1, "label": "Billed Customer", "options": "Customer", "reqd": 1},
+  {"default": "1", "fieldname": "enabled", "fieldtype": "Check", "label": "Enabled"},
+  {"fieldname": "column_break_a", "fieldtype": "Column Break"},
+  {"fieldname": "valid_from", "fieldtype": "Date", "label": "Valid From"},
+  {"fieldname": "valid_to", "fieldtype": "Date", "label": "Valid To"},
+  {"fieldname": "section_terms", "fieldtype": "Section Break", "label": "Terms"},
+  {"description": "Discount the hospital gives this contract on its prices.", "fieldname": "discount_percentage", "fieldtype": "Percent", "in_list_view": 1, "label": "Discount %"},
+  {"fieldname": "column_break_b", "fieldtype": "Column Break"},
+  {"description": "Part of the discounted bill the patient pays in cash; the rest is billed to the customer above.", "fieldname": "patient_share_percentage", "fieldtype": "Percent", "in_list_view": 1, "label": "Patient Share %"},
+  {"fieldname": "notes", "fieldtype": "Small Text", "label": "Notes"}
+ ],
+ "links": [],
+ "modified": "2026-12-02 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Payer Contract",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "Accounts Manager", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "Healthcare Administrator", "write": 1},
+  {"read": 1, "report": 1, "role": "Accounts User"},
+  {"read": 1, "role": "Physician"},
+  {"read": 1, "role": "Nursing User"},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "search_fields": "customer",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

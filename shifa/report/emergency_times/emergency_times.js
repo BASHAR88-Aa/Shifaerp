@@ -1,0 +1,14 @@
+frappe.query_reports["Emergency Times"] = {
+	filters: [
+		{ fieldname: "from_date", label: __("From Date"), fieldtype: "Date", default: frappe.datetime.add_days(frappe.datetime.get_today(), -6), reqd: 1 },
+		{ fieldname: "to_date", label: __("To Date"), fieldtype: "Date", default: frappe.datetime.get_today(), reqd: 1 },
+		{ fieldname: "company", label: __("Company"), fieldtype: "Link", options: "Company", default: frappe.defaults.get_user_default("Company") },
+		{ fieldname: "triage_level", label: __("Triage Level"), fieldtype: "Link", options: "Triage Level" },
+		{
+			fieldname: "disposition",
+			label: __("Disposition"),
+			fieldtype: "Select",
+			options: ["", "Discharged", "Admitted", "Transferred", "Left Without Being Seen", "Deceased"],
+		},
+	],
+};

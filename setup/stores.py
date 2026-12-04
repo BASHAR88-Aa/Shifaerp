@@ -1,0 +1,47 @@
+"""A hospital's store layout: one main store feeding the pharmacy and each department."""
+
+import frappe
+
+GROUP = "مخازن المستشفى"
+STORES = [
+	"المخزن الرئيسي",
+	"الصيدلية الداخلية",
+	"مخزن المختبر",
+	"مخزن صالة العمليات",
+	"مخزن الطوارئ",
+	"مخزن الردهات",
+]
+
+
+def setup_hospital_stores():
+	for company in frappe.get_all("Company", pluck="name"):
+		create_stores(company)
+
+
+def create_stores(company):
+	abbr = frappe.get_cached_value("Company", company, "abbr")
+	root = frappe.db.get_value("Warehouse", {"company": company, "is_group": 1, "parent_warehouse": ("in", ("", None))})
+	if not root:
+		return
+	group = _ensure(GROUP, company, abbr, root, is_group=1)
+	for store in STORES:
+		_ensure(store, company, abbr, group)
+
+
+def _ensure(warehouse_name, company, abbr, parent, is_group=0):
+	name = f"{warehouse_name} - {abbr}"
+	if frappe.db.exists("Warehouse", name):
+		return name
+	return (
+		frappe.get_doc(
+			{
+				"doctype": "Warehouse",
+				"warehouse_name": warehouse_name,
+				"company": company,
+				"parent_warehouse": parent,
+				"is_group": is_group,
+			}
+		)
+		.insert(ignore_permissions=True)
+		.name
+	)

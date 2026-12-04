@@ -434,7 +434,8 @@ body[data-route^="List/"] .layout-main-section {
 	font-weight: 600;
 }
 
-/* The record itself: one white sheet with rounded corners. */
+/* The record itself: one white sheet with rounded corners. Nothing here clips its content
+   (no overflow: hidden), so a field's dropdown can open past the sheet's edge. */
 .std-form-layout > .form-layout {
 	padding: 16px 12px 8px;
 }
@@ -442,7 +443,6 @@ body[data-route^="List/"] .layout-main-section {
 	background: var(--card-bg);
 	border-radius: 14px;
 	box-shadow: var(--shifa-card-shadow);
-	overflow: hidden;
 }
 .std-form-layout .form-message-container:not(.hidden) {
 	margin: 0 0 10px;
@@ -597,7 +597,6 @@ body[data-route^="List/"] .layout-main-section {
 .std-form-layout .form-grid {
 	border-radius: 10px;
 	border-color: var(--border-color);
-	overflow: hidden;
 }
 .std-form-layout .form-grid .grid-heading-row {
 	background: var(--shifa-canvas);
@@ -661,7 +660,6 @@ body[data-route^="List/"] .frappe-list {
 	background: var(--card-bg);
 	border-radius: 14px;
 	box-shadow: var(--shifa-card-shadow);
-	overflow: hidden;
 }
 body[data-route^="List/"] .frappe-list .list-row-head {
 	background: var(--shifa-canvas);
@@ -859,7 +857,6 @@ body[data-route^="query-report/"] .chart-wrapper:not(:empty) {
 	background: var(--card-bg);
 	border-radius: 14px;
 	box-shadow: var(--shifa-card-shadow);
-	overflow: hidden;
 }
 body[data-route^="query-report/"] .dt-cell--header,
 body[data-route^="query-report/"] .dt-row-filter .dt-cell {
@@ -892,4 +889,98 @@ body[data-route^="query-report/"] .report-footer {
 }
 .modal .form-control:focus {
 	box-shadow: 0 0 0 2px var(--shifa-brand-soft), 0 0 0 1px var(--shifa-brand);
+}
+
+/* Rounded corners without clipping: the first and last rows carry the card's radius. */
+body[data-route^="List/"] .frappe-list .list-row-head {
+	border-start-start-radius: 14px;
+	border-start-end-radius: 14px;
+}
+.std-form-layout .form-grid .grid-heading-row {
+	border-start-start-radius: 10px;
+	border-start-end-radius: 10px;
+}
+
+/* Form header buttons (shifa_form.js): Back on every form, not only on a phone, and
+   Discard / Save beside the form's own actions. */
+body[data-route^="Form/"] .page-head .page-back-button {
+	display: flex;
+}
+.shifa-form-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-inline-end: 6px;
+}
+.shifa-form-actions .btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	border-radius: 8px;
+}
+.shifa-form-actions .shifa-discard {
+	color: var(--ink-gray-7, #374151);
+}
+body[data-route^="Form/"] .page-head .page-back-button {
+	width: auto;
+	gap: 4px;
+	padding-inline: 8px 10px;
+	border: 1px solid var(--shifa-field-line);
+	border-radius: 8px;
+}
+body[data-route^="Form/"] .page-head .page-back-button::after {
+	content: attr(aria-label);
+	font-size: var(--text-sm, 13px);
+}
+
+/* New Patient window (shifa_patient_quick_entry.js): a compact card with underlined fields,
+   like the forms, and gender as two buttons. */
+.shifa-quick-patient .modal-body {
+	padding-top: 8px;
+}
+.shifa-quick-patient .form-section {
+	padding-block: 6px;
+}
+.shifa-quick-patient .form-section .section-head {
+	font-weight: 600;
+}
+.shifa-quick-patient .frappe-control:not([data-fieldtype="Check"]) :is(input.form-control, select.form-control, .link-field input) {
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--shifa-field-line);
+	border-radius: 0;
+	box-shadow: none;
+	padding-inline: 2px;
+}
+.shifa-quick-patient .frappe-control :is(input.form-control, select.form-control):focus {
+	border-bottom-color: var(--shifa-brand, #0f766e);
+	box-shadow: 0 1px 0 var(--shifa-brand, #0f766e);
+}
+.shifa-quick-patient .shifa-gender-link .control-input-wrapper {
+	display: none;
+}
+.shifa-quick-patient .shifa-gender-link {
+	margin-bottom: 4px;
+}
+.shifa-choice {
+	display: inline-flex;
+	gap: 0;
+	border: 1px solid var(--shifa-field-line);
+	border-radius: 10px;
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+.shifa-choice-btn {
+	border: 0;
+	background: transparent;
+	padding: 6px 22px;
+	font-weight: 500;
+	color: var(--ink-gray-7, #374151);
+}
+.shifa-choice-btn + .shifa-choice-btn {
+	border-inline-start: 1px solid var(--shifa-field-line);
+}
+.shifa-choice-btn.active {
+	background: var(--shifa-brand, #0f766e);
+	color: #fff;
 }

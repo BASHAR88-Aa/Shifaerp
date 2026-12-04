@@ -13,6 +13,7 @@ app_include_js = [
 	"/assets/shifa/js/shifa_desk.js",
 	"/assets/shifa/js/shifa_scan.js",
 	"/assets/shifa/js/shifa_form.js",
+	"/assets/shifa/js/shifa_patient_quick_entry.js",
 ]
 
 # The Shifa tile on the desk's apps screen. It opens the hospital home, with one tile per department.

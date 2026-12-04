@@ -7694,3 +7694,36 @@ msgstr "ملصق العينة (شفاء)"
 
 msgid "File Number"
 msgstr "رقم الملف"
+
+msgid "Discard"
+msgstr "إلغاء"
+
+msgid "Discard the changes to this record?"
+msgstr "إلغاء التغييرات على هذا السجل؟"
+
+msgid "Fill in {0} first"
+msgstr "أكمل {0} أولاً"
+
+msgid "Fill in the record first, then use the button above"
+msgstr "أكمل الحقول أولاً ثم استخدم الزر في الأعلى"
+
+msgid "Father's Name"
+msgstr "اسم الأب"
+
+msgid "Family Name"
+msgstr "اللقب / اسم العائلة"
+
+msgid "Age (years)"
+msgstr "العمر (سنة)"
+
+msgid "More Details"
+msgstr "تفاصيل إضافية"
+
+msgid "Mobile Number"
+msgstr "رقم الموبايل"
+
+msgid "Birth Date"
+msgstr "تاريخ الميلاد"
+
+msgid "Primary Address"
+msgstr "العنوان"

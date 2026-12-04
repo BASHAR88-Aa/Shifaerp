@@ -1,0 +1,114 @@
+{
+ "creation": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-03 21:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "Reception",
+ "name": "Reception",
+ "doctype": "Workspace",
+ "app": "shifa",
+ "label": "Reception",
+ "title": "Reception",
+ "icon": "user-round-plus",
+ "indicator_color": "teal",
+ "public": 1,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "sequence_id": 2.0,
+ "type": "Workspace",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Patient\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Book Appointment\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Today's Appointments\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Patients\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Collect Payment\", \"col\": 4}}, {\"id\": \"sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fee Validity\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-patients_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Patients Today\", \"col\": 3}}, {\"id\": \"card-appointments_left_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Appointments Left Today\", \"col\": 3}}, {\"id\": \"card-waiting_for_doctor\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Waiting For Doctor\", \"col\": 3}}, {\"id\": \"card-collected_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Collected Today\", \"col\": 3}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Today's Appointments\", \"col\": 6}}, {\"id\": \"ql-1\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"New Patients\", \"col\": 6}}]",
+ "charts": [],
+ "custom_blocks": [],
+ "links": [],
+ "roles": [],
+ "number_cards": [
+  {
+   "number_card_name": "Patients Today",
+   "label": "Patients Today"
+  },
+  {
+   "number_card_name": "Appointments Left Today",
+   "label": "Appointments Left Today"
+  },
+  {
+   "number_card_name": "Waiting For Doctor",
+   "label": "Waiting For Doctor"
+  },
+  {
+   "number_card_name": "Collected Today",
+   "label": "Collected Today"
+  }
+ ],
+ "shortcuts": [
+  {
+   "label": "New Patient",
+   "type": "DocType",
+   "link_to": "Patient",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Green",
+   "icon": "user-round-plus"
+  },
+  {
+   "label": "Book Appointment",
+   "type": "DocType",
+   "link_to": "Patient Appointment",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Blue",
+   "icon": "calendar-plus"
+  },
+  {
+   "label": "Today's Appointments",
+   "type": "DocType",
+   "link_to": "Patient Appointment",
+   "doc_view": "Kanban",
+   "kanban_board": "Appointments Board",
+   "color": "Orange",
+   "icon": "square-kanban"
+  },
+  {
+   "label": "Patients",
+   "type": "DocType",
+   "link_to": "Patient",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "users-round"
+  },
+  {
+   "label": "Collect Payment",
+   "type": "DocType",
+   "link_to": "Sales Invoice",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Green",
+   "icon": "banknote"
+  },
+  {
+   "label": "Fee Validity",
+   "type": "DocType",
+   "link_to": "Fee Validity",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "badge-check"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Patient Appointment",
+   "label": "Today's Appointments",
+   "quick_list_filter": "[[\"Patient Appointment\", \"appointment_date\", \"Timespan\", \"today\"]]"
+  },
+  {
+   "document_type": "Patient",
+   "label": "New Patients",
+   "quick_list_filter": "[]"
+  }
+ ]
+}

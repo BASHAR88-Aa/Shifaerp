@@ -113,3 +113,89 @@ frappe.ui.form.on("*", {
 		window.shifa_form_head.render(frm);
 	},
 });
+
+// Every form gets the buttons an Odoo record has at its top: Back to where you came from,
+// Discard for a new or changed record, and Save whenever there is something to save. Frappe
+// draws a back button only on a phone (shifa.css shows it everywhere on a form), and some
+// forms hide their Save until they are ready (a new Patient Appointment shows "Check
+// Availability" once the type and patient are in); our Save then says what is still missing.
+window.shifa_form_actions = {
+	render(frm) {
+		const page = frm.page;
+		if (!page || !page.page_actions || !frm.doc) return;
+		let $bar = page.page_actions.children(".shifa-form-actions");
+		if (!$bar.length) {
+			$bar = $(`<div class="shifa-form-actions">
+					<button type="button" class="btn btn-default btn-sm shifa-discard">${frappe.utils.icon("x", "sm")}<span>${__(
+						"Discard"
+					)}</span></button>
+					<button type="button" class="btn btn-primary btn-sm shifa-save">${frappe.utils.icon("check", "sm")}<span>${__(
+						"Save"
+					)}</span></button>
+				</div>`);
+			page.page_actions.find(".standard-actions").before($bar);
+			$bar.on("click", ".shifa-discard", () => this.discard(frm));
+			$bar.on("click", ".shifa-save", () => this.save(frm));
+			// Frappe swaps its primary action in and out without a form event.
+			new MutationObserver(() => this.update(frm)).observe(page.btn_primary[0], {
+				attributes: true,
+				attributeFilter: ["class"],
+			});
+			frm.$wrapper.on("dirty", () => this.update(frm));
+		}
+		this.update(frm);
+	},
+
+	update(frm) {
+		const $bar = frm.page.page_actions.children(".shifa-form-actions");
+		if (!$bar.length || !frm.doc) return;
+		const draft = !frm.doc.docstatus && !frm.meta.issingle;
+		const changed = draft && (frm.is_new() || frm.is_dirty());
+		const primary_shown = !frm.page.btn_primary.hasClass("hide") && frm.page.btn_primary.is(":visible");
+		$bar.find(".shifa-discard").toggle(!!changed);
+		$bar.find(".shifa-save").toggle(!!changed && !primary_shown && frm.perm?.[0]?.write !== 0);
+	},
+
+	discard(frm) {
+		const leave = () => {
+			const doctype = frm.doctype;
+			if (frm.is_new()) {
+				const name = frm.docname;
+				frappe.set_route("List", doctype);
+				frappe.model.remove_from_locals(doctype, name);
+			} else {
+				frm.reload_doc();
+			}
+		};
+		if (frm.is_new() && !frm.is_dirty()) return leave();
+		frappe.confirm(__("Discard the changes to this record?"), leave);
+	},
+
+	save(frm) {
+		if (!frm.save_disabled) return frm.save();
+		// The form saves through its own button once it is ready: point at what it still needs.
+		const missing = (frm.meta.fields || []).filter(
+			(df) => df.reqd && !frm.doc[df.fieldname] && frm.fields_dict[df.fieldname]?.disp_status === "Write"
+		);
+		const labels = missing.map((df) => __(df.label)).join("، ");
+		frappe.show_alert(
+			{
+				message: labels
+					? __("Fill in {0} first", [labels])
+					: __("Fill in the record first, then use the button above"),
+				indicator: "orange",
+			},
+			6
+		);
+		if (missing.length) frm.scroll_to_field(missing[0].fieldname);
+	},
+};
+
+frappe.ui.form.on("*", {
+	refresh(frm) {
+		window.shifa_form_actions.render(frm);
+	},
+	after_save(frm) {
+		window.shifa_form_actions.update(frm);
+	},
+});

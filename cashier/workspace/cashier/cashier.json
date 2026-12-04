@@ -1,0 +1,98 @@
+{
+ "creation": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-03 21:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "Cashier",
+ "name": "Cashier",
+ "doctype": "Workspace",
+ "app": "shifa",
+ "label": "Cashier",
+ "title": "Cashier",
+ "icon": "receipt",
+ "indicator_color": "amber",
+ "public": 1,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "sequence_id": 9.0,
+ "type": "Workspace",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Invoice\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Unpaid Invoices\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Receive Payment\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Exchange Rate\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Contract Claims\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-invoices_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Invoices Today\", \"col\": 4}}, {\"id\": \"card-collected_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Collected Today\", \"col\": 4}}, {\"id\": \"card-unpaid_invoices\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unpaid Invoices\", \"col\": 4}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Unpaid Invoices\", \"col\": 12}}]",
+ "charts": [],
+ "custom_blocks": [],
+ "links": [],
+ "roles": [],
+ "number_cards": [
+  {
+   "number_card_name": "Invoices Today",
+   "label": "Invoices Today"
+  },
+  {
+   "number_card_name": "Collected Today",
+   "label": "Collected Today"
+  },
+  {
+   "number_card_name": "Unpaid Invoices",
+   "label": "Unpaid Invoices"
+  }
+ ],
+ "shortcuts": [
+  {
+   "label": "New Invoice",
+   "type": "DocType",
+   "link_to": "Sales Invoice",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Green",
+   "icon": "receipt"
+  },
+  {
+   "label": "Unpaid Invoices",
+   "type": "DocType",
+   "link_to": "Sales Invoice",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Red",
+   "stats_filter": "[[\"Sales Invoice\", \"outstanding_amount\", \">\", 0], [\"Sales Invoice\", \"docstatus\", \"=\", 1]]",
+   "format": "{} Unpaid",
+   "icon": "circle-alert"
+  },
+  {
+   "label": "Receive Payment",
+   "type": "DocType",
+   "link_to": "Payment Entry",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Blue",
+   "icon": "banknote"
+  },
+  {
+   "label": "Exchange Rate",
+   "type": "DocType",
+   "link_to": "Shifa Settings",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "dollar-sign"
+  },
+  {
+   "label": "Contract Claims",
+   "type": "Report",
+   "link_to": "Contract Claims",
+   "doc_view": "",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "handshake"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Sales Invoice",
+   "label": "Unpaid Invoices",
+   "quick_list_filter": "[[\"Sales Invoice\", \"outstanding_amount\", \">\", 0], [\"Sales Invoice\", \"docstatus\", \"=\", 1]]"
+  }
+ ]
+}
