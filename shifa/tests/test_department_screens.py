@@ -87,8 +87,14 @@ class TestDepartmentScreens(IntegrationTestCase):
 		finally:
 			frappe.set_user("Administrator")
 
-	def test_appointments_board_opens_on_today(self):
-		import json
+	def test_appointments_board_has_no_hidden_filters(self):
+		# A board's own filters apply on the server but never show in its filter bar.
+		self.assertEqual(frappe.db.get_value("Kanban Board", "Appointments Board", "filters"), "[]")
 
-		filters = json.loads(frappe.db.get_value("Kanban Board", "Appointments Board", "filters") or "[]")
-		self.assertIn(["Patient Appointment", "appointment_date", "Timespan", "today", False], filters)
+	def test_today_shortcuts_open_todays_list(self):
+		for workspace, label in (("Doctor Clinic", "My Patients Today"), ("Reception", "Today's Appointments")):
+			view, stats_filter = frappe.db.get_value(
+				"Workspace Shortcut", {"parent": workspace, "label": label}, ["doc_view", "stats_filter"]
+			)
+			self.assertEqual(view, "List")
+			self.assertIn("appointment_date", stats_filter or "")
