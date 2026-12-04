@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-04 23:45:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -44,10 +44,11 @@
    "label": "My Patients Today",
    "type": "DocType",
    "link_to": "Patient Appointment",
-   "doc_view": "Kanban",
-   "kanban_board": "Appointments Board",
+   "doc_view": "List",
+   "kanban_board": "",
    "color": "Orange",
-   "icon": "square-kanban"
+   "icon": "calendar-days",
+   "stats_filter": "[[\"Patient Appointment\", \"appointment_date\", \"Timespan\", \"today\", false]]"
   },
   {
    "label": "New Encounter",

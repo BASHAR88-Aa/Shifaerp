@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-04 19:30:00.000000",
+ "modified": "2026-12-04 23:30:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -12,7 +12,7 @@
  "module": "Reception",
  "reference_doctype": "Patient Appointment",
  "field_name": "status",
- "filters": "[[\"Patient Appointment\", \"appointment_date\", \"Timespan\", \"today\", false]]",
+ "filters": "[]",
  "footer_date_field": "Modified",
  "private": 0,
  "show_assigned_to": 0,
