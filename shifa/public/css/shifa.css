@@ -410,7 +410,8 @@ body[data-route^="query-report/"] .page-body {
 	background: var(--shifa-canvas);
 }
 body[data-route^="Form/"] .page-body,
-body[data-route^="List/"] .page-body {
+body[data-route^="List/"] .page-body,
+body[data-route^="query-report/"] .page-body {
 	min-height: calc(100vh - var(--page-head-height, 48px));
 }
 body[data-route^="Form/"] .page-head,
@@ -819,4 +820,76 @@ html[dir="rtl"] .shifa-step:first-child {
 .shifa-head-avatar svg {
 	--icon-stroke: var(--shifa-brand);
 	stroke: var(--shifa-brand);
+}
+
+/* ---------------------------------------------------------------- reports
+ * Script reports: filters on the canvas, the summary numbers and the table each on a white card.
+ */
+body[data-route^="query-report/"] .layout-main-section-wrapper,
+body[data-route^="query-report/"] .layout-main-section {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+body[data-route^="query-report/"] .page-form {
+	background: transparent;
+	border: 0;
+	padding: 14px 16px 6px;
+}
+body[data-route^="query-report/"] .page-form .form-control {
+	background: var(--card-bg);
+	border-radius: 8px;
+	box-shadow: var(--shifa-card-shadow);
+}
+body[data-route^="query-report/"] .report-summary {
+	margin: 8px 16px 12px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--card-bg);
+	box-shadow: var(--shifa-card-shadow);
+}
+body[data-route^="query-report/"] .report-summary .summary-value {
+	font-size: 26px;
+	font-weight: 700;
+}
+body[data-route^="query-report/"] .report-wrapper,
+body[data-route^="query-report/"] .chart-wrapper:not(:empty) {
+	margin: 0 16px 16px;
+	padding: 4px;
+	background: var(--card-bg);
+	border-radius: 14px;
+	box-shadow: var(--shifa-card-shadow);
+	overflow: hidden;
+}
+body[data-route^="query-report/"] .dt-cell--header,
+body[data-route^="query-report/"] .dt-row-filter .dt-cell {
+	background: var(--shifa-canvas);
+	font-weight: 600;
+}
+body[data-route^="query-report/"] .dt-row:hover .dt-cell {
+	background: var(--shifa-brand-soft);
+}
+body[data-route^="query-report/"] .report-footer {
+	margin: 0 16px 24px;
+	background: transparent;
+}
+
+/* ---------------------------------------------------------------- dialogs */
+.modal-content {
+	border: 0;
+	border-radius: 14px;
+	box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18);
+}
+.modal-header .modal-title {
+	font-weight: 700;
+}
+.modal-header::after {
+	content: none;
+}
+.modal .modal-body .form-section .section-head {
+	color: var(--shifa-brand-ink);
+	font-weight: 700;
+}
+.modal .form-control:focus {
+	box-shadow: 0 0 0 2px var(--shifa-brand-soft), 0 0 0 1px var(--shifa-brand);
 }

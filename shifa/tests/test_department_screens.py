@@ -2,7 +2,8 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from shifa.home import DEPARTMENTS, get_home
-from shifa.setup.forms import FOLDED_SECTIONS, setup_form_layout
+from shifa.setup.forms import FOLDED_SECTIONS, setup_form_layout, setup_patient_links
+from shifa.setup.install import use_arabic
 
 HOME_SIDEBAR = {
 	"Patient": "Reception",
@@ -47,6 +48,20 @@ class TestDepartmentScreens(IntegrationTestCase):
 			meta = frappe.get_meta(doctype)
 			for fieldname in sections:
 				self.assertTrue(meta.get_field(fieldname).collapsible, f"{doctype}.{fieldname}")
+
+	def test_patients_show_by_current_name(self):
+		setup_patient_links()
+		meta = frappe.get_meta("Patient")
+		self.assertTrue(meta.show_title_field_in_link)
+		self.assertIn("shifa_file_number", meta.search_fields)
+		self.assertEqual(frappe.db.get_single_value("Healthcare Settings", "patient_name_by"), "Naming Series")
+
+	def test_wizard_in_english_still_gives_arabic(self):
+		frappe.db.set_single_value("System Settings", "language", "en")
+		frappe.db.set_value("User", "Administrator", "language", "en")
+		use_arabic()
+		self.assertEqual(frappe.db.get_single_value("System Settings", "language"), "ar")
+		self.assertEqual(frappe.db.get_value("User", "Administrator", "language"), "ar")
 
 	def test_kanban_boards_are_standard(self):
 		for name in KANBAN_BOARDS:

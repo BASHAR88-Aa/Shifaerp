@@ -13,3 +13,5 @@ shifa.patches.v0_10.setup_portal
 shifa.patches.v0_11.setup_staff_profiles
 shifa.patches.v0_12.add_patient_file_numbers
 shifa.patches.v0_13.fold_rare_form_sections
+shifa.patches.v0_14.use_arabic
+shifa.patches.v0_14.show_patients_by_name

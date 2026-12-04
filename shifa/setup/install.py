@@ -6,7 +6,7 @@ from shifa.portal import setup_portal
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
-from shifa.setup.forms import setup_form_layout
+from shifa.setup.forms import setup_form_layout, setup_patient_links
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.outpatient import setup_outpatient
 from shifa.setup.patient_fields import setup_patient_fields
@@ -40,13 +40,17 @@ def after_install():
 	setup_portal()
 	setup_staff_profiles()
 	setup_form_layout()
+	setup_patient_links()
 	frappe.db.commit()
 
 
 def after_setup_wizard(args=None):
 	"""Create the outpatient masters that need the company and item groups the wizard made.
 
-	Language, country and currency are left as the user chose them in the wizard."""
+	The desk is switched back to Arabic even if the wizard was run in English (its default), since
+	the hospital works in Arabic; anyone who prefers English can pick it in My Settings."""
+	use_arabic()
+	setup_patient_links()
 	setup_outpatient()
 	setup_pharmacy()
 	setup_inpatient()
@@ -55,6 +59,21 @@ def after_setup_wizard(args=None):
 	setup_hr()
 	setup_emergency()
 	setup_radiology()
+
+
+def use_arabic():
+	"""Arabic as the system language, and for every staff account that is still on English or unset."""
+	_set_single_if_field_exists("System Settings", {"language": LANGUAGE})
+	frappe.db.set_default("lang", LANGUAGE)
+	User = frappe.qb.DocType("User")
+	(
+		frappe.qb.update(User)
+		.set(User.language, LANGUAGE)
+		.where(User.user_type == "System User")
+		.where(User.language.isnull() | User.language.isin(["", "en"]))
+		.run()
+	)
+	frappe.clear_cache()
 
 
 def setup_currencies():
