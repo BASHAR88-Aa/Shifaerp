@@ -12,3 +12,4 @@ shifa.patches.v0_9.setup_emergency_radiology
 shifa.patches.v0_10.setup_portal
 shifa.patches.v0_11.setup_staff_profiles
 shifa.patches.v0_12.add_patient_file_numbers
+shifa.patches.v0_13.fold_rare_form_sections
