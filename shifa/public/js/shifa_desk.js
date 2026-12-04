@@ -62,3 +62,16 @@ window.shifa_staff_slip = function (full_name, job, { login, password }) {
 	});
 	d.show();
 };
+
+// A sidebar link of type URL always opens in a new browser tab, even when it points inside the
+// desk (the Appointments Board and the other boards). Open those in place, like every other link.
+document.addEventListener(
+	"click",
+	(event) => {
+		const anchor = event.target.closest?.('.body-sidebar a.item-anchor[data-link-type="URL"][href^="/desk/"]');
+		if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+		event.preventDefault();
+		frappe.set_route(decodeURI(anchor.getAttribute("href")));
+	},
+	true
+);
