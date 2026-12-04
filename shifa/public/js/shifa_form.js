@@ -36,6 +36,11 @@ const SHIFA_HEADS = {
 	"Service Request": { title: "patient_name", facts: ["template_dn", "practitioner_name"] },
 };
 
+function doc_title(frm) {
+	const head = SHIFA_HEADS[frm.doctype];
+	return head && (frm.doc[head.title] || "").toString().trim();
+}
+
 window.shifa_form_head = {
 	stages: SHIFA_STAGES,
 	heads: SHIFA_HEADS,
@@ -47,6 +52,10 @@ window.shifa_form_head = {
 		let $head = $layout.children(".shifa-form-head");
 		if (!$head.length) $head = $('<div class="shifa-form-head"></div>').prependTo($layout);
 		$head.html(this.title_html(frm, head) + this.stages_html(frm));
+		// Frappe titles the tab "name - record ID"; for a patient the ID may be an old name.
+		if (frm.doctype === "Patient" && !frm.is_new() && !frm.in_dialog && doc_title(frm)) {
+			frappe.utils.set_title(doc_title(frm));
+		}
 	},
 
 	title_html(frm, head) {
@@ -54,7 +63,10 @@ window.shifa_form_head = {
 		const doc = frm.doc;
 		const is_new = doc.__islocal;
 		const title = (!is_new && (doc[head.title] || frm.get_title())) || __("New {0}", [__(frm.doctype)]);
-		const subtitle = is_new ? __(frm.doctype) : `${__(frm.doctype)} · ${doc.name}`;
+		// A patient's record ID can be the name the file was first opened under, which stays put when
+		// the name is corrected, so a patient is labelled by file number instead.
+		const ref = doc.shifa_file_number || (frm.doctype === "Patient" ? "" : doc.name);
+		const subtitle = is_new || !ref ? __(frm.doctype) : `${__(frm.doctype)} · ${ref}`;
 
 		const image = frm.meta.image_field && doc[frm.meta.image_field];
 		const avatar = image
