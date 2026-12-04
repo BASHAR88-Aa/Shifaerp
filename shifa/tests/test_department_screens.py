@@ -86,3 +86,9 @@ class TestDepartmentScreens(IntegrationTestCase):
 			self.assertEqual(get_home()["departments"], [])
 		finally:
 			frappe.set_user("Administrator")
+
+	def test_appointments_board_opens_on_today(self):
+		import json
+
+		filters = json.loads(frappe.db.get_value("Kanban Board", "Appointments Board", "filters") or "[]")
+		self.assertIn(["Patient Appointment", "appointment_date", "Timespan", "today", False], filters)

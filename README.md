@@ -108,7 +108,7 @@ and [Marley Health](https://github.com/earthians/marley). Targets Frappe/ERPNext
 
 ## جرّبه بسرعة
 
-على أي حاسبة فيها Docker Desktop: نزّل [`docker-compose.yml`](docker-compose.yml) وشغّل `docker compose up -d` وافتح http://localhost:8080. الخطوات بالتفصيل في [docs/try-it.md](docs/try-it.md).
+على أي حاسبة فيها Docker Desktop: نزّل [`docker-compose.yml`](docker-compose.yml) وشغّل `docker compose up -d` وافتح http://127.0.0.1:8080. الخطوات بالتفصيل في [docs/try-it.md](docs/try-it.md).
 
 ## التنصيب للتطوير (bench)
 

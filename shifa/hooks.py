@@ -37,6 +37,7 @@ doctype_js = {
 }
 
 doctype_list_js = {
+	"Patient Appointment": "public/js/patient_appointment_list.js",
 	"User": "public/js/user_list.js",
 }
 

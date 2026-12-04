@@ -65,7 +65,7 @@ docker compose up -d
 docker compose logs create-site --tail 3
 ```
 
-لما يطلع `Shifa is ready` افتح المتصفح على `http://localhost` من نفس الحاسبة، وادخل بـ **Administrator** وكلمة السر اللي كتبتها بالخطوة 4. كمّل معالج الإعداد (العربية، العراق، الدينار العراقي، اسم المستشفى).
+لما يطلع `Shifa is ready` افتح المتصفح على `http://127.0.0.1` من نفس الحاسبة (مو `localhost`: بويندوز ممكن يطلع «انقطع الاتصال» عند الحفظ)، وادخل بـ **Administrator** وكلمة السر اللي كتبتها بالخطوة 4. كمّل معالج الإعداد (العربية، العراق، الدينار العراقي، اسم المستشفى).
 
 ## 6. فتح النظام من حاسبات الموظفين
 
@@ -141,10 +141,15 @@ docker compose exec backup restore-backup 2026-12-04-020000
 
 ## 9. التحديث
 
+افتح `cmd` داخل فولدر شفاء واكتب. السطر الأول ينزّل آخر نسخة من ملف التشغيل (ملف `.env` ما يتغير):
+
 ```
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BASHAR88-Aa/Shifaerp/main/hospital/docker-compose.yml
 docker compose pull
 docker compose up -d
 ```
+
+بعدها بالمتصفح اضغط Ctrl+F5.
 
 قبل التحديث ياخذ نسخة احتياطية وحده (فولدر يبدي بـ `before-update`). سوّي التحديث بوقت قليل الشغل، لأن النظام يتوقف كم دقيقة.
 
