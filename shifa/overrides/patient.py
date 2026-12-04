@@ -2,11 +2,25 @@ import re
 
 import frappe
 from frappe import _
+from frappe.model.naming import getseries
 
 NATIONAL_ID_LENGTH = 12
+FILE_NUMBER_SERIES = "SHIFA-FILE-"
+FILE_NUMBER_DIGITS = 6
+
+
+def next_file_number():
+	"""The next patient file number, digits only so any barcode scanner and keyboard read it."""
+	return getseries(FILE_NUMBER_SERIES, FILE_NUMBER_DIGITS)
+
+
+def set_file_number(doc):
+	if doc.meta.has_field("shifa_file_number") and not doc.get("shifa_file_number"):
+		doc.shifa_file_number = next_file_number()
 
 
 def validate(doc, method=None):
+	set_file_number(doc)
 	national_id = (doc.get("shifa_national_id") or "").strip()
 	# Accept Arabic-Indic digits typed on Arabic keyboards.
 	national_id = national_id.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")).replace(" ", "")

@@ -27,6 +27,20 @@ IRAQ_GOVERNORATES = [
 PATIENT_FIELDS = {
 	"Patient": [
 		{
+			# The patient's number on the wristband barcode. Patient IDs can be the patient's
+			# Arabic name, which a barcode cannot carry, so every patient also gets a number.
+			"fieldname": "shifa_file_number",
+			"fieldtype": "Data",
+			"label": "File Number",
+			"insert_after": "patient_name",
+			"read_only": 1,
+			"unique": 1,
+			"no_copy": 1,
+			"in_list_view": 1,
+			"in_standard_filter": 1,
+			"bold": 1,
+		},
+		{
 			"fieldname": "shifa_iraq_section",
 			"fieldtype": "Section Break",
 			"label": "Iraqi Identity",

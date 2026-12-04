@@ -42,9 +42,23 @@ class ShifaHome {
 				<h1>${__("Welcome, {0}", [frappe.utils.escape_html(first_name)])}</h1>
 				<p>${today}</p>
 			</div>
+			${
+				frappe.model.can_read("Patient")
+					? `<label class="shifa-scan-box">${frappe.utils.icon("scan-barcode", "md")}
+						<input type="text" data-shifa-scan="1" autocomplete="off"
+							placeholder="${__("Scan a wristband or type the patient ID, then press Enter")}"></label>`
+					: ""
+			}
 			${numbers ? `<div class="shifa-stats">${numbers}</div>` : ""}
 			<div class="shifa-tiles">${tiles}</div>
 			${departments.length ? "" : `<p class="shifa-empty">${__("You do not have access to any hospital department yet.")}</p>`}
 		`);
+		// Typed by hand (a scan is caught before it gets here, see shifa_scan.js).
+		this.$body.find("[data-shifa-scan]").on("keydown", (e) => {
+			if (e.key === "Enter" && e.target.value.trim()) {
+				shifa.scan(e.target.value);
+				e.target.value = "";
+			}
+		});
 	}
 }
