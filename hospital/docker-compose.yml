@@ -25,6 +25,8 @@ services:
       db:
         condition: service_healthy
     entrypoint: [bash, -c]
+    # The socket server checks each login by calling the web server at the browser's own address,
+    # which the socket container can't reach. Point it at the backend instead.
     command:
       - >
         ls -1 apps > sites/apps.txt;
@@ -34,6 +36,8 @@ services:
         bench set-config -g redis_queue "redis://redis-queue:6379";
         bench set-config -g redis_socketio "redis://redis-queue:6379";
         bench set-config -gp socketio_port 9000;
+        bench set-config -g webserver_host backend;
+        bench set-config -gp webserver_port 8000;
 
   # Creates the site on the first start. On later starts (and after an update) it backs up first,
   # then installs any missing app and applies the update's database changes.
@@ -88,7 +92,20 @@ services:
   frontend:
     <<: *shifa
     depends_on: [backend, websocket]
-    command: [nginx-entrypoint.sh]
+    # The socket server rejects a connection whose Origin host differs from the Host header, and the
+    # image's nginx template rewrites Origin to the site name ("frontend"), so live updates never
+    # connected ("Invalid origin"). Pass the browser's Origin through, or this host when the browser
+    # sends none (same-origin polling requests).
+    command:
+      - bash
+      - -c
+      - |
+        {
+          echo 'map $$http_origin $$shifa_socket_origin { "" $$proxy_x_forwarded_proto://$$host; default $$http_origin; }'
+          sed 's#proxy_set_header Origin .*;#proxy_set_header Origin $$shifa_socket_origin;#' /templates/nginx/frappe.conf.template
+        } > /tmp/frappe.conf.template
+        sed 's#/templates/nginx/frappe.conf.template#/tmp/frappe.conf.template#' /usr/local/bin/nginx-entrypoint.sh > /tmp/nginx-entrypoint.sh
+        exec bash /tmp/nginx-entrypoint.sh
     stop_signal: SIGQUIT
     environment:
       <<: *env

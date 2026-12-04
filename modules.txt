@@ -1,0 +1,9 @@
+Shifa
+Reception
+Doctor Clinic
+Laboratory
+Radiology
+Emergency Room
+Wards
+Pharmacy
+Cashier

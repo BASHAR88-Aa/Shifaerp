@@ -1,0 +1,17 @@
+[pre_model_sync]
+
+[post_model_sync]
+shifa.patches.v0_2.add_outpatient_setup
+shifa.patches.v0_3.setup_pharmacy_and_lab
+shifa.patches.v0_4.setup_inpatient
+shifa.patches.v0_5.setup_usd_cash
+shifa.patches.v0_6.add_contract_fields
+shifa.patches.v0_7.setup_hospital_stores
+shifa.patches.v0_8.setup_hr
+shifa.patches.v0_9.setup_emergency_radiology
+shifa.patches.v0_10.setup_portal
+shifa.patches.v0_11.setup_staff_profiles
+shifa.patches.v0_12.add_patient_file_numbers
+shifa.patches.v0_13.fold_rare_form_sections
+shifa.patches.v0_14.use_arabic
+shifa.patches.v0_14.show_patients_by_name

@@ -1,0 +1,96 @@
+{
+ "creation": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-03 21:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "doctype": "Dock",
+ "name": "shifa",
+ "app": "shifa",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "layout-grid",
+   "link_to": "",
+   "link_type": "URL",
+   "url": "/desk/hospital",
+   "title": "All Departments"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "user-round-plus",
+   "link_to": "Reception",
+   "link_type": "Sidebar",
+   "title": "Reception"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "stethoscope",
+   "link_to": "Doctor Clinic",
+   "link_type": "Sidebar",
+   "title": "Doctor Clinic"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "flask-conical",
+   "link_to": "Laboratory",
+   "link_type": "Sidebar",
+   "title": "Laboratory"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "scan-line",
+   "link_to": "Radiology",
+   "link_type": "Sidebar",
+   "title": "Radiology"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "siren",
+   "link_to": "Emergency Room",
+   "link_type": "Sidebar",
+   "title": "Emergency Room"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "bed",
+   "link_to": "Wards",
+   "link_type": "Sidebar",
+   "title": "Wards"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "pill",
+   "link_to": "Pharmacy",
+   "link_type": "Sidebar",
+   "title": "Pharmacy"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "receipt",
+   "link_to": "Cashier",
+   "link_type": "Sidebar",
+   "title": "Cashier"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "chart-pie",
+   "link_to": "Hospital Management",
+   "link_type": "Sidebar",
+   "title": "Hospital Management"
+  }
+ ]
+}

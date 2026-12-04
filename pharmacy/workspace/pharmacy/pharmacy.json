@@ -1,0 +1,92 @@
+{
+ "creation": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-03 21:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "Pharmacy",
+ "name": "Pharmacy",
+ "doctype": "Workspace",
+ "app": "shifa",
+ "label": "Pharmacy",
+ "title": "Pharmacy",
+ "icon": "pill",
+ "indicator_color": "green",
+ "public": 1,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "sequence_id": 8.0,
+ "type": "Workspace",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Medication Requests\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dispense / Sell\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Entry\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Near Expiry Medicines\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Reorder Alerts\", \"col\": 4}}, {\"id\": \"sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Medications\", \"col\": 4}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Medication Requests\", \"col\": 12}}]",
+ "charts": [],
+ "custom_blocks": [],
+ "links": [],
+ "roles": [],
+ "number_cards": [],
+ "shortcuts": [
+  {
+   "label": "Medication Requests",
+   "type": "DocType",
+   "link_to": "Medication Request",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Orange",
+   "icon": "pill"
+  },
+  {
+   "label": "Dispense / Sell",
+   "type": "DocType",
+   "link_to": "Sales Invoice",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Green",
+   "icon": "shopping-cart"
+  },
+  {
+   "label": "Stock Entry",
+   "type": "DocType",
+   "link_to": "Stock Entry",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "package"
+  },
+  {
+   "label": "Near Expiry Medicines",
+   "type": "Report",
+   "link_to": "Near Expiry Medicines",
+   "doc_view": "",
+   "kanban_board": "",
+   "color": "Red",
+   "icon": "calendar-x"
+  },
+  {
+   "label": "Reorder Alerts",
+   "type": "Report",
+   "link_to": "Reorder Alerts",
+   "doc_view": "",
+   "kanban_board": "",
+   "color": "Orange",
+   "icon": "bell-ring"
+  },
+  {
+   "label": "Medications",
+   "type": "DocType",
+   "link_to": "Medication",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "tablets"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Medication Request",
+   "label": "Medication Requests",
+   "quick_list_filter": "[]"
+  }
+ ]
+}
