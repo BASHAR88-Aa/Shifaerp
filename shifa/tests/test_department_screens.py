@@ -2,6 +2,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from shifa.home import DEPARTMENTS, get_home
+from shifa.setup.forms import FOLDED_SECTIONS, setup_form_layout
 
 HOME_SIDEBAR = {
 	"Patient": "Reception",
@@ -39,6 +40,13 @@ class TestDepartmentScreens(IntegrationTestCase):
 				pluck="parent",
 			)
 			self.assertEqual(claims, [sidebar], doctype)
+
+	def test_rare_sections_are_folded(self):
+		setup_form_layout()
+		for doctype, sections in FOLDED_SECTIONS.items():
+			meta = frappe.get_meta(doctype)
+			for fieldname in sections:
+				self.assertTrue(meta.get_field(fieldname).collapsible, f"{doctype}.{fieldname}")
 
 	def test_kanban_boards_are_standard(self):
 		for name in KANBAN_BOARDS:

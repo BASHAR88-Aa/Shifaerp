@@ -9,7 +9,11 @@ app_license = "GPL-3.0-or-later"
 required_apps = ["frappe/erpnext", "frappe/hrms", "healthcare"]
 
 app_include_css = "/assets/shifa/css/shifa.css"
-app_include_js = ["/assets/shifa/js/shifa_desk.js", "/assets/shifa/js/shifa_scan.js"]
+app_include_js = [
+	"/assets/shifa/js/shifa_desk.js",
+	"/assets/shifa/js/shifa_scan.js",
+	"/assets/shifa/js/shifa_form.js",
+]
 
 # The Shifa tile on the desk's apps screen. It opens the hospital home, with one tile per department.
 add_to_apps_screen = [
