@@ -76,3 +76,9 @@ get_website_user_home_page = "shifa.portal.get_website_user_home_page"
 standard_portal_menu_items = [
 	{"title": "My Health", "route": "/my-health", "role": "Patient"},
 ]
+
+# A Drug Prescription's "Drug Code" searches the Items linked to the chosen Medication.
+# Shifa's version also finds rows Marley's misses, and offers stock Items when none is linked.
+override_whitelisted_methods = {
+	"healthcare.healthcare.doctype.patient_encounter.patient_encounter.get_medications_query": "shifa.overrides.medication.get_medications_query",
+}
