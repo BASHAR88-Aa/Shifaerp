@@ -43,7 +43,49 @@ STAFF_PROFILES = {
 }
 
 DOCTOR_PROFILES = ("طبيب", "طبيب أشعة")
-STAFF_EMAIL_DOMAIN = "staff.invalid"
+# Staff log in with a username; the email is only a placeholder. Frappe refuses the reserved
+# ".invalid" domain for new users, so a ".local" one (never routed on the internet) is used.
+STAFF_EMAIL_DOMAIN = "staff.shifa.local"
+
+# Read access the jobs above need on hospital records that their stock roles do not open.
+# Without these, a doctor cannot pick a medicine, reception cannot pick an appointment type,
+# the cashier cannot pick the patient on an invoice, and nurses cannot pick a bed.
+# role -> doctypes it may read
+EXTRA_READ = {
+	"Physician": [
+		"Medication",
+		"Lab Test Template",
+		"Item",
+		"Healthcare Settings",
+		"Prescription Dosage",
+		"Prescription Duration",
+		"Dosage Form",
+		"Observation Template",
+		"Healthcare Service Unit Type",
+		"Price List",
+	],
+	"Nursing User": [
+		"Appointment Type",
+		"Practitioner Schedule",
+		"Healthcare Settings",
+		"Healthcare Service Unit Type",
+		"Price List",
+		"Medication",
+	],
+	"Accounts User": [
+		"Patient",
+		"Patient Appointment",
+		"Patient Encounter",
+		"Inpatient Record",
+		"Healthcare Practitioner",
+		"Healthcare Settings",
+		"Lab Test Template",
+		"Medication",
+	],
+	"Laboratory User": ["Healthcare Settings"],
+	"Stock User": ["Batch", "Medication"],
+	"Stock Manager": ["Batch"],
+}
 
 
 def setup_staff_profiles():
@@ -62,6 +104,46 @@ def setup_staff_profiles():
 		doc.save()
 	# Staff log in with a short username; many have no email.
 	frappe.db.set_single_value("System Settings", "allow_login_using_user_name", 1)
+	setup_staff_permissions()
+
+
+def setup_staff_permissions():
+	"""Idempotent: give each role in EXTRA_READ read access, keeping every rule already there."""
+	from frappe.permissions import setup_custom_perms
+
+	changed = False
+	for role, doctypes in EXTRA_READ.items():
+		if not frappe.db.exists("Role", role):
+			continue
+		for doctype in doctypes:
+			if not frappe.db.exists("DocType", doctype):
+				continue
+			setup_custom_perms(doctype)
+			rule = frappe.db.get_value(
+				"Custom DocPerm",
+				{"parent": doctype, "role": role, "permlevel": 0, "if_owner": 0},
+				["name", "read"],
+				as_dict=True,
+			)
+			if rule and rule.read:
+				continue
+			if rule:
+				frappe.db.set_value("Custom DocPerm", rule.name, "read", 1)
+			else:
+				frappe.get_doc(
+					{
+						"doctype": "Custom DocPerm",
+						"parent": doctype,
+						"parenttype": "DocType",
+						"parentfield": "permissions",
+						"role": role,
+						"permlevel": 0,
+						"read": 1,
+					}
+				).insert(ignore_permissions=True)
+			changed = True
+	if changed:
+		frappe.clear_cache()
 
 
 @frappe.whitelist()
