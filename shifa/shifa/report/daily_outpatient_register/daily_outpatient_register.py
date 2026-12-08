@@ -65,7 +65,7 @@ def get_data(filters):
 		if filters.get(field):
 			conditions[field] = filters.get(field)
 
-	return frappe.get_all(
+	rows = frappe.get_all(
 		"Patient Appointment",
 		filters=conditions,
 		fields=[
@@ -84,6 +84,54 @@ def get_data(filters):
 		],
 		order_by="appointment_time asc, position_in_queue asc",
 	)
+	add_invoice_payments(rows)
+	return rows
+
+
+def add_invoice_payments(rows):
+	"""Healthcare fills the appointment's paid amount only when the fee is taken in its booking
+	popup. A fee billed on an invoice (Get Items From, or "Bill Consultation Fee") is found
+	through the invoice line that points at the appointment, and counts as much as was paid."""
+	pending = [r.appointment for r in rows if not flt(r.paid_amount)]
+	if not pending:
+		return
+	lines = frappe.db.sql(
+		"""
+		select item.reference_dn as appointment, inv.name as invoice, item.base_net_amount as amount,
+			inv.base_grand_total as grand_total, inv.outstanding_amount as outstanding
+		from `tabSales Invoice Item` item
+		join `tabSales Invoice` inv on inv.name = item.parent
+		where item.reference_dt = 'Patient Appointment' and item.reference_dn in %(appointments)s
+			and inv.docstatus = 1 and inv.is_return = 0
+		""",
+		{"appointments": pending},
+		as_dict=True,
+	)
+	invoices = {line.invoice for line in lines}
+	modes = {}
+	if invoices:
+		for ref in frappe.db.sql(
+			"""
+			select ref.reference_name as invoice, pe.mode_of_payment
+			from `tabPayment Entry Reference` ref
+			join `tabPayment Entry` pe on pe.name = ref.parent
+			where ref.reference_doctype = 'Sales Invoice' and ref.reference_name in %(invoices)s
+				and pe.docstatus = 1
+			order by pe.posting_date
+			""",
+			{"invoices": list(invoices)},
+			as_dict=True,
+		):
+			modes.setdefault(ref.invoice, ref.mode_of_payment)
+	by_appointment = {line.appointment: line for line in lines}
+	for row in rows:
+		line = by_appointment.get(row.appointment)
+		if not line:
+			continue
+		paid_share = 1 - flt(line.outstanding) / flt(line.grand_total) if flt(line.grand_total) else 0
+		row.paid_amount = flt(line.amount) * max(0, min(1, paid_share))
+		row.ref_sales_invoice = row.ref_sales_invoice or line.invoice
+		row.mode_of_payment = row.mode_of_payment or modes.get(line.invoice)
 
 
 def get_summary(rows):

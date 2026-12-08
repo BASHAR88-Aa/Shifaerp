@@ -4,6 +4,7 @@ import frappe
 
 from shifa.portal import setup_portal
 from shifa.setup.arabic import setup_arabic_lists
+from shifa.setup.clinical_lists import setup_clinical_lists
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
@@ -43,6 +44,7 @@ def after_install():
 	setup_form_layout()
 	setup_patient_links()
 	setup_arabic_lists()
+	setup_clinical_lists()
 	frappe.db.commit()
 
 

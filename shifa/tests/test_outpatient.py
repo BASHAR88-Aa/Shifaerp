@@ -146,3 +146,13 @@ class TestBillConsultationFee(IntegrationTestCase):
 		self.assertEqual([(i.item_code, i.rate, i.reference_dn) for i in invoice.items], [(CONSULTATION_ITEM, 25000, appointment.name)])
 		# pressing the button again opens the same draft
 		self.assertEqual(make_fee_invoice(appointment.name), invoice.name)
+
+		# once paid, the daily register counts it against the appointment
+		from shifa.accounts.payments import receive_payment
+
+		invoice.submit()
+		receive_payment(appointment.patient, 25000, company, "Cash", sales_invoice=invoice.name)
+		_columns, rows, _message, _chart, summary = execute({"date": nowdate(), "practitioner": practitioner.name})
+		self.assertEqual(rows[0].paid_amount, 25000)
+		self.assertEqual(rows[0].ref_sales_invoice, invoice.name)
+		self.assertEqual(summary[3]["value"], 25000)
