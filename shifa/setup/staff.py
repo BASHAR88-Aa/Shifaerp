@@ -167,6 +167,10 @@ def create_staff_user(full_name, username, role_profile, mobile=None, practition
 		frappe.throw(_("Unknown job: {0}").format(role_profile))
 	if frappe.db.exists("User", {"username": username}):
 		frappe.throw(_("Username {0} is already taken").format(username))
+	if practitioner and role_profile in DOCTOR_PROFILES:
+		linked = frappe.db.get_value("Healthcare Practitioner", practitioner, "user_id")
+		if linked:
+			frappe.throw(_("This doctor already has a login: {0}").format(linked))
 	if mobile and frappe.db.exists("User", {"mobile_no": mobile}):
 		frappe.throw(_("Another user already has this mobile: {0}").format(mobile))
 
@@ -190,7 +194,11 @@ def create_staff_user(full_name, username, role_profile, mobile=None, practition
 	user.insert(ignore_permissions=True)
 
 	if practitioner and role_profile in DOCTOR_PROFILES:
-		frappe.db.set_value("Healthcare Practitioner", practitioner, "user_id", user.name)
+		# a normal save, so Healthcare limits the doctor to their own appointments and
+		# records ("my patients") and runs its own checks
+		doc = frappe.get_doc("Healthcare Practitioner", practitioner)
+		doc.user_id = user.name
+		doc.save(ignore_permissions=True)
 
 	password = new_password()
 	update_password(user.name, password, logout_all_sessions=True)

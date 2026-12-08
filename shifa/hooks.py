@@ -29,6 +29,7 @@ add_to_apps_screen = [
 
 doctype_js = {
 	"Inpatient Record": "public/js/inpatient_record.js",
+	"Patient Appointment": "public/js/patient_appointment.js",
 	"Sales Invoice": "public/js/sales_invoice.js",
 	"Patient": "public/js/patient.js",
 	"User": "public/js/user.js",
@@ -61,6 +62,9 @@ doc_events = {
 	},
 	"Sales Invoice": {
 		"validate": "shifa.overrides.sales_invoice.validate",
+	},
+	"Healthcare Practitioner": {
+		"validate": "shifa.overrides.healthcare_practitioner.validate",
 	},
 	"Emergency Record": {
 		"before_validate": "shifa.overrides.emergency_record.before_validate",

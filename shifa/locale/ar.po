@@ -7748,3 +7748,24 @@ msgstr "{0} أكثر من {1} المتبقي على الفاتورة"
 
 msgid "Amount Too High"
 msgstr "المبلغ أكثر من المطلوب"
+
+msgid "Patient Arrived"
+msgstr "وصل المريض"
+
+msgid "Arrived"
+msgstr "وصل"
+
+msgid "Mark {0} as arrived"
+msgstr "تسجيل وصول {0}"
+
+msgid "Patient marked as arrived"
+msgstr "تم تسجيل وصول المريض"
+
+msgid "A doctor's record cannot be linked to the {0} account"
+msgstr "ما يصير تربط سجل الطبيب بحساب {0}"
+
+msgid "User {0} is not a doctor. Give them the doctor job first, then link them here."
+msgstr "المستخدم {0} مو طبيب. انطيه وظيفة «طبيب» أول، وبعدين اربطه هنا."
+
+msgid "This doctor already has a login: {0}"
+msgstr "هذا الطبيب عنده حساب دخول من قبل: {0}"

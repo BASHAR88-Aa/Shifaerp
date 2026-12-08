@@ -51,6 +51,37 @@ class TestStaffAccounts(IntegrationTestCase):
 		result = create_staff_user("سارة كاظم", unique_username(), "طبيب", practitioner=practitioner.name)
 		self.assertEqual(frappe.db.get_value("Healthcare Practitioner", practitioner.name, "user_id"), result["user"])
 		self.assertIn("Physician", frappe.get_roles(result["user"]))
+		# the doctor sees their own appointments only ("My Patients Today")
+		self.assertTrue(
+			frappe.db.exists(
+				"User Permission",
+				{"user": result["user"], "allow": "Healthcare Practitioner", "for_value": practitioner.name},
+			)
+		)
+
+	def test_practitioner_needs_a_doctor_login(self):
+		practitioner = frappe.get_doc(
+			{"doctype": "Healthcare Practitioner", "first_name": f"د. {frappe.generate_hash(length=4)}"}
+		).insert(ignore_permissions=True)
+		practitioner.user_id = "Administrator"
+		self.assertRaises(frappe.ValidationError, practitioner.save)
+		cashier = create_staff_user("كاشير تجربة", unique_username(), "كاشير")
+		practitioner.user_id = cashier["user"]
+		self.assertRaises(frappe.ValidationError, practitioner.save)
+
+	def test_practitioner_with_a_login_is_not_taken_again(self):
+		practitioner = frappe.get_doc(
+			{"doctype": "Healthcare Practitioner", "first_name": f"د. {frappe.generate_hash(length=4)}"}
+		).insert(ignore_permissions=True)
+		create_staff_user("طبيب أول", unique_username(), "طبيب", practitioner=practitioner.name)
+		self.assertRaises(
+			frappe.ValidationError,
+			create_staff_user,
+			"طبيب ثاني",
+			unique_username(),
+			"طبيب",
+			practitioner=practitioner.name,
+		)
 
 	def test_bad_or_taken_username_is_refused(self):
 		username = unique_username()
