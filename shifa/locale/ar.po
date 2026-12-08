@@ -7790,3 +7790,6 @@ msgstr "كشفية هذا الموعد مقبوضة من قبل"
 
 msgid "Nothing to bill for this appointment (a free follow-up visit)."
 msgstr "ماكو مبلغ على هذا الموعد (مراجعة مجانية)."
+
+msgid "New Lab Orders"
+msgstr "طلبات تحاليل جديدة"
