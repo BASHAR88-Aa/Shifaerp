@@ -93,7 +93,7 @@ services:
           bench new-site --mariadb-user-host-login-scope='%' --admin-password=admin --db-root-username=root --db-root-password=admin --set-default frontend || exit 1;
         fi;
         for app in erpnext hrms healthcare shifa; do
-          if bench --site frontend list-apps | grep -q "^$$app "; then
+          if bench --site frontend execute frappe.db.get_value --args "['DefaultValue', {'parent': '__global', 'defkey': 'installed_apps'}, 'defvalue']" | grep -qw "$$app"; then
             echo "$$app is installed";
           else
             bench --site frontend install-app $$app || exit 1;
