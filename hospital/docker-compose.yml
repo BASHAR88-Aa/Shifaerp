@@ -67,7 +67,10 @@ services:
             --db-root-username=root --db-root-password="$$DB_PASSWORD" --set-default frontend
         fi
         for app in erpnext hrms healthcare shifa; do
-          bench --site frontend list-apps | grep -q "^$$app " || bench --site frontend install-app $$app
+          # Read the apps from the database: list-apps can show an app that was uninstalled
+          bench --site frontend execute frappe.db.get_value \
+            --args "['DefaultValue', {'parent': '__global', 'defkey': 'installed_apps'}, 'defvalue']" \
+            | grep -qw "$$app" || bench --site frontend install-app $$app
         done
         bench --site frontend migrate
         bench --site frontend scheduler enable
