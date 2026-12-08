@@ -18,3 +18,4 @@ shifa.patches.v0_14.show_patients_by_name
 shifa.patches.v0_15.reset_appointment_list_filters
 shifa.patches.v0_16.staff_read_permissions
 shifa.patches.v0_16.doctor_user_permissions
+shifa.patches.v0_16.encounter_lab_columns
