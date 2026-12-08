@@ -8075,3 +8075,69 @@ msgstr "الساعات بالضبط"
 
 msgid "Calendar Days: in on the 6th, out on the 8th is 3 days. Started 24 Hours: 26 hours is 2 days. Exact Hours: 26 hours is 1.08 days."
 msgstr "أيام التقويم: دخول يوم 6 وخروج يوم 8 = 3 أيام. كل 24 ساعة بدأت: 26 ساعة = يومين. الساعات بالضبط: 26 ساعة = 1.08 يوم."
+
+msgid "Imaging Orders"
+msgstr "طلبات الأشعة"
+
+msgid "Imaging Exam"
+msgstr "فحص الأشعة"
+
+msgid "Other Test"
+msgstr "فحص آخر"
+
+msgid "Row #{0} (Imaging Orders): choose the imaging exam"
+msgstr "الصف #{0} (طلبات الأشعة): اختر فحص الأشعة"
+
+msgid "Lab test not created for order {0}"
+msgstr "لم يُنشأ التحليل للطلب {0}"
+
+msgid "Last Edited By You"
+msgstr "آخر تعديل بواسطتك"
+
+msgid "Last Edited By {0}"
+msgstr "آخر تعديل بواسطة {0}"
+
+msgid "Created By You"
+msgstr "أنشأته أنت"
+
+msgid "Tools"
+msgstr "أدوات"
+
+msgid "Account Head"
+msgstr "الحساب"
+
+msgid "Patient Payable Amount"
+msgstr "المبلغ المطلوب من المريض"
+
+msgid "Standard Selling"
+msgstr "قائمة البيع الأساسية"
+
+msgid "and {0} more"
+msgstr "و{0} غيرها"
+
+msgid "Clear the filters to see all records."
+msgstr "امسح الفلاتر حتى تظهر كل السجلات."
+
+msgid "Total Lab Tests"
+msgstr "مجموع التحاليل"
+
+msgid "Invoiced Lab Tests"
+msgstr "تحاليل مفوترة"
+
+msgid "Unbilled Lab Tests"
+msgstr "تحاليل غير مفوترة"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Bed History"
+msgstr "سجل الأسرّة"
+
+msgid "{0} and {1} more"
+msgstr "{0} و{1} غيرها"
+
+msgid "Asia/Baghdad"
+msgstr "بتوقيت بغداد"
+
+msgid "Rejected"
+msgstr "مرفوض"

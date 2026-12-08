@@ -18,14 +18,32 @@ HIDDEN_FIELDS = {
 	"Lab Test": ["company"],
 }
 
+# Marley's insurance fields: Shifa bills companies through Payer Contracts instead, so these only
+# confused staff. They come back if the hospital sets up an Insurance Payor (see setup_form_layout).
+INSURANCE_FIELDS = {
+	"Patient Appointment": ["insurance_section"],
+	"Patient Encounter": ["insurance_section"],
+	"Inpatient Record": ["insurance_section"],
+	"Sales Invoice": ["total_insurance_coverage_amount"],
+	"Sales Invoice Item": ["healthcare_insurance_section"],
+}
+
 # The encounter's lab order grid showed only the "Observation" column (where vitals and
 # imaging also live) and hid the lab test itself inside the row.
 GRID_COLUMNS = {"Lab Prescription": {"lab_test_code": 1}}
-GRID_LABELS = {"Lab Prescription": {"lab_test_code": "Lab Test", "observation_template": "Imaging / Other Test"}}
+GRID_LABELS = {
+	"Lab Prescription": {"lab_test_code": "Lab Test", "observation_template": "Other Test"},
+	# no label in Healthcare: the timeline read "1 row added to inpatient_occupancies"
+	"Inpatient Record": {"inpatient_occupancies": "Bed History"},
+}
 
 
 def setup_form_layout():
-	for doctype, fields in HIDDEN_FIELDS.items():
+	hidden = dict(HIDDEN_FIELDS)
+	if not (frappe.db.exists("DocType", "Insurance Payor") and frappe.db.count("Insurance Payor")):
+		for doctype, fields in INSURANCE_FIELDS.items():
+			hidden[doctype] = [*hidden.get(doctype, []), *fields]
+	for doctype, fields in hidden.items():
 		meta = frappe.get_meta(doctype) if frappe.db.exists("DocType", doctype) else None
 		for fieldname in fields:
 			df = meta and meta.get_field(fieldname)

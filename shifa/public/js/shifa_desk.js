@@ -18,7 +18,8 @@ $(document).on("app_ready", () => {
 	factory.shortcut = ShifaShortcut;
 });
 
-// Kanban column headers show the raw status value; show it in the user's language instead.
+// Kanban column headers and the form history show raw status values; show them in the user's
+// language instead.
 $(document).on("app_ready", () => {
 	if (!window.MutationObserver || frappe.boot.lang === "en") return;
 	// The doctype is passed as context, so a status can read differently on each board.
@@ -27,6 +28,12 @@ $(document).on("app_ready", () => {
 			el.setAttribute("data-shifa-translated", "1");
 			const value = el.textContent.trim();
 			if (value) el.textContent = __(value, null, frappe.get_route()[1]);
+		});
+		// The form's history prints the old and new values as stored: "from Admission Scheduled to Admitted".
+		root.querySelectorAll?.(".timeline-content b:not([data-shifa-translated])").forEach((el) => {
+			el.setAttribute("data-shifa-translated", "1");
+			const value = el.textContent.trim();
+			if (value && /^[A-Za-z][A-Za-z ]+$/.test(value)) el.textContent = __(value);
 		});
 	};
 	new MutationObserver((mutations) => {
@@ -75,3 +82,55 @@ document.addEventListener(
 	},
 	true
 );
+
+// Healthcare groups some form buttons under a raw "Create" label, next to the translated
+// "إنشاء" group, so two menus appeared on the inpatient record. Translate the group name.
+$(document).on("app_ready", () => {
+	const Form = frappe.ui.form.Form;
+	if (!Form || Form.prototype.__shifa_groups) return;
+	Form.prototype.__shifa_groups = true;
+	const add_custom_button = Form.prototype.add_custom_button;
+	Form.prototype.add_custom_button = function (label, fn, group) {
+		return add_custom_button.call(this, label, fn, group ? __(group) : group);
+	};
+});
+
+// The date picker's own words ("Today", month names) in Arabic; Frappe ships only English.
+$(document).on("app_ready", () => {
+	if (!$.fn.datepicker?.language || $.fn.datepicker.language.ar) return;
+	// The picker reads the user's own language, which is empty for staff on the site's (Arabic) default.
+	if (frappe.boot.user && !frappe.boot.user.language) frappe.boot.user.language = frappe.boot.lang;
+	$.fn.datepicker.language.ar = {
+		days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+		daysShort: ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+		daysMin: ["ح", "ن", "ث", "ر", "خ", "ج", "س"],
+		months: ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"],
+		monthsShort: ["ك2", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "ت1", "ت2", "ك1"],
+		today: "اليوم",
+		clear: "مسح",
+		dateFormat: "dd-mm-yyyy",
+		timeFormat: "hh:ii",
+		firstDay: 6,
+	};
+});
+
+// Healthcare's Lab Test Report shows each test's status in English ("Completed").
+$(document).on("app_ready", () => {
+	frappe.provide("frappe.query_reports");
+	if (Object.getOwnPropertyDescriptor(frappe.query_reports, "Lab Test Report")?.set) return;
+	let settings = frappe.query_reports["Lab Test Report"];
+	Object.defineProperty(frappe.query_reports, "Lab Test Report", {
+		configurable: true,
+		get: () => settings,
+		set(value) {
+			const formatter = value?.formatter;
+			if (value) {
+				value.formatter = function (cell, row, column, data, default_formatter) {
+					if (column.fieldname === "status" && cell) cell = __(cell);
+					return formatter ? formatter.call(this, cell, row, column, data, default_formatter) : default_formatter(cell, row, column, data);
+				};
+			}
+			settings = value;
+		},
+	});
+});

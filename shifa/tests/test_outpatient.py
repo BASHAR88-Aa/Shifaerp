@@ -144,6 +144,8 @@ class TestBillConsultationFee(IntegrationTestCase):
 		invoice = frappe.get_doc("Sales Invoice", make_fee_invoice(appointment.name))
 		self.assertEqual(invoice.patient, appointment.patient)
 		self.assertEqual([(i.item_code, i.rate, i.reference_dn) for i in invoice.items], [(CONSULTATION_ITEM, 25000, appointment.name)])
+		# the line carries the doctor, so Doctor Shares counts the fee
+		self.assertEqual(invoice.items[0].practitioner, practitioner.name)
 		# pressing the button again opens the same draft
 		self.assertEqual(make_fee_invoice(appointment.name), invoice.name)
 

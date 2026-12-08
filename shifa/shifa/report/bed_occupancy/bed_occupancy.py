@@ -4,6 +4,8 @@ import frappe
 from frappe import _
 from frappe.utils import date_diff, getdate, nowdate
 
+from shifa.management import ward_bed_conditions
+
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
@@ -29,6 +31,8 @@ def get_data(filters):
 	conditions = {"inpatient_occupancy": 1, "is_group": 0}
 	if filters.get("company"):
 		conditions["company"] = filters.company
+	if not filters.get("ward"):
+		conditions = ward_bed_conditions(filters.get("company"))  # the emergency ward shows when chosen
 	if filters.get("ward"):
 		lft, rgt = frappe.db.get_value("Healthcare Service Unit", filters.ward, ["lft", "rgt"])
 		conditions["lft"] = (">", lft)

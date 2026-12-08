@@ -13,6 +13,13 @@ frappe.ui.form.on("Patient Appointment", {
 			});
 		}
 	},
+	// The department comes from the doctor, so reception does not have to know it.
+	practitioner(frm) {
+		if (!frm.doc.practitioner) return;
+		practitioner_department(frm.doc.practitioner).then((department) => {
+			if (department && frm.doc.department !== department) frm.set_value("department", department);
+		});
+	},
 	refresh(frm) {
 		add_fee_button(frm);
 		if (!can_mark_arrived(frm.doc) || !frm.perm[0]?.write) return;
@@ -49,4 +56,44 @@ function add_fee_button(frm) {
 			.call({ method: "shifa.accounts.fees.make_fee_invoice", args: { appointment: frm.doc.name }, freeze: true })
 			.then(({ message }) => frappe.set_route("Form", "Sales Invoice", message))
 	);
+}
+
+function practitioner_department(practitioner) {
+	return frappe.db
+		.get_value("Healthcare Practitioner", practitioner, "department")
+		.then(({ message }) => message?.department);
+}
+
+// Healthcare's "Available slots" window wants the department first, then filters the doctors by
+// it. There the department fills in from the chosen doctor too, so picking the doctor is enough.
+(() => {
+	if (frappe.ui.Dialog.prototype.shifa_slots_patched) return;
+	frappe.ui.Dialog.prototype.shifa_slots_patched = true;
+	const show = frappe.ui.Dialog.prototype.show;
+	frappe.ui.Dialog.prototype.show = function (...args) {
+		if (this.title === __("Available slots") && this.fields_dict?.practitioner && this.fields_dict?.department) {
+			fill_department_from_practitioner(this);
+		}
+		return show.apply(this, args);
+	};
+})();
+
+function fill_department_from_practitioner(d) {
+	if (d.shifa_department_filled) return;
+	d.shifa_department_filled = true;
+	d.fields_dict.department.df.reqd = 0;
+	d.fields_dict.department.refresh();
+	const practitioner_field = d.fields_dict.practitioner;
+	const on_change = practitioner_field.df.onchange;
+	practitioner_field.df.onchange = function (...args) {
+		const practitioner = d.get_value("practitioner");
+		const result = on_change ? on_change.apply(this, args) : undefined;
+		if (practitioner && !d.get_value("department")) {
+			practitioner_department(practitioner).then((department) => {
+				// set the field directly: the department's own handler would clear the doctor
+				if (department) d.fields_dict.department.set_input(department);
+			});
+		}
+		return result;
+	};
 }

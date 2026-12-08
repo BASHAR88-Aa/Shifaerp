@@ -158,6 +158,26 @@ class TestStaffPermissions(IntegrationTestCase):
 			for doctype in doctypes:
 				self.assertTrue(frappe.has_permission(doctype, "read", user=user), f"{profile}: {doctype}")
 
+	def test_jobs_run_their_reports(self):
+		# Running a query report needs "report" on the doctype it reads, not only "read".
+		for profile, doctype in (("كاشير", "Patient Appointment"), ("كاشير", "Inpatient Record"), ("صيدلاني", "Batch")):
+			user = create_staff_user(f"موظف {profile}", unique_username(), profile)["user"]
+			self.assertTrue(frappe.has_permission(doctype, "report", user=user), f"{profile}: {doctype}")
+
+	def test_hospital_jobs_see_only_department_menus(self):
+		from shifa.setup.staff import HOSPITAL_ONLY_JOBS, OFFICE_JOBS
+
+		cashier = frappe.get_doc("User", create_staff_user("كاشير", unique_username(), "كاشير")["user"])
+		self.assertIn("كاشير", HOSPITAL_ONLY_JOBS)
+		self.assertEqual(cashier.module_profile, "كاشير")
+		blocked = {row.module for row in cashier.block_modules}
+		self.assertIn("Accounts", blocked)
+		self.assertNotIn("Cashier", blocked)
+		# what the cashier may open is still decided by roles
+		self.assertTrue(frappe.has_permission("Sales Invoice", "create", user=cashier.name))
+		accountant = frappe.get_doc("User", create_staff_user("محاسب", unique_username(), OFFICE_JOBS[0])["user"])
+		self.assertFalse(accountant.block_modules)
+
 	def test_setup_keeps_existing_rules_and_runs_twice(self):
 		from shifa.setup.staff import setup_staff_permissions
 

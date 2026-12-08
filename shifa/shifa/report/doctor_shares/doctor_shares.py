@@ -7,6 +7,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_first_day, getdate, nowdate
 
+from shifa.overrides.sales_invoice import practitioner_of
 from shifa.shifa.doctype.doctor_share_rule.doctor_share_rule import compute_share, get_rules, match_rule
 
 
@@ -59,6 +60,8 @@ def get_lines(filters):
 			si.patient_name,
 			si.ref_practitioner,
 			sii.practitioner,
+			sii.reference_dt,
+			sii.reference_dn,
 			sii.item_code,
 			sii.item_group,
 			sii.qty,
@@ -76,7 +79,10 @@ def get_lines(filters):
 	raw = query.run(as_dict=True)
 
 	for row in raw:
-		row.practitioner = row.practitioner or row.ref_practitioner
+		# invoices billed before Shifa filled the line's doctor: read it from the billed service
+		row.practitioner = (
+			row.practitioner or practitioner_of(row.reference_dt, row.reference_dn) or row.ref_practitioner
+		)
 	raw = [r for r in raw if r.practitioner]
 	if filters.get("practitioner"):
 		raw = [r for r in raw if r.practitioner == filters.practitioner]

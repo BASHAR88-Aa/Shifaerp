@@ -23,3 +23,11 @@ shifa.patches.v0_16.arabic_lists
 shifa.patches.v0_16.clinical_lists
 shifa.patches.v0_16.letter_head
 shifa.patches.v0_16.calendar_bed_days
+shifa.patches.v0_17.lab_orders
+shifa.patches.v0_17.imaging_orders
+shifa.patches.v0_17.arabic_bed_names
+shifa.patches.v0_17.encounter_titles
+shifa.patches.v0_17.staff_report_permissions
+shifa.patches.v0_17.arabic_labels
+shifa.patches.v0_17.emergency_patient_names
+shifa.patches.v0_17.department_menus

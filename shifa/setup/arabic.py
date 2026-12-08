@@ -9,7 +9,10 @@ translation for them would change other screens too.
 import frappe
 from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
-TRANSLATED_LISTS = ("Medical Department", "Prescription Duration", "Dosage Form", "Gender")
+# Code Value holds the statuses of orders ("Active", "Draft"); Price List the default "Standard Selling".
+TRANSLATED_LISTS = (
+	"Medical Department", "Prescription Duration", "Dosage Form", "Gender", "Code Value", "Price List",
+)
 
 TRIAGE_LEVELS = {
 	"Emergency": "أحمر - طارئ",

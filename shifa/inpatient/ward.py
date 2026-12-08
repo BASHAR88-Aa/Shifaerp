@@ -28,12 +28,15 @@ def create_ward(ward_name, service_unit_type, bed_count, company, parent=None, b
 	).insert()
 
 	prefix = bed_prefix or ward_name
+	# The beds are named in the hospital's language, even when an English-speaking admin
+	# (or the English setup wizard) makes the ward.
+	bed_word = _("Bed", lang=frappe.db.get_single_value("System Settings", "language") or "ar")
 	beds = []
 	for number in range(1, bed_count + 1):
 		bed = frappe.get_doc(
 			{
 				"doctype": "Healthcare Service Unit",
-				"healthcare_service_unit_name": f"{prefix} - {_('Bed')} {number}",
+				"healthcare_service_unit_name": f"{prefix} - {bed_word} {number}",
 				"is_group": 0,
 				"parent_healthcare_service_unit": ward.name,
 				"service_unit_type": service_unit_type,

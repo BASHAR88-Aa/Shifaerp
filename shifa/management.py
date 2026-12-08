@@ -113,11 +113,20 @@ def cash_received(company, from_date, to_date):
 	return flt(rows[0].total) if rows else 0.0
 
 
-def bed_occupancy(company=None):
-	"""Occupied and total inpatient beds right now."""
-	conditions = {"inpatient_occupancy": 1, "is_group": 0}
+def ward_bed_conditions(company=None):
+	"""Inpatient beds in the wards. Emergency beds hold patients for hours, not admissions, so
+	they are left out of occupancy."""
+	from shifa.setup.emergency import ED_BED_TYPE
+
+	conditions = {"inpatient_occupancy": 1, "is_group": 0, "service_unit_type": ("!=", ED_BED_TYPE)}
 	if company:
 		conditions["company"] = company
+	return conditions
+
+
+def bed_occupancy(company=None):
+	"""Occupied and total ward beds right now."""
+	conditions = ward_bed_conditions(company)
 	total = frappe.db.count("Healthcare Service Unit", conditions)
 	occupied = frappe.db.count("Healthcare Service Unit", {**conditions, "occupancy_status": "Occupied"})
 	return occupied, total
@@ -137,7 +146,11 @@ def activity(company, from_date, to_date):
 	span = ("between", (from_date, to_date))
 	timespan = ("between", (f"{from_date} 00:00:00", f"{to_date} 23:59:59"))
 	return frappe._dict(
-		new_patients=frappe.db.count("Patient", {"creation": timespan}),
+		# A still-unidentified emergency patient is not counted: once identified the file is merged
+		# into the patient's real one, which may already exist.
+		new_patients=frappe.db.count(
+			"Patient", {"creation": timespan, "name": ("not like", "ER-%"), "status": ("!=", "Disabled")}
+		),
 		outpatient_visits=frappe.db.count(
 			"Patient Appointment",
 			{"company": company, "appointment_date": span, "status": ("not in", ("Cancelled", "No Show"))},
