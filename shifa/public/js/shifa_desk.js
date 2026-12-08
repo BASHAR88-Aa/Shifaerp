@@ -29,6 +29,12 @@ $(document).on("app_ready", () => {
 			const value = el.textContent.trim();
 			if (value) el.textContent = __(value, null, frappe.get_route()[1]);
 		});
+		// Healthcare's "Get Items From" windows print their empty state in English.
+		root.querySelectorAll?.(".multiselect-empty-state p:not([data-shifa-translated])").forEach((el) => {
+			el.setAttribute("data-shifa-translated", "1");
+			const value = el.textContent.trim();
+			if (value) el.textContent = __(value);
+		});
 		// The form's history prints the old and new values as stored: "from Admission Scheduled to Admitted".
 		root.querySelectorAll?.(".timeline-content b:not([data-shifa-translated])").forEach((el) => {
 			el.setAttribute("data-shifa-translated", "1");
@@ -133,4 +139,17 @@ $(document).on("app_ready", () => {
 			settings = value;
 		},
 	});
+});
+
+// Healthcare builds some windows with an untranslated title ("Patient Admission",
+// "Inpatient Discharge").
+$(document).on("app_ready", () => {
+	const Dialog = frappe.ui.Dialog;
+	if (!Dialog || Dialog.prototype.__shifa_titles || frappe.boot.lang === "en") return;
+	Dialog.prototype.__shifa_titles = true;
+	const show = Dialog.prototype.show;
+	Dialog.prototype.show = function (...args) {
+		if (this.title && /[A-Za-z]/.test(this.title)) this.set_title(__(this.title));
+		return show.apply(this, args);
+	};
 });

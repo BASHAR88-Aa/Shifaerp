@@ -2,6 +2,76 @@ import frappe
 from frappe.utils import flt
 
 from shifa.inpatient.bed_days import bed_days
+from shifa.setup.stores import hospital_stores, pharmacy_warehouse
+
+# Lines a pharmacist pulls from a doctor's prescription.
+PRESCRIPTION_REFERENCES = ("Medication Request", "Drug Prescription")
+MEDICATION_ACTIVE = "active-Medication Request Status"
+MEDICATION_COMPLETED = "completed-Medication Request Status"
+
+
+def before_validate(doc, method=None):
+	set_pharmacy_stock(doc)
+	use_patient_deposits(doc)
+
+
+def use_patient_deposits(doc):
+	"""A patient's deposit (an inpatient's advance) pays their invoices. Without this every invoice
+	of the stay stayed unpaid and the deposit unallocated until the cashier linked them by hand."""
+	if doc.docstatus == 0 and doc.get("patient") and not doc.get("is_return") and not doc.get("is_pos"):
+		doc.allocate_advances_automatically = 1
+
+
+def on_submit(doc, method=None):
+	set_medication_request_status(doc)
+
+
+def on_cancel(doc, method=None):
+	set_medication_request_status(doc)
+
+
+def set_pharmacy_stock(doc):
+	"""A dispensed prescription leaves the pharmacy's shelf. "Get Items From > Prescriptions" left
+	Update Stock off and the company's default store on the line, so the pharmacy's stock never
+	went down."""
+	if doc.docstatus != 0 or doc.get("is_return"):
+		return
+	pharmacy = pharmacy_warehouse(doc.company)
+	stores = hospital_stores(doc.company)
+	dispensed = False
+	for item in doc.items:
+		if item.get("reference_dt") not in PRESCRIPTION_REFERENCES:
+			continue
+		if not frappe.get_cached_value("Item", item.item_code, "is_stock_item"):
+			continue
+		dispensed = True
+		# a store the pharmacist picked on purpose is kept; ERPNext's own default store is not one
+		if pharmacy and item.warehouse not in stores:
+			item.warehouse = pharmacy
+	if dispensed:
+		doc.update_stock = 1
+		if pharmacy and doc.get("set_warehouse") not in stores:
+			doc.set_warehouse = pharmacy
+
+
+def set_medication_request_status(doc):
+	"""A fully dispensed medication request is done; Healthcare only tracked its billing."""
+	requests = {
+		item.reference_dn
+		for item in doc.items
+		if item.get("reference_dt") == "Medication Request" and item.get("reference_dn")
+	}
+	for name in requests:
+		request = frappe.db.get_value(
+			"Medication Request", name, ["status", "quantity", "qty_invoiced"], as_dict=True
+		)
+		if not request:
+			continue
+		dispensed = flt(request.quantity) and flt(request.qty_invoiced) >= flt(request.quantity)
+		if dispensed and request.status == MEDICATION_ACTIVE:
+			frappe.db.set_value("Medication Request", name, "status", MEDICATION_COMPLETED)
+		elif not dispensed and request.status == MEDICATION_COMPLETED:
+			frappe.db.set_value("Medication Request", name, "status", MEDICATION_ACTIVE)
 
 
 def validate(doc, method=None):
@@ -51,3 +121,17 @@ def set_bed_days(doc):
 			changed = True
 	if changed:
 		doc.calculate_taxes_and_totals()
+
+
+@frappe.whitelist()
+def latest_prescription(patient: str) -> str | None:
+	"""The patient's latest submitted encounter that still has a medicine to dispense."""
+	frappe.has_permission("Patient", "read", patient, throw=True)
+	pending = frappe.get_all(
+		"Medication Request",
+		filters={"patient": patient, "docstatus": 1, "billing_status": ("!=", "Invoiced"), "order_group": ("is", "set")},
+		fields=["order_group"],
+		order_by="creation desc",
+		limit=1,
+	)
+	return pending[0].order_group if pending else None

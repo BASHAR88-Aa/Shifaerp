@@ -178,6 +178,29 @@ class TestStaffPermissions(IntegrationTestCase):
 		accountant = frappe.get_doc("User", create_staff_user("محاسب", unique_username(), OFFICE_JOBS[0])["user"])
 		self.assertFalse(accountant.block_modules)
 
+	def test_ward_staff_discharge_and_doctor_writes_summary(self):
+		# Discharging checks the stay's encounters and tests for unbilled ones, and the inpatient
+		# record looks up its discharge summary; Healthcare gave that summary to no clinical role.
+		nurse = create_staff_user("ممرض", unique_username(), "ممرض")["user"]
+		for doctype in ("Patient Encounter", "Lab Test", "Discharge Summary"):
+			self.assertTrue(frappe.has_permission(doctype, "select", user=nurse), doctype)
+		doctor = create_staff_user("طبيب", unique_username(), "طبيب")["user"]
+		for right in ("create", "write", "submit"):
+			self.assertTrue(frappe.has_permission("Discharge Summary", right, user=doctor), right)
+
+	def test_job_opens_records_in_its_own_menu(self):
+		from shifa.boot import JOB_SHELLS, use_job_shell
+
+		bootinfo = frappe._dict(
+			module_sidebars={
+				"Reception": {"items": [{"link_type": "DocType", "link_to": "Patient Appointment"}]},
+				"Doctor Clinic": {"items": [{"link_type": "DocType", "link_to": "Patient Appointment"}]},
+			},
+			canonical_shell={"DocType": {"Patient Appointment": "Reception"}, "Report": {}},
+		)
+		use_job_shell(bootinfo, JOB_SHELLS["طبيب"])
+		self.assertEqual(bootinfo.canonical_shell["DocType"]["Patient Appointment"], "Doctor Clinic")
+
 	def test_setup_keeps_existing_rules_and_runs_twice(self):
 		from shifa.setup.staff import setup_staff_permissions
 

@@ -23,6 +23,14 @@ def pharmacy_warehouse(company):
 	return name if name and frappe.db.exists("Warehouse", name) else None
 
 
+def hospital_stores(company):
+	"""The hospital's own stores (main store, pharmacy, department stores) of the company."""
+	abbr = frappe.get_cached_value("Company", company, "abbr") if company else None
+	if not abbr:
+		return set()
+	return set(frappe.get_all("Warehouse", filters={"parent_warehouse": f"{GROUP} - {abbr}"}, pluck="name"))
+
+
 def setup_hospital_stores():
 	for company in frappe.get_all("Company", pluck="name"):
 		create_stores(company)

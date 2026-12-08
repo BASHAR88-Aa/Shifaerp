@@ -97,3 +97,12 @@ def setup_patient_links():
 			for_doctype=True, validate_fields_for_doctype=False,
 		)
 	frappe.clear_cache(doctype="Patient")
+	# Lists titled by the patient link showed the patient's ID ("HLC-PAT-2026-00010").
+	for doctype in ("Sample Collection", "Inpatient Record"):
+		meta = frappe.get_meta(doctype)
+		if meta.title_field == "patient" and meta.has_field("patient_name"):
+			make_property_setter(
+				doctype, None, "title_field", "patient_name", "Data", for_doctype=True,
+				validate_fields_for_doctype=False,
+			)
+			frappe.clear_cache(doctype=doctype)

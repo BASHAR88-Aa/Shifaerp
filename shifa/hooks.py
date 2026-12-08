@@ -57,6 +57,7 @@ jinja = {
 }
 
 after_install = "shifa.setup.install.after_install"
+boot_session = "shifa.boot.boot_session"
 
 # Create clinic, pharmacy and ward masters once the wizard has made the company.
 setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
@@ -68,7 +69,10 @@ doc_events = {
 		"after_rename": "shifa.overrides.emergency_record.patient_renamed",
 	},
 	"Sales Invoice": {
+		"before_validate": "shifa.overrides.sales_invoice.before_validate",
 		"validate": "shifa.overrides.sales_invoice.validate",
+		"on_submit": "shifa.overrides.sales_invoice.on_submit",
+		"on_cancel": "shifa.overrides.sales_invoice.on_cancel",
 	},
 	"Healthcare Practitioner": {
 		"validate": "shifa.overrides.healthcare_practitioner.validate",
@@ -103,4 +107,5 @@ standard_portal_menu_items = [
 # Shifa's version also finds rows Marley's misses, and offers stock Items when none is linked.
 override_whitelisted_methods = {
 	"healthcare.healthcare.doctype.patient_encounter.patient_encounter.get_medications_query": "shifa.overrides.medication.get_medications_query",
+	"healthcare.healthcare.doctype.patient_appointment.patient_appointment.get_availability_data": "shifa.overrides.patient_appointment.get_availability_data",
 }

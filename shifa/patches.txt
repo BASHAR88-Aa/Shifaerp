@@ -31,3 +31,6 @@ shifa.patches.v0_17.staff_report_permissions
 shifa.patches.v0_17.arabic_labels
 shifa.patches.v0_17.emergency_patient_names
 shifa.patches.v0_17.department_menus
+shifa.patches.v0_18.baghdad_time
+shifa.patches.v0_18.discharge_permissions
+shifa.patches.v0_18.patient_name_titles

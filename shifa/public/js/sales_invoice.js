@@ -135,3 +135,33 @@ if (typeof set_primary_action === "function") {
 		return marley_set_primary_action(frm, dialog, ...rest);
 	};
 }
+
+// "Get Items From > Prescriptions" asked the pharmacist to find the encounter by its number.
+// Open it on the patient's latest prescription that is not yet dispensed, and name the patient.
+(() => {
+	const Dialog = frappe.ui.Dialog;
+	if (Dialog.prototype.__shifa_prescriptions) return;
+	Dialog.prototype.__shifa_prescriptions = true;
+	const show = Dialog.prototype.show;
+	Dialog.prototype.show = function (...args) {
+		const result = show.apply(this, args);
+		if (this.title === __("Get Items from Prescriptions") && this.fields_dict?.encounter && !this.__shifa_filled) {
+			this.__shifa_filled = true;
+			// after the window has finished opening, which resets its fields
+			this.$wrapper.one("shown.bs.modal", () => fill_prescription_dialog(this));
+		}
+		return result;
+	};
+})();
+
+function fill_prescription_dialog(dialog) {
+	const patient = dialog.get_value("patient");
+	if (!patient) return;
+	frappe.db.get_value("Patient", patient, "patient_name").then(({ message }) => {
+		if (message?.patient_name) dialog.set_df_property("patient", "description", message.patient_name);
+	});
+	if (dialog.get_value("encounter")) return;
+	frappe
+		.call("shifa.overrides.sales_invoice.latest_prescription", { patient })
+		.then(({ message }) => message && dialog.set_value("encounter", message));
+}
