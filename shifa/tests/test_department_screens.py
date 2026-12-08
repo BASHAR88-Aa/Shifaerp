@@ -54,7 +54,18 @@ class TestDepartmentScreens(IntegrationTestCase):
 		frappe.clear_cache(doctype="Lab Prescription")
 		meta = frappe.get_meta("Lab Prescription")
 		self.assertTrue(meta.get_field("lab_test_code").in_list_view)
-		self.assertEqual(meta.get_field("observation_template").label, "Imaging / Other Test")
+		# imaging has its own table now (shifa_imaging_prescription)
+		self.assertEqual(meta.get_field("observation_template").label, "Other Test")
+		self.assertEqual(frappe.get_meta("Inpatient Record").get_field("inpatient_occupancies").label, "Bed History")
+
+	def test_insurance_fields_hidden_without_insurers(self):
+		if frappe.db.count("Insurance Payor"):
+			return
+		setup_form_layout()
+		for doctype, fields in (("Patient Encounter", ["insurance_section"]), ("Sales Invoice", ["total_insurance_coverage_amount"])):
+			frappe.clear_cache(doctype=doctype)
+			for field in fields:
+				self.assertTrue(frappe.get_meta(doctype).get_field(field).hidden, f"{doctype}.{field}")
 
 	def test_patients_show_by_current_name(self):
 		setup_patient_links()

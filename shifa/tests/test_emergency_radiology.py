@@ -47,6 +47,29 @@ class TestEmergency(IntegrationTestCase):
 		setup_emergency()
 		self.assertEqual(frappe.db.count("Healthcare Service Unit", {"healthcare_service_unit_name": ED_WARD}), 1)
 
+	def test_emergency_beds_left_out_of_occupancy(self):
+		from shifa.management import activity, bed_occupancy
+		from shifa.setup.emergency import ED_BED_TYPE
+
+		_occupied, total = bed_occupancy(company())
+		all_beds = frappe.db.count("Healthcare Service Unit", {"inpatient_occupancy": 1, "is_group": 0, "company": company()})
+		ed_beds = frappe.db.count("Healthcare Service Unit", {"service_unit_type": ED_BED_TYPE, "company": company()})
+		self.assertGreaterEqual(ed_beds, ED_BEDS)
+		self.assertEqual(total, all_beds - ed_beds)
+
+		# a still-unidentified emergency patient is not a "new patient" yet
+		before = activity(company(), frappe.utils.nowdate(), frappe.utils.nowdate()).new_patients
+		frappe.get_doc(
+			{
+				"doctype": "Emergency Record",
+				"company": company(),
+				"arrival_datetime": now_datetime(),
+				"arrival_mode": "Ambulance",
+				"patient_description": "مجهول",
+			}
+		).insert(ignore_permissions=True)
+		self.assertEqual(activity(company(), frappe.utils.nowdate(), frappe.utils.nowdate()).new_patients, before)
+
 	def test_ed_fee_replaces_clinic_fee(self):
 		record = emergency_record(make_patient(), practitioner=make_practitioner())
 		self.assertEqual(record.consultation_item, EMERGENCY_ITEM)
@@ -66,6 +89,8 @@ class TestEmergency(IntegrationTestCase):
 		self.assertTrue(patient.name.startswith("ER-"))
 		self.assertEqual(patient.patient_name, f"{frappe._('Unidentified')} {patient.name.rsplit('-', 1)[-1]}")
 		self.assertEqual(record.patient_description, "رجل مجهول الهوية ~40 سنة، حادث سير")
+		# the record is titled by the patient's name, not HLC-ED-...
+		self.assertEqual(record.patient_name, patient.patient_name)
 
 	def test_times_report(self):
 		record = emergency_record(make_patient(), arrived_hours_ago=3)

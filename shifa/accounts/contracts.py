@@ -11,6 +11,11 @@ from frappe.utils import flt
 
 PATIENT_SHARE = "Patient Share"
 CONTRACT_SHARE = "Contract Share"
+PATIENT_PARTY_FIELDS = (
+	"contact_person", "contact_display", "contact_mobile", "contact_phone", "contact_email",
+	"customer_address", "address_display", "shipping_address_name", "shipping_address",
+	"dispatch_address_name", "dispatch_address", "territory", "customer_group",
+)
 
 
 @frappe.whitelist()
@@ -31,6 +36,11 @@ def split_for_contract(sales_invoice):
 	claim = frappe.copy_doc(invoice)
 	claim.customer = contract.customer
 	claim.customer_name = None
+	# The patient's contact and address were copied too; ERPNext refuses them on the company's
+	# invoice ("Contact does not belong to ..."), so the company's own are filled in below.
+	for field in PATIENT_PARTY_FIELDS:
+		if claim.meta.has_field(field):
+			claim.set(field, None)
 	claim.ref_practitioner = invoice.get("ref_practitioner")
 	claim.shifa_payer_contract = contract.name
 	claim.shifa_contract_role = CONTRACT_SHARE

@@ -84,6 +84,9 @@ def get_data(filters):
 		],
 		order_by="appointment_time asc, position_in_queue asc",
 	)
+	for row in rows:
+		# Healthcare numbers the queue when the patient arrives; until then the number is blank, not 0.
+		row.position_in_queue = row.position_in_queue or None
 	add_invoice_payments(rows)
 	return rows
 

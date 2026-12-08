@@ -18,7 +18,40 @@ def execute(filters=None):
 	beds = bed_rows(record)
 	invoices = invoice_rows(record)
 	deposits = deposit_rows(record)
-	return get_columns(), beds + invoices + deposits, None, None, get_summary(beds, invoices, deposits)
+	return (
+		get_columns(),
+		beds + invoices + deposits,
+		patient_header(record),
+		None,
+		get_summary(beds, invoices, deposits),
+	)
+
+
+def patient_header(record):
+	"""Who the statement is for, above the table and on the printed copy given to the family."""
+	file_number = frappe.db.get_value("Patient", record.patient, "shifa_file_number") if frappe.get_meta(
+		"Patient"
+	).has_field("shifa_file_number") else None
+	current_bed = next(
+		(occ.service_unit for occ in reversed(record.inpatient_occupancies) if occ.service_unit and not occ.left),
+		None,
+	)
+	parts = [
+		(_("Patient"), record.patient_name),
+		(_("File Number"), file_number or record.patient),
+		(_("Admitted"), frappe.format(record.admitted_datetime, {"fieldtype": "Datetime"}) if record.admitted_datetime else ""),
+		(_("Discharged"), frappe.format(record.discharge_datetime, {"fieldtype": "Datetime"}) if record.get("discharge_datetime") else ""),
+		(_("Bed"), current_bed or ""),
+		(_("Doctor"), frappe.db.get_value("Healthcare Practitioner", record.primary_practitioner, "practitioner_name") if record.primary_practitioner else ""),
+		(_("Status"), _(record.status)),
+	]
+	cells = "".join(
+		f'<span style="margin-inline-end:24px;white-space:nowrap"><b>{frappe.utils.escape_html(label)}:</b> '
+		f'<span dir="auto">{frappe.utils.escape_html(str(value))}</span></span>'
+		for label, value in parts
+		if value
+	)
+	return f'<div class="shifa-statement-header" style="font-size:14px;line-height:2">{cells}</div>'
 
 
 def get_columns():

@@ -36,7 +36,10 @@ doctype_js = {
 	"Emergency Record": "public/js/emergency_record.js",
 	"Sample Collection": "public/js/sample_collection.js",
 	"Lab Test": "public/js/lab_test.js",
+	"Patient Encounter": "public/js/patient_encounter.js",
 }
+
+page_js = {"setup-wizard": "public/js/setup_wizard.js"}
 
 doctype_list_js = {
 	"Patient Appointment": "public/js/patient_appointment_list.js",
@@ -62,6 +65,7 @@ doc_events = {
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",
 		"validate": "shifa.overrides.patient.validate",
+		"after_rename": "shifa.overrides.emergency_record.patient_renamed",
 	},
 	"Sales Invoice": {
 		"validate": "shifa.overrides.sales_invoice.validate",
@@ -69,8 +73,19 @@ doc_events = {
 	"Healthcare Practitioner": {
 		"validate": "shifa.overrides.healthcare_practitioner.validate",
 	},
+	"Patient Encounter": {
+		"validate": "shifa.overrides.patient_encounter.validate",
+		"on_submit": "shifa.overrides.patient_encounter.on_submit",
+	},
+	"Lab Test Template": {
+		"before_validate": "shifa.laboratory.orders.default_template_sample",
+	},
+	"Service Request": {
+		"on_submit": "shifa.laboratory.orders.make_lab_test_for_order",
+	},
 	"Emergency Record": {
 		"before_validate": "shifa.overrides.emergency_record.before_validate",
+		"validate": "shifa.overrides.emergency_record.validate",
 	},
 }
 

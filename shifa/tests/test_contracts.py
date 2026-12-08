@@ -30,12 +30,13 @@ def make_contract(discount=10, patient_share=20, **extra):
 	).insert(ignore_permissions=True)
 
 
-def make_patient(contract=None):
+def make_patient(contract=None, mobile=None):
 	return frappe.get_doc(
 		{
 			"doctype": "Patient",
 			"first_name": f"منتسب {frappe.generate_hash(length=4)}",
 			"sex": "Male",
+			"mobile": mobile,
 			"shifa_payer_contract": contract.name if contract else None,
 			"shifa_member_id": "EMP-77" if contract else None,
 		}
@@ -78,6 +79,17 @@ class TestPayerContracts(IntegrationTestCase):
 		self.assertEqual(mine.shifa_contract_pair, theirs.name)
 		self.assertEqual(theirs.shifa_contract_pair, mine.name)
 		self.assertFalse(theirs.items[0].reference_dt)
+
+	def test_split_patient_with_contact(self):
+		# A patient with a mobile has a Contact on their customer; it must not follow the
+		# company's share, which ERPNext refused ("Contact does not belong to ...").
+		contract = make_contract()
+		invoice = draft_invoice(make_patient(contract, mobile="07801239876"))
+		result = split_for_contract(invoice.name)
+		theirs = frappe.get_doc("Sales Invoice", result["contract_invoice"])
+		self.assertEqual(theirs.customer, contract.customer)
+		if invoice.contact_person:
+			self.assertNotEqual(theirs.contact_person, invoice.contact_person)
 
 	def test_cannot_split_twice_or_without_contract(self):
 		invoice = draft_invoice(make_patient(make_contract()))

@@ -2,13 +2,15 @@
 
 import frappe
 
+from shifa.laboratory.orders import setup_lab_orders
+from shifa.overrides.patient_encounter import setup_encounter_fields
 from shifa.portal import setup_portal
 from shifa.setup.arabic import setup_arabic_lists
 from shifa.setup.clinical_lists import setup_clinical_lists
 from shifa.setup.emergency import setup_emergency
+from shifa.setup.forms import setup_form_layout, setup_patient_links
 from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
-from shifa.setup.forms import setup_form_layout, setup_patient_links
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.letter_head import setup_letter_head
 from shifa.setup.outpatient import setup_outpatient
@@ -42,6 +44,8 @@ def after_install():
 	setup_radiology()
 	setup_portal()
 	setup_staff_profiles()
+	setup_encounter_fields()
+	setup_lab_orders()
 	setup_form_layout()
 	setup_patient_links()
 	setup_arabic_lists()
@@ -102,7 +106,8 @@ def setup_currencies():
 def apply_regional_defaults():
 	_set_single_if_field_exists(
 		"System Settings",
-		{"language": LANGUAGE, "time_zone": TIME_ZONE, "country": COUNTRY},
+		# the setup wizard fills its currency from here: without it the field stays empty for Iraq
+		{"language": LANGUAGE, "time_zone": TIME_ZONE, "country": COUNTRY, "currency": BASE_CURRENCY},
 	)
 	_set_single_if_field_exists(
 		"Global Defaults",

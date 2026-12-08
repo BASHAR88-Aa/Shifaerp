@@ -1,0 +1,58 @@
+<style>
+	.shifa-statement { direction: rtl; font-size: 12px; }
+	.shifa-statement h2 { text-align: center; margin: 4px 0 10px; }
+	.shifa-statement table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+	.shifa-statement th, .shifa-statement td { border: 1px solid #999; padding: 4px 6px; }
+	.shifa-statement th { background: #f0f0f0; }
+	.shifa-statement .num { text-align: left; direction: ltr; white-space: nowrap; }
+	.shifa-statement .totals { width: 55%; margin-inline-start: auto; }
+	.shifa-statement .totals td:first-child { font-weight: bold; }
+	.shifa-statement .sign { margin-top: 40px; display: flex; justify-content: space-between; }
+</style>
+{% var money = function(v) { return format_currency(v || 0, frappe.boot.sysdefaults.currency, 0); }; %}
+<div class="shifa-statement">
+	<h2>{%= __("Inpatient Statement") %}</h2>
+	{%= report.raw_data.message || "" %}
+	<table>
+		<thead>
+			<tr>
+				<th>{%= __("Type") %}</th>
+				<th>{%= __("Description") %}</th>
+				<th>{%= __("Reference") %}</th>
+				<th>{%= __("Date") %}</th>
+				<th>{%= __("Days") %}</th>
+				<th>{%= __("Rate") %}</th>
+				<th>{%= __("Amount") %}</th>
+				<th>{%= __("Outstanding") %}</th>
+				<th>{%= __("Status") %}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for (var i = 0; i < data.length; i++) { var row = data[i]; if (!row.section) continue; %}
+			<tr>
+				<td>{%= row.section %}</td>
+				<td>{%= row.description || "" %}</td>
+				<td dir="ltr">{%= row.reference || "" %}</td>
+				<td class="num">{%= row.date ? frappe.datetime.str_to_user(row.date) : "" %}</td>
+				<td class="num">{%= row.qty ? cint(row.qty) : "" %}</td>
+				<td class="num">{%= row.rate ? money(row.rate) : "" %}</td>
+				<td class="num">{%= money(row.amount) %}</td>
+				<td class="num">{%= money(row.outstanding) %}</td>
+				<td>{%= row.status || "" %}</td>
+			</tr>
+			{% } %}
+		</tbody>
+	</table>
+	<table class="totals">
+		{% var summary = report.raw_data.report_summary || []; for (var j = 0; j < summary.length; j++) { %}
+		<tr>
+			<td>{%= summary[j].label %}</td>
+			<td class="num">{%= money(summary[j].value) %}</td>
+		</tr>
+		{% } %}
+	</table>
+	<div class="sign">
+		<span>{%= __("Cashier") %}: ..................</span>
+		<span>{%= __("Printed on") %}: {%= frappe.datetime.str_to_user(frappe.datetime.now_datetime()) %}</span>
+	</div>
+</div>

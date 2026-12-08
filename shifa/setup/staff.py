@@ -44,6 +44,13 @@ STAFF_PROFILES = {
 }
 
 DOCTOR_PROFILES = ("طبيب", "طبيب أشعة")
+
+# Jobs that work only in the hospital's own department screens. Their menus show those screens
+# and nothing of ERPNext (Accounting, Stock, HR...), so a cashier opening an invoice stays in the
+# Cashier menu instead of landing in Accounting with its chart of accounts and budgets. Only the
+# navigation is limited: what each job may open is still decided by its roles.
+OFFICE_JOBS = ("محاسب", "أمين مخزن", "موارد بشرية", "مدير المستشفى")
+HOSPITAL_ONLY_JOBS = tuple(job for job in STAFF_PROFILES if job not in OFFICE_JOBS)
 # Staff log in with a username; the email is only a placeholder. Frappe refuses the reserved
 # ".invalid" domain for new users, so a ".local" one (never routed on the internet) is used.
 STAFF_EMAIL_DOMAIN = "staff.shifa.local"
@@ -116,10 +123,34 @@ def setup_staff_profiles():
 	# Staff log in with a short username; many have no email.
 	frappe.db.set_single_value("System Settings", "allow_login_using_user_name", 1)
 	setup_staff_permissions()
+	setup_module_profiles()
+
+
+def setup_module_profiles():
+	"""A Module Profile per hospital-only job that hides every module but Shifa's, given to the
+	staff accounts of that job that have none. A profile the hospital already has is kept."""
+	other_modules = frappe.get_all("Module Def", filters={"app_name": ("!=", "shifa")}, pluck="name")
+	for job in HOSPITAL_ONLY_JOBS:
+		if not frappe.db.exists("Module Profile", job):
+			doc = frappe.new_doc("Module Profile")
+			doc.module_profile_name = job
+			doc.set("block_modules", [{"module": m} for m in other_modules])
+			doc.insert(ignore_permissions=True)
+	for user in frappe.get_all(
+		"User",
+		filters={"role_profile_name": ("in", HOSPITAL_ONLY_JOBS), "module_profile": ("is", "not set"), "enabled": 1},
+		pluck="name",
+	):
+		doc = frappe.get_doc("User", user)
+		doc.module_profile = doc.role_profile_name
+		doc.flags.ignore_permissions = True
+		doc.save()
 
 
 def setup_staff_permissions():
-	"""Idempotent: give each role in EXTRA_READ read access, keeping every rule already there."""
+	"""Idempotent: give each role in EXTRA_READ read and report access, keeping every rule already
+	there. Report access is what lets a role run a query report built on the doctype (the cashier's
+	Daily Outpatient Register reads Patient Appointment, the Inpatient Statement Inpatient Record)."""
 	from frappe.permissions import setup_custom_perms
 
 	changed = False
@@ -133,13 +164,13 @@ def setup_staff_permissions():
 			rule = frappe.db.get_value(
 				"Custom DocPerm",
 				{"parent": doctype, "role": role, "permlevel": 0, "if_owner": 0},
-				["name", "read"],
+				["name", "read", "report"],
 				as_dict=True,
 			)
-			if rule and rule.read:
+			if rule and rule.read and rule.report:
 				continue
 			if rule:
-				frappe.db.set_value("Custom DocPerm", rule.name, "read", 1)
+				frappe.db.set_value("Custom DocPerm", rule.name, {"read": 1, "report": 1})
 			else:
 				frappe.get_doc(
 					{
@@ -150,6 +181,7 @@ def setup_staff_permissions():
 						"role": role,
 						"permlevel": 0,
 						"read": 1,
+						"report": 1,
 					}
 				).insert(ignore_permissions=True)
 			changed = True
@@ -199,6 +231,8 @@ def create_staff_user(full_name, username, role_profile, mobile=None, practition
 		}
 	)
 	_set_role_profile(user, role_profile)
+	if role_profile in HOSPITAL_ONLY_JOBS and frappe.db.exists("Module Profile", role_profile):
+		user.module_profile = role_profile
 	user.flags.no_welcome_mail = True
 	user.insert(ignore_permissions=True)
 
