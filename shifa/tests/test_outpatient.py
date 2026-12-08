@@ -95,3 +95,39 @@ class TestDailyOutpatientRegister(IntegrationTestCase):
 		self.assertEqual(rows[0].patient_name, patient.patient_name)
 		self.assertEqual(summary[0]["value"], 1)
 		self.assertIn("paid_amount", [c["fieldname"] for c in columns])
+
+
+class TestBillConsultationFee(IntegrationTestCase):
+	def test_fee_invoice_from_appointment(self):
+		from shifa.accounts.fees import make_fee_invoice
+
+		setup_outpatient()
+		company = frappe.db.get_value("Company", {}, "name")
+		practitioner = frappe.get_doc(
+			{
+				"doctype": "Healthcare Practitioner",
+				"first_name": f"د. {frappe.generate_hash(length=4)}",
+				"op_consulting_charge_item": CONSULTATION_ITEM,
+				"op_consulting_charge": 25000,
+			}
+		).insert(ignore_permissions=True)
+		appointment = frappe.get_doc(
+			{
+				"doctype": "Patient Appointment",
+				"patient": make_patient(f"كشفية {frappe.generate_hash(length=4)}").name,
+				"practitioner": practitioner.name,
+				"appointment_type": APPOINTMENT_TYPES[0][0],
+				"appointment_date": nowdate(),
+				"appointment_time": "10:00:00",
+				"duration": 15,
+				"company": company,
+			}
+		)
+		appointment.flags.ignore_mandatory = True
+		appointment.insert(ignore_permissions=True)
+
+		invoice = frappe.get_doc("Sales Invoice", make_fee_invoice(appointment.name))
+		self.assertEqual(invoice.patient, appointment.patient)
+		self.assertEqual([(i.item_code, i.rate, i.reference_dn) for i in invoice.items], [(CONSULTATION_ITEM, 25000, appointment.name)])
+		# pressing the button again opens the same draft
+		self.assertEqual(make_fee_invoice(appointment.name), invoice.name)

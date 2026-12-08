@@ -7781,3 +7781,12 @@ msgstr "منخفض"
 
 msgid "Outside the normal range"
 msgstr "خارج المدى الطبيعي"
+
+msgid "Bill Consultation Fee"
+msgstr "قبض الكشفية"
+
+msgid "This appointment's fee is already billed"
+msgstr "كشفية هذا الموعد مقبوضة من قبل"
+
+msgid "Nothing to bill for this appointment (a free follow-up visit)."
+msgstr "ماكو مبلغ على هذا الموعد (مراجعة مجانية)."
