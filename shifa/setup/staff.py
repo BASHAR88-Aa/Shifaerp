@@ -81,6 +81,16 @@ EXTRA_READ = {
 		"Healthcare Settings",
 		"Lab Test Template",
 		"Medication",
+		# "Get Items From > Healthcare Services" on the invoice lists every unbilled
+		# service of the patient, so the cashier reads these to bill them.
+		"Lab Test",
+		"Clinical Procedure",
+		"Observation",
+		"Service Request",
+		"Medication Request",
+		"Therapy Plan",
+		"Therapy Session",
+		"Emergency Record",
 	],
 	"Laboratory User": ["Healthcare Settings"],
 	"Stock User": ["Batch", "Medication"],

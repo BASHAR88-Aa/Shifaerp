@@ -80,6 +80,42 @@ class TestDollarPayments(IntegrationTestCase):
 		receive_payment(patient.name, 20, company(), USD_MODE_OF_PAYMENT, sales_invoice=invoice.name)
 		self.assertEqual(flt(frappe.db.get_value("Sales Invoice", invoice.name, "outstanding_amount")), 0)
 
+	def test_dinar_figure_in_dollar_box_refused(self):
+		# 7,800 typed as dollars would be 11.7 million dinars on a 30,000 bill
+		set_daily_exchange_rate("USD", "IQD", RATE)
+		patient = make_patient()
+		invoice = make_invoice(patient, make_practitioner(), 30000)
+		self.assertRaises(
+			frappe.ValidationError,
+			receive_payment,
+			patient.name,
+			7800,
+			company(),
+			USD_MODE_OF_PAYMENT,
+			sales_invoice=invoice.name,
+		)
+		self.assertEqual(flt(frappe.db.get_value("Sales Invoice", invoice.name, "outstanding_amount")), 30000)
+
+	def test_extra_kept_as_advance_when_asked(self):
+		set_daily_exchange_rate("USD", "IQD", RATE)
+		patient = make_patient()
+		invoice = make_invoice(patient, make_practitioner(), 30000)
+		pe = frappe.get_doc(
+			"Payment Entry",
+			receive_payment(
+				patient.name, 30, company(), USD_MODE_OF_PAYMENT, sales_invoice=invoice.name, allow_advance=1
+			),
+		)
+		self.assertEqual(flt(pe.paid_amount), 30 * RATE)
+		self.assertEqual(flt(pe.unallocated_amount), 30 * RATE - 30000)
+
+	def test_payment_currency_for_dialog(self):
+		set_daily_exchange_rate("USD", "IQD", RATE)
+		from shifa.accounts.payments import payment_currency
+
+		self.assertEqual(payment_currency(USD_MODE_OF_PAYMENT, company())["rate"], RATE)
+		self.assertEqual(payment_currency("Cash", company())["rate"], 1)
+
 	def test_stale_rate_refused(self):
 		frappe.db.delete("Currency Exchange", {"from_currency": "USD", "to_currency": "IQD"})
 		set_daily_exchange_rate("USD", "IQD", RATE, date=add_days(nowdate(), -10))

@@ -7730,3 +7730,21 @@ msgstr "العنوان"
 
 msgid "Not linked to this medication"
 msgstr "غير مربوط بهذا الدواء"
+
+msgid "Left on the bill: {0}"
+msgstr "المتبقي على الفاتورة: {0}"
+
+msgid "= {0} at {1} per {2}. Left on the bill: {3}"
+msgstr "= {0} بسعر {1} لكل {2}. المتبقي على الفاتورة: {3}"
+
+msgid "Amount ({0})"
+msgstr "المبلغ ({0})"
+
+msgid "{0} is more than the bill by {1}. Keep the extra on the patient's account as an advance?"
+msgstr "{0} أكثر من الفاتورة بـ {1}. تريد يبقى الزايد بحساب المريض كسلفة؟"
+
+msgid "{0} is more than the {1} left on the invoice"
+msgstr "{0} أكثر من {1} المتبقي على الفاتورة"
+
+msgid "Amount Too High"
+msgstr "المبلغ أكثر من المطلوب"

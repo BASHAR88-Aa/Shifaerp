@@ -3,47 +3,102 @@ frappe.ui.form.on("Sales Invoice", {
 	refresh(frm) {
 		add_contract_split_button(frm);
 		if (frm.doc.docstatus !== 1 || !frm.doc.patient || frm.doc.outstanding_amount <= 0 || frm.doc.is_return) return;
-		frm.add_custom_button(__("Receive Payment (IQD / USD)"), () => {
-			const dialog = new frappe.ui.Dialog({
-				title: __("Receive Payment"),
-				fields: [
-					{
-						fieldname: "mode_of_payment",
-						fieldtype: "Link",
-						options: "Mode of Payment",
-						label: __("Mode of Payment"),
-						default: "Cash",
-						reqd: 1,
-						description: __("Choose the dollar cash box to take dollars; they are converted at today's rate."),
-					},
-					{
-						fieldname: "amount",
-						fieldtype: "Float",
-						label: __("Amount (in the cash box currency)"),
-						default: frm.doc.outstanding_amount,
-						reqd: 1,
-					},
-				],
-				primary_action_label: __("Receive"),
-				primary_action(values) {
-					frappe
-						.call("shifa.accounts.payments.receive_payment", {
-							patient: frm.doc.patient,
-							company: frm.doc.company,
-							sales_invoice: frm.doc.name,
-							...values,
-						})
-						.then((r) => {
-							dialog.hide();
-							frappe.show_alert({ message: __("Payment {0} recorded", [r.message]), indicator: "green" });
-							frm.reload_doc();
-						});
-				},
-			});
-			dialog.show();
-		});
+		frm.add_custom_button(__("Receive Payment (IQD / USD)"), () => receive_payment_dialog(frm));
 	},
 });
+
+// The amount box is in the cash box's currency. Choosing the dollar box turns what is left on
+// the bill into dollars at today's rate, shows the dinar value under the amount, and asks
+// before taking more than the bill (the extra stays on the patient's account as an advance).
+function receive_payment_dialog(frm) {
+	const outstanding = frm.doc.outstanding_amount;
+	let box = { currency: frm.doc.currency, company_currency: frm.doc.currency, rate: 1 };
+
+	const dinars = (amount) => flt(amount) * box.rate;
+	const fmt = (value, currency) => format_currency(value, currency, currency === box.company_currency ? 0 : 2);
+	const show_value = () => {
+		const amount = dialog.get_value("amount");
+		dialog.set_df_property(
+			"amount",
+			"description",
+			box.rate === 1
+				? __("Left on the bill: {0}", [fmt(outstanding, box.company_currency)])
+				: __("= {0} at {1} per {2}. Left on the bill: {3}", [
+						fmt(dinars(amount), box.company_currency),
+						format_number(box.rate, null, box.rate % 1 ? 2 : 0),
+						box.currency,
+						fmt(outstanding, box.company_currency),
+				  ])
+		);
+	};
+	const load_box = () => {
+		const mode_of_payment = dialog.get_value("mode_of_payment");
+		if (!mode_of_payment) return;
+		frappe
+			.call("shifa.accounts.payments.payment_currency", { mode_of_payment, company: frm.doc.company })
+			.then(({ message }) => {
+				box = message;
+				dialog.fields_dict.amount.set_label(__("Amount ({0})", [box.currency]));
+				dialog.set_value("amount", box.rate === 1 ? outstanding : Math.ceil((outstanding / box.rate) * 100) / 100);
+				show_value();
+			});
+	};
+
+	const dialog = new frappe.ui.Dialog({
+		title: __("Receive Payment"),
+		fields: [
+			{
+				fieldname: "mode_of_payment",
+				fieldtype: "Link",
+				options: "Mode of Payment",
+				label: __("Mode of Payment"),
+				default: "Cash",
+				reqd: 1,
+				description: __("Choose the dollar cash box to take dollars; they are converted at today's rate."),
+				onchange: load_box,
+			},
+			{
+				fieldname: "amount",
+				fieldtype: "Float",
+				label: __("Amount (in the cash box currency)"),
+				default: outstanding,
+				reqd: 1,
+				onchange: show_value,
+			},
+		],
+		primary_action_label: __("Receive"),
+		primary_action(values) {
+			const take = (allow_advance) =>
+				frappe
+					.call("shifa.accounts.payments.receive_payment", {
+						patient: frm.doc.patient,
+						company: frm.doc.company,
+						sales_invoice: frm.doc.name,
+						allow_advance: allow_advance ? 1 : 0,
+						...values,
+					})
+					.then((r) => {
+						dialog.hide();
+						frappe.show_alert({ message: __("Payment {0} recorded", [r.message]), indicator: "green" });
+						frm.reload_doc();
+					});
+			const extra = dinars(values.amount) - outstanding;
+			if (extra > box.rate * 0.01 + 0.001) {
+				frappe.confirm(
+					__("{0} is more than the bill by {1}. Keep the extra on the patient's account as an advance?", [
+						fmt(values.amount, box.currency),
+						fmt(extra, box.company_currency),
+					]),
+					() => take(true)
+				);
+			} else {
+				take(false);
+			}
+		},
+	});
+	dialog.show();
+	load_box();
+}
 
 // Split a draft patient invoice between the patient and their contracted company or insurer.
 function add_contract_split_button(frm) {
@@ -62,4 +117,21 @@ function add_contract_split_button(frm) {
 				});
 		});
 	});
+}
+
+// Marley's "Get Items From > Healthcare Services / Prescriptions" dialogs read the patient
+// from the text box, and Shifa shows patient names in link boxes, so they looked up the
+// name as if it were the patient ID ("Patient ... not found"). Make the dialog's patient
+// box show the ID. Marley's script runs in the same scope just before this one, so its
+// set_primary_action (called by both dialogs before they open) is reachable here.
+if (typeof set_primary_action === "function") {
+	const marley_set_primary_action = set_primary_action;
+	set_primary_action = function (frm, dialog, ...rest) {
+		const field = dialog.fields_dict.patient;
+		if (field) {
+			field.is_title_link = () => false;
+			field.set_formatted_input(field.get_value());
+		}
+		return marley_set_primary_action(frm, dialog, ...rest);
+	};
 }
