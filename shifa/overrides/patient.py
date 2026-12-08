@@ -19,6 +19,19 @@ def set_file_number(doc):
 		doc.shifa_file_number = next_file_number()
 
 
+EMERGENCY_SERIES = "ER-.YYYY.-"
+
+
+def before_insert(doc, method=None):
+	"""An unidentified emergency patient is filed as "مجهول 00007" instead of under the whole
+	description ("man ~40, road accident"), which stays on the Emergency Record. The ED's
+	"Identify Patient" later merges the file into the real one."""
+	if doc.get("naming_series") == EMERGENCY_SERIES and (doc.name or "").startswith("ER-"):
+		doc.first_name = _("Unidentified")
+		doc.middle_name = None
+		doc.last_name = doc.name.rsplit("-", 1)[-1]
+
+
 def validate(doc, method=None):
 	set_file_number(doc)
 	normalise_mobile(doc)

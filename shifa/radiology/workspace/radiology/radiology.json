@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-08 10:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -24,7 +24,20 @@
  "charts": [],
  "custom_blocks": [],
  "links": [],
- "roles": [],
+ "roles": [
+  {
+   "role": "Laboratory User"
+  },
+  {
+   "role": "Physician"
+  },
+  {
+   "role": "Healthcare Administrator"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
  "number_cards": [],
  "shortcuts": [
   {

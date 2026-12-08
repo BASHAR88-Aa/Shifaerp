@@ -83,6 +83,13 @@ class TestStaffAccounts(IntegrationTestCase):
 			practitioner=practitioner.name,
 		)
 
+	def test_job_list_shows_hospital_jobs_only(self):
+		from shifa.setup.staff import job_query
+
+		jobs = [row[0] for row in job_query("Role Profile", "", "name", 0, 50, {})]
+		self.assertEqual(set(jobs), {job for job in STAFF_PROFILES if frappe.db.exists("Role Profile", job)})
+		self.assertEqual([row[0] for row in job_query("Role Profile", "طبيب", "name", 0, 50, {})][0], "طبيب")
+
 	def test_bad_or_taken_username_is_refused(self):
 		username = unique_username()
 		create_staff_user("موظف أول", username, "كاشير")

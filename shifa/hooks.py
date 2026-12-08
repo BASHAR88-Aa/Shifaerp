@@ -60,6 +60,7 @@ setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
 
 doc_events = {
 	"Patient": {
+		"before_insert": "shifa.overrides.patient.before_insert",
 		"validate": "shifa.overrides.patient.validate",
 	},
 	"Sales Invoice": {

@@ -41,7 +41,10 @@ def setup_arabic_lists():
 		if not frappe.db.exists("UOM", uom):
 			frappe.get_doc({"doctype": "UOM", "uom_name": uom}).insert(ignore_permissions=True)
 	if frappe.db.exists("Currency", "IQD"):
-		frappe.db.set_value("Currency", "IQD", "number_format", DINAR_NUMBER_FORMAT)
+		# with one "fraction unit" the desk shows 34,000 instead of 34,000.000
+		frappe.db.set_value(
+			"Currency", "IQD", {"number_format": DINAR_NUMBER_FORMAT, "fraction": "", "fraction_units": 1}
+		)
 	frappe.clear_cache()
 
 

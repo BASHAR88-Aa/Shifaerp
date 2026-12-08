@@ -8,6 +8,7 @@ import string
 
 import frappe
 from frappe import _
+from frappe.utils import cint
 from frappe.utils.password import update_password
 
 # Profile name (Arabic, as staff see it) -> roles.
@@ -154,6 +155,14 @@ def setup_staff_permissions():
 			changed = True
 	if changed:
 		frappe.clear_cache()
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def job_query(doctype, txt, searchfield, start, page_len, filters):
+	"""The hospital's jobs for "Add Staff Member", without ERPNext's own role profiles."""
+	jobs = [job for job in STAFF_PROFILES if frappe.db.exists("Role Profile", job) and (txt or "") in job]
+	return [(job,) for job in jobs[cint(start) : cint(start) + cint(page_len)]]
 
 
 @frappe.whitelist()

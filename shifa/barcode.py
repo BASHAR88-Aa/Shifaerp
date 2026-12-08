@@ -140,12 +140,29 @@ def wristband(patient):
 		dob=frappe.format(p.dob, {"fieldtype": "Date"}) if p.dob else "",
 		age=age_text(p.dob),
 		blood_group=_(p.blood_group) if p.blood_group else "",
-		allergies=(p.allergies or "").strip(),
+		allergies=allergy_text(p.name, p.allergies),
 		national_id=national_id,
 		admission=admission,
 		admitted_on=format_datetime(admission.admitted_datetime, "dd-MM-yyyy") if admission.get("admitted_datetime") else "",
 		barcode=barcode_svg(code) if code else None,
 	)
+
+
+def allergy_text(patient, free_text=None):
+	"""Active allergies recorded on the patient (Patient Allergy) plus the free-text note."""
+	names = []
+	if frappe.db.exists("DocType", "Patient Allergy"):
+		names = frappe.get_all(
+			"Patient Allergy",
+			filters={"patient": patient, "status": "Active"},
+			pluck="allergy",
+			order_by="severity asc",
+			ignore_permissions=True,
+		)
+	free_text = (free_text or "").strip()
+	if free_text and free_text not in names:
+		names.append(free_text)
+	return "، ".join(n for n in names if n)
 
 
 def sample_label(sample_collection):

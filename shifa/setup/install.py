@@ -10,6 +10,7 @@ from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.forms import setup_form_layout, setup_patient_links
 from shifa.setup.laboratory import setup_laboratory
+from shifa.setup.letter_head import setup_letter_head
 from shifa.setup.outpatient import setup_outpatient
 from shifa.setup.patient_fields import setup_patient_fields
 from shifa.setup.pharmacy import setup_pharmacy
@@ -64,6 +65,7 @@ def after_setup_wizard(args=None):
 	setup_emergency()
 	setup_radiology()
 	setup_arabic_lists()
+	setup_letter_head()
 
 
 def use_arabic():
@@ -91,8 +93,9 @@ def setup_currencies():
 		currency.enabled = 1
 		if code == BASE_CURRENCY:
 			currency.symbol = symbol
-			currency.fraction = "Fils"
-			currency.fraction_units = 1000
+			# fils are no longer in use: amounts show and are spelt out in whole dinars
+			currency.fraction = ""
+			currency.fraction_units = 1
 		currency.save(ignore_permissions=True)
 
 

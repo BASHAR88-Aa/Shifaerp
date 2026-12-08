@@ -21,7 +21,15 @@ function shifa_add_staff() {
 				reqd: 1,
 				description: __("English letters or numbers, for example ali.hassan"),
 			},
-			{ fieldname: "role_profile", fieldtype: "Link", options: "Role Profile", label: __("Job"), reqd: 1 },
+			{
+				fieldname: "role_profile",
+				fieldtype: "Link",
+				options: "Role Profile",
+				label: __("Job"),
+				reqd: 1,
+				// only the hospital's jobs, not ERPNext's (Manufacturing, Purchase...)
+				get_query: () => ({ query: "shifa.setup.staff.job_query" }),
+			},
 			{ fieldname: "mobile", fieldtype: "Data", options: "Phone", label: __("Mobile") },
 			{
 				fieldname: "practitioner",
