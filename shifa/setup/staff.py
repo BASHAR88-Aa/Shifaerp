@@ -79,6 +79,11 @@ EXTRA_READ = {
 		"Healthcare Service Unit Type",
 		"Price List",
 		"Medication",
+		# Discharging a patient checks the stay's encounters and tests for unbilled ones; the
+		# inpatient record also looks up its discharge summary.
+		"Patient Encounter",
+		"Lab Test",
+		"Discharge Summary",
 	],
 	"Accounts User": [
 		"Patient",
@@ -103,6 +108,12 @@ EXTRA_READ = {
 	"Laboratory User": ["Healthcare Settings"],
 	"Stock User": ["Batch", "Medication"],
 	"Stock Manager": ["Batch"],
+}
+
+# role -> doctype -> rights beyond read. Healthcare gives the Discharge Summary to the System
+# Manager only, so the doctor who discharges a patient could not write one.
+EXTRA_RIGHTS = {
+	"Physician": {"Discharge Summary": ("write", "create", "submit", "cancel", "amend", "print")},
 }
 
 
@@ -154,37 +165,45 @@ def setup_staff_permissions():
 	from frappe.permissions import setup_custom_perms
 
 	changed = False
-	for role, doctypes in EXTRA_READ.items():
-		if not frappe.db.exists("Role", role):
+	rights = {
+		(role, doctype): ()
+		for role, doctypes in EXTRA_READ.items()
+		for doctype in doctypes
+	}
+	for role, doctypes in EXTRA_RIGHTS.items():
+		for doctype, extra in doctypes.items():
+			rights[(role, doctype)] = extra
+	for (role, doctype), extra in rights.items():
+		if not frappe.db.exists("Role", role) or not frappe.db.exists("DocType", doctype):
 			continue
-		for doctype in doctypes:
-			if not frappe.db.exists("DocType", doctype):
-				continue
-			setup_custom_perms(doctype)
-			rule = frappe.db.get_value(
-				"Custom DocPerm",
-				{"parent": doctype, "role": role, "permlevel": 0, "if_owner": 0},
-				["name", "read", "report"],
-				as_dict=True,
-			)
-			if rule and rule.read and rule.report:
-				continue
-			if rule:
-				frappe.db.set_value("Custom DocPerm", rule.name, {"read": 1, "report": 1})
-			else:
-				frappe.get_doc(
-					{
-						"doctype": "Custom DocPerm",
-						"parent": doctype,
-						"parenttype": "DocType",
-						"parentfield": "permissions",
-						"role": role,
-						"permlevel": 0,
-						"read": 1,
-						"report": 1,
-					}
-				).insert(ignore_permissions=True)
-			changed = True
+		wanted = {"read": 1, "report": 1, **{right: 1 for right in extra}}
+		if not frappe.get_meta(doctype).is_submittable:
+			for right in ("submit", "cancel", "amend"):
+				wanted.pop(right, None)
+		setup_custom_perms(doctype)
+		rule = frappe.db.get_value(
+			"Custom DocPerm",
+			{"parent": doctype, "role": role, "permlevel": 0, "if_owner": 0},
+			["name", *wanted],
+			as_dict=True,
+		)
+		if rule and all(rule.get(right) for right in wanted):
+			continue
+		if rule:
+			frappe.db.set_value("Custom DocPerm", rule.name, wanted)
+		else:
+			frappe.get_doc(
+				{
+					"doctype": "Custom DocPerm",
+					"parent": doctype,
+					"parenttype": "DocType",
+					"parentfield": "permissions",
+					"role": role,
+					"permlevel": 0,
+					**wanted,
+				}
+			).insert(ignore_permissions=True)
+		changed = True
 	if changed:
 		frappe.clear_cache()
 

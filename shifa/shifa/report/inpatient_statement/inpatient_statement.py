@@ -97,6 +97,9 @@ def bed_rows(record):
 			continue
 		days = billable_days(occ.check_in, occ.check_out if occ.left else None)
 		rate, _item = bed_rate(occ.service_unit)
+		# A bed still occupied can be invoiced up to today; only the days after that are owed.
+		billed = 0 if occ.invoiced else invoiced_days(occ.name)
+		owed = max(flt(days) - billed, 0)
 		rows.append(
 			frappe._dict(
 				section=_("Bed"),
@@ -107,12 +110,24 @@ def bed_rows(record):
 				qty=days,
 				rate=rate,
 				amount=days * rate,
-				outstanding=0 if occ.invoiced else days * rate,
-				status=_("Invoiced") if occ.invoiced else (_("Current") if not occ.left else _("Not Invoiced")),
+				outstanding=0 if occ.invoiced else owed * rate,
+				status=_("Invoiced")
+				if occ.invoiced or (billed and not owed)
+				else (_("Current") if not occ.left else _("Not Invoiced")),
 				invoiced=occ.invoiced,
 			)
 		)
 	return rows
+
+
+def invoiced_days(occupancy):
+	"""Bed days already on submitted invoices for this occupancy."""
+	rows = frappe.get_all(
+		"Sales Invoice Item",
+		filters={"reference_dt": "Inpatient Occupancy", "reference_dn": occupancy, "docstatus": 1},
+		pluck="qty",
+	)
+	return sum(flt(q) for q in rows)
 
 
 def invoice_rows(record):

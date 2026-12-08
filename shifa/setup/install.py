@@ -59,6 +59,7 @@ def after_setup_wizard(args=None):
 	The desk is switched back to Arabic even if the wizard was run in English (its default), since
 	the hospital works in Arabic; anyone who prefers English can pick it in My Settings."""
 	use_arabic()
+	use_baghdad_time()
 	setup_patient_links()
 	setup_outpatient()
 	setup_pharmacy()
@@ -84,6 +85,22 @@ def use_arabic():
 		.where(User.language.isnull() | User.language.isin(["", "en"]))
 		.run()
 	)
+	frappe.clear_cache()
+
+
+# Frappe's own default when a site never got a time zone; no Shifa hospital runs on it.
+FALLBACK_TIME_ZONE = "Asia/Kolkata"
+
+
+def use_baghdad_time():
+	"""The setup wizard could leave the system on India's time (its fallback), so every time in the
+	hospital was two and a half hours off and forms showed "Asia/Kolkata". Iraq's time instead."""
+	current = frappe.db.get_single_value("System Settings", "time_zone")
+	if current and current != FALLBACK_TIME_ZONE:
+		return
+	_set_single_if_field_exists("System Settings", {"time_zone": TIME_ZONE})
+	User = frappe.qb.DocType("User")
+	frappe.qb.update(User).set(User.time_zone, TIME_ZONE).where(User.time_zone == FALLBACK_TIME_ZONE).run()
 	frappe.clear_cache()
 
 

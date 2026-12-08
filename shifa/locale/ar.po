@@ -8141,3 +8141,89 @@ msgstr "بتوقيت بغداد"
 
 msgid "Rejected"
 msgstr "مرفوض"
+
+msgid "Saving..."
+msgstr "جارٍ الحفظ..."
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Payment Request"
+msgstr "طلب دفع"
+
+msgid "Please fill the following mandatory fields before saving:"
+msgstr "يرجى تعبئة الحقول الإلزامية التالية قبل الحفظ:"
+
+msgid "In {0}, {1} is required in every row."
+msgstr "في {0}، الحقل {1} مطلوب في كل سطر."
+
+msgid "Patient Admission"
+msgstr "إدخال المريض"
+
+msgid "Inpatient Discharge"
+msgstr "خروج الراقد"
+
+msgid "Discharge Practitioner"
+msgstr "الطبيب الآمر بالخروج"
+
+msgid "Discharge Ordered DateTime"
+msgstr "وقت أمر الخروج"
+
+
+
+msgid "No Drug Prescription found"
+msgstr "لا توجد وصفة دوائية"
+
+msgid "Quantity will be calculated only for items which has \"Nos\" as UoM. You may change as required for each invoice item."
+msgstr "تُحسب الكمية تلقائياً للأدوية التي وحدتها \"عدد\" فقط، ويمكن تعديلها لكل سطر في الفاتورة."
+
+msgid "draft-Medication Request Status"
+msgstr "مسودة"
+
+msgid "active-Medication Request Status"
+msgstr "نشط"
+
+msgid "on-hold-Medication Request Status"
+msgstr "معلّق"
+
+msgid "ended-Medication Request Status"
+msgstr "منتهي"
+
+msgid "stopped-Medication Request Status"
+msgstr "موقوف"
+
+msgid "completed-Medication Request Status"
+msgstr "مصروف"
+
+msgid "cancelled-Medication Request Status"
+msgstr "ملغى"
+
+msgid "entered-in-error-Medication Request Status"
+msgstr "أُدخل بالخطأ"
+
+msgid "unknown-Medication Request Status"
+msgstr "غير معروف"
+
+msgid "draft-Request Status"
+msgstr "مسودة"
+
+msgid "active-Request Status"
+msgstr "نشط"
+
+msgid "on-hold-Request Status"
+msgstr "معلّق"
+
+msgid "revoked-Request Status"
+msgstr "ملغى"
+
+msgid "completed-Request Status"
+msgstr "منفّذ"
+
+msgid "entered-in-error-Request Status"
+msgstr "أُدخل بالخطأ"
+
+msgid "unknown-Request Status"
+msgstr "غير معروف"
+
+msgid "Cannot mark Inpatient Record as Discharged since there are unbilled services."
+msgstr "لا يمكن إخراج المريض لوجود خدمات غير مفوترة."
