@@ -7769,3 +7769,15 @@ msgstr "المستخدم {0} مو طبيب. انطيه وظيفة «طبيب» �
 
 msgid "This doctor already has a login: {0}"
 msgstr "هذا الطبيب عنده حساب دخول من قبل: {0}"
+
+msgid "{0} with mobile {1} already has a file: {2}. Open that file instead of making a new one."
+msgstr "{0} بموبايل {1} عنده ملف من قبل: {2}. افتح ملفه بدل ما تسوي ملف جديد."
+
+msgid "High"
+msgstr "مرتفع"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "Outside the normal range"
+msgstr "خارج المدى الطبيعي"

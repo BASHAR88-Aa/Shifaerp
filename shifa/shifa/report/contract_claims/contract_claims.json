@@ -6,7 +6,7 @@
  "doctype": "Report",
  "is_standard": "Yes",
  "letter_head": "",
- "modified": "2026-12-01 00:00:00.000000",
+ "modified": "2026-12-08 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Contract Claims",
@@ -16,9 +16,6 @@
  "report_name": "Contract Claims",
  "report_type": "Script Report",
  "roles": [
-  {
-   "role": "Accounts User"
-  },
   {
    "role": "Accounts Manager"
   },

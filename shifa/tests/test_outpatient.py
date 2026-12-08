@@ -33,6 +33,23 @@ class TestPatientNationalId(IntegrationTestCase):
 		self.assertIsNone(patient.shifa_national_id)
 
 
+class TestDuplicatePatient(IntegrationTestCase):
+	def make(self, first_name, mobile, last_name="العبيدي"):
+		patient = frappe.new_doc("Patient")
+		patient.update({"first_name": first_name, "last_name": last_name, "sex": "Male", "mobile": mobile})
+		return patient.insert(ignore_permissions=True)
+
+	def test_same_name_and_mobile_refused(self):
+		name = f"جاسم {frappe.generate_hash(length=4)}"
+		first = self.make(name, "07709998877")
+		self.assertRaises(frappe.ValidationError, self.make, name, "07709998877")
+		first.save()  # editing the existing file still works
+
+	def test_family_sharing_a_mobile_allowed(self):
+		self.make(f"أب {frappe.generate_hash(length=4)}", "07709998866")
+		self.make(f"ابن {frappe.generate_hash(length=4)}", "07709998866")
+
+
 class TestOutpatientSetup(IntegrationTestCase):
 	def test_masters_created_and_idempotent(self):
 		setup_outpatient()

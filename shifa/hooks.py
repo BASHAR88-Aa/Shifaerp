@@ -35,6 +35,7 @@ doctype_js = {
 	"User": "public/js/user.js",
 	"Emergency Record": "public/js/emergency_record.js",
 	"Sample Collection": "public/js/sample_collection.js",
+	"Lab Test": "public/js/lab_test.js",
 }
 
 doctype_list_js = {
@@ -48,6 +49,7 @@ jinja = {
 		"shifa.barcode.shifa_wristband",
 		"shifa.barcode.shifa_sample_label",
 		"shifa.barcode.shifa_barcode",
+		"shifa.laboratory.flags.result_flag",
 	]
 }
 

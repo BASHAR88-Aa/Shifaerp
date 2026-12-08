@@ -21,6 +21,8 @@ def set_file_number(doc):
 
 def validate(doc, method=None):
 	set_file_number(doc)
+	if doc.is_new():
+		refuse_same_name_and_mobile(doc)
 	national_id = (doc.get("shifa_national_id") or "").strip()
 	# Accept Arabic-Indic digits typed on Arabic keyboards.
 	national_id = national_id.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")).replace(" ", "")
@@ -47,3 +49,24 @@ def validate(doc, method=None):
 			),
 			title=_("Duplicate Patient"),
 		)
+
+
+def refuse_same_name_and_mobile(doc):
+	"""Most visitors bring no national ID, so the same full name with the same mobile is the
+	only sign that reception is registering someone who already has a file."""
+	mobile = (doc.get("mobile") or "").strip()
+	name = " ".join((doc.get("patient_name") or "").split())
+	if not mobile or not name:
+		return
+	for existing in frappe.get_all(
+		"Patient", filters={"mobile": mobile}, fields=["name", "patient_name", "shifa_file_number"]
+	):
+		if " ".join((existing.patient_name or "").split()) == name:
+			frappe.throw(
+				_("{0} with mobile {1} already has a file: {2}. Open that file instead of making a new one.").format(
+					frappe.bold(name),
+					mobile,
+					frappe.utils.get_link_to_form("Patient", existing.name, existing.shifa_file_number or existing.name),
+				),
+				title=_("Duplicate Patient"),
+			)
