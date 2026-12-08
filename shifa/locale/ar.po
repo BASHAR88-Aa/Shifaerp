@@ -8060,3 +8060,18 @@ msgstr "دليل الحسابات"
 
 msgid "Unidentified"
 msgstr "مجهول"
+
+msgid "Bed Days"
+msgstr "حساب أيام الرقود"
+
+msgid "Calendar Days"
+msgstr "أيام التقويم"
+
+msgid "Started 24 Hours"
+msgstr "كل 24 ساعة بدأت"
+
+msgid "Exact Hours"
+msgstr "الساعات بالضبط"
+
+msgid "Calendar Days: in on the 6th, out on the 8th is 3 days. Started 24 Hours: 26 hours is 2 days. Exact Hours: 26 hours is 1.08 days."
+msgstr "أيام التقويم: دخول يوم 6 وخروج يوم 8 = 3 أيام. كل 24 ساعة بدأت: 26 ساعة = يومين. الساعات بالضبط: 26 ساعة = 1.08 يوم."

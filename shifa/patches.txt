@@ -22,3 +22,4 @@ shifa.patches.v0_16.encounter_lab_columns
 shifa.patches.v0_16.arabic_lists
 shifa.patches.v0_16.clinical_lists
 shifa.patches.v0_16.letter_head
+shifa.patches.v0_16.calendar_bed_days

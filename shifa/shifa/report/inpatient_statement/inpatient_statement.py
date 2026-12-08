@@ -3,11 +3,11 @@
 Balance due = bed days not yet invoiced + unpaid invoices - deposits not yet set against an invoice.
 """
 
-import math
-
 import frappe
 from frappe import _
-from frappe.utils import cint, flt, get_datetime, getdate, now_datetime, time_diff_in_hours
+from frappe.utils import flt, getdate
+
+from shifa.inpatient.bed_days import bed_days
 
 
 def execute(filters=None):
@@ -37,12 +37,8 @@ def get_columns():
 
 
 def billable_days(check_in, check_out=None):
-	"""Days in bed, minimum one. A started day is a full day unless Shifa Settings say otherwise,
-	the same rule the invoice uses."""
-	days = flt(time_diff_in_hours(get_datetime(check_out or now_datetime()), get_datetime(check_in))) / 24
-	if cint(frappe.db.get_single_value("Shifa Settings", "round_up_bed_days")):
-		days = math.ceil(days - 1e-6)
-	return max(1, flt(days, 2))
+	"""Days in bed by the hospital's rule in Shifa Settings, the same rule the invoice uses."""
+	return bed_days(check_in, check_out)
 
 
 def bed_rate(service_unit):

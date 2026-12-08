@@ -14,9 +14,9 @@ UNIT_TYPES = [
 
 def setup_inpatient():
 	"""Idempotent. Needs the item groups and UOMs the ERPNext setup wizard creates."""
-	# A new Check on a Single has no stored value on existing sites; store its default.
-	if not frappe.db.exists("Singles", {"doctype": "Shifa Settings", "field": "round_up_bed_days"}):
-		frappe.db.set_single_value("Shifa Settings", "round_up_bed_days", 1)
+	# A new field on a Single has no stored value on existing sites; store its default.
+	if not frappe.db.get_single_value("Shifa Settings", "bed_day_rule"):
+		frappe.db.set_single_value("Shifa Settings", "bed_day_rule", "Calendar Days")
 
 	if not frappe.db.exists("Item Group", "Services"):
 		return
