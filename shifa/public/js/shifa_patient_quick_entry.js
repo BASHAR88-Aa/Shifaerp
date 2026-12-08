@@ -77,6 +77,16 @@ frappe.provide("frappe.ui.form");
 				{ fieldtype: "Column Break" },
 				{ label: __("Mobile Number"), fieldname: "mobile", fieldtype: "Data", options: "Phone" },
 				{ fieldtype: "Column Break" },
+				// Lab normal ranges and children's doses depend on the age: one of the two is needed.
+				{
+					label: __("Birth Date"),
+					fieldname: "dob",
+					fieldtype: "Date",
+					reqd: 1,
+					description: __("Type the age in years if the exact date is not known."),
+					change: () => this.dob_changed(),
+				},
+				// after the date, so Tab from the age does not open the calendar over the Save button
 				{
 					label: __("Age (years)"),
 					fieldname: "shifa_age",
@@ -84,7 +94,6 @@ frappe.provide("frappe.ui.form");
 					non_negative: 1,
 					change: () => this.age_changed(),
 				},
-				{ label: __("Birth Date"), fieldname: "dob", fieldtype: "Date", change: () => this.dob_changed() },
 
 				{ fieldtype: "Section Break", label: __("More Details"), collapsible: 1 },
 			];
@@ -169,6 +178,38 @@ frappe.provide("frappe.ui.form");
 			if (age === null) return;
 			this._syncing = true;
 			this.set_value("shifa_age", age).then(() => (this._syncing = false));
+		}
+
+		// After saving from a department screen's "New Patient" (not from a patient field),
+		// offer the next step at the desk instead of leaving the receptionist where they were.
+		process_after_insert(r) {
+			const from_workspace = frappe.get_route()[0] === "Workspaces";
+			if (frappe._from_link || (this.after_insert && !from_workspace)) return super.process_after_insert(r);
+			frappe.model.clear_doc(this.doc.doctype, this.doc.name);
+			this.doc = r.message;
+			const patient = this.doc;
+			const d = new frappe.ui.Dialog({
+				title: __("Patient file saved"),
+				fields: [
+					{
+						fieldtype: "HTML",
+						options: `<p style="font-size:15px"><b>${frappe.utils.escape_html(patient.patient_name)}</b><br>
+							${__("File Number")}: <b dir="ltr">${frappe.utils.escape_html(patient.shifa_file_number || patient.name)}</b></p>`,
+					},
+				],
+				primary_action_label: __("Book Appointment"),
+				primary_action() {
+					d.hide();
+					frappe.new_doc("Patient Appointment", { patient: patient.name });
+				},
+				secondary_action_label: __("Open Patient File"),
+				secondary_action() {
+					d.hide();
+					frappe.set_route("Form", "Patient", patient.name);
+				},
+			});
+			d.show();
+			if (cur_list?.doctype === "Patient") cur_list.refresh();
 		}
 
 		update_doc(values) {

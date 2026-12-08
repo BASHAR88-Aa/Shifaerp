@@ -33,6 +33,21 @@ class TestPatientNationalId(IntegrationTestCase):
 		self.assertIsNone(patient.shifa_national_id)
 
 
+class TestPatientMobile(IntegrationTestCase):
+	def make(self, mobile):
+		patient = frappe.new_doc("Patient")
+		patient.update({"first_name": f"موبايل {frappe.generate_hash(length=4)}", "sex": "Male", "mobile": mobile})
+		return patient.insert(ignore_permissions=True)
+
+	def test_forms_are_stored_as_07(self):
+		for typed in ("07701234567", "٠٧٧٠١٢٣٤٥٦٧", "+9647701234567", "00964 770 123 4567", "7701234567"):
+			self.assertEqual(self.make(typed).mobile, "07701234567", typed)
+
+	def test_wrong_mobile_refused(self):
+		for typed in ("123", "0770123456", "08801234567"):
+			self.assertRaises(frappe.ValidationError, self.make, typed)
+
+
 class TestDuplicatePatient(IntegrationTestCase):
 	def make(self, first_name, mobile, last_name="العبيدي"):
 		patient = frappe.new_doc("Patient")

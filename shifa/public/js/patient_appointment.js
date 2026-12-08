@@ -1,6 +1,18 @@
+const DEFAULT_APPOINTMENT_TYPE = "كشف جديد";
+
 // Reception marks the patient as arrived; the doctor's "waiting" list and queue number come
 // from this. Healthcare only offers "Check In" when the appointment type is walk-in based.
 frappe.ui.form.on("Patient Appointment", {
+	// A new booking starts on today with the usual visit type, which reception changes when needed.
+	onload(frm) {
+		if (!frm.is_new()) return;
+		if (!frm.doc.appointment_date) frm.set_value("appointment_date", frappe.datetime.get_today());
+		if (!frm.doc.appointment_type) {
+			frappe.db.get_value("Appointment Type", DEFAULT_APPOINTMENT_TYPE, "name").then(({ message }) => {
+				if (message?.name && !frm.doc.appointment_type) frm.set_value("appointment_type", message.name);
+			});
+		}
+	},
 	refresh(frm) {
 		add_fee_button(frm);
 		if (!can_mark_arrived(frm.doc) || !frm.perm[0]?.write) return;

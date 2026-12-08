@@ -21,6 +21,7 @@ def set_file_number(doc):
 
 def validate(doc, method=None):
 	set_file_number(doc)
+	normalise_mobile(doc)
 	if doc.is_new():
 		refuse_same_name_and_mobile(doc)
 	national_id = (doc.get("shifa_national_id") or "").strip()
@@ -49,6 +50,27 @@ def validate(doc, method=None):
 			),
 			title=_("Duplicate Patient"),
 		)
+
+
+def normalise_mobile(doc):
+	"""Iraqi mobiles: 07XXXXXXXXX. Arabic digits, spaces and the +964 / 00964 prefix are accepted
+	and stored in that one form, so searching and the duplicate check find the patient."""
+	mobile = (doc.get("mobile") or "").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+	mobile = re.sub(r"[\s\-()]", "", mobile)
+	if not mobile:
+		doc.mobile = None
+		return
+	mobile = re.sub(r"^(\+|00)964", "0", mobile)
+	if re.fullmatch(r"7\d{9}", mobile):
+		mobile = "0" + mobile
+	if not re.fullmatch(r"07\d{9}", mobile):
+		if not doc.is_new() and not doc.has_value_changed("mobile"):
+			return  # an old file saved before this check: do not block other edits
+		frappe.throw(
+			_("Mobile number must be 11 digits starting with 07, for example 07701234567"),
+			title=_("Invalid Mobile Number"),
+		)
+	doc.mobile = mobile
 
 
 def refuse_same_name_and_mobile(doc):

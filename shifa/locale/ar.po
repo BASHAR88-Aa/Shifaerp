@@ -772,10 +772,10 @@ msgid "Nursing Checklist Template"
 msgstr "قالب مهام التمريض"
 
 msgid "Observation"
-msgstr "الملاحظة"
+msgstr "الفحص"
 
 msgid "Observation Sample Collection"
-msgstr "سحب عينة الملاحظة"
+msgstr "سحب عينة الفحص"
 
 msgid "Occurrence Time"
 msgstr "وقت الحدوث"
@@ -2224,7 +2224,7 @@ msgid "A medication alert that was raised when an order was placed"
 msgstr "تنبيه دوائي صدر عند إنشاء الطلب"
 
 msgid "A new Observation cannot carry a Stock Entry"
-msgstr "لا يمكن أن تحمل الملاحظة الجديدة قيد مخزون"
+msgstr "لا يمكن أن تحمل الفحص الجديدة قيد مخزون"
 
 msgid "A patient's demographics, contact details and medical history."
 msgstr "البيانات الشخصية للمريض وتفاصيل الاتصال وتاريخه المرضي."
@@ -2536,7 +2536,7 @@ msgid "An interaction needs two different interactants"
 msgstr "يحتاج التداخل إلى مادتين مختلفتين"
 
 msgid "An Observation is approved by submitting it."
-msgstr "تُعتمد الملاحظة بتسجيلها (Submit)."
+msgstr "تُعتمد الفحص بتسجيلها (Submit)."
 
 msgid "An order created in fulfillment of a broader order that represents the authorization for a single activity occurrence. E.g. The administration of a single dose of a drug."
 msgstr "طلب أُنشئ لتنفيذ طلب أوسع يمثل التفويض لحدوث نشاط واحد. مثال: إعطاء جرعة واحدة من دواء."
@@ -2623,16 +2623,16 @@ msgid "Approved Amount"
 msgstr "المبلغ الموافق عليه"
 
 msgid "Approved {0} Observation(s)"
-msgstr "تم اعتماد {0} من الملاحظات"
+msgstr "تم اعتماد {0} من الفحوصات"
 
 msgid "Approving Observations"
-msgstr "جاري اعتماد الملاحظات"
+msgstr "جاري اعتماد الفحوصات"
 
 msgid "Are you sure you want to approve all Observations in this report?"
-msgstr "هل تريد اعتماد جميع الملاحظات في هذا التقرير؟"
+msgstr "هل تريد اعتماد جميع الفحوصات في هذا التقرير؟"
 
 msgid "Are you sure you want to authorise Observation <b></b>"
-msgstr "هل تريد المصادقة على الملاحظة <b></b>"
+msgstr "هل تريد المصادقة على الفحص <b></b>"
 
 msgid "Are you sure you want to cancel this appointment?"
 msgstr "هل تريد إلغاء هذا الموعد؟"
@@ -3073,10 +3073,10 @@ msgid "Complete {0}?"
 msgstr "إكمال {0}؟"
 
 msgid "Component Observation Parent"
-msgstr "الملاحظة الأم للمكوّن"
+msgstr "الفحص الأم للمكوّن"
 
 msgid "Component Observations"
-msgstr "ملاحظات المكوّنات"
+msgstr "فحوصات المكوّنات"
 
 msgid "Components"
 msgstr "المكوّنات"
@@ -3262,13 +3262,13 @@ msgid "Create Nursing Tasks"
 msgstr "إنشاء مهام تمريضية"
 
 msgid "Create Observation"
-msgstr "إنشاء ملاحظة"
+msgstr "إنشاء فحص"
 
 msgid "Create Observation Template"
-msgstr "إنشاء قالب ملاحظة"
+msgstr "إنشاء قالب فحص"
 
 msgid "Create Observation(s) on Sales Invoice Submission"
-msgstr "إنشاء الملاحظات عند تسجيل فاتورة المبيعات"
+msgstr "إنشاء الفحوصات عند تسجيل فاتورة المبيعات"
 
 msgid "Create Patient"
 msgstr "إنشاء مريض"
@@ -3385,7 +3385,7 @@ msgid "Daily New Patients"
 msgstr "المرضى الجدد يومياً"
 
 msgid "Daily Observations"
-msgstr "الملاحظات اليومية"
+msgstr "الفحوصات اليومية"
 
 msgid "Daily Therapy Sessions"
 msgstr "جلسات العلاج اليومية"
@@ -3568,7 +3568,7 @@ msgid "Dose Key"
 msgstr "مفتاح الجرعة"
 
 msgid "Draft Observations"
-msgstr "الملاحظات المسودة"
+msgstr "الفحوصات المسودة"
 
 msgid "Drain"
 msgstr "مصرف"
@@ -4488,7 +4488,7 @@ msgid "Maximum Quantity Exceeded"
 msgstr "تم تجاوز الكمية القصوى"
 
 msgid "Meaning of a reference range, used by Observation Reference Range."
-msgstr "معنى المدى المرجعي، يُستخدم في المدى المرجعي للملاحظة."
+msgstr "معنى المدى المرجعي، يُستخدم في المدى المرجعي للفحص."
 
 msgid "Medical history"
 msgstr "التاريخ المرضي"
@@ -4707,7 +4707,7 @@ msgid "No notes yet"
 msgstr "لا توجد ملاحظات بعد"
 
 msgid "No Observation Templates found under the Vital Signs category"
-msgstr "لا توجد قوالب ملاحظات ضمن فئة العلامات الحيوية"
+msgstr "لا توجد قوالب فحوصات ضمن فئة العلامات الحيوية"
 
 msgid "No observations added yet."
 msgstr "لم تُضف ملاحظات بعد."
@@ -4890,76 +4890,76 @@ msgid "Obese"
 msgstr "سمنة"
 
 msgid "Observation (Issue From)"
-msgstr "الملاحظة (الصرف من)"
+msgstr "الفحص (الصرف من)"
 
 msgid "Observation Category"
-msgstr "فئة الملاحظة"
+msgstr "فئة الفحص"
 
 msgid "Observation Category codes."
-msgstr "رموز فئة الملاحظة."
+msgstr "رموز فئة الفحص."
 
 msgid "Observation Component"
-msgstr "مكوّن الملاحظة"
+msgstr "مكوّن الفحص"
 
 msgid "Observation Consumable"
-msgstr "مستهلكات الملاحظة"
+msgstr "مستهلكات الفحص"
 
 msgid "Observation idx"
-msgstr "تسلسل الملاحظة"
+msgstr "تسلسل الفحص"
 
 msgid "Observation Method"
-msgstr "طريقة الملاحظة"
+msgstr "طريقة الفحص"
 
 msgid "Observation Reference Range"
-msgstr "المدى المرجعي للملاحظة"
+msgstr "المدى المرجعي للفحص"
 
 msgid "Observation Status"
-msgstr "حالة الملاحظة"
+msgstr "حالة الفحص"
 
 msgid "Observation Template"
-msgstr "قالب الملاحظة"
+msgstr "قالب الفحص"
 
 msgid "Observation Template '{0}' cannot be added as a component of itself."
-msgstr "لا يمكن إضافة قالب الملاحظة '{0}' كمكوّن لنفسه."
+msgstr "لا يمكن إضافة قالب الفحص '{0}' كمكوّن لنفسه."
 
 msgid "Observation Template Consumable"
-msgstr "مستهلكات قالب الملاحظة"
+msgstr "مستهلكات قالب الفحص"
 
 msgid "Observation {0} is already approved"
-msgstr "الملاحظة {0} معتمدة مسبقاً"
+msgstr "الفحص {0} معتمدة مسبقاً"
 
 msgid "ObservationCategory"
 msgstr "ObservationCategory"
 
 msgid "Observations"
-msgstr "الملاحظات"
+msgstr "الفحوصات"
 
 msgid "Observations by Status"
-msgstr "الملاحظات حسب الحالة"
+msgstr "الفحوصات حسب الحالة"
 
 msgid "Observations generated by imaging. The scope includes observations regarding plain x-ray, ultrasound, CT, MRI, angiography, echocardiography, and nuclear medicine."
-msgstr "ملاحظات ناتجة عن التصوير، وتشمل الأشعة السينية العادية والسونار والتصوير المقطعي والرنين المغناطيسي وتصوير الأوعية وتخطيط صدى القلب والطب النووي."
+msgstr "فحوصات ناتجة عن التصوير، وتشمل الأشعة السينية العادية والسونار والتصوير المقطعي والرنين المغناطيسي وتصوير الأوعية وتخطيط صدى القلب والطب النووي."
 
 msgid "Observations generated by non-interventional treatment protocols (e.g. occupational, physical, radiation, nutritional and medication therapy)"
-msgstr "ملاحظات ناتجة عن بروتوكولات علاجية غير تداخلية (مثل العلاج المهني والطبيعي والإشعاعي والتغذوي والدوائي)"
+msgstr "فحوصات ناتجة عن بروتوكولات علاجية غير تداخلية (مثل العلاج المهني والطبيعي والإشعاعي والتغذوي والدوائي)"
 
 msgid "Observations generated by other procedures. This category includes observations resulting from interventional and non-interventional procedures excluding laboratory and imaging (e.g., cardiology catheterization, endoscopy, electrodiagnostics, etc.). Procedure results are typically generated by a clinician to provide more granular information about component observations made during a procedure. An example would be when a gastroenterologist reports the size of a polyp observed during a colonoscopy."
-msgstr "ملاحظات ناتجة عن إجراءات أخرى. تشمل هذه الفئة الملاحظات الناتجة عن الإجراءات التداخلية وغير التداخلية باستثناء المختبر والتصوير (مثل قسطرة القلب والتنظير والتشخيص الكهربائي وغيرها). تصدر نتائج الإجراءات عادةً عن الطبيب لتوفير معلومات أدق عن الملاحظات المكوّنة المسجلة أثناء الإجراء، كأن يذكر أخصائي الجهاز الهضمي حجم سلعة (بوليب) شوهدت أثناء تنظير القولون."
+msgstr "فحوصات ناتجة عن إجراءات أخرى. تشمل هذه الفئة الفحوصات الناتجة عن الإجراءات التداخلية وغير التداخلية باستثناء المختبر والتصوير (مثل قسطرة القلب والتنظير والتشخيص الكهربائي وغيرها). تصدر نتائج الإجراءات عادةً عن الطبيب لتوفير معلومات أدق عن الفحوصات المكوّنة المسجلة أثناء الإجراء، كأن يذكر أخصائي الجهاز الهضمي حجم سلعة (بوليب) شوهدت أثناء تنظير القولون."
 
 msgid "Observations generated by physical exam findings including direct observations made by a clinician and use of simple instruments and the result of simple maneuvers performed directly on the patient's body."
-msgstr "ملاحظات ناتجة عن نتائج الفحص السريري، وتشمل ما يلاحظه الطبيب مباشرة واستخدام أدوات بسيطة ونتائج مناورات بسيطة تُجرى مباشرة على جسم المريض."
+msgstr "فحوصات ناتجة عن نتائج الفحص السريري، وتشمل ما يلاحظه الطبيب مباشرة واستخدام أدوات بسيطة ونتائج مناورات بسيطة تُجرى مباشرة على جسم المريض."
 
 msgid "Observations that are not approved were skipped: {0}"
-msgstr "تم تجاوز الملاحظات غير المعتمدة: {0}"
+msgstr "تم تجاوز الفحوصات غير المعتمدة: {0}"
 
 msgid "Observations that measure or record any bodily activity that enhances or maintains physical fitness and overall health and wellness. Not under direct supervision of practitioner such as a physical therapist. (e.g., laps swum, steps, sleep data)"
-msgstr "ملاحظات تقيس أو تسجل أي نشاط بدني يعزز اللياقة البدنية والصحة العامة والعافية أو يحافظ عليها، دون إشراف مباشر من ممارس مثل أخصائي العلاج الطبيعي (مثل عدد اللفات في السباحة والخطوات وبيانات النوم)"
+msgstr "فحوصات تقيس أو تسجل أي نشاط بدني يعزز اللياقة البدنية والصحة العامة والعافية أو يحافظ عليها، دون إشراف مباشر من ممارس مثل أخصائي العلاج الطبيعي (مثل عدد اللفات في السباحة والخطوات وبيانات النوم)"
 
 msgid "Observations that measure or record any bodily activity that enhances or maintains physical fitness and overall health and wellness. Not under direct supervision of practitioner such as a physical therapist. (e.g., laps swum, steps, sleep data.)"
-msgstr "ملاحظات تقيس أو تسجل أي نشاط بدني يعزز اللياقة البدنية والصحة العامة والعافية أو يحافظ عليها، دون إشراف مباشر من ممارس مثل أخصائي العلاج الطبيعي (مثل عدد اللفات في السباحة والخطوات وبيانات النوم.)"
+msgstr "فحوصات تقيس أو تسجل أي نشاط بدني يعزز اللياقة البدنية والصحة العامة والعافية أو يحافظ عليها، دون إشراف مباشر من ممارس مثل أخصائي العلاج الطبيعي (مثل عدد اللفات في السباحة والخطوات وبيانات النوم.)"
 
 msgid "Observations without a result were skipped: {0}"
-msgstr "تم تجاوز الملاحظات التي لا نتيجة لها: {0}"
+msgstr "تم تجاوز الفحوصات التي لا نتيجة لها: {0}"
 
 msgid "ObservationStatus"
 msgstr "ObservationStatus"
@@ -5178,7 +5178,7 @@ msgid "Parent Medication Class"
 msgstr "صنف الدواء الأب"
 
 msgid "Parent Observation"
-msgstr "الملاحظة الأم"
+msgstr "الفحص الأم"
 
 msgid "Partially Approved"
 msgstr "معتمد جزئياً"
@@ -5832,10 +5832,10 @@ msgid "Rejected Claims Expense account is not configured for Company {}"
 msgstr "حساب مصروفات المطالبات المرفوضة غير مضبوط للشركة {}"
 
 msgid "Rejected {0} Observation(s)"
-msgstr "تم رفض {0} ملاحظة"
+msgstr "تم رفض {0} فحص"
 
 msgid "Rejecting Observations"
-msgstr "جارٍ رفض الملاحظات"
+msgstr "جارٍ رفض الفحوصات"
 
 msgid "Reminder Message"
 msgstr "رسالة التذكير"
@@ -5943,7 +5943,7 @@ msgid "Row #{0} (Drug Prescription): Drug Code is mandatory"
 msgstr "السطر #{0} (الوصفة الدوائية): رمز الدواء إلزامي"
 
 msgid "Row #{0} (Lab Tests): Observation Template or Lab Test Template is mandatory"
-msgstr "السطر #{0} (التحاليل المختبرية): قالب الملاحظة أو قالب التحليل المختبري إلزامي"
+msgstr "السطر #{0} (التحاليل المختبرية): قالب الفحص أو قالب التحليل المختبري إلزامي"
 
 msgid "Row #{0} ({1}): Number of Sessions should be at least 1"
 msgstr "السطر #{0} ({1}): يجب أن يكون عدد الجلسات 1 على الأقل"
@@ -6360,7 +6360,7 @@ msgid "Social History"
 msgstr "التاريخ الاجتماعي"
 
 msgid "Social History Observations define the patient's occupational, personal (e.g., lifestyle), social, familial, and environmental history and health risk factors that may impact the patient's health."
-msgstr "ملاحظات التاريخ الاجتماعي تحدد التاريخ المهني والشخصي (مثل نمط الحياة) والاجتماعي والعائلي والبيئي وعوامل الخطر الصحية التي قد تؤثر على صحة المريض."
+msgstr "فحوصات التاريخ الاجتماعي تحدد التاريخ المهني والشخصي (مثل نمط الحياة) والاجتماعي والعائلي والبيئي وعوامل الخطر الصحية التي قد تؤثر على صحة المريض."
 
 msgid "Some selected medication rows are no longer Pending. Please refresh the document and try again."
 msgstr "لم تعد بعض صفوف الأدوية المحددة بحالة معلق. يرجى تحديث المستند والمحاولة مرة أخرى."
@@ -6783,7 +6783,7 @@ msgid "There is nothing left at this bed"
 msgstr "لا يوجد شيء متبقٍ عند هذا السرير"
 
 msgid "These options will be available for selection in Observation. No need to add a blank space before the first option"
-msgstr "ستكون هذه الخيارات متاحة للاختيار في الملاحظة. لا حاجة لإضافة مسافة فارغة قبل الخيار الأول"
+msgstr "ستكون هذه الخيارات متاحة للاختيار في الفحص. لا حاجة لإضافة مسافة فارغة قبل الخيار الأول"
 
 msgid "These service units have no warehouse to transfer medication to: {0}"
 msgstr "ليس لوحدات الخدمة هذه مستودع لنقل الدواء إليه: {0}"
@@ -7796,3 +7796,264 @@ msgstr "طلبات تحاليل جديدة"
 
 msgid "Imaging / Other Test"
 msgstr "أشعة / فحص آخر"
+
+msgid "Type the age in years if the exact date is not known."
+msgstr "إذا ما تعرف التاريخ بالضبط، اكتب العمر بالسنين."
+
+msgid "Patient file saved"
+msgstr "انحفظ ملف المريض"
+
+msgid "Open Patient File"
+msgstr "فتح ملف المريض"
+
+msgid "Mobile number must be 11 digits starting with 07, for example 07701234567"
+msgstr "رقم الموبايل لازم يكون 11 رقم ويبدي بـ 07، مثل 07701234567"
+
+msgid "Invalid Mobile Number"
+msgstr "رقم موبايل غير صحيح"
+
+msgid "Enter the birth date or the age of the patient"
+msgstr "اكتب تاريخ ميلاد المريض أو عمره"
+
+msgid "Accident And Emergency Care"
+msgstr "الطوارئ والحوادث"
+
+msgid "Anaesthetics"
+msgstr "التخدير"
+
+msgid "Biochemistry"
+msgstr "الكيمياء الحياتية"
+
+msgid "Cardiology"
+msgstr "القلبية"
+
+msgid "Diabetology"
+msgstr "السكري"
+
+msgid "Dermatology"
+msgstr "الجلدية"
+
+msgid "Diagnostic Imaging"
+msgstr "التصوير التشخيصي"
+
+msgid "ENT"
+msgstr "الأنف والأذن والحنجرة"
+
+msgid "Gastroenterology"
+msgstr "الجهاز الهضمي"
+
+msgid "General Surgery"
+msgstr "الجراحة العامة (عام)"
+
+msgid "Gynaecology"
+msgstr "النسائية"
+
+msgid "Haematology"
+msgstr "أمراض الدم"
+
+msgid "Maternity"
+msgstr "الولادة"
+
+msgid "Microbiology"
+msgstr "الأحياء المجهرية"
+
+msgid "Nephrology"
+msgstr "الكلى"
+
+msgid "Neurology"
+msgstr "الجملة العصبية"
+
+msgid "Oncology"
+msgstr "الأورام"
+
+msgid "Orthopaedics"
+msgstr "الكسور والمفاصل"
+
+msgid "Pathology"
+msgstr "المختبر والأمراض"
+
+msgid "Physiotherapy"
+msgstr "العلاج الطبيعي"
+
+msgid "Rheumatology"
+msgstr "الروماتيزم"
+
+msgid "Serology"
+msgstr "المصلية"
+
+msgid "Urology"
+msgstr "المسالك البولية"
+
+msgid "Tablet"
+msgstr "حبوب"
+
+msgid "Capsule"
+msgstr "كبسول"
+
+msgid "Syrup"
+msgstr "شراب"
+
+msgid "Injection"
+msgstr "إبرة"
+
+msgid "Cream"
+msgstr "كريم"
+
+msgid "1 Hour"
+msgstr "ساعة واحد"
+
+msgid "2 Hour"
+msgstr "2 ساعات"
+
+msgid "3 Hour"
+msgstr "3 ساعات"
+
+msgid "4 Hour"
+msgstr "4 ساعات"
+
+msgid "5 Hour"
+msgstr "5 ساعات"
+
+msgid "6 Hour"
+msgstr "6 ساعات"
+
+msgid "7 Hour"
+msgstr "7 ساعات"
+
+msgid "8 Hour"
+msgstr "8 ساعات"
+
+msgid "9 Hour"
+msgstr "9 ساعات"
+
+msgid "10 Hour"
+msgstr "10 ساعات"
+
+msgid "11 Hour"
+msgstr "11 ساعة"
+
+msgid "12 Hour"
+msgstr "12 ساعة"
+
+msgid "1 Day"
+msgstr "يوم واحد"
+
+msgid "2 Day"
+msgstr "2 أيام"
+
+msgid "3 Day"
+msgstr "3 أيام"
+
+msgid "4 Day"
+msgstr "4 أيام"
+
+msgid "5 Day"
+msgstr "5 أيام"
+
+msgid "6 Day"
+msgstr "6 أيام"
+
+msgid "7 Day"
+msgstr "7 أيام"
+
+msgid "8 Day"
+msgstr "8 أيام"
+
+msgid "9 Day"
+msgstr "9 أيام"
+
+msgid "10 Day"
+msgstr "10 أيام"
+
+msgid "11 Day"
+msgstr "11 يوم"
+
+msgid "12 Day"
+msgstr "12 يوم"
+
+msgid "1 Week"
+msgstr "أسبوع واحد"
+
+msgid "2 Week"
+msgstr "2 أسابيع"
+
+msgid "3 Week"
+msgstr "3 أسابيع"
+
+msgid "4 Week"
+msgstr "4 أسابيع"
+
+msgid "5 Week"
+msgstr "5 أسابيع"
+
+msgid "6 Week"
+msgstr "6 أسابيع"
+
+msgid "7 Week"
+msgstr "7 أسابيع"
+
+msgid "8 Week"
+msgstr "8 أسابيع"
+
+msgid "9 Week"
+msgstr "9 أسابيع"
+
+msgid "10 Week"
+msgstr "10 أسابيع"
+
+msgid "11 Week"
+msgstr "11 أسبوع"
+
+msgid "12 Week"
+msgstr "12 أسبوع"
+
+msgid "1 Month"
+msgstr "شهر واحد"
+
+msgid "2 Month"
+msgstr "2 أشهر"
+
+msgid "3 Month"
+msgstr "3 أشهر"
+
+msgid "4 Month"
+msgstr "4 أشهر"
+
+msgid "5 Month"
+msgstr "5 أشهر"
+
+msgid "6 Month"
+msgstr "6 أشهر"
+
+msgid "7 Month"
+msgstr "7 أشهر"
+
+msgid "8 Month"
+msgstr "8 أشهر"
+
+msgid "9 Month"
+msgstr "9 أشهر"
+
+msgid "10 Month"
+msgstr "10 أشهر"
+
+msgid "11 Month"
+msgstr "11 شهر"
+
+msgid "12 Month"
+msgstr "12 شهر"
+
+msgid "Submit"
+msgstr "اعتماد"
+
+msgid "Admission Datetime"
+msgstr "وقت الدخول"
+
+msgid "Total Insurance Coverage Amount"
+msgstr "مبلغ التغطية التأمينية"
+
+msgid "Last Edited By"
+msgstr "آخر تعديل بواسطة"
+
+msgid "Chart of Accounts"
+msgstr "دليل الحسابات"

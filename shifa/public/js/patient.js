@@ -1,4 +1,10 @@
 frappe.ui.form.on("Patient", {
+	validate(frm) {
+		// Lab normal ranges and children's doses depend on the age.
+		if (frm.is_new() && !frm.doc.dob) {
+			frappe.throw(__("Enter the birth date or the age of the patient"));
+		}
+	},
 	refresh(frm) {
 		if (frm.is_new()) return;
 		frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.name)).addClass("btn-primary");
