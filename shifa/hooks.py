@@ -29,11 +29,13 @@ add_to_apps_screen = [
 
 doctype_js = {
 	"Inpatient Record": "public/js/inpatient_record.js",
+	"Patient Appointment": "public/js/patient_appointment.js",
 	"Sales Invoice": "public/js/sales_invoice.js",
 	"Patient": "public/js/patient.js",
 	"User": "public/js/user.js",
 	"Emergency Record": "public/js/emergency_record.js",
 	"Sample Collection": "public/js/sample_collection.js",
+	"Lab Test": "public/js/lab_test.js",
 }
 
 doctype_list_js = {
@@ -47,6 +49,7 @@ jinja = {
 		"shifa.barcode.shifa_wristband",
 		"shifa.barcode.shifa_sample_label",
 		"shifa.barcode.shifa_barcode",
+		"shifa.laboratory.flags.result_flag",
 	]
 }
 
@@ -57,10 +60,14 @@ setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
 
 doc_events = {
 	"Patient": {
+		"before_insert": "shifa.overrides.patient.before_insert",
 		"validate": "shifa.overrides.patient.validate",
 	},
 	"Sales Invoice": {
 		"validate": "shifa.overrides.sales_invoice.validate",
+	},
+	"Healthcare Practitioner": {
+		"validate": "shifa.overrides.healthcare_practitioner.validate",
 	},
 	"Emergency Record": {
 		"before_validate": "shifa.overrides.emergency_record.before_validate",

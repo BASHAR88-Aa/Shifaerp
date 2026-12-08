@@ -8,6 +8,7 @@ import string
 
 import frappe
 from frappe import _
+from frappe.utils import cint
 from frappe.utils.password import update_password
 
 # Profile name (Arabic, as staff see it) -> roles.
@@ -43,7 +44,59 @@ STAFF_PROFILES = {
 }
 
 DOCTOR_PROFILES = ("طبيب", "طبيب أشعة")
-STAFF_EMAIL_DOMAIN = "staff.invalid"
+# Staff log in with a username; the email is only a placeholder. Frappe refuses the reserved
+# ".invalid" domain for new users, so a ".local" one (never routed on the internet) is used.
+STAFF_EMAIL_DOMAIN = "staff.shifa.local"
+
+# Read access the jobs above need on hospital records that their stock roles do not open.
+# Without these, a doctor cannot pick a medicine, reception cannot pick an appointment type,
+# the cashier cannot pick the patient on an invoice, and nurses cannot pick a bed.
+# role -> doctypes it may read
+EXTRA_READ = {
+	"Physician": [
+		"Medication",
+		"Lab Test Template",
+		"Item",
+		"Healthcare Settings",
+		"Prescription Dosage",
+		"Prescription Duration",
+		"Dosage Form",
+		"Observation Template",
+		"Healthcare Service Unit Type",
+		"Price List",
+	],
+	"Nursing User": [
+		"Appointment Type",
+		"Practitioner Schedule",
+		"Healthcare Settings",
+		"Healthcare Service Unit Type",
+		"Price List",
+		"Medication",
+	],
+	"Accounts User": [
+		"Patient",
+		"Patient Appointment",
+		"Patient Encounter",
+		"Inpatient Record",
+		"Healthcare Practitioner",
+		"Healthcare Settings",
+		"Lab Test Template",
+		"Medication",
+		# "Get Items From > Healthcare Services" on the invoice lists every unbilled
+		# service of the patient, so the cashier reads these to bill them.
+		"Lab Test",
+		"Clinical Procedure",
+		"Observation",
+		"Service Request",
+		"Medication Request",
+		"Therapy Plan",
+		"Therapy Session",
+		"Emergency Record",
+	],
+	"Laboratory User": ["Healthcare Settings"],
+	"Stock User": ["Batch", "Medication"],
+	"Stock Manager": ["Batch"],
+}
 
 
 def setup_staff_profiles():
@@ -62,6 +115,54 @@ def setup_staff_profiles():
 		doc.save()
 	# Staff log in with a short username; many have no email.
 	frappe.db.set_single_value("System Settings", "allow_login_using_user_name", 1)
+	setup_staff_permissions()
+
+
+def setup_staff_permissions():
+	"""Idempotent: give each role in EXTRA_READ read access, keeping every rule already there."""
+	from frappe.permissions import setup_custom_perms
+
+	changed = False
+	for role, doctypes in EXTRA_READ.items():
+		if not frappe.db.exists("Role", role):
+			continue
+		for doctype in doctypes:
+			if not frappe.db.exists("DocType", doctype):
+				continue
+			setup_custom_perms(doctype)
+			rule = frappe.db.get_value(
+				"Custom DocPerm",
+				{"parent": doctype, "role": role, "permlevel": 0, "if_owner": 0},
+				["name", "read"],
+				as_dict=True,
+			)
+			if rule and rule.read:
+				continue
+			if rule:
+				frappe.db.set_value("Custom DocPerm", rule.name, "read", 1)
+			else:
+				frappe.get_doc(
+					{
+						"doctype": "Custom DocPerm",
+						"parent": doctype,
+						"parenttype": "DocType",
+						"parentfield": "permissions",
+						"role": role,
+						"permlevel": 0,
+						"read": 1,
+					}
+				).insert(ignore_permissions=True)
+			changed = True
+	if changed:
+		frappe.clear_cache()
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def job_query(doctype, txt, searchfield, start, page_len, filters):
+	"""The hospital's jobs for "Add Staff Member", without ERPNext's own role profiles."""
+	jobs = [job for job in STAFF_PROFILES if frappe.db.exists("Role Profile", job) and (txt or "") in job]
+	return [(job,) for job in jobs[cint(start) : cint(start) + cint(page_len)]]
 
 
 @frappe.whitelist()
@@ -75,6 +176,10 @@ def create_staff_user(full_name, username, role_profile, mobile=None, practition
 		frappe.throw(_("Unknown job: {0}").format(role_profile))
 	if frappe.db.exists("User", {"username": username}):
 		frappe.throw(_("Username {0} is already taken").format(username))
+	if practitioner and role_profile in DOCTOR_PROFILES:
+		linked = frappe.db.get_value("Healthcare Practitioner", practitioner, "user_id")
+		if linked:
+			frappe.throw(_("This doctor already has a login: {0}").format(linked))
 	if mobile and frappe.db.exists("User", {"mobile_no": mobile}):
 		frappe.throw(_("Another user already has this mobile: {0}").format(mobile))
 
@@ -98,7 +203,11 @@ def create_staff_user(full_name, username, role_profile, mobile=None, practition
 	user.insert(ignore_permissions=True)
 
 	if practitioner and role_profile in DOCTOR_PROFILES:
-		frappe.db.set_value("Healthcare Practitioner", practitioner, "user_id", user.name)
+		# a normal save, so Healthcare limits the doctor to their own appointments and
+		# records ("my patients") and runs its own checks
+		doc = frappe.get_doc("Healthcare Practitioner", practitioner)
+		doc.user_id = user.name
+		doc.save(ignore_permissions=True)
 
 	password = new_password()
 	update_password(user.name, password, logout_all_sessions=True)

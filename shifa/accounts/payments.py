@@ -6,7 +6,7 @@ patient's dinar balance goes down by the dinar value, so the bill stays in dinar
 
 import frappe
 from frappe import _
-from frappe.utils import date_diff, flt, nowdate
+from frappe.utils import cint, date_diff, flt, nowdate
 
 from erpnext.accounts.doctype.journal_entry.journal_entry import get_default_bank_cash_account
 from erpnext.accounts.party import get_party_account
@@ -22,8 +22,13 @@ def receive_payment(
 	sales_invoice=None,
 	reference_no=None,
 	remarks=None,
+	allow_advance=False,
 ):
-	"""`amount` is in the currency of the mode of payment's cash account (dinars or dollars)."""
+	"""`amount` is in the currency of the mode of payment's cash account (dinars or dollars).
+
+	Against an invoice, more than what is left on it is refused unless `allow_advance` says the
+	extra is meant to stay on the patient's account as an advance: a dinar figure typed into a
+	dollar box would otherwise be taken as millions of dinars."""
 	frappe.has_permission("Payment Entry", "create", throw=True)
 	amount = flt(amount)
 	if amount <= 0:
@@ -61,6 +66,16 @@ def receive_payment(
 
 	if sales_invoice:
 		outstanding = flt(frappe.db.get_value("Sales Invoice", sales_invoice, "outstanding_amount"))
+		# a dollar amount rounded to cents can pass the bill by less than one cent's worth
+		tolerance = rate * 0.01 if rate != 1 else 0
+		if pe.paid_amount > outstanding + tolerance and not cint(allow_advance):
+			frappe.throw(
+				_("{0} is more than the {1} left on the invoice").format(
+					frappe.format_value(pe.paid_amount, {"fieldtype": "Currency", "options": company_currency}),
+					frappe.format_value(outstanding, {"fieldtype": "Currency", "options": company_currency}),
+				),
+				title=_("Amount Too High"),
+			)
 		pe.append(
 			"references",
 			{
@@ -76,6 +91,17 @@ def receive_payment(
 	pe.insert()
 	pe.submit()
 	return pe.name
+
+
+@frappe.whitelist()
+def payment_currency(mode_of_payment, company):
+	"""The cash box currency of a mode of payment and today's rate to dinars, for the payment dialog."""
+	frappe.has_permission("Payment Entry", "create", throw=True)
+	company_currency = frappe.get_cached_value("Company", company, "default_currency")
+	cash_account = cash_account_for(mode_of_payment, company)
+	currency = frappe.get_cached_value("Account", cash_account, "account_currency") or company_currency
+	rate = 1.0 if currency == company_currency else daily_rate(currency, company_currency)
+	return {"currency": currency, "company_currency": company_currency, "rate": rate}
 
 
 MAX_RATE_AGE_DAYS = 3

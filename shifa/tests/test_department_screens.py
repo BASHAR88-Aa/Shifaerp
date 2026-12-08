@@ -49,6 +49,13 @@ class TestDepartmentScreens(IntegrationTestCase):
 			for fieldname in sections:
 				self.assertTrue(meta.get_field(fieldname).collapsible, f"{doctype}.{fieldname}")
 
+	def test_encounter_lab_grid_shows_the_lab_test(self):
+		setup_form_layout()
+		frappe.clear_cache(doctype="Lab Prescription")
+		meta = frappe.get_meta("Lab Prescription")
+		self.assertTrue(meta.get_field("lab_test_code").in_list_view)
+		self.assertEqual(meta.get_field("observation_template").label, "Imaging / Other Test")
+
 	def test_patients_show_by_current_name(self):
 		setup_patient_links()
 		meta = frappe.get_meta("Patient")

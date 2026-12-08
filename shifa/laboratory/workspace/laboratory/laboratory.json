@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-03 21:00:00.000000",
+ "modified": "2026-12-08 10:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -20,12 +20,29 @@
  "parent_page": "",
  "sequence_id": 4.0,
  "type": "Workspace",
- "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Samples\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Tests Board\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Lab Test\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Tests\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Test Templates\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-samples_to_collect\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Samples To Collect\", \"col\": 4}}, {\"id\": \"card-lab_tests_in_progress\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lab Tests In Progress\", \"col\": 4}}, {\"id\": \"card-lab_tests_to_approve\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lab Tests To Approve\", \"col\": 4}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Samples To Collect\", \"col\": 6}}, {\"id\": \"ql-1\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Results To Approve\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-orders\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Lab Orders\", \"col\": 4}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Samples\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Tests Board\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Lab Test\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Tests\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Test Templates\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-new_lab_orders\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"New Lab Orders\", \"col\": 3}}, {\"id\": \"card-samples_to_collect\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Samples To Collect\", \"col\": 3}}, {\"id\": \"card-lab_tests_in_progress\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lab Tests In Progress\", \"col\": 3}}, {\"id\": \"card-lab_tests_to_approve\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lab Tests To Approve\", \"col\": 3}}, {\"id\": \"ql-orders\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"New Lab Orders\", \"col\": 12}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Samples To Collect\", \"col\": 6}}, {\"id\": \"ql-1\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Results To Approve\", \"col\": 6}}]",
  "charts": [],
  "custom_blocks": [],
  "links": [],
- "roles": [],
+ "roles": [
+  {
+   "role": "Laboratory User"
+  },
+  {
+   "role": "LabTest Approver"
+  },
+  {
+   "role": "Healthcare Administrator"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
  "number_cards": [
+  {
+   "number_card_name": "New Lab Orders",
+   "label": "New Lab Orders"
+  },
   {
    "number_card_name": "Samples To Collect",
    "label": "Samples To Collect"
@@ -40,6 +57,16 @@
   }
  ],
  "shortcuts": [
+  {
+   "label": "New Lab Orders",
+   "type": "DocType",
+   "link_to": "Service Request",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Purple",
+   "icon": "clipboard-list",
+   "stats_filter": "[[\"Service Request\", \"template_dt\", \"=\", \"Lab Test Template\"], [\"Service Request\", \"status\", \"=\", \"active-Request Status\"], [\"Service Request\", \"docstatus\", \"=\", 1]]"
+  },
   {
    "label": "Samples",
    "type": "DocType",
@@ -87,6 +114,11 @@
   }
  ],
  "quick_lists": [
+  {
+   "document_type": "Service Request",
+   "label": "New Lab Orders",
+   "quick_list_filter": "[[\"Service Request\", \"template_dt\", \"=\", \"Lab Test Template\"], [\"Service Request\", \"status\", \"=\", \"active-Request Status\"], [\"Service Request\", \"docstatus\", \"=\", 1]]"
+  },
   {
    "document_type": "Sample Collection",
    "label": "Samples To Collect",

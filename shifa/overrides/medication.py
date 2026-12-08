@@ -19,6 +19,8 @@ from healthcare.healthcare.doctype.patient_encounter.patient_encounter import (
 	get_search_columns,
 )
 
+from shifa.setup.stores import pharmacy_warehouse
+
 
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
@@ -30,7 +32,9 @@ def get_medications_query(doctype, txt, searchfield, start, page_len, filters):
 		rows = get_unlinked_stock_items(txt, start, page_len)
 		unlinked = True
 
-	warehouse = get_default_warehouse(filters.get("company"))
+	# the stock the doctor sees is the pharmacy's, not the company's default store (often empty)
+	company = filters.get("company") or frappe.defaults.get_user_default("Company")
+	warehouse = pharmacy_warehouse(company) or get_default_warehouse(company)
 	quantities = get_actual_quantities([row.item for row in rows], warehouse)
 	patient = get_permitted_patient(filters)
 	flagged = get_allergy_flagged(patient, {row.parent for row in rows if row.parent})

@@ -11,7 +11,7 @@
   "exchange_rate",
   "rate_date",
   "inpatient_section",
-  "round_up_bed_days",
+  "bed_day_rule",
   "hr_section",
   "employee_social_security_rate",
   "employer_social_security_rate",
@@ -66,11 +66,12 @@
    "label": "Inpatient"
   },
   {
-   "default": "1",
-   "fieldname": "round_up_bed_days",
-   "fieldtype": "Check",
-   "label": "Bill a Started Day as a Full Day",
-   "description": "When on, 26 hours in a bed is invoiced as 2 days, not 1.08."
+   "default": "Calendar Days",
+   "fieldname": "bed_day_rule",
+   "fieldtype": "Select",
+   "label": "Bed Days",
+   "options": "Calendar Days\nStarted 24 Hours\nExact Hours",
+   "description": "Calendar Days: in on the 6th, out on the 8th is 3 days. Started 24 Hours: 26 hours is 2 days. Exact Hours: 26 hours is 1.08 days."
   },
   {
    "fieldname": "hr_section",
@@ -124,7 +125,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-03 01:00:00.000000",
+ "modified": "2026-12-08 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

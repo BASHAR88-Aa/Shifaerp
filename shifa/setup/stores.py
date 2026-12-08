@@ -13,6 +13,16 @@ STORES = [
 ]
 
 
+PHARMACY = "الصيدلية الداخلية"
+
+
+def pharmacy_warehouse(company):
+	"""The pharmacy store, where a doctor's prescription is dispensed from."""
+	abbr = frappe.get_cached_value("Company", company, "abbr") if company else None
+	name = f"{PHARMACY} - {abbr}" if abbr else None
+	return name if name and frappe.db.exists("Warehouse", name) else None
+
+
 def setup_hospital_stores():
 	for company in frappe.get_all("Company", pluck="name"):
 		create_stores(company)

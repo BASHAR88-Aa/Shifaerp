@@ -12,6 +12,9 @@ from frappe.utils import getdate, nowdate
 from frappe.utils.password import update_password
 
 PATIENT_ROLE = "Patient"
+# Placeholder email for patients without one. Frappe refuses the reserved ".invalid" domain for
+# new users, so a ".local" one (never routed on the internet) is used.
+PATIENT_EMAIL_DOMAIN = "patients.shifa.local"
 RELEASED_OBSERVATION = ("Final", "Amended", "Corrected")
 # doctype: print format the patient gets
 RESULT_FORMATS = {
@@ -45,7 +48,7 @@ def create_portal_access(patient):
 def _create_user(patient):
 	# Patient names are often Arabic, which an email cannot carry: build a placeholder from the mobile.
 	local_part = "".join(ch for ch in (patient.mobile or "") if ch.isascii() and ch.isdigit()) or frappe.generate_hash(length=10)
-	email = patient.email or f"patient-{local_part}@patients.invalid"
+	email = patient.email or f"patient-{local_part}@{PATIENT_EMAIL_DOMAIN}"
 	clash = frappe.db.get_value("User", {"email": email}) or (
 		patient.mobile and frappe.db.get_value("User", {"mobile_no": patient.mobile})
 	)

@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-04 23:45:00.000000",
+ "modified": "2026-12-08 10:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -24,7 +24,17 @@
  "charts": [],
  "custom_blocks": [],
  "links": [],
- "roles": [],
+ "roles": [
+  {
+   "role": "Nursing User"
+  },
+  {
+   "role": "Healthcare Administrator"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
  "number_cards": [
   {
    "number_card_name": "Patients Today",

@@ -11,7 +11,39 @@ FOLDED_SECTIONS = {
 }
 
 
+# Fields only an administrator needs: one company and one numbering per hospital.
+HIDDEN_FIELDS = {
+	"Patient Appointment": ["naming_series", "company"],
+	"Patient Encounter": ["naming_series", "company"],
+	"Lab Test": ["company"],
+}
+
+# The encounter's lab order grid showed only the "Observation" column (where vitals and
+# imaging also live) and hid the lab test itself inside the row.
+GRID_COLUMNS = {"Lab Prescription": {"lab_test_code": 1}}
+GRID_LABELS = {"Lab Prescription": {"lab_test_code": "Lab Test", "observation_template": "Imaging / Other Test"}}
+
+
 def setup_form_layout():
+	for doctype, fields in HIDDEN_FIELDS.items():
+		meta = frappe.get_meta(doctype) if frappe.db.exists("DocType", doctype) else None
+		for fieldname in fields:
+			df = meta and meta.get_field(fieldname)
+			# a required field with no default would block saving if hidden
+			if df and not df.hidden and (not df.reqd or df.default or fieldname == "company"):
+				make_property_setter(doctype, fieldname, "hidden", 1, "Check", validate_fields_for_doctype=False)
+	for doctype, fields in GRID_COLUMNS.items():
+		meta = frappe.get_meta(doctype) if frappe.db.exists("DocType", doctype) else None
+		for fieldname, shown in fields.items():
+			if meta and meta.get_field(fieldname) and meta.get_field(fieldname).in_list_view != shown:
+				make_property_setter(
+					doctype, fieldname, "in_list_view", shown, "Check", validate_fields_for_doctype=False
+				)
+	for doctype, labels in GRID_LABELS.items():
+		meta = frappe.get_meta(doctype) if frappe.db.exists("DocType", doctype) else None
+		for fieldname, label in labels.items():
+			if meta and meta.get_field(fieldname) and meta.get_field(fieldname).label != label:
+				make_property_setter(doctype, fieldname, "label", label, "Data", validate_fields_for_doctype=False)
 	for doctype, sections in FOLDED_SECTIONS.items():
 		if not frappe.db.exists("DocType", doctype):
 			continue

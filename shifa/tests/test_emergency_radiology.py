@@ -52,6 +52,21 @@ class TestEmergency(IntegrationTestCase):
 		self.assertEqual(record.consultation_item, EMERGENCY_ITEM)
 		self.assertEqual(flt(record.consultation_charge), ED_FEE)
 
+	def test_unidentified_patient_gets_a_short_name(self):
+		record = frappe.get_doc(
+			{
+				"doctype": "Emergency Record",
+				"company": company(),
+				"arrival_datetime": now_datetime(),
+				"arrival_mode": "Ambulance",
+				"patient_description": "رجل مجهول الهوية ~40 سنة، حادث سير",
+			}
+		).insert(ignore_permissions=True)
+		patient = frappe.get_doc("Patient", record.patient)
+		self.assertTrue(patient.name.startswith("ER-"))
+		self.assertEqual(patient.patient_name, f"{frappe._('Unidentified')} {patient.name.rsplit('-', 1)[-1]}")
+		self.assertEqual(record.patient_description, "رجل مجهول الهوية ~40 سنة، حادث سير")
+
 	def test_times_report(self):
 		record = emergency_record(make_patient(), arrived_hours_ago=3)
 		record.triage_datetime = add_to_date(record.arrival_datetime, minutes=12)

@@ -51,6 +51,44 @@ class TestStaffAccounts(IntegrationTestCase):
 		result = create_staff_user("سارة كاظم", unique_username(), "طبيب", practitioner=practitioner.name)
 		self.assertEqual(frappe.db.get_value("Healthcare Practitioner", practitioner.name, "user_id"), result["user"])
 		self.assertIn("Physician", frappe.get_roles(result["user"]))
+		# the doctor sees their own appointments only ("My Patients Today")
+		self.assertTrue(
+			frappe.db.exists(
+				"User Permission",
+				{"user": result["user"], "allow": "Healthcare Practitioner", "for_value": practitioner.name},
+			)
+		)
+
+	def test_practitioner_needs_a_doctor_login(self):
+		practitioner = frappe.get_doc(
+			{"doctype": "Healthcare Practitioner", "first_name": f"د. {frappe.generate_hash(length=4)}"}
+		).insert(ignore_permissions=True)
+		practitioner.user_id = "Administrator"
+		self.assertRaises(frappe.ValidationError, practitioner.save)
+		cashier = create_staff_user("كاشير تجربة", unique_username(), "كاشير")
+		practitioner.user_id = cashier["user"]
+		self.assertRaises(frappe.ValidationError, practitioner.save)
+
+	def test_practitioner_with_a_login_is_not_taken_again(self):
+		practitioner = frappe.get_doc(
+			{"doctype": "Healthcare Practitioner", "first_name": f"د. {frappe.generate_hash(length=4)}"}
+		).insert(ignore_permissions=True)
+		create_staff_user("طبيب أول", unique_username(), "طبيب", practitioner=practitioner.name)
+		self.assertRaises(
+			frappe.ValidationError,
+			create_staff_user,
+			"طبيب ثاني",
+			unique_username(),
+			"طبيب",
+			practitioner=practitioner.name,
+		)
+
+	def test_job_list_shows_hospital_jobs_only(self):
+		from shifa.setup.staff import job_query
+
+		jobs = [row[0] for row in job_query("Role Profile", "", "name", 0, 50, {})]
+		self.assertEqual(set(jobs), {job for job in STAFF_PROFILES if frappe.db.exists("Role Profile", job)})
+		self.assertEqual([row[0] for row in job_query("Role Profile", "طبيب", "name", 0, 50, {})][0], "طبيب")
 
 	def test_bad_or_taken_username_is_refused(self):
 		username = unique_username()
@@ -96,3 +134,49 @@ class TestStaffAccounts(IntegrationTestCase):
 		reception = create_staff_user("موظف تجربة", unique_username(), "موظف استقبال")["user"]
 		self.assertFalse(frappe.has_permission("Journal Entry", "read", user=reception))
 		self.assertFalse(frappe.has_permission("Salary Slip", "read", user=reception))
+
+
+class TestStaffPermissions(IntegrationTestCase):
+	"""Each job opens the records its daily work picks from (found in a walk-through as each job)."""
+
+	NEEDS = {
+		"طبيب": ["Medication", "Lab Test Template", "Item", "Healthcare Settings", "Prescription Duration"],
+		"موظف استقبال": ["Appointment Type", "Practitioner Schedule", "Healthcare Settings", "Healthcare Service Unit Type"],
+		"ممرض": ["Healthcare Service Unit Type", "Price List", "Healthcare Settings"],
+		"كاشير": ["Patient", "Patient Appointment", "Inpatient Record", "Healthcare Settings"],
+		"صيدلاني": ["Batch", "Medication", "Patient"],
+		"فني مختبر": ["Healthcare Settings", "Lab Test Template"],
+	}
+
+	def setUp(self):
+		frappe.set_user("Administrator")
+		setup_staff_profiles()
+
+	def test_each_job_reads_what_it_picks_from(self):
+		for profile, doctypes in self.NEEDS.items():
+			user = create_staff_user(f"موظف {profile}", unique_username(), profile)["user"]
+			for doctype in doctypes:
+				self.assertTrue(frappe.has_permission(doctype, "read", user=user), f"{profile}: {doctype}")
+
+	def test_setup_keeps_existing_rules_and_runs_twice(self):
+		from shifa.setup.staff import setup_staff_permissions
+
+		setup_staff_permissions()
+		setup_staff_permissions()
+		rules = frappe.get_all("Custom DocPerm", {"parent": "Medication", "role": "Physician", "permlevel": 0})
+		self.assertEqual(len(rules), 1)
+		# The roles Marley ships keep their own access.
+		self.assertTrue(frappe.db.exists("Custom DocPerm", {"parent": "Medication", "role": "Healthcare Administrator"}))
+
+
+class TestPlaceholderEmails(IntegrationTestCase):
+	def test_placeholder_domains_are_not_reserved(self):
+		# Frappe refuses ".invalid" for new users outside tests, so tests cannot catch it by saving.
+		from shifa.portal import PATIENT_EMAIL_DOMAIN
+		from shifa.setup.staff import STAFF_EMAIL_DOMAIN
+
+		for domain in (STAFF_EMAIL_DOMAIN, PATIENT_EMAIL_DOMAIN):
+			self.assertFalse(domain.endswith(".invalid"), domain)
+		frappe.set_user("Administrator")
+		result = create_staff_user("حسن علي", unique_username(), "كاشير")
+		self.assertTrue(result["user"].endswith("@" + STAFF_EMAIL_DOMAIN))
