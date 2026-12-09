@@ -128,6 +128,13 @@ class TestSiteDefaults(IntegrationTestCase):
 		setup_default_views()
 		self.assertEqual(frappe.get_meta("Patient Appointment").default_view, "Kanban")
 
+	def test_dinar_company_is_left_alone(self):
+		from shifa.setup.install import BASE_CURRENCY, use_dinar_companies
+
+		company = frappe.get_all("Company", fields=["name", "default_currency"])[0]
+		self.assertEqual(company.default_currency, BASE_CURRENCY)
+		self.assertNotIn(company.name, use_dinar_companies())
+
 	def test_chosen_time_zone_is_kept(self):
 		frappe.db.set_single_value("System Settings", "time_zone", "Asia/Dubai")
 		use_baghdad_time()
