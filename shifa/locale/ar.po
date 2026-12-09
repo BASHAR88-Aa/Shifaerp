@@ -8287,3 +8287,15 @@ msgstr "شراب معلق"
 
 msgid "Vaginal Tablet"
 msgstr "أقراص مهبلية"
+
+msgid "All Patient Requests"
+msgstr "كل طلبات المريض"
+
+msgid "This patient has no requests left to bill"
+msgstr "لا توجد طلبات غير محاسبة لهذا المريض"
+
+msgid "Requests"
+msgstr "الطلبات"
+
+msgid "Tick at least one request"
+msgstr "اختر طلباً واحداً على الأقل"
