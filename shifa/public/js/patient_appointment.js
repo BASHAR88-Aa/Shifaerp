@@ -21,6 +21,7 @@ frappe.ui.form.on("Patient Appointment", {
 		});
 	},
 	refresh(frm) {
+		use_standard_save_button(frm);
 		add_fee_button(frm);
 		if (!can_mark_arrived(frm.doc) || !frm.perm[0]?.write) return;
 		frm.add_custom_button(__("Patient Arrived"), () => mark_arrived(frm.doc.name).then(() => frm.reload_doc())).addClass(
@@ -28,6 +29,18 @@ frappe.ui.form.on("Patient Appointment", {
 		);
 	},
 });
+
+// Healthcare replaces the Save button of a saved appointment with `() => frm.save()`. The page
+// keeps the button spinning ("Saving...") until that promise settles, and it never does when
+// there is nothing to save or a required field is empty, so the button stayed stuck. Frappe's
+// own Save hands the button to the save, which frees it on every path.
+function use_standard_save_button(frm) {
+	if (frm.is_new() || frm.doc.docstatus !== 0 || !frm.perm[0]?.write) return;
+	frm.page.btn_primary.removeAttr("aria-busy");
+	frm.page.set_primary_action(__("Save"), function () {
+		return frm.save("Save", null, this);
+	});
+}
 
 function can_mark_arrived(doc) {
 	return (

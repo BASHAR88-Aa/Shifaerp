@@ -106,3 +106,18 @@ def setup_patient_links():
 				validate_fields_for_doctype=False,
 			)
 			frappe.clear_cache(doctype=doctype)
+
+
+# Lists that open as a board: reception works the day's appointments by status, so the sidebar's
+# "Patient Appointment" opens the Appointments Board. The plain list stays in the view switcher.
+DEFAULT_VIEWS = {"Patient Appointment": "Kanban"}
+
+
+def setup_default_views():
+	for doctype, view in DEFAULT_VIEWS.items():
+		if not frappe.db.exists("DocType", doctype) or frappe.get_meta(doctype).default_view == view:
+			continue
+		make_property_setter(
+			doctype, None, "default_view", view, "Select", for_doctype=True, validate_fields_for_doctype=False
+		)
+		frappe.clear_cache(doctype=doctype)
