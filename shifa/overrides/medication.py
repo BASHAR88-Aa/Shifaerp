@@ -101,3 +101,54 @@ def get_unlinked_stock_items(txt, start, page_len):
 		row.manufacturer = None
 		row.parent = None
 	return rows
+
+
+@frappe.whitelist()
+def drug_code_for(medication: str) -> str | None:
+	"""The pharmacy Item a prescription row of this medication bills and dispenses.
+
+	A medication the hospital typed in by hand often has no linked Item, and the doctor then
+	could not save the encounter ("Drug Code is required"), with nothing on the screen to fix it.
+	Such a medication gets an Item of its own, linked to it, the way Healthcare links the items it
+	makes. A medication with several Items returns none: the doctor picks the brand."""
+	frappe.has_permission("Medication", "read", medication, throw=True)
+	items = _linked_items(medication)
+	if len(items) == 1:
+		return items[0]
+	if items:
+		return None
+
+	doc = frappe.get_doc("Medication", medication)
+	if not doc.is_orderable:
+		return None
+	item_code = medication
+	row = {"item_code": item_code, "item_group": "Drug", "is_billable": 1, "rate": 0}
+	if frappe.db.exists("Item", item_code):
+		# the pharmacy already made an Item of that name: link it as it is, unless another medication has it
+		if frappe.db.exists("Medication Linked Item", {"item": item_code, "parenttype": "Medication"}):
+			return None
+		row["stock_uom"] = frappe.db.get_value("Item", item_code, "stock_uom")
+	doc.append("linked_items", row)
+	doc.price_list = doc.price_list or frappe.db.get_single_value("Selling Settings", "selling_price_list")
+	doc.flags.ignore_permissions = True
+	doc.save()
+	items = _linked_items(medication)
+	return items[0] if len(items) == 1 else None
+
+
+def _linked_items(medication):
+	linked = frappe.get_all(
+		"Medication Linked Item",
+		filters={"parent": medication, "parenttype": "Medication"},
+		fields=["item", "item_code"],
+		order_by="idx",
+	)
+	items = []
+	for row in linked:
+		code = row.item or row.item_code
+		name = code and (
+			frappe.db.get_value("Item", code, "name") or frappe.db.get_value("Item", {"item_code": code}, "name")
+		)
+		if name and not frappe.db.get_value("Item", name, "disabled"):
+			items.append(name)
+	return items
