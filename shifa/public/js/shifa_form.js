@@ -211,3 +211,31 @@ frappe.ui.form.on("*", {
 		window.shifa_form_actions.update(frm);
 	},
 });
+
+// Back on a form. Frappe's goes one step back in the browser, but saving or changing the status
+// re-routes the form, so that step was often the same record and Back seemed to do nothing.
+// Back now goes to the last page that is not this record, or else to the record's list, which
+// opens on its board where there is one (the Appointments Board for appointments).
+document.addEventListener(
+	"click",
+	(event) => {
+		if (!event.target.closest?.(".page-head .page-back-button")) return;
+		const route = frappe.get_route() || [];
+		if (route[0] !== "Form") return;
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		frappe.set_route(...shifa_back_route(route));
+	},
+	true
+);
+
+function shifa_back_route([, doctype, name]) {
+	const history = frappe.route_history || [];
+	for (let i = history.length - 1; i >= 0; i--) {
+		const prev = history[i] || [];
+		const same_record = prev[0] === "Form" && prev[1] === doctype && (prev[2] === name || !prev[2]);
+		const new_record = prev[0] === "Form" && prev[1] === doctype && String(prev[2] || "").startsWith("new-");
+		if (prev.length && !same_record && !new_record) return prev;
+	}
+	return ["List", doctype];
+}
