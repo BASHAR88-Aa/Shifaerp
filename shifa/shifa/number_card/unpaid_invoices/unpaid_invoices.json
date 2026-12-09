@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 00:00:00.000000",
- "modified": "2026-12-03 00:00:00.000000",
+ "modified": "2026-12-09 14:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -15,7 +15,7 @@
  "stats_time_interval": "Daily",
  "show_full_number": 0,
  "report_function": "Sum",
- "currency": "",
+ "currency": "IQD",
  "parent_document_type": "",
  "document_type": "Sales Invoice",
  "function": "Sum",
