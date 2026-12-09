@@ -8227,3 +8227,63 @@ msgstr "غير معروف"
 
 msgid "Cannot mark Inpatient Record as Discharged since there are unbilled services."
 msgstr "لا يمكن إخراج المريض لوجود خدمات غير مفوترة."
+
+msgid "Chewable Tablet"
+msgstr "حبوب للمضغ"
+
+msgid "Ear Drops"
+msgstr "قطرة أذن"
+
+msgid "Effervescent Tablet"
+msgstr "أقراص فوارة"
+
+msgid "Eye Drops"
+msgstr "قطرة عين"
+
+msgid "Gel"
+msgstr "جل"
+
+msgid "Infusion"
+msgstr "مغذي (محلول وريدي)"
+
+msgid "Inhaler"
+msgstr "بخاخ استنشاق"
+
+msgid "Nasal Spray"
+msgstr "بخاخ أنف"
+
+msgid "Nebuliser Solution"
+msgstr "محلول للتبخير (نيبولايزر)"
+
+msgid "Ointment"
+msgstr "مرهم"
+
+msgid "Oral Drops"
+msgstr "قطرة فموية"
+
+msgid "Oral Gel"
+msgstr "جل فموي"
+
+msgid "Pessary"
+msgstr "تحاميل مهبلية"
+
+msgid "Sachet"
+msgstr "أكياس"
+
+msgid "Shampoo"
+msgstr "شامبو"
+
+msgid "Topical Solution"
+msgstr "محلول موضعي"
+
+msgid "Sublingual Tablet"
+msgstr "حبوب تحت اللسان"
+
+msgid "Suppository"
+msgstr "تحاميل"
+
+msgid "Suspension"
+msgstr "شراب معلق"
+
+msgid "Vaginal Tablet"
+msgstr "أقراص مهبلية"
