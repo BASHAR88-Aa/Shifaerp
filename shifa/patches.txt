@@ -34,3 +34,5 @@ shifa.patches.v0_17.department_menus
 shifa.patches.v0_18.baghdad_time
 shifa.patches.v0_18.discharge_permissions
 shifa.patches.v0_18.patient_name_titles
+shifa.patches.v0_19.appointments_open_as_board
+shifa.patches.v0_19.baghdad_time_for_users

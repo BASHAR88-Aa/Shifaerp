@@ -116,6 +116,18 @@ class TestSiteDefaults(IntegrationTestCase):
 		use_baghdad_time()
 		self.assertEqual(frappe.db.get_single_value("System Settings", "time_zone"), TIME_ZONE)
 
+	def test_users_follow_baghdad_set_by_hand(self):
+		frappe.db.set_single_value("System Settings", "time_zone", TIME_ZONE)
+		frappe.db.set_value("User", "Administrator", "time_zone", FALLBACK_TIME_ZONE)
+		use_baghdad_time()
+		self.assertEqual(frappe.db.get_value("User", "Administrator", "time_zone"), TIME_ZONE)
+
+	def test_appointments_open_as_board(self):
+		from shifa.setup.forms import setup_default_views
+
+		setup_default_views()
+		self.assertEqual(frappe.get_meta("Patient Appointment").default_view, "Kanban")
+
 	def test_chosen_time_zone_is_kept(self):
 		frappe.db.set_single_value("System Settings", "time_zone", "Asia/Dubai")
 		use_baghdad_time()

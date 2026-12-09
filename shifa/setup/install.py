@@ -8,7 +8,7 @@ from shifa.portal import setup_portal
 from shifa.setup.arabic import setup_arabic_lists
 from shifa.setup.clinical_lists import setup_clinical_lists
 from shifa.setup.emergency import setup_emergency
-from shifa.setup.forms import setup_form_layout, setup_patient_links
+from shifa.setup.forms import setup_default_views, setup_form_layout, setup_patient_links
 from shifa.setup.hr import setup_hr
 from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
@@ -48,6 +48,7 @@ def after_install():
 	setup_lab_orders()
 	setup_form_layout()
 	setup_patient_links()
+	setup_default_views()
 	setup_arabic_lists()
 	setup_clinical_lists()
 	frappe.db.commit()
@@ -61,6 +62,7 @@ def after_setup_wizard(args=None):
 	use_arabic()
 	use_baghdad_time()
 	setup_patient_links()
+	setup_default_views()
 	setup_outpatient()
 	setup_pharmacy()
 	setup_inpatient()
@@ -96,9 +98,12 @@ def use_baghdad_time():
 	"""The setup wizard could leave the system on India's time (its fallback), so every time in the
 	hospital was two and a half hours off and forms showed "Asia/Kolkata". Iraq's time instead."""
 	current = frappe.db.get_single_value("System Settings", "time_zone")
-	if current and current != FALLBACK_TIME_ZONE:
+	if current and current not in (FALLBACK_TIME_ZONE, TIME_ZONE):
 		return
-	_set_single_if_field_exists("System Settings", {"time_zone": TIME_ZONE})
+	if current != TIME_ZONE:
+		_set_single_if_field_exists("System Settings", {"time_zone": TIME_ZONE})
+	# Users keep their own time zone, which forms show under every time. A site moved to Baghdad
+	# by hand still had its users on India's time, so the appointment's time read "Asia/Kolkata".
 	User = frappe.qb.DocType("User")
 	frappe.qb.update(User).set(User.time_zone, TIME_ZONE).where(User.time_zone == FALLBACK_TIME_ZONE).run()
 	frappe.clear_cache()
