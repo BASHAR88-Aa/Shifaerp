@@ -61,6 +61,7 @@ def after_setup_wizard(args=None):
 	the hospital works in Arabic; anyone who prefers English can pick it in My Settings."""
 	use_arabic()
 	use_baghdad_time()
+	use_dinar_companies()
 	setup_patient_links()
 	setup_default_views()
 	setup_outpatient()
@@ -107,6 +108,44 @@ def use_baghdad_time():
 	User = frappe.qb.DocType("User")
 	frappe.qb.update(User).set(User.time_zone, TIME_ZONE).where(User.time_zone == FALLBACK_TIME_ZONE).run()
 	frappe.clear_cache()
+
+
+def use_dinar_companies():
+	"""Iraqi dinars for every company that has no accounting entries yet.
+
+	The setup wizard's currency could end up on the first one in its list (ALL, the Albanian lek),
+	so money showed as "L 0.00". A company that has not posted anything is moved to dinars with
+	its accounts, price lists and prices; one that has posted is left alone and reported."""
+	changed = []
+	for company, currency in frappe.get_all("Company", fields=["name", "default_currency"], as_list=True):
+		if currency == BASE_CURRENCY:
+			continue
+		if frappe.db.exists("GL Entry", {"company": company}):
+			print(f"Shifa: {company} is in {currency} and already has accounting entries; left as it is")
+			continue
+		frappe.db.set_value("Company", company, "default_currency", BASE_CURRENCY, update_modified=False)
+		Account = frappe.qb.DocType("Account")
+		(
+			frappe.qb.update(Account)
+			.set(Account.account_currency, BASE_CURRENCY)
+			.where((Account.company == company) & (Account.account_currency == currency))
+			.run()
+		)
+		for price_list in frappe.get_all("Price List", filters={"currency": currency}, pluck="name"):
+			frappe.db.set_value("Price List", price_list, "currency", BASE_CURRENCY, update_modified=False)
+			ItemPrice = frappe.qb.DocType("Item Price")
+			(
+				frappe.qb.update(ItemPrice)
+				.set(ItemPrice.currency, BASE_CURRENCY)
+				.where((ItemPrice.price_list == price_list) & (ItemPrice.currency == currency))
+				.run()
+			)
+		changed.append(company)
+	if changed:
+		frappe.db.set_single_value("Global Defaults", "default_currency", BASE_CURRENCY)
+		frappe.db.set_default("currency", BASE_CURRENCY)
+		frappe.clear_cache()
+	return changed
 
 
 def setup_currencies():
