@@ -78,3 +78,15 @@ class TestEncounterOrders(IntegrationTestCase):
 		self.assertRaises(
 			frappe.ValidationError, self.encounter, shifa_imaging_prescription=[{"note": "chest"}]
 		)
+
+
+class TestLabRowSplit(IntegrationTestCase):
+	def test_lab_test_and_other_test_become_two_rows(self):
+		from shifa.overrides.patient_encounter import split_lab_rows
+
+		encounter = frappe.new_doc("Patient Encounter")
+		encounter.append("lab_test_prescription", {"lab_test_code": "CBC", "observation_template": "SpO2"})
+		split_lab_rows(encounter)
+		rows = encounter.lab_test_prescription
+		self.assertEqual([(r.lab_test_code, r.observation_template) for r in rows], [("CBC", None), (None, "SpO2")])
+		self.assertEqual([r.idx for r in rows], [1, 2])

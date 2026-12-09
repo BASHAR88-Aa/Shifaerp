@@ -32,10 +32,32 @@ def setup_encounter_fields():
 
 def validate(doc, method=None):
 	set_patient_name(doc)
+	split_lab_rows(doc)
 	for row in doc.get(IMAGING_TABLE) or []:
 		if not row.observation_template:
 			frappe.throw(_("Row #{0} (Imaging Orders): choose the imaging exam").format(row.idx))
 		row.lab_test_code = None
+
+
+def split_lab_rows(doc):
+	"""One order per row. Marley makes a single Service Request from a lab row, and when the row
+	has both a lab test and an "Other Test" it orders only the other test: a CBC with SpO2 in the
+	same row never reached the lab. Such a row becomes two, the lab test and the other test."""
+	rows = doc.get("lab_test_prescription") or []
+	if doc.docstatus != 0 or not any(r.lab_test_code and r.observation_template for r in rows):
+		return
+	split = []
+	for row in rows:
+		split.append(row)
+		if row.lab_test_code and row.observation_template and not row.service_request:
+			other = frappe.copy_doc(row)
+			other.lab_test_code = None
+			other.lab_test_name = None
+			row.observation_template = None
+			split.append(other)
+	doc.set("lab_test_prescription", [])
+	for row in split:
+		doc.append("lab_test_prescription", row)
 
 
 def set_patient_name(doc):
