@@ -33,22 +33,26 @@ def setup_radiology():
 	if not frappe.db.exists("Item Group", ITEM_GROUP):
 		return
 	for exam, abbr in EXAMS:
-		if frappe.db.exists("Observation Template", exam):
-			continue
-		frappe.get_doc(
-			{
-				"doctype": "Observation Template",
-				"observation": exam,
-				"observation_category": "Imaging",
-				"permitted_data_type": "Text",
-				"abbr": abbr,
-				"medical_department": DEPARTMENT,
-				"is_billable": 1,
-				"item_code": exam,
-				"item_group": ITEM_GROUP,
-				"rate": 0,
-			}
-		).insert(ignore_permissions=True)
+		if not frappe.db.exists("Observation Template", exam):
+			make_exam(exam, abbr)
+
+
+def make_exam(exam, abbr):
+	"""A billable imaging exam; its price starts at 0 and the hospital sets its own."""
+	return frappe.get_doc(
+		{
+			"doctype": "Observation Template",
+			"observation": exam,
+			"observation_category": "Imaging",
+			"permitted_data_type": "Text",
+			"abbr": abbr,
+			"medical_department": DEPARTMENT,
+			"is_billable": 1,
+			"item_code": exam,
+			"item_group": ITEM_GROUP,
+			"rate": 0,
+		}
+	).insert(ignore_permissions=True)
 
 
 def _default_print_format():
