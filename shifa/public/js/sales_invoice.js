@@ -2,6 +2,7 @@
 frappe.ui.form.on("Sales Invoice", {
 	refresh(frm) {
 		add_contract_split_button(frm);
+		add_all_requests_button(frm);
 		if (frm.doc.docstatus !== 1 || !frm.doc.patient || frm.doc.outstanding_amount <= 0 || frm.doc.is_return) return;
 		frm.add_custom_button(__("Receive Payment (IQD / USD)"), () => receive_payment_dialog(frm));
 	},
@@ -194,4 +195,62 @@ function fill_prescription_dialog(dialog) {
 	frappe
 		.call("shifa.overrides.sales_invoice.latest_prescription", { patient })
 		.then(({ message }) => message && dialog.set_value("encounter", message));
+}
+
+// One click for everything the patient still owes: the consultation, lab tests, imaging,
+// procedures and other services, and the prescribed medicines. All are ticked; untick any that
+// should wait, then Add. They go after what the invoice already has.
+function add_all_requests_button(frm) {
+	if (frm.doc.docstatus !== 0 || frm.doc.is_return) return;
+	frm.add_custom_button(__("All Patient Requests"), () => pick_all_requests(frm), __("Get Items From"));
+}
+
+function pick_all_requests(frm) {
+	if (!frm.doc.patient) {
+		frappe.throw(__("Please select a Patient to be invoiced"));
+	}
+	frappe
+		.call({
+			method: "shifa.accounts.patient_requests.get_unbilled_requests",
+			args: { patient: frm.doc.patient, company: frm.doc.company, customer: frm.doc.customer },
+			freeze: true,
+		})
+		.then(({ message }) => {
+			const on_invoice = new Set((frm.doc.items || []).map((row) => `${row.reference_dt}|${row.reference_dn}`));
+			const rows = (message || []).filter((row) => !on_invoice.has(`${row.dt}|${row.dn}`));
+			if (!rows.length) {
+				frappe.msgprint(__("This patient has no requests left to bill"));
+				return;
+			}
+			const dialog = new frappe.ui.Dialog({
+				title: __("All Patient Requests"),
+				fields: [
+					{
+						fieldtype: "MultiCheck",
+						fieldname: "requests",
+						label: __("Requests"),
+						columns: 1,
+						options: rows.map((row, i) => ({
+							label: `${row.label}${row.qty > 1 ? ` × ${row.qty}` : ""} (${__(row.dt)})`,
+							value: String(i),
+							checked: 1,
+						})),
+					},
+				],
+				primary_action_label: __("Add"),
+				primary_action(values) {
+					const picked = (values.requests || []).map((i) => rows[cint(i)]);
+					if (!picked.length) return frappe.msgprint(__("Tick at least one request"));
+					dialog.hide();
+					frm.doc.items = (frm.doc.items || []).filter((row) => row.item_code);
+					frappe
+						.call({ doc: frm.doc, method: "set_healthcare_services", args: { checked_values: picked }, freeze: true })
+						.then(() => {
+							frm.trigger("validate");
+							frm.refresh_fields();
+						});
+				},
+			});
+			dialog.show();
+		});
 }
