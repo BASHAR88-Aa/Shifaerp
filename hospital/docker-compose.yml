@@ -24,7 +24,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      redis-cache:
+        condition: service_started
     entrypoint: [bash, -c]
+    # After an update the cache still lists the old version's style files, which the new image no
+    # longer has, and the web server keeps that list in memory: the desk opened with no styling.
+    # Forget the list here, before the web server starts, so it reads the new one.
     # The socket server checks each login by calling the web server at the browser's own address,
     # which the socket container can't reach. Point it at the backend instead.
     command:
@@ -38,6 +43,7 @@ services:
         bench set-config -gp socketio_port 9000;
         bench set-config -g webserver_host backend;
         bench set-config -gp webserver_port 8000;
+        env/bin/python -c "import redis; redis.Redis.from_url('redis://redis-cache:6379', socket_connect_timeout=10).delete('assets_json')" || echo "could not clear the old assets list";
 
   # Creates the site on the first start. On later starts (and after an update) it backs up first,
   # then installs any missing app and applies the update's database changes.
