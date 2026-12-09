@@ -132,7 +132,37 @@ if (typeof set_primary_action === "function") {
 			field.is_title_link = () => false;
 			field.set_formatted_input(field.get_value());
 		}
+		keep_items_on_add(frm, dialog);
 		return marley_set_primary_action(frm, dialog, ...rest);
+	};
+}
+
+// Marley's "Add" emptied the invoice first, so picking the prescriptions after the healthcare
+// services (or the other way round) wiped the rows already there. Only the blank starting row
+// goes now; the picked items are added after what the invoice already has.
+function keep_items_on_add(frm, dialog) {
+	if (dialog.__shifa_keeps_items) return;
+	dialog.__shifa_keeps_items = true;
+	const set_action = dialog.set_primary_action;
+	dialog.set_primary_action = function (label, click) {
+		if (typeof click !== "function") return set_action.call(this, label, click);
+		return set_action.call(this, label, async function (...args) {
+			const set_value = frm.set_value;
+			frm.set_value = function (field, value, ...more) {
+				if (field === "items" && Array.isArray(value) && !value.length) {
+					frm.doc.items = (frm.doc.items || []).filter((row) => row.item_code);
+					frm.doc.items.forEach((row, i) => (row.idx = i + 1));
+					frm.refresh_field("items");
+					return Promise.resolve();
+				}
+				return set_value.call(this, field, value, ...more);
+			};
+			try {
+				return await click.apply(this, args);
+			} finally {
+				frm.set_value = set_value;
+			}
+		});
 	};
 }
 
