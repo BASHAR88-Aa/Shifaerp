@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 00:00:00.000000",
- "modified": "2026-12-03 00:00:00.000000",
+ "modified": "2026-12-10 12:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -75,6 +75,42 @@
  ],
  "shortcuts": [
   {
+   "label": "New Doctor",
+   "type": "DocType",
+   "link_to": "Healthcare Practitioner",
+   "doc_view": "New",
+   "kanban_board": "",
+   "color": "Blue",
+   "icon": "user-round-plus"
+  },
+  {
+   "label": "Doctors",
+   "type": "DocType",
+   "link_to": "Healthcare Practitioner",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Blue",
+   "icon": "user-round"
+  },
+  {
+   "label": "Doctor Schedules",
+   "type": "DocType",
+   "link_to": "Practitioner Schedule",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Green",
+   "icon": "calendar-clock"
+  },
+  {
+   "label": "Medical Departments",
+   "type": "DocType",
+   "link_to": "Medical Department",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Orange",
+   "icon": "building-2"
+  },
+  {
    "label": "Hospital Overview",
    "link_to": "Hospital Overview",
    "type": "Report",
@@ -147,5 +183,5 @@
    "doc_view": ""
   }
  ],
- "content": "[{\"id\": \"hdr-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-revenue_this_month\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revenue This Month\", \"col\": 4}}, {\"id\": \"card-unpaid_invoices\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unpaid Invoices\", \"col\": 4}}, {\"id\": \"card-patients_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Patients Today\", \"col\": 4}}, {\"id\": \"card-emergency_visits_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Emergency Visits Today\", \"col\": 4}}, {\"id\": \"card-inpatients_now\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inpatients Now\", \"col\": 4}}, {\"id\": \"card-bed_occupancy\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bed Occupancy\", \"col\": 4}}, {\"id\": \"chart-daily_revenue\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Revenue\", \"col\": 12}}, {\"id\": \"chart-revenue_by_service_line\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Revenue by Service Line\", \"col\": 6}}, {\"id\": \"chart-daily_patient_visits\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Patient Visits\", \"col\": 6}}, {\"id\": \"hdr-reports\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Reports</span>\", \"col\": 12}}, {\"id\": \"sc-hospital_overview\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hospital Overview\", \"col\": 3}}, {\"id\": \"sc-daily_outpatient_register\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Daily Outpatient Register\", \"col\": 3}}, {\"id\": \"sc-emergency_times\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Times\", \"col\": 3}}, {\"id\": \"sc-radiology_worklist\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Radiology Worklist\", \"col\": 3}}, {\"id\": \"sc-bed_occupancy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bed Occupancy\", \"col\": 3}}, {\"id\": \"sc-inpatient_statement\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inpatient Statement\", \"col\": 3}}, {\"id\": \"sc-doctor_shares\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Doctor Shares\", \"col\": 3}}, {\"id\": \"sc-contract_claims\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Contract Claims\", \"col\": 3}}, {\"id\": \"sc-near_expiry_medicines\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Near Expiry Medicines\", \"col\": 3}}, {\"id\": \"sc-reorder_alerts\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Reorder Alerts\", \"col\": 3}}, {\"id\": \"sc-department_consumption\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Department Consumption\", \"col\": 3}}, {\"id\": \"sc-on_call_summary\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"On Call Summary\", \"col\": 3}}]"
+ "content": "[{\"id\": \"hdr-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-revenue_this_month\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revenue This Month\", \"col\": 4}}, {\"id\": \"card-unpaid_invoices\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unpaid Invoices\", \"col\": 4}}, {\"id\": \"card-patients_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Patients Today\", \"col\": 4}}, {\"id\": \"card-emergency_visits_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Emergency Visits Today\", \"col\": 4}}, {\"id\": \"card-inpatients_now\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inpatients Now\", \"col\": 4}}, {\"id\": \"card-bed_occupancy\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bed Occupancy\", \"col\": 4}}, {\"id\": \"hdr-setup\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Doctors and Departments</span>\", \"col\": 12}}, {\"id\": \"sc-new_doctor\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Doctor\", \"col\": 3}}, {\"id\": \"sc-doctors\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Doctors\", \"col\": 3}}, {\"id\": \"sc-doctor_schedules\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Doctor Schedules\", \"col\": 3}}, {\"id\": \"sc-medical_departments\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Medical Departments\", \"col\": 3}}, {\"id\": \"chart-daily_revenue\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Revenue\", \"col\": 12}}, {\"id\": \"chart-revenue_by_service_line\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Revenue by Service Line\", \"col\": 6}}, {\"id\": \"chart-daily_patient_visits\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Patient Visits\", \"col\": 6}}, {\"id\": \"hdr-reports\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Reports</span>\", \"col\": 12}}, {\"id\": \"sc-hospital_overview\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hospital Overview\", \"col\": 3}}, {\"id\": \"sc-daily_outpatient_register\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Daily Outpatient Register\", \"col\": 3}}, {\"id\": \"sc-emergency_times\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Times\", \"col\": 3}}, {\"id\": \"sc-radiology_worklist\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Radiology Worklist\", \"col\": 3}}, {\"id\": \"sc-bed_occupancy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bed Occupancy\", \"col\": 3}}, {\"id\": \"sc-inpatient_statement\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inpatient Statement\", \"col\": 3}}, {\"id\": \"sc-doctor_shares\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Doctor Shares\", \"col\": 3}}, {\"id\": \"sc-contract_claims\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Contract Claims\", \"col\": 3}}, {\"id\": \"sc-near_expiry_medicines\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Near Expiry Medicines\", \"col\": 3}}, {\"id\": \"sc-reorder_alerts\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Reorder Alerts\", \"col\": 3}}, {\"id\": \"sc-department_consumption\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Department Consumption\", \"col\": 3}}, {\"id\": \"sc-on_call_summary\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"On Call Summary\", \"col\": 3}}]"
 }
