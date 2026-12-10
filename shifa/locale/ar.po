@@ -8299,3 +8299,18 @@ msgstr "الطلبات"
 
 msgid "Tick at least one request"
 msgstr "اختر طلباً واحداً على الأقل"
+
+msgid "Doctors and Departments"
+msgstr "الأطباء والأقسام"
+
+msgid "Doctors"
+msgstr "الأطباء"
+
+msgid "New Doctor"
+msgstr "طبيب جديد"
+
+msgid "Doctor Schedules"
+msgstr "جداول دوام الأطباء"
+
+msgid "Medical Departments"
+msgstr "الأقسام الطبية"

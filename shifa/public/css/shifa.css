@@ -984,3 +984,24 @@ body[data-route^="Form/"] .page-head .page-back-button::after {
 	background: var(--shifa-brand, #0f766e);
 	color: #fff;
 }
+
+/* Collapsed beside the dock, Frappe hides the whole sidebar and shows the arrow that brings it back
+   only while the pointer is on a 4px edge, so staff thought the menus were gone. Keep the arrow
+   showing, a little larger, whenever the sidebar is shut. */
+@media (min-width: 768px) {
+	.body-sidebar-container.sidebar-hidden .sidebar-collapse-arrow,
+	.body-sidebar-container:not(.expanded) .sidebar-collapse-arrow {
+		opacity: 1;
+		pointer-events: auto;
+		width: 28px;
+		height: 28px;
+		background: var(--primary, #0f766e);
+		border-color: var(--primary, #0f766e);
+		color: #fff;
+	}
+	.body-sidebar-container.sidebar-hidden .sidebar-collapse-arrow svg,
+	.body-sidebar-container:not(.expanded) .sidebar-collapse-arrow svg {
+		width: 14px;
+		height: 14px;
+	}
+}
