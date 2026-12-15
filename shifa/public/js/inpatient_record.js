@@ -12,6 +12,7 @@ frappe.ui.form.on("Inpatient Record", {
 		);
 		if (!["Discharged", "Cancelled"].includes(frm.doc.status)) {
 			frm.add_custom_button(__("Collect Deposit"), () => collect_deposit(frm), __("Billing"));
+			frm.add_custom_button(__("Surgery Package"), () => open_package(frm), __("Billing"));
 		}
 	},
 });
@@ -43,4 +44,26 @@ function collect_deposit(frm) {
 		},
 	});
 	dialog.show();
+}
+
+// The admission's package if it has one; otherwise the patient's quoted one, linked to this
+// admission, or a new one.
+function open_package(frm) {
+	frappe.db
+		.get_list("Patient Package", {
+			filters: { patient: frm.doc.patient, status: ["in", ["Quoted", "Active"]] },
+			fields: ["name", "inpatient_record"],
+			order_by: "creation desc",
+		})
+		.then((rows) => {
+			const mine = rows.find((r) => r.inpatient_record === frm.doc.name);
+			const quoted = rows.find((r) => !r.inpatient_record);
+			if (mine) return frappe.set_route("Form", "Patient Package", mine.name);
+			if (quoted) {
+				return frappe.db
+					.set_value("Patient Package", quoted.name, "inpatient_record", frm.doc.name)
+					.then(() => frappe.set_route("Form", "Patient Package", quoted.name));
+			}
+			frappe.new_doc("Patient Package", { patient: frm.doc.patient, inpatient_record: frm.doc.name, company: frm.doc.company });
+		});
 }

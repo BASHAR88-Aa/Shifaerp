@@ -78,8 +78,12 @@ doc_events = {
 		"on_submit": [
 			"shifa.overrides.sales_invoice.on_submit",
 			"shifa.laboratory.orders.release_paid_orders",
+			"shifa.surgery.packages.update_package_status",
 		],
-		"on_cancel": "shifa.overrides.sales_invoice.on_cancel",
+		"on_cancel": [
+			"shifa.overrides.sales_invoice.on_cancel",
+			"shifa.surgery.packages.update_package_status",
+		],
 	},
 	"Healthcare Practitioner": {
 		"validate": "shifa.overrides.healthcare_practitioner.validate",

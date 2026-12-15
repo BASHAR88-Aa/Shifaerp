@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "autoname": "field:package_name",
+ "creation": "2026-12-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "package_name",
+  "procedure_template",
+  "price",
+  "column_break_a",
+  "ward_type",
+  "included_days",
+  "item",
+  "disabled",
+  "section_includes",
+  "includes_operating_room",
+  "includes_anaesthesia",
+  "column_break_b",
+  "includes_consumables",
+  "includes_doctor_visits",
+  "section_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "package_name",
+   "fieldtype": "Data",
+   "label": "Package Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "procedure_template",
+   "fieldtype": "Link",
+   "label": "Operation",
+   "options": "Clinical Procedure Template",
+   "in_list_view": 1,
+   "description": "The operation the package is sold for. Its own fee is included in the package price."
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Package Price",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ward_type",
+   "fieldtype": "Link",
+   "label": "Room Type",
+   "options": "Healthcare Service Unit Type"
+  },
+  {
+   "fieldname": "included_days",
+   "fieldtype": "Int",
+   "label": "Days Included",
+   "default": "1",
+   "description": "Days in the room included in the price. Days beyond them are billed at the room's daily rate."
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Billing Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_includes",
+   "fieldtype": "Section Break",
+   "label": "Included in the Price"
+  },
+  {
+   "fieldname": "includes_operating_room",
+   "fieldtype": "Check",
+   "label": "Operating Room",
+   "default": "1"
+  },
+  {
+   "fieldname": "includes_anaesthesia",
+   "fieldtype": "Check",
+   "label": "Anaesthesia",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_b",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "includes_consumables",
+   "fieldtype": "Check",
+   "label": "Operation Consumables",
+   "default": "1"
+  },
+  {
+   "fieldname": "includes_doctor_visits",
+   "fieldtype": "Check",
+   "label": "Doctor Visits in the Ward",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Printed on the quote, for example what is not included."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Surgery Package",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "print": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "write": 1,
+   "print": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "write": 1,
+   "print": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "print": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "print": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "print": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "naming_rule": "By fieldname",
+ "search_fields": "procedure_template",
+ "title_field": "package_name"
+}

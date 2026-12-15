@@ -8533,3 +8533,120 @@ msgstr "المدفوع اليوم"
 
 msgid "Still owed"
 msgstr "الباقي بذمته"
+
+msgid "Surgery Package"
+msgstr "باكج عملية"
+
+msgid "Patient Package"
+msgstr "باكج المريض"
+
+msgid "Package Name"
+msgstr "اسم الباكج"
+
+msgid "Package Price"
+msgstr "سعر الباكج"
+
+msgid "The operation the package is sold for. Its own fee is included in the package price."
+msgstr "العملية التي يُباع لها الباكج. أجورها داخلة بسعر الباكج."
+
+msgid "Room Type"
+msgstr "نوع الغرفة"
+
+msgid "Days Included"
+msgstr "الأيام المشمولة"
+
+msgid "Days in the room included in the price. Days beyond them are billed at the room's daily rate."
+msgstr "أيام الرقود المشمولة بالسعر. الأيام الزائدة تُحسب بسعر الغرفة اليومي."
+
+msgid "Included in the Price"
+msgstr "مشمول بالسعر"
+
+msgid "Operation Consumables"
+msgstr "مستهلكات العملية"
+
+msgid "Doctor Visits in the Ward"
+msgstr "زيارات الطبيب بالردهة"
+
+msgid "Printed on the quote, for example what is not included."
+msgstr "تُطبع على عرض السعر، مثلاً ما هو غير مشمول."
+
+msgid "Agreed Price"
+msgstr "السعر المتفق عليه"
+
+msgid "The price agreed with the patient. It can differ from the package's list price."
+msgstr "السعر المتفق عليه مع المريض. ممكن يختلف عن سعر الباكج الأساسي."
+
+msgid "Quote Date"
+msgstr "تاريخ العرض"
+
+msgid "Valid Till"
+msgstr "صالح لغاية"
+
+msgid "Set when the patient is admitted for the operation. The package is billed with this admission."
+msgstr "يُحدد عند إدخال المريض للعملية. الباكج يُحاسب مع هذا الرقود."
+
+msgid "Quoted"
+msgstr "عرض سعر"
+
+msgid "Package Price must be more than zero"
+msgstr "سعر الباكج لازم يكون أكثر من صفر"
+
+msgid "Days Included cannot be negative"
+msgstr "الأيام المشمولة ما تكون بالسالب"
+
+msgid "Agreed Price must be more than zero"
+msgstr "السعر المتفق عليه لازم يكون أكثر من صفر"
+
+msgid "The admission belongs to another patient"
+msgstr "الرقود يعود لمريض آخر"
+
+msgid "This admission already has a package: {0}"
+msgstr "هذا الرقود عنده باكج: {0}"
+
+msgid "A billed package cannot be deleted"
+msgstr "لا يمكن حذف باكج محاسب"
+
+msgid "A billed package cannot be cancelled. Cancel its invoice first."
+msgstr "لا يمكن إلغاء باكج محاسب. ألغِ فاتورته أولاً."
+
+msgid "Included in the package {0}"
+msgstr "ضمن الباكج {0}"
+
+msgid "{0} of {1} days included in the package {2}"
+msgstr "{0} من {1} أيام ضمن الباكج {2}"
+
+msgid "The surgery package is not billed yet: {0}"
+msgstr "باكج العملية لم يُحاسب بعد: {0}"
+
+msgid "Print Quote"
+msgstr "طباعة عرض السعر"
+
+msgid "Cancel Package"
+msgstr "إلغاء الباكج"
+
+msgid "Cancel this package? The admission is then billed service by service."
+msgstr "إلغاء هذا الباكج؟ بعدها يُحاسب الرقود خدمة خدمة."
+
+msgid "Operation Price Quote"
+msgstr "عرض سعر عملية"
+
+msgid "The operation and the surgeon's fee"
+msgstr "العملية وأجور الجراح"
+
+msgid "{0} days in {1}"
+msgstr "{0} أيام في {1}"
+
+msgid "the ward"
+msgstr "الردهة"
+
+msgid "Not Included"
+msgstr "غير مشمول"
+
+msgid "Medicines, lab tests, imaging and extra days in the room are billed as used."
+msgstr "الأدوية والتحاليل والأشعة والأيام الزائدة تُحسب حسب الاستخدام."
+
+msgid "Patient or Relative"
+msgstr "المريض أو ذويه"
+
+msgid "Hospital Accounts"
+msgstr "حسابات المستشفى"
