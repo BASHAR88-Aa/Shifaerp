@@ -4,11 +4,44 @@ frappe.ui.form.on("Shifa Settings", {
 			frm.set_intro(__("Last exchange rate update: {0}", [frappe.datetime.str_to_user(frm.doc.rate_date)]));
 		}
 		if (frappe.user.has_role("System Manager")) {
+			frm.add_custom_button(__("Load Starter Lists"), () => shifa_load_starter_pack());
 			frm.add_custom_button(__("Load Demo Hospital"), () => shifa_load_demo());
 			frm.add_custom_button(__("Clear Patients and Transactions"), () => shifa_clear_data());
 		}
 	},
 });
+
+// Common lab tests, imaging exams, medicines and operations, with starting prices. Records the
+// hospital already has are left as they are.
+function shifa_load_starter_pack() {
+	frappe.confirm(
+		__("This adds the common lab tests, imaging exams, medicines and operations with starting prices. Anything already on the site is left as it is. Continue?"),
+		() => {
+			frappe.realtime.off("shifa_starter_pack_loaded");
+			frappe.realtime.on("shifa_starter_pack_loaded", (data) => {
+				frappe.realtime.off("shifa_starter_pack_loaded");
+				frappe.hide_progress();
+				if (data.error) {
+					frappe.msgprint({ title: __("Starter lists were not loaded"), indicator: "red", message: `<pre>${frappe.utils.escape_html(data.error)}</pre>` });
+					return;
+				}
+				const titles = { lab_tests: __("Lab Tests"), imaging: __("Imaging Exams"), medications: __("Medicines"), operations: __("Operations") };
+				const rows = Object.entries(data.summary || {})
+					.map(([key, r]) => `<tr><td>${titles[key] || key}</td><td>${r.added}</td><td>${r.existing}</td><td>${r.failed}</td></tr>`)
+					.join("");
+				frappe.msgprint({
+					title: __("Starter lists are ready"),
+					indicator: "green",
+					message: `<table class="table table-bordered"><thead><tr><th></th><th>${__("Added")}</th><th>${__("Already There")}</th><th>${__("Failed")}</th></tr></thead><tbody>${rows}</tbody></table>
+						<p>${__("Check the prices before the first patient: report Items Without Price.")}</p>`,
+				});
+			});
+			frappe.call({ method: "shifa.setup.starter_pack.start" }).then(() => {
+				frappe.show_progress(__("Loading starter lists"), 1, 2, __("This takes a few minutes..."));
+			});
+		}
+	);
+}
 
 function shifa_load_demo() {
 	frappe.confirm(

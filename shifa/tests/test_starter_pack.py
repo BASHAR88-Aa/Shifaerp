@@ -51,3 +51,15 @@ class TestStarterPack(IntegrationTestCase):
 			self.assertEqual(result["added"], 0, key)
 			self.assertEqual(result["failed"], [], key)
 		self.assertEqual(frappe.db.get_value("Lab Test Template", name, "lab_test_normal_range"), "74 - 106")
+
+	def test_operations_are_billable_with_anaesthesia_fee(self):
+		from shifa.setup.starter_data import OPERATIONS
+
+		code, english, arabic, department, _fee, anaesthesia_fee, _minutes = OPERATIONS[-1]
+		operation = frappe.get_doc("Clinical Procedure Template", arabic)
+		self.assertEqual(operation.description, english)
+		self.assertEqual(operation.item, code)
+		self.assertTrue(operation.is_billable)
+		self.assertEqual(operation.shifa_anaesthesia_fee, anaesthesia_fee)
+		self.assertEqual(operation.medical_department, department)
+		self.assertGreaterEqual(frappe.db.count("Clinical Procedure Template", {"name": ("in", [o[2] for o in OPERATIONS])}), 50)
