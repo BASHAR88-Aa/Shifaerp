@@ -15,8 +15,8 @@ from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.letter_head import setup_letter_head
 from shifa.setup.outpatient import setup_outpatient
-from shifa.setup.pdf import use_system_chromium
 from shifa.setup.patient_fields import setup_patient_fields
+from shifa.setup.pdf import use_system_chromium
 from shifa.setup.pharmacy import setup_pharmacy
 from shifa.setup.radiology import setup_radiology
 from shifa.setup.staff import setup_staff_profiles

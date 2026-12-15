@@ -13,7 +13,12 @@ TEMPLATE = "Clinical Procedure Template"
 
 
 def bill_operation_not_consultation(doc, method=None):
-	if not doc.get("procedure_template") or doc.get("invoiced"):
+	if doc.get("invoiced"):
+		return
+	if not doc.get("procedure_template"):
+		# the operation was taken off the booking: it is a consultation again
+		if doc.template_dt == TEMPLATE:
+			doc.template_dt = doc.template_dn = None
 		return
 	if doc.template_dt and doc.template_dt != "Appointment Type":
 		return

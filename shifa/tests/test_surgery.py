@@ -222,6 +222,9 @@ class TestSurgery(IntegrationTestCase):
 		bill_operation_not_consultation(booking)
 		self.assertEqual((booking.template_dt, booking.template_dn), (TEMPLATE, self.template))
 		self.assertFalse(booking.invoiced)
+		booking.procedure_template = None
+		bill_operation_not_consultation(booking)
+		self.assertFalse(booking.template_dt)
 
 		# ordered by the doctor: the order bills the operation, the booking nothing
 		ordered = frappe.new_doc("Patient Appointment")

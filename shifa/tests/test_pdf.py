@@ -1,6 +1,5 @@
 from unittest.mock import patch
 
-import frappe
 from frappe.tests import IntegrationTestCase
 
 from shifa.setup import pdf

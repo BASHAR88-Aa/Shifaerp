@@ -3,7 +3,8 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import nowdate
 
 from shifa.accounts.clearance import emergency_record as close_emergency
-from shifa.accounts.clearance import inpatient_record as discharge, patient_balance
+from shifa.accounts.clearance import inpatient_record as discharge
+from shifa.accounts.clearance import patient_balance
 from shifa.accounts.payments import receive_payment
 from shifa.setup.clearance import setup_clearance
 from shifa.setup.emergency import setup_emergency
