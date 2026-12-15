@@ -8680,3 +8680,42 @@ msgstr "مشغولة الآن"
 
 msgid "No operating rooms yet. Add a service unit of the operating room type."
 msgstr "لا توجد صالات عمليات بعد. أضف وحدة خدمة من نوع صالة عمليات."
+
+msgid "Hospital Today"
+msgstr "المستشفى اليوم"
+
+msgid "Cash Boxes"
+msgstr "الصناديق"
+
+msgid "Clinic Visits"
+msgstr "مراجعات العيادة"
+
+msgid "Beds in Use"
+msgstr "الأسرة المشغولة"
+
+msgid "Still Owed"
+msgstr "ديون باقية"
+
+msgid "Patients Owe"
+msgstr "على المرضى"
+
+msgid "Contracts Owe"
+msgstr "على الشركات المتعاقدة"
+
+msgid "Revenue by Service"
+msgstr "الإيراد حسب الخدمة"
+
+msgid "Top Doctors Today"
+msgstr "أعلى الأطباء اليوم"
+
+msgid "Last 7 Days"
+msgstr "آخر 7 أيام"
+
+msgid "Updated"
+msgstr "آخر تحديث"
+
+msgid "Open the System"
+msgstr "افتح النظام"
+
+msgid "Owner Dashboard"
+msgstr "لوحة المالك"
