@@ -37,6 +37,7 @@ doctype_js = {
 	"Sample Collection": "public/js/sample_collection.js",
 	"Lab Test": "public/js/lab_test.js",
 	"Patient Encounter": "public/js/patient_encounter.js",
+	"Medication Request": "public/js/medication_request.js",
 }
 
 page_js = {"setup-wizard": "public/js/setup_wizard.js"}

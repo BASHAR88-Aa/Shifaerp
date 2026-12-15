@@ -63,6 +63,46 @@ class TestDispensing(IntegrationTestCase):
 		set_pharmacy_stock(other)
 		self.assertFalse(other.update_stock, "a line that is not a prescription is left alone")
 
+	def make_request(self, patient, quantity=10):
+		request = frappe.get_doc(
+			{
+				"doctype": "Medication Request",
+				"patient": patient.name,
+				"medication_item": self.item,
+				"quantity": quantity,
+				"company": company(),
+				"order_date": nowdate(),
+				"order_time": "09:00:00",
+				"dosage_form": frappe.db.get_value("Dosage Form", {}, "name"),
+				"dosage": frappe.db.get_value("Prescription Dosage", {}, "name"),
+				"status": "active-Medication Request Status",
+				"practitioner": frappe.db.get_value("Healthcare Practitioner", {}, "name"),
+			}
+		)
+		request.insert(ignore_permissions=True)
+		request.submit()
+		return request
+
+	def test_dispense_button_makes_the_invoice(self):
+		from shifa.pharmacy.dispense import make_dispense_invoice
+
+		request = self.make_request(make_patient(), quantity=6)
+		name = make_dispense_invoice(request.name)["invoice"]
+		invoice = frappe.get_doc("Sales Invoice", name)
+		self.assertEqual(invoice.docstatus, 0)
+		self.assertEqual(invoice.patient, request.patient)
+		self.assertEqual(len(invoice.items), 1)
+		line = invoice.items[0]
+		self.assertEqual((line.item_code, flt(line.qty)), (self.item, 6))
+		self.assertEqual((line.reference_dt, line.reference_dn), ("Medication Request", request.name))
+		self.assertEqual(invoice.update_stock, 1)
+		self.assertEqual(line.warehouse, self.pharmacy)
+		# a second click opens the same draft
+		self.assertEqual(make_dispense_invoice(request.name)["invoice"], name)
+		invoice.submit()
+		self.assertEqual(frappe.db.get_value("Medication Request", request.name, "status"), MEDICATION_COMPLETED)
+		self.assertRaises(frappe.ValidationError, make_dispense_invoice, request.name)
+
 	def test_dispensed_request_is_completed(self):
 		patient = make_patient()
 		request = frappe.get_doc(
