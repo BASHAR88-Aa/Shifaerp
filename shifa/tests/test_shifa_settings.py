@@ -44,3 +44,31 @@ class TestShifaSettings(IntegrationTestCase):
 		settings = frappe.get_single("Shifa Settings")
 		settings.foreign_currency = settings.base_currency
 		self.assertRaises(frappe.ValidationError, settings.save)
+
+	def test_negative_stock_switch_follows_stock_settings(self):
+		from shifa.shifa.doctype.shifa_settings.shifa_settings import get_allow_negative_stock
+
+		original = get_allow_negative_stock()
+		try:
+			settings = frappe.get_single("Shifa Settings")
+			settings.allow_negative_stock = 1
+			settings.save()
+			self.assertEqual(get_allow_negative_stock(), 1)
+
+			settings.allow_negative_stock = 0
+			settings.save()
+			self.assertEqual(get_allow_negative_stock(), 0)
+		finally:
+			frappe.db.set_single_value("Stock Settings", "allow_negative_stock", original)
+
+	def test_negative_stock_shows_stock_settings_value(self):
+		from shifa.shifa.doctype.shifa_settings.shifa_settings import get_allow_negative_stock
+
+		original = get_allow_negative_stock()
+		try:
+			frappe.db.set_single_value("Stock Settings", "allow_negative_stock", 1)
+			settings = frappe.get_single("Shifa Settings")
+			settings.run_method("onload")
+			self.assertEqual(settings.allow_negative_stock, 1)
+		finally:
+			frappe.db.set_single_value("Stock Settings", "allow_negative_stock", original)
