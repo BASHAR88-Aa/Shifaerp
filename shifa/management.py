@@ -40,6 +40,10 @@ def item_service_lines():
 	mark([u.item for u in unit_types if u.is_ot], OPERATIONS)
 	mark([u.item for u in unit_types if u.inpatient_occupancy], BEDS)
 	mark(frappe.get_all("Clinical Procedure Template", pluck="item"), OPERATIONS)
+	mark(frappe.get_all("Surgery Package", pluck="item"), OPERATIONS)
+	from shifa.setup.surgery import ANAESTHESIA_ITEM
+
+	mark([ANAESTHESIA_ITEM], OPERATIONS)
 
 	consultation_items = [
 		frappe.db.get_single_value("Healthcare Settings", "op_consulting_charge_item"),

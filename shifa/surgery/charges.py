@@ -130,10 +130,13 @@ def unbilled_charges_of_admission(inpatient_record):
 def get_healthcare_services_to_invoice(
 	patient: str, customer: str, company: str, link_customer: bool | int | float | str = False
 ) -> list[dict]:
-	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges."""
+	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges and the
+	patient's surgery packages."""
 	from healthcare.healthcare.utils import get_healthcare_services_to_invoice as healthcare_services
 
-	return healthcare_services(patient, customer, company, link_customer) + unbilled_charges(patient, company)
+	from shifa.surgery.packages import apply_packages
+
+	return apply_packages(patient, healthcare_services(patient, customer, company, link_customer) + unbilled_charges(patient, company))
 
 
 def refuse_discharge_with_unbilled_charges(doc, method=None):
@@ -143,6 +146,11 @@ def refuse_discharge_with_unbilled_charges(doc, method=None):
 		return
 	if frappe.db.get_single_value("Healthcare Settings", "allow_discharge_despite_unbilled_services"):
 		return
+	package = frappe.db.get_value(
+		"Patient Package", {"inpatient_record": doc.name, "invoiced": 0, "status": ("!=", "Cancelled")}, "surgery_package"
+	)
+	if package:
+		frappe.throw(_("The surgery package is not billed yet: {0}").format(package), title=_("Unbilled Services"))
 	unbilled = unbilled_charges_of_admission(doc.name)
 	if unbilled:
 		frappe.throw(

@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 00:00:00.000000",
- "modified": "2026-12-10 12:00:00.000000",
+ "modified": "2026-12-15 14:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -44,6 +44,23 @@
    "show_arrow": 0,
    "type": "Link",
    "icon": "chart-pie"
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Owner Dashboard",
+   "link_to": "",
+   "link_type": "URL",
+   "open_in_new_tab": 1,
+   "show_arrow": 0,
+   "type": "Link",
+   "icon": "chart-pie",
+   "url": "/owner"
   },
   {
    "type": "Section Break",
@@ -191,6 +208,22 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
+   "label": "Operating Rooms",
+   "link_to": "",
+   "link_type": "URL",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "url": "/desk/operating-rooms"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
    "label": "Inpatient Statement",
    "link_to": "Inpatient Statement",
    "link_type": "Report",
@@ -257,6 +290,22 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 1,
+   "keep_closed": 0,
+   "label": "Surgery Package",
+   "link_to": "Surgery Package",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "icon": "package"
   },
   {
    "added": 0,

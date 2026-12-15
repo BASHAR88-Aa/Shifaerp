@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>{{ labels["Hospital Today"] }}</title>
+<style>
+  :root { --bg: #f4f6f8; --card: #fff; --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --brand: #0f766e; --bar: #2a9d8f; --red: #b91c1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f172a; --card: #1e293b; --ink: #e5e7eb; --muted: #94a3b8; --line: #334155; --brand: #5eead4; --bar: #3bb4a5; --red: #f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; font-size: 15px; }
+  header { background: var(--brand); color: #fff; padding: 18px 16px 14px; padding-top: max(18px, env(safe-area-inset-top)); }
+  @media (prefers-color-scheme: dark) { header { color: #04211d; } }
+  header h1 { margin: 0; font-size: 20px; }
+  header .sub { opacity: .85; font-size: 13px; margin-top: 2px; }
+  main { padding: 12px; max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .card h2 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero .value { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .hero .label { color: var(--muted); font-size: 13px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile { text-align: center; padding: 8px 4px; border-radius: 10px; background: var(--bg); }
+  .tile b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 12px; color: var(--muted); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); gap: 8px; }
+  .row:last-child { border-bottom: 0; }
+  .row .amt { font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr; white-space: nowrap; }
+  .owed { color: var(--red); }
+  .meter { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .meter i { display: block; height: 100%; background: var(--bar); border-radius: 4px; }
+  .hbar { display: grid; grid-template-columns: 7.5em 1fr auto; align-items: center; gap: 8px; padding: 5px 0; }
+  .hbar .track { height: 10px; }
+  .hbar .track i { display: block; height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+  [dir="rtl"] .hbar .track i { border-radius: 4px 0 0 4px; margin-right: 0; }
+  .hbar .name { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hbar .amt { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr; }
+  .trend { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-top: 8px; }
+  .trend .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; cursor: default; }
+  .trend .bar { width: 100%; max-width: 34px; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .trend .col.today .bar { background: var(--brand); }
+  .trend .day { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .trend .tip { position: absolute; bottom: calc(100% - 4px); background: var(--ink); color: var(--card); font-size: 12px; padding: 3px 7px; border-radius: 6px; white-space: nowrap; direction: ltr; display: none; z-index: 2; }
+  .trend .col:hover .tip, .trend .col:focus .tip, .trend .col.today .tip { display: block; }
+  .trend .col.today:not(:hover) .tip { position: static; background: none; color: var(--ink); font-weight: 700; order: -1; margin-bottom: 2px; padding: 0; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 4px 0 24px; }
+  footer a { color: var(--brand); }
+  .err { color: var(--red); text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hospital">{{ labels["Hospital Today"] }}</h1>
+  <div class="sub" id="sub"></div>
+</header>
+<main id="main"></main>
+<footer><span id="updated"></span> · <a href="/desk">{{ labels["Open the System"] }}</a></footer>
+
+<script>
+(function () {
+  const L = {{ labels | tojson }};
+  const main = document.getElementById("main");
+  let currency = "IQD";
+
+  function esc(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+  function money(v, cur) {
+    const c = cur || currency;
+    const n = Number(v || 0);
+    const text = n.toLocaleString("en-US", { maximumFractionDigits: c === "USD" ? 2 : 0 });
+    return c === "USD" ? "$" + text : text + " " + (c === "IQD" ? "د.ع" : c);
+  }
+  function shortMoney(v) {
+    const n = Number(v || 0);
+    if (n >= 1e6) return (n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "M";
+    if (n >= 1e3) return Math.round(n / 1e3).toLocaleString("en-US") + "K";
+    return String(Math.round(n));
+  }
+
+  function render(d) {
+    currency = d.currency || currency;
+    document.getElementById("hospital").textContent = d.company;
+    document.getElementById("sub").textContent = new Date(d.date + "T12:00:00").toLocaleDateString("ar-IQ", { weekday: "long", day: "numeric", month: "long" });
+    document.getElementById("updated").textContent = L["Updated"] + " " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+
+    const a = d.activity;
+    const bedsPct = d.beds.total ? Math.round(d.beds.occupied * 100 / d.beds.total) : 0;
+    const maxLine = Math.max(1, ...d.service_lines.map(l => l.amount));
+    const maxDoc = Math.max(1, ...d.top_doctors.map(l => l.amount));
+    const maxDay = Math.max(1, ...d.trend.map(t => t.revenue));
+
+    const hbars = (rows, max) => rows.map(r => `
+      <div class="hbar"><div class="name">${esc(r.line || r.name)}</div>
+        <div class="track"><i style="width:${(r.amount / max * 100).toFixed(1)}%"></i></div>
+        <div class="amt">${shortMoney(r.amount)}</div></div>`).join("");
+
+    const trend = d.trend.map((t, i) => {
+      const day = new Date(t.date + "T12:00:00");
+      const today = i === d.trend.length - 1;
+      return `<div class="col ${today ? "today" : ""}" tabindex="0" aria-label="${esc(t.date)}: ${esc(money(t.revenue))}">
+        <div class="tip">${esc(money(t.revenue))}</div>
+        <div class="bar" style="height:${(t.revenue / maxDay * 100).toFixed(1)}%"></div>
+        <div class="day">${day.toLocaleDateString("ar-IQ", { weekday: "short" })}</div></div>`;
+    }).join("");
+
+    main.innerHTML = `
+      <section class="card hero">
+        <div><div class="label">${esc(L["Revenue"])}</div><div class="value">${esc(money(d.revenue))}</div></div>
+        <div><div class="label">${esc(L["Cash Received"])}</div><div class="value">${esc(money(d.cash_received))}</div></div>
+      </section>
+      <section class="card">
+        <h2>${esc(L["Cash Boxes"])}</h2>
+        ${d.cash_boxes.map(b => `<div class="row"><span>${esc(b.label)}</span><span class="amt">${esc(money(b.balance, b.currency))}</span></div>`).join("")}
+      </section>
+      <section class="card">
+        <h2>${esc(L["Patients"])}</h2>
+        <div class="tiles">
+          <div class="tile"><b>${a.outpatient_visits}</b><span>${esc(L["Clinic Visits"])}</span></div>
+          <div class="tile"><b>${a.emergency_visits}</b><span>${esc(L["Emergency"])}</span></div>
+          <div class="tile"><b>${a.new_patients}</b><span>${esc(L["New Patients"])}</span></div>
+          <div class="tile"><b>${a.admissions}</b><span>${esc(L["Admissions"])}</span></div>
+          <div class="tile"><b>${a.discharges}</b><span>${esc(L["Discharges"])}</span></div>
+          <div class="tile"><b>${d.inpatients}</b><span>${esc(L["Inpatients Now"])}</span></div>
+        </div>
+        <div class="row" style="margin-top:8px"><span>${esc(L["Beds in Use"])}</span><span class="amt">${d.beds.occupied} / ${d.beds.total} (${bedsPct}%)</span></div>
+        <div class="meter" role="img" aria-label="${bedsPct}%"><i style="width:${bedsPct}%"></i></div>
+      </section>
+      <section class="card">
+        <h2>${esc(L["Last 7 Days"])} · ${esc(L["Revenue"])}</h2>
+        <div class="trend">${trend}</div>
+      </section>
+      ${d.service_lines.length ? `<section class="card"><h2>${esc(L["Revenue by Service"])}</h2>${hbars(d.service_lines, maxLine)}</section>` : ""}
+      ${d.top_doctors.length ? `<section class="card"><h2>${esc(L["Top Doctors Today"])}</h2>${hbars(d.top_doctors, maxDoc)}</section>` : ""}
+      <section class="card">
+        <h2>${esc(L["Still Owed"])}</h2>
+        <div class="row"><span>${esc(L["Patients Owe"])}</span><span class="amt owed">${esc(money(d.owed.patients))}</span></div>
+        <div class="row"><span>${esc(L["Contracts Owe"])}</span><span class="amt owed">${esc(money(d.owed.contracts))}</span></div>
+      </section>`;
+  }
+
+  async function load() {
+    try {
+      const r = await fetch("/api/method/shifa.owner.get_owner_dashboard", { headers: { Accept: "application/json" }, credentials: "same-origin" });
+      if (r.status === 401 || r.status === 403) { location.href = "/login?redirect-to=/owner"; return; }
+      render((await r.json()).message);
+    } catch (e) {
+      if (!main.innerHTML) main.innerHTML = `<div class="err">⚠</div>`;
+    }
+  }
+  load();
+  setInterval(() => { if (!document.hidden) load(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

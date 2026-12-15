@@ -160,3 +160,56 @@ class TestSurgery(IntegrationTestCase):
 		for row in doc.shifa_surgery_charges:
 			frappe.db.set_value("Surgery Charge", row.name, "invoiced", 1)
 		refuse_discharge_with_unbilled_charges(record)
+
+	def test_package_bills_one_price_and_extra_days(self):
+		from frappe.utils import add_to_date, now_datetime
+
+		from shifa.inpatient.ward import create_ward
+		from shifa.surgery.packages import FREE
+
+		ward_type = UNIT_TYPES[0][0]
+		set_price(frappe.db.get_value("Healthcare Service Unit Type", ward_type, "item"), 75000)
+		bed = create_ward(f"ردهة {frappe.generate_hash(length=4)}", ward_type, 1, self.company)["beds"][0]
+		package = frappe.get_doc(
+			{
+				"doctype": "Surgery Package",
+				"package_name": f"باكج {frappe.generate_hash(length=4)}",
+				"procedure_template": self.template,
+				"price": 2000000,
+				"ward_type": ward_type,
+				"included_days": 2,
+			}
+		).insert(ignore_permissions=True)
+		self.assertTrue(frappe.db.exists("Item", package.item))
+
+		patient = self.make_patient()
+		record = frappe.get_doc(
+			{"doctype": "Inpatient Record", "patient": patient, "company": self.company, "scheduled_date": nowdate(), "expected_length_of_stay": 3}
+		).insert(ignore_permissions=True)
+		record.admit(bed, add_to_date(now_datetime(), days=-3, hours=-1))
+		self.completed(patient=patient, inpatient_record=record.name, shifa_anaesthetist=self.anaesthetist)
+		patient_package = frappe.get_doc(
+			{"doctype": "Patient Package", "patient": patient, "surgery_package": package.name, "price": 1800000}
+		).insert(ignore_permissions=True)
+		self.assertEqual(patient_package.status, "Quoted")
+		patient_package.inpatient_record = record.name
+		patient_package.save()
+		self.assertEqual(patient_package.status, "Active")
+
+		customer = frappe.db.get_value("Patient", patient, "customer")
+		rows = get_healthcare_services_to_invoice(patient, customer, self.company)
+		by_type = {}
+		for row in rows:
+			by_type.setdefault(row["reference_type"], []).append(row)
+
+		self.assertEqual([r["rate"] for r in by_type["Patient Package"]], [1800000])
+		self.assertTrue(all(r["discount_percentage"] == FREE for r in by_type["Surgery Charge"]))
+		rent = by_type["Inpatient Occupancy"][0]
+		days = rent["qty"]
+		self.assertGreater(days, 2)
+		# two of the days are in the package, the rest are billed
+		self.assertAlmostEqual(rent["discount_percentage"], 2 / days * 100, places=4)
+
+		# discharge waits for the package's bill
+		record.status = "Discharged"
+		self.assertRaises(frappe.ValidationError, refuse_discharge_with_unbilled_charges, record)
