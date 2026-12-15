@@ -213,3 +213,35 @@ class TestSurgery(IntegrationTestCase):
 		# discharge waits for the package's bill
 		record.status = "Discharged"
 		self.assertRaises(frappe.ValidationError, refuse_discharge_with_unbilled_charges, record)
+
+	def test_operating_room_booking_is_not_a_consultation(self):
+		from shifa.surgery.booking import TEMPLATE, bill_operation_not_consultation
+
+		booking = frappe.new_doc("Patient Appointment")
+		booking.update({"patient": self.make_patient(), "practitioner": self.surgeon, "procedure_template": self.template})
+		bill_operation_not_consultation(booking)
+		self.assertEqual((booking.template_dt, booking.template_dn), (TEMPLATE, self.template))
+		self.assertFalse(booking.invoiced)
+		booking.procedure_template = None
+		bill_operation_not_consultation(booking)
+		self.assertFalse(booking.template_dt)
+
+		# ordered by the doctor: the order bills the operation, the booking nothing
+		ordered = frappe.new_doc("Patient Appointment")
+		ordered.update({"procedure_template": self.template, "service_request": "HSR-TEST"})
+		bill_operation_not_consultation(ordered)
+		self.assertTrue(ordered.invoiced)
+
+		# a plain visit keeps its consultation fee
+		visit = frappe.new_doc("Patient Appointment")
+		bill_operation_not_consultation(visit)
+		self.assertFalse(visit.template_dt or visit.invoiced)
+
+		# consumables of a booked operation are on Shifa's charges, Healthcare skips them
+		doc = self.procedure(
+			appointment="APP-TEST",
+			consume_stock=1,
+			invoice_separately_as_consumables=1,
+			items=[{"item_code": self.consumable, "qty": 1, "uom": "Nos", "stock_uom": "Nos", "conversion_factor": 1, "transfer_qty": 1}],
+		)
+		self.assertIn(CONSUMABLE, [row["charge_type"] for row in operation_charges(doc)])

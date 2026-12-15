@@ -239,3 +239,27 @@ function shifa_back_route([, doctype, name]) {
 	}
 	return ["List", doctype];
 }
+
+// Clearance before discharge: the patient's balance on the inpatient and emergency records, and
+// "Leave With Balance" only for a manager (shifa.accounts.clearance).
+frappe.provide("shifa");
+shifa.CLEARANCE_MANAGERS = ["System Manager", "Accounts Manager", "Healthcare Administrator"];
+shifa.show_clearance = function (frm, open_statuses) {
+	const manager = shifa.CLEARANCE_MANAGERS.some((role) => frappe.user.has_role(role));
+	frm.set_df_property("shifa_leave_with_balance", "read_only", manager ? 0 : 1);
+	if (frm.is_new() || !frm.doc.patient || !open_statuses.includes(frm.doc.status)) return;
+	frappe
+		.call("shifa.accounts.clearance.get_balance", { patient: frm.doc.patient, company: frm.doc.company })
+		.then((r) => {
+			const owed = r.message || 0;
+			const amount = format_currency(Math.abs(owed), frappe.defaults.get_default("currency"), 0);
+			if (owed > 0) {
+				frm.dashboard.set_headline_alert(__("The patient owes {0}: settle at the cashier before discharge.", [amount]), "red");
+			} else {
+				frm.dashboard.set_headline_alert(
+					owed < 0 ? __("Account settled, {0} paid in advance.", [amount]) : __("Account settled."),
+					"green"
+				);
+			}
+		});
+};

@@ -58,6 +58,8 @@ jinja = {
 }
 
 after_install = "shifa.setup.install.after_install"
+# PDFs use the server's own Chromium instead of downloading one on first use (shifa.setup.pdf).
+after_migrate = ["shifa.setup.pdf.use_system_chromium"]
 boot_session = "shifa.boot.boot_session"
 
 # Create clinic, pharmacy and ward masters once the wizard has made the company.
@@ -65,7 +67,10 @@ setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
 
 doc_events = {
 	"Patient Appointment": {
-		"before_validate": "shifa.reception.queue.number_in_queue",
+		"before_validate": [
+			"shifa.reception.queue.number_in_queue",
+			"shifa.surgery.booking.bill_operation_not_consultation",
+		],
 	},
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",
@@ -106,11 +111,19 @@ doc_events = {
 		"on_submit": "shifa.laboratory.orders.make_lab_test_for_order",
 	},
 	"Inpatient Record": {
-		"validate": "shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
+		"validate": [
+			"shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
+			"shifa.accounts.clearance.inpatient_record",
+		],
+		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
 	},
 	"Emergency Record": {
 		"before_validate": "shifa.overrides.emergency_record.before_validate",
-		"validate": "shifa.overrides.emergency_record.validate",
+		"validate": [
+			"shifa.overrides.emergency_record.validate",
+			"shifa.accounts.clearance.emergency_record",
+		],
+		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
 	},
 }
 

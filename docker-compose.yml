@@ -40,6 +40,8 @@ services:
     # Forget the list here, before the web server starts, so it reads the new one.
     # The socket server checks each login by calling the web server at the browser's own address,
     # which the socket container can't reach. Point it at the backend instead.
+    # PDFs use the image's own Chromium; without it Frappe downloads one the first time someone
+    # presses PDF, which fails on a hospital network without internet.
     command:
       - >
         ls -1 apps > sites/apps.txt;
@@ -51,6 +53,7 @@ services:
         bench set-config -gp socketio_port $$SOCKETIO_PORT;
         bench set-config -g webserver_host backend;
         bench set-config -gp webserver_port 8000;
+        bench set-config -g chromium_path /usr/bin/chromium-headless-shell;
         env/bin/python -c "import redis; redis.Redis.from_url('redis://$$REDIS_CACHE', socket_connect_timeout=10).delete('assets_json')" || echo "could not clear the old assets list";
     environment:
       DB_HOST: db

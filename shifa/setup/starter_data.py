@@ -667,3 +667,84 @@ MEDICATIONS = [
 	("Latanoprost", 0.005, "%", "Eye Drops", "Antiglaucoma Agents", "Xalatan", "Once Bedtime", "1 Month"),
 	("Ofloxacin", 0.3, "%", "Ear Drops", "Ophthalmic and Otological Agents", "Tarivid", "BID", "1 Week"),
 ]
+
+
+# ---------- Operations ----------
+# code, English name, Arabic name, department (shifa.setup.clinical_lists.DEPARTMENTS), surgeon's
+# fee in dinars, anaesthesia fee, minutes. Fees are starting points from Iraqi private hospitals;
+# the hospital edits them (the starter pack never overwrites an edited operation).
+GS = "الجراحة العامة"
+OBGYN = "النسائية والتوليد"
+ORTHO = "الكسور والمفاصل"
+URO = "المسالك البولية"
+ENT_DEPT = "الأنف والأذن والحنجرة"
+EYE = "العيون"
+NEURO_S = "جراحة الجملة العصبية"
+PLASTIC = "جراحة التجميل"
+PAED_S = "جراحة الأطفال"
+
+OPERATIONS = [
+	# general surgery
+	("SURG-LAP-CHOLE", "Laparoscopic Cholecystectomy", "استئصال المرارة بالناظور", GS, 1500000, 250000, 90),
+	("SURG-OPEN-CHOLE", "Open Cholecystectomy", "استئصال المرارة بالفتح", GS, 1250000, 250000, 120),
+	("SURG-LAP-APPX", "Laparoscopic Appendectomy", "استئصال الزائدة الدودية بالناظور", GS, 1250000, 200000, 60),
+	("SURG-APPX", "Open Appendectomy", "استئصال الزائدة الدودية", GS, 900000, 200000, 60),
+	("SURG-ING-HERNIA", "Inguinal Hernia Repair (Mesh)", "إصلاح الفتق الإربي بالشبكة", GS, 1000000, 200000, 75),
+	("SURG-UMB-HERNIA", "Umbilical Hernia Repair", "إصلاح الفتق السري", GS, 900000, 200000, 60),
+	("SURG-INC-HERNIA", "Incisional Hernia Repair", "إصلاح الفتق الجراحي", GS, 1500000, 250000, 120),
+	("SURG-HAEM", "Haemorrhoidectomy", "استئصال البواسير", GS, 750000, 150000, 45),
+	("SURG-FISSURE", "Lateral Internal Sphincterotomy (Anal Fissure)", "عملية الشق الشرجي", GS, 600000, 150000, 30),
+	("SURG-FISTULA", "Anal Fistulotomy", "عملية الناسور الشرجي", GS, 750000, 150000, 45),
+	("SURG-PILONIDAL", "Pilonidal Sinus Excision", "استئصال الكيس الشعري", GS, 600000, 150000, 45),
+	("SURG-THYROID", "Total Thyroidectomy", "استئصال الغدة الدرقية الكامل", GS, 2000000, 300000, 150),
+	("SURG-LAPAROTOMY", "Exploratory Laparotomy", "فتح البطن الاستكشافي", GS, 1750000, 300000, 120),
+	("SURG-SLEEVE", "Laparoscopic Sleeve Gastrectomy", "تكميم المعدة بالناظور", GS, 4500000, 400000, 120),
+	("SURG-ABSCESS", "Incision and Drainage of Abscess", "فتح وتنظيف خراج", GS, 250000, 100000, 20),
+	("SURG-LIPOMA", "Excision of Lipoma / Skin Lesion", "استئصال كتلة دهنية أو آفة جلدية", GS, 300000, 0, 30),
+	("SURG-DEBRIDE", "Wound Debridement", "تنظيف الجرح الجراحي", GS, 300000, 100000, 30),
+	("SURG-VARICOSE", "Varicose Vein Surgery", "عملية دوالي الساقين", GS, 1250000, 200000, 90),
+	("SURG-BREAST-LUMP", "Breast Lump Excision", "استئصال كتلة الثدي", GS, 750000, 150000, 45),
+	("SURG-MASTECTOMY", "Modified Radical Mastectomy", "استئصال الثدي الجذري المعدل", GS, 2500000, 300000, 150),
+	# obstetrics and gynaecology
+	("SURG-CS", "Caesarean Section", "عملية قيصرية", OBGYN, 1000000, 250000, 60),
+	("SURG-NVD", "Normal Vaginal Delivery", "ولادة طبيعية", OBGYN, 500000, 0, 60),
+	("SURG-DC", "Dilatation and Curettage", "تنظيف الرحم (D&C)", OBGYN, 400000, 100000, 20),
+	("SURG-HYST", "Total Abdominal Hysterectomy", "استئصال الرحم", OBGYN, 1750000, 300000, 120),
+	("SURG-LAP-OVCYST", "Laparoscopic Ovarian Cystectomy", "استئصال كيس المبيض بالناظور", OBGYN, 1250000, 250000, 75),
+	("SURG-MYOMECTOMY", "Myomectomy", "استئصال الورم الليفي", OBGYN, 1500000, 300000, 120),
+	("SURG-ECTOPIC", "Laparoscopy for Ectopic Pregnancy", "عملية الحمل خارج الرحم", OBGYN, 1250000, 250000, 75),
+	("SURG-CERCLAGE", "Cervical Cerclage", "تطويق عنق الرحم", OBGYN, 500000, 150000, 30),
+	# orthopaedics
+	("SURG-ORIF-FOREARM", "ORIF Forearm Fracture", "تثبيت كسر الساعد بالصفائح", ORTHO, 1500000, 250000, 90),
+	("SURG-ORIF-ANKLE", "ORIF Ankle Fracture", "تثبيت كسر الكاحل", ORTHO, 1500000, 250000, 90),
+	("SURG-HIP-DHS", "Dynamic Hip Screw (Hip Fracture)", "تثبيت كسر عنق الفخذ (DHS)", ORTHO, 2000000, 300000, 120),
+	("SURG-TKR", "Total Knee Replacement", "تبديل مفصل الركبة", ORTHO, 5000000, 400000, 150),
+	("SURG-THR", "Total Hip Replacement", "تبديل مفصل الورك", ORTHO, 5500000, 400000, 150),
+	("SURG-KNEE-SCOPE", "Knee Arthroscopy", "منظار الركبة", ORTHO, 1500000, 250000, 60),
+	("SURG-ACL", "ACL Reconstruction", "ترميم الرباط الصليبي", ORTHO, 2500000, 300000, 120),
+	("SURG-CLOSED-RED", "Closed Reduction and Cast", "رد الكسر المغلق وتجبيس", ORTHO, 300000, 100000, 30),
+	("SURG-CTS", "Carpal Tunnel Release", "تحرير النفق الرسغي", ORTHO, 600000, 100000, 30),
+	# urology
+	("SURG-TURP", "Transurethral Resection of Prostate (TURP)", "استئصال البروستات بالمنظار", URO, 2000000, 300000, 90),
+	("SURG-URS", "Ureteroscopy and Laser Lithotripsy", "تفتيت حصى الحالب بالمنظار والليزر", URO, 1500000, 250000, 60),
+	("SURG-PCNL", "Percutaneous Nephrolithotomy (PCNL)", "تفتيت حصى الكلية عن طريق الجلد", URO, 2500000, 300000, 120),
+	("SURG-CYSTO", "Cystoscopy", "تنظير المثانة", URO, 500000, 100000, 30),
+	("SURG-HYDROCELE", "Hydrocelectomy", "عملية القيلة المائية", URO, 750000, 150000, 45),
+	("SURG-VARICOCELE", "Varicocelectomy", "عملية دوالي الخصية", URO, 900000, 150000, 60),
+	("SURG-CIRC", "Circumcision", "الختان", URO, 150000, 0, 20),
+	# ENT and eyes
+	("SURG-TONSIL", "Tonsillectomy", "استئصال اللوزتين", ENT_DEPT, 600000, 150000, 45),
+	("SURG-ADENOID", "Adenoidectomy", "استئصال اللحمية", ENT_DEPT, 500000, 150000, 30),
+	("SURG-SEPTO", "Septoplasty", "تعديل الحاجز الأنفي", ENT_DEPT, 900000, 200000, 60),
+	("SURG-FESS", "Functional Endoscopic Sinus Surgery (FESS)", "تنظير الجيوب الأنفية", ENT_DEPT, 1250000, 250000, 90),
+	("SURG-TYMPANO", "Tympanoplasty", "ترقيع طبلة الأذن", ENT_DEPT, 1250000, 250000, 90),
+	("SURG-PHACO", "Cataract Surgery (Phaco with Lens)", "عملية الماء الأبيض مع زرع عدسة", EYE, 1000000, 100000, 30),
+	("SURG-PTERYGIUM", "Pterygium Excision", "استئصال الظفرة", EYE, 400000, 0, 30),
+	# neurosurgery, plastics, children
+	("SURG-DISC-LUMBAR", "Lumbar Discectomy", "استئصال الغضروف القطني", NEURO_S, 2500000, 300000, 120),
+	("SURG-BURR-HOLE", "Burr Hole for Subdural Haematoma", "تفريغ نزف تحت الجافية", NEURO_S, 2000000, 300000, 90),
+	("SURG-BURN-GRAFT", "Burn Debridement and Skin Graft", "تنظيف الحروق وترقيع الجلد", PLASTIC, 1500000, 250000, 90),
+	("SURG-HYPOSPADIAS", "Hypospadias Repair", "إصلاح الإحليل التحتي", PAED_S, 1250000, 200000, 90),
+	("SURG-ORCHIDOPEXY", "Orchidopexy (Undescended Testis)", "تنزيل الخصية المعلقة", PAED_S, 900000, 200000, 60),
+	("SURG-PYLOROMYOTOMY", "Pyloromyotomy", "عملية تضيق البواب عند الرضع", PAED_S, 1000000, 200000, 45),
+]

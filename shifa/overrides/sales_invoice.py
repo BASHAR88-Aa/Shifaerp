@@ -1,6 +1,8 @@
 import frappe
+from frappe import _
 from frappe.utils import flt
 
+from shifa.emergency_room.medicines import use_emergency_store
 from shifa.inpatient.bed_days import bed_days
 from shifa.setup.stores import hospital_stores, pharmacy_warehouse
 
@@ -38,13 +40,13 @@ def set_pharmacy_stock(doc):
 		return
 	pharmacy = pharmacy_warehouse(doc.company)
 	stores = hospital_stores(doc.company)
-	dispensed = False
+	dispensed = []
 	for item in doc.items:
 		if item.get("reference_dt") not in PRESCRIPTION_REFERENCES:
 			continue
 		if not frappe.get_cached_value("Item", item.item_code, "is_stock_item"):
 			continue
-		dispensed = True
+		dispensed.append(item)
 		# a store the pharmacist picked on purpose is kept; ERPNext's own default store is not one
 		if pharmacy and item.warehouse not in stores:
 			item.warehouse = pharmacy
@@ -52,6 +54,7 @@ def set_pharmacy_stock(doc):
 		doc.update_stock = 1
 		if pharmacy and doc.get("set_warehouse") not in stores:
 			doc.set_warehouse = pharmacy
+		use_emergency_store(doc, dispensed)
 
 
 def set_medication_request_status(doc):
@@ -77,6 +80,38 @@ def set_medication_request_status(doc):
 def validate(doc, method=None):
 	set_bed_days(doc)
 	set_line_practitioners(doc)
+	warn_zero_prices(doc)
+
+
+def zero_priced(doc):
+	"""Lines billed at zero because the item has no price; a line made free on purpose (a
+	discount, a package, a free item) is not one."""
+	return [
+		item
+		for item in doc.items
+		if not flt(item.rate)
+		and not flt(item.price_list_rate)
+		and not flt(item.get("discount_percentage"))
+		and not item.get("is_free_item")
+	]
+
+
+def warn_zero_prices(doc):
+	"""The cashier saw nothing wrong when a service without a price went on the bill at zero."""
+	if doc.get("is_return"):
+		return
+	lines = zero_priced(doc)
+	if not lines:
+		return
+	names = ", ".join(frappe.bold(item.item_name or item.item_code) for item in lines)
+	frappe.msgprint(
+		_("These have no price and are billed at zero: {0}. Ask the manager to set their price (report: Items Without Price).").format(
+			names
+		),
+		title=_("Items Without Price"),
+		indicator="orange",
+		alert=False,
+	)
 
 
 # Where each billed service records its doctor.

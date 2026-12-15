@@ -14,6 +14,7 @@
   "allow_negative_stock",
   "inpatient_section",
   "bed_day_rule",
+  "bed_cleaning",
   "hr_section",
   "employee_social_security_rate",
   "employer_social_security_rate",
@@ -23,7 +24,8 @@
   "emergency_section",
   "emergency_item",
   "billing_section",
-  "outpatient_pay_first"
+  "outpatient_pay_first",
+  "clearance_before_discharge"
  ],
  "fields": [
   {
@@ -90,6 +92,13 @@
    "description": "Calendar Days: in on the 6th, out on the 8th is 3 days. Started 24 Hours: 26 hours is 2 days. Exact Hours: 26 hours is 1.08 days."
   },
   {
+   "default": "1",
+   "fieldname": "bed_cleaning",
+   "fieldtype": "Check",
+   "label": "Clean Beds Before Reuse",
+   "description": "A bed a patient leaves shows \"Cleaning\" and is not offered for admission until a nurse marks it ready (Bed Occupancy report)."
+  },
+  {
    "fieldname": "hr_section",
    "fieldtype": "Section Break",
    "label": "Payroll"
@@ -149,11 +158,18 @@
    "fieldtype": "Check",
    "label": "Clinic Tests After Payment",
    "description": "A clinic patient's lab tests and scans reach the lab and radiology once the cashier submits their invoice. Emergency and inpatient orders always go ahead and are billed at the end."
+  },
+  {
+   "default": "1",
+   "fieldname": "clearance_before_discharge",
+   "fieldtype": "Check",
+   "label": "Clearance Before Discharge",
+   "description": "An inpatient is discharged, and an emergency patient sent home, only once their account is settled. A manager can let a patient leave with a balance by ticking \"Leave With Balance\" on the record."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-15 12:00:00.000000",
+ "modified": "2026-12-15 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

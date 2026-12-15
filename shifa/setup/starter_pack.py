@@ -1,4 +1,4 @@
-"""Starter pack: common lab tests, medicines and imaging exams, loaded with one command.
+"""Starter pack: common lab tests, medicines, imaging exams and operations, loaded with one command.
 
     bench --site <site> execute shifa.setup.starter_pack.load
 
@@ -21,19 +21,41 @@ LAB_CODE_PREFIX = "LAB-"
 
 
 def load():
-	"""Add the starter lab tests, imaging exams and medicines that are not on the site yet."""
+	"""Add the starter lab tests, imaging exams, medicines and operations that are not on the site yet."""
 	frappe.flags.mute_messages = True  # Healthcare's per-record notes ("Item created") are noise here
 	try:
 		summary = {
 			"lab_tests": load_lab_tests(),
 			"imaging": load_imaging(),
 			"medications": load_medications(),
+			"operations": load_operations(),
 		}
 	finally:
 		frappe.flags.mute_messages = False
 	frappe.db.commit()
 	_print_summary(summary)
 	return summary
+
+
+@frappe.whitelist()
+def start() -> None:
+	"""Shifa Settings > Load Starter Lists: runs in the background and tells the user the counts."""
+	frappe.only_for("System Manager")
+	frappe.enqueue("shifa.setup.starter_pack.load_and_notify", queue="long", timeout=1800, user=frappe.session.user)
+
+
+def load_and_notify(user):
+	try:
+		summary = load()
+		message = {
+			key: {"added": result["added"], "existing": result["existing"], "failed": len(result["failed"])}
+			for key, result in summary.items()
+		}
+		frappe.publish_realtime("shifa_starter_pack_loaded", {"summary": message}, user=user)
+	except Exception:
+		frappe.db.rollback()
+		frappe.publish_realtime("shifa_starter_pack_loaded", {"error": frappe.get_traceback()}, user=user)
+		raise
 
 
 # ---------- Lab tests ----------
@@ -118,6 +140,42 @@ def load_imaging():
 			result["existing"] += 1
 			continue
 		_savepoint_run(lambda exam=exam, abbr=abbr: make_exam(exam, abbr), exam, result)
+	return result
+
+
+# ---------- Operations ----------
+
+
+def load_operations():
+	"""The common operations, each billable at its fee with its anaesthesia fee (shifa.surgery)."""
+	from shifa.setup.clinical_lists import setup_departments
+	from shifa.setup.surgery import setup_surgery
+
+	result = _counter()
+	if not frappe.db.exists("Item Group", "Services") or not frappe.db.exists("DocType", "Clinical Procedure Template"):
+		result["failed"].append(("Operations", "Item Group 'Services' is missing; finish the setup wizard first"))
+		return result
+	setup_departments()
+	setup_surgery()  # the anaesthesia fee field
+	for code, english, arabic, department, fee, anaesthesia_fee, minutes in data.OPERATIONS:
+		exists = frappe.db.exists("Clinical Procedure Template", arabic) or frappe.db.exists("Item", code)
+		_insert(
+			{
+				"doctype": "Clinical Procedure Template",
+				"template": arabic,
+				"description": english,
+				"item_code": code,
+				"item_group": "Services",
+				"medical_department": department if frappe.db.exists("Medical Department", department) else None,
+				"is_billable": 1,
+				"rate": fee,
+				"shifa_anaesthesia_fee": anaesthesia_fee,
+				"default_duration": minutes * 60,
+			},
+			result,
+			exists,
+			set_name=arabic,
+		)
 	return result
 
 
@@ -245,7 +303,7 @@ def _savepoint_run(fn, label, result):
 
 
 def _print_summary(summary):
-	titles = {"lab_tests": "Lab tests", "imaging": "Imaging exams", "medications": "Medicines"}
+	titles = {"lab_tests": "Lab tests", "imaging": "Imaging exams", "medications": "Medicines", "operations": "Operations"}
 	for key, result in summary.items():
 		print(f"{titles[key]}: {result['added']} added, {result['existing']} already there, {len(result['failed'])} failed")
 		for label, error in result["failed"]:
