@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-08 10:00:00.000000",
+ "modified": "2026-12-15 16:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -122,7 +122,7 @@
   {
    "document_type": "Sample Collection",
    "label": "Samples To Collect",
-   "quick_list_filter": "[[\"Sample Collection\", \"status\", \"in\", [\"Pending\", \"Partly Collected\"]]]"
+   "quick_list_filter": "[[\"Sample Collection\", \"status\", \"in\", [\"Pending\", \"Partly Collected\"]], [\"Sample Collection\", \"docstatus\", \"!=\", 2]]"
   },
   {
    "document_type": "Lab Test",

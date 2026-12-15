@@ -3,8 +3,27 @@
 frappe.ui.form.on("Lab Test", {
 	refresh(frm) {
 		show_abnormal_results(frm);
+		add_approval_buttons(frm);
 	},
 });
+
+// A submitted result waits for the lab head's approval before the patient sees it on the portal.
+// Healthcare offers Approve only under its print-restriction setting, and tucks it into the Actions
+// menu, so a submitted test stayed "ready for approval" with no way to approve it.
+function add_approval_buttons(frm) {
+	frm.remove_custom_button(__("Approve"), __("Actions"));
+	frm.remove_custom_button(__("Reject"), __("Actions"));
+	if (frm.doc.docstatus !== 1 || frm.doc.status !== "Completed") return;
+	if (!frappe.user.has_role("LabTest Approver")) return;
+	const set_status = (status) =>
+		frappe
+			.call("healthcare.healthcare.doctype.lab_test.lab_test.update_status", { status, name: frm.doc.name })
+			.then(() => frm.reload_doc());
+	frm.add_custom_button(__("Approve Result"), () => set_status("Approved")).addClass("btn-primary");
+	frm.add_custom_button(__("Reject Result"), () =>
+		frappe.confirm(__("Reject this result?"), () => set_status("Rejected"))
+	);
+}
 
 frappe.ui.form.on("Normal Test Result", {
 	result_value(frm) {

@@ -122,3 +122,32 @@ class TestLabRowSplit(IntegrationTestCase):
 		rows = encounter.lab_test_prescription
 		self.assertEqual([(r.lab_test_code, r.observation_template) for r in rows], [("CBC", None), (None, "SpO2")])
 		self.assertEqual([r.idx for r in rows], [1, 2])
+
+	def test_submitted_lab_test_collects_its_sample(self):
+		self.pay_after(0)
+		encounter = self.encounter(lab_test_prescription=[{"lab_test_code": lab_template().name}])
+		order = encounter.lab_test_prescription[0].service_request
+		lab_test = frappe.get_doc("Lab Test", {"service_request": order})
+		self.assertEqual(frappe.db.get_value("Sample Collection", lab_test.sample, "status"), "Pending")
+
+		for row in lab_test.normal_test_items:
+			row.result_value = "90"
+		lab_test.submit()
+		sample = frappe.db.get_value("Sample Collection", lab_test.sample, ["docstatus", "status"], as_dict=True)
+		self.assertEqual(sample.docstatus, 1, "a test with a result had its sample drawn")
+		self.assertEqual(sample.status, "Collected", "so it leaves Samples To Collect")
+
+	def test_submitted_sample_without_rows_is_collected(self):
+		sample = frappe.get_doc(
+			{
+				"doctype": "Sample Collection",
+				"patient": make_patient().name,
+				"sample": DEFAULT_SAMPLE,
+				"sample_qty": 1,
+				"company": company(),
+			}
+		).insert(ignore_permissions=True)
+		self.assertEqual(sample.status, "Pending")
+		sample.submit()
+		self.assertEqual(sample.status, "Collected")
+		self.assertTrue(sample.collected_time)
