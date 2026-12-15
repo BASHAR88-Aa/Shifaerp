@@ -7,7 +7,9 @@ import frappe
 @frappe.whitelist()
 def get_unbilled_requests(patient: str, company: str, customer: str | None = None) -> list[dict]:
 	"""Rows for Healthcare's Sales Invoice.set_healthcare_services, each with a label to show."""
-	from healthcare.healthcare.utils import get_drugs_to_invoice, get_healthcare_services_to_invoice
+	from healthcare.healthcare.utils import get_drugs_to_invoice
+
+	from shifa.surgery.charges import get_healthcare_services_to_invoice
 
 	rows = []
 	for service in get_healthcare_services_to_invoice(patient, customer, company):

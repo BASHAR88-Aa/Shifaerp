@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ labels["Waiting Room"] }}</title>
+<style>
+  :root {
+    --bg: #0b1626; --panel: #12233a; --line: #1f3654; --text: #eef3f9; --muted: #8fa3bd;
+    --accent: #14b8a6; --accent-ink: #04211d; --flash: #facc15;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; overflow: hidden; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 1.4vh 2.2vw;
+    border-bottom: 1px solid var(--line); }
+  header .hospital { font-size: 3.2vh; font-weight: 700; }
+  header .title { font-size: 2.2vh; color: var(--muted); }
+  header .clock { text-align: left; }
+  header .clock .time { font-size: 4.4vh; font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr; }
+  header .clock .date { font-size: 1.8vh; color: var(--muted); }
+  main { display: grid; gap: 1.6vh 1.2vw; padding: 2vh 2.2vw; height: calc(100% - 11vh);
+    grid-template-columns: repeat(auto-fit, minmax(30vw, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .doctor { background: var(--panel); border: 1px solid var(--line); border-radius: 1.6vh; padding: 1.6vh 1.4vw;
+    display: flex; flex-direction: column; min-height: 0; transition: box-shadow .3s, border-color .3s; }
+  .doctor.flash { border-color: var(--flash); box-shadow: 0 0 0 .4vh var(--flash); }
+  .doctor h2 { margin: 0; font-size: 3vh; }
+  .doctor .dept { color: var(--muted); font-size: 1.9vh; margin-bottom: 1.2vh; }
+  .now { display: flex; align-items: center; gap: 1.2vw; background: var(--accent); color: var(--accent-ink);
+    border-radius: 1.2vh; padding: 1.2vh 1.2vw; }
+  .now .label { font-size: 1.8vh; font-weight: 700; opacity: .8; }
+  .now .num { font-size: 7vh; font-weight: 800; line-height: 1; min-width: 7vh; text-align: center; font-variant-numeric: tabular-nums; }
+  .now .name { font-size: 4vh; font-weight: 700; }
+  .now.empty { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+  .now.empty .name { font-size: 2.4vh; font-weight: 400; }
+  .next { margin-top: 1.4vh; display: flex; flex-direction: column; gap: .8vh; overflow: hidden; min-height: 0; }
+  .next .label { color: var(--muted); font-size: 1.9vh; }
+  .chip { display: flex; align-items: center; gap: 1.2vw; background: #0e1c30; border: 1px solid var(--line);
+    border-radius: 1vh; padding: .7vh 1.2vw; font-size: 3.2vh; white-space: nowrap; }
+  .chip b { color: var(--accent); min-width: 5vh; text-align: center; font-variant-numeric: tabular-nums; }
+  .more { color: var(--muted); font-size: 2.2vh; padding-right: 1.2vw; }
+  .idle { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 4vh; gap: 1vh; }
+  .idle small { font-size: 2.4vh; }
+  #sound { position: fixed; bottom: 2vh; left: 2vw; background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: .8vh 1.4vw; font: inherit; font-size: 1.8vh; cursor: pointer; }
+  #sound.on { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="hospital" id="hospital"></div>
+    <div class="title">{{ labels["Waiting Room"] }}</div>
+  </div>
+  <div class="clock"><div class="time" id="time"></div><div class="date" id="date"></div></div>
+</header>
+<main id="board"></main>
+<button id="sound" type="button">🔔 تشغيل صوت النداء</button>
+
+<script>
+(function () {
+  const L = {{ labels | tojson }};
+  const department = {{ department | tojson }};
+  const board = document.getElementById("board");
+  const shown = {};          // practitioner -> number with the doctor, to call out a change
+  let soundOn = false, first = true;
+
+  function esc(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+
+  function tick() {
+    const now = new Date();
+    document.getElementById("time").textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("date").textContent = now.toLocaleDateString("ar-IQ", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function chime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [880, 660].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+        const t = ctx.currentTime + i * 0.35;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        o.start(t); o.stop(t + 0.34);
+      });
+    } catch (e) {}
+  }
+
+  function announce(doctor) {
+    if (!soundOn) return;
+    chime();
+    if (!window.speechSynthesis) return;
+    const c = doctor.current;
+    const u = new SpeechSynthesisUtterance(`رقم ${c.number}، ${c.name}، تفضل إلى ${doctor.name}`);
+    u.lang = "ar"; u.rate = 0.9;
+    setTimeout(() => speechSynthesis.speak(u), 800);
+  }
+
+  function card(d) {
+    const nowHtml = d.current
+      ? `<div class="now"><div><div class="label">${esc(L["With the doctor"])}</div><div class="num">${esc(d.current.number)}</div></div><div class="name">${esc(d.current.name)}</div></div>`
+      : `<div class="now empty"><div class="name">${esc(L["Please wait to be called"])}</div></div>`;
+    const chips = d.waiting.map(w => `<span class="chip"><b>${esc(w.number)}</b>${esc(w.name)}</span>`).join("");
+    const more = d.waiting_count > d.waiting.length ? `<span class="more">+${d.waiting_count - d.waiting.length}</span>` : "";
+    const nextHtml = d.waiting_count
+      ? `<div class="next"><div class="label">${esc(L["Next"])} (${d.waiting_count})</div>${chips}${more}</div>`
+      : `<div class="next"><div class="label">${esc(L["No patients waiting"])}</div></div>`;
+    return `<section class="doctor" data-p="${esc(d.practitioner)}"><h2>${esc(d.name)}</h2><div class="dept">${esc(d.department)}</div>${nowHtml}${nextHtml}</section>`;
+  }
+
+  async function load() {
+    try {
+      const url = "/api/method/shifa.reception.queue.get_queue" + (department ? "?department=" + encodeURIComponent(department) : "");
+      const r = await fetch(url, { headers: { Accept: "application/json" }, credentials: "same-origin" });
+      if (r.status === 401 || r.status === 403) { location.href = "/login?redirect-to=/waiting-room"; return; }
+      const data = (await r.json()).message;
+      document.getElementById("hospital").textContent = data.hospital;
+      if (!data.doctors.length) {
+        board.innerHTML = `<div class="idle">${esc(L["No patients waiting"])}<small>${esc(L["Waiting Room"])}</small></div>`;
+      } else {
+        board.innerHTML = data.doctors.map(card).join("");
+      }
+      const changed = [];
+      data.doctors.forEach(d => {
+        const num = d.current ? String(d.current.number) + d.current.name : "";
+        if (!first && num && shown[d.practitioner] !== num) changed.push(d);
+        shown[d.practitioner] = num;
+      });
+      changed.forEach((d, i) => {
+        const el = board.querySelector(`[data-p="${CSS.escape(d.practitioner)}"]`);
+        if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 6000); }
+        setTimeout(() => announce(d), i * 4500);
+      });
+      first = false;
+    } catch (e) { /* keep the last board on a network blip */ }
+  }
+
+  document.getElementById("sound").addEventListener("click", function () {
+    soundOn = true; this.classList.add("on"); chime();
+  });
+  tick(); setInterval(tick, 1000);
+  load(); setInterval(load, 8000);
+})();
+</script>
+</body>
+</html>

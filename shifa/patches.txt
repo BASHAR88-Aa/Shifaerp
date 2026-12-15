@@ -39,3 +39,5 @@ shifa.patches.v0_19.baghdad_time_for_users
 shifa.patches.v0_19.money_cards_in_dinars
 shifa.patches.v0_19.dinar_companies
 shifa.patches.v0_20.billing_fixes
+shifa.patches.v0_20.surgery
+shifa.patches.v0_20.medication_order_permissions

@@ -211,6 +211,18 @@ class TestStaffPermissions(IntegrationTestCase):
 		# The roles Marley ships keep their own access.
 		self.assertTrue(frappe.db.exists("Custom DocPerm", {"parent": "Medication", "role": "Healthcare Administrator"}))
 
+	def test_doctor_orders_ward_medication(self):
+		from shifa.setup.staff import setup_staff_permissions
+
+		setup_staff_permissions()
+		rule = frappe.db.get_value(
+			"Custom DocPerm",
+			{"parent": "Inpatient Medication Order", "role": "Physician", "permlevel": 0},
+			["create", "submit"],
+			as_dict=True,
+		)
+		self.assertEqual((rule.create, rule.submit), (1, 1))
+
 
 class TestPlaceholderEmails(IntegrationTestCase):
 	def test_placeholder_domains_are_not_reserved(self):

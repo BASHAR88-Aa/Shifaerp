@@ -8353,3 +8353,183 @@ msgstr "السماح بالبيع بالسالب"
 
 msgid "When ticked, the cashier and pharmacy can sell or issue an item even if the warehouse shows less than the quantity, and the balance goes below zero until the purchase is entered. When not ticked, the sale is stopped until there is enough stock. Batch-tracked items still need a batch that has stock."
 msgstr "عند التفعيل يستطيع الصندوق والصيدلية بيع أو صرف المادة حتى لو كان رصيدها في المخزن أقل من الكمية، فيصير الرصيد بالسالب إلى أن تُدخل فاتورة الشراء. وعند الإلغاء تُمنع المعاملة حتى يتوفر الرصيد الكافي. المواد التي تُدار بالوجبات (Batch) تحتاج وجبة فيها رصيد في كل الأحوال."
+
+msgid "Surgical Team"
+msgstr "الفريق الجراحي"
+
+msgid "Assistant Surgeon"
+msgstr "الجراح المساعد"
+
+msgid "Anaesthetist"
+msgstr "طبيب التخدير"
+
+msgid "Anaesthesia"
+msgstr "التخدير"
+
+msgid "General Anaesthesia"
+msgstr "تخدير عام"
+
+msgid "Spinal Anaesthesia"
+msgstr "تخدير نخاعي"
+
+msgid "Epidural Anaesthesia"
+msgstr "تخدير فوق الجافية"
+
+msgid "Local Anaesthesia"
+msgstr "تخدير موضعي"
+
+msgid "Sedation"
+msgstr "تهدئة (تخدير واعي)"
+
+msgid "Operation Report"
+msgstr "تقرير العملية"
+
+msgid "Operation Details"
+msgstr "تفاصيل العملية"
+
+msgid "Post-operative Orders"
+msgstr "أوامر ما بعد العملية"
+
+msgid "Operation Charges"
+msgstr "أجور العملية"
+
+msgid "Anaesthesia Fee"
+msgstr "أجور التخدير"
+
+msgid "Operating Room"
+msgstr "صالة العمليات"
+
+msgid "Consumable"
+msgstr "مستهلكات"
+
+msgid "Consumables"
+msgstr "المستهلكات"
+
+msgid "Charge Type"
+msgstr "نوع الأجر"
+
+msgid "The operation charges are not billed yet: {0}"
+msgstr "أجور العملية لم تُحاسب بعد: {0}"
+
+msgid "Started"
+msgstr "البدء"
+
+msgid "Surgeon"
+msgstr "الجراح"
+
+msgid "Admission"
+msgstr "الإدخال"
+
+msgid "Billed for the anaesthetist when an operation of this kind is completed with one."
+msgstr "تُحاسب لطبيب التخدير عند إكمال عملية من هذا النوع بوجوده."
+
+msgid "Surgery Charge"
+msgstr "أجر عملية"
+
+msgid "Signature"
+msgstr "التوقيع"
+
+msgid "Waiting Room"
+msgstr "شاشة الانتظار"
+
+msgid "With the doctor"
+msgstr "عند الطبيب"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No patients waiting"
+msgstr "لا يوجد مراجعون بالانتظار"
+
+msgid "Please wait to be called"
+msgstr "بانتظار النداء"
+
+msgid "Load Demo Hospital"
+msgstr "تحميل مستشفى تجريبي"
+
+msgid "This fills the site with demo doctors, staff logins, wards, medicines and today's patients, to show the system to a customer. Use it on a separate demo site only. Continue?"
+msgstr "هذا يملأ الموقع بأطباء وحسابات موظفين وردهات وأدوية ومرضى اليوم بشكل تجريبي، لعرض النظام على الزبون. استخدمه على موقع تجريبي منفصل فقط. هل تريد المتابعة؟"
+
+msgid "Demo data was not loaded"
+msgstr "لم يتم تحميل البيانات التجريبية"
+
+msgid "Demo hospital is ready"
+msgstr "المستشفى التجريبي جاهز"
+
+msgid "Staff logins (the password is shown once, write it down):"
+msgstr "حسابات الموظفين (كلمة المرور تظهر مرة واحدة، اكتبها عندك):"
+
+msgid "Open the waiting-room screen"
+msgstr "افتح شاشة الانتظار"
+
+msgid "Loading demo hospital"
+msgstr "جاري تحميل المستشفى التجريبي"
+
+msgid "This takes a few minutes..."
+msgstr "هذا يستغرق بضع دقائق..."
+
+msgid "This site already has patients. Demo data is for a separate demo site, so it was not loaded."
+msgstr "هذا الموقع فيه مرضى. البيانات التجريبية مخصصة لموقع تجريبي منفصل، لذلك لم تُحمّل."
+
+msgid "Not a Demo Site"
+msgstr "ليس موقعاً تجريبياً"
+
+msgid "Finish the setup wizard first."
+msgstr "أكمل معالج الإعداد أولاً."
+
+msgid "Patient Visit"
+msgstr "زيارة المريض"
+
+msgid "Today's Visit"
+msgstr "زيارة اليوم"
+
+msgid "Appointment with {0}"
+msgstr "موعد مع {0}"
+
+msgid "Queue No. {0}"
+msgstr "رقم الدور {0}"
+
+msgid "Seen by {0}"
+msgstr "كشف عند {0}"
+
+msgid "Ordered: {0}"
+msgstr "طلب: {0}"
+
+msgid "Medicine: {0}"
+msgstr "دواء: {0}"
+
+msgid "Lab test: {0}"
+msgstr "تحليل: {0}"
+
+msgid "Imaging: {0}"
+msgstr "أشعة: {0}"
+
+msgid "Invoice {0}"
+msgstr "فاتورة {0}"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Choose a patient to see their visit"
+msgstr "اختر مريضاً لعرض زيارته"
+
+msgid "Nothing recorded for this patient on this day"
+msgstr "لا يوجد شيء مسجل لهذا المريض في هذا اليوم"
+
+msgid "Not billed yet"
+msgstr "غير محاسب بعد"
+
+msgid "Bill everything left"
+msgstr "حاسب كل الباقي"
+
+msgid "Everything is billed"
+msgstr "كل شيء محاسب"
+
+msgid "Billed today"
+msgstr "المحاسب اليوم"
+
+msgid "Paid today"
+msgstr "المدفوع اليوم"
+
+msgid "Still owed"
+msgstr "الباقي بذمته"

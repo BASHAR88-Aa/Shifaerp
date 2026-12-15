@@ -64,6 +64,9 @@ boot_session = "shifa.boot.boot_session"
 setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
 
 doc_events = {
+	"Patient Appointment": {
+		"before_validate": "shifa.reception.queue.number_in_queue",
+	},
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",
 		"validate": "shifa.overrides.patient.validate",
@@ -98,6 +101,9 @@ doc_events = {
 	"Service Request": {
 		"on_submit": "shifa.laboratory.orders.make_lab_test_for_order",
 	},
+	"Inpatient Record": {
+		"validate": "shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
+	},
 	"Emergency Record": {
 		"before_validate": "shifa.overrides.emergency_record.before_validate",
 		"validate": "shifa.overrides.emergency_record.validate",
@@ -114,9 +120,17 @@ standard_portal_menu_items = [
 	{"title": "My Health", "route": "/my-health", "role": "Patient"},
 ]
 
+# Completing an operation adds its operating room, anaesthetist and consumables (shifa.surgery).
+override_doctype_class = {
+	"Clinical Procedure": "shifa.surgery.procedure.ShifaClinicalProcedure",
+	"Inpatient Medication Entry": "shifa.overrides.inpatient_medication_entry.ShifaInpatientMedicationEntry",
+}
+
+# "Get Items From > Healthcare Services" also offers those operation charges.
 # A Drug Prescription's "Drug Code" searches the Items linked to the chosen Medication.
 # Shifa's version also finds rows Marley's misses, and offers stock Items when none is linked.
 override_whitelisted_methods = {
+	"healthcare.healthcare.utils.get_healthcare_services_to_invoice": "shifa.surgery.charges.get_healthcare_services_to_invoice",
 	"healthcare.healthcare.doctype.patient_encounter.patient_encounter.get_medications_query": "shifa.overrides.medication.get_medications_query",
 	"healthcare.healthcare.doctype.patient_appointment.patient_appointment.get_availability_data": "shifa.overrides.patient_appointment.get_availability_data",
 }

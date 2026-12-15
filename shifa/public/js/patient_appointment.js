@@ -23,6 +23,12 @@ frappe.ui.form.on("Patient Appointment", {
 	refresh(frm) {
 		use_standard_save_button(frm);
 		add_fee_button(frm);
+		if (!frm.is_new() && frm.doc.patient) {
+			frm.add_custom_button(__("Patient Visit"), () => {
+				frappe.route_options = { patient: frm.doc.patient };
+				frappe.set_route("patient-visit", frm.doc.patient);
+			});
+		}
 		if (!can_mark_arrived(frm.doc) || !frm.perm[0]?.write) return;
 		frm.add_custom_button(__("Patient Arrived"), () => mark_arrived(frm.doc.name).then(() => frm.reload_doc())).addClass(
 			"btn-primary"

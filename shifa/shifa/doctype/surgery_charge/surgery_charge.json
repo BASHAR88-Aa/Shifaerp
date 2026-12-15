@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "charge_type",
+  "item_code",
+  "item_name",
+  "practitioner",
+  "qty",
+  "rate",
+  "amount",
+  "invoiced"
+ ],
+ "fields": [
+  {"fieldname": "charge_type", "fieldtype": "Select", "in_list_view": 1, "label": "Charge", "options": "Operating Room\nAnaesthesia\nConsumable", "read_only": 1},
+  {"fieldname": "item_code", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Item", "read_only": 1},
+  {"fetch_from": "item_code.item_name", "fieldname": "item_name", "fieldtype": "Data", "label": "Item Name", "read_only": 1},
+  {"fieldname": "practitioner", "fieldtype": "Link", "in_list_view": 1, "label": "Practitioner", "options": "Healthcare Practitioner", "ignore_user_permissions": 1, "read_only": 1},
+  {"fieldname": "qty", "fieldtype": "Float", "in_list_view": 1, "label": "Quantity", "read_only": 1},
+  {"fieldname": "rate", "fieldtype": "Currency", "in_list_view": 1, "label": "Rate", "read_only": 1},
+  {"fieldname": "amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Amount", "read_only": 1},
+  {"default": "0", "fieldname": "invoiced", "fieldtype": "Check", "in_list_view": 1, "label": "Invoiced", "read_only": 1}
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-15 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Surgery Charge",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
