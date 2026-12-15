@@ -19,6 +19,7 @@ from shifa.setup.pharmacy import setup_pharmacy
 from shifa.setup.radiology import setup_radiology
 from shifa.setup.staff import setup_staff_profiles
 from shifa.setup.stores import setup_hospital_stores
+from shifa.setup.surgery import setup_surgery
 from shifa.setup.usd_cash import setup_usd_cash
 
 BASE_CURRENCY = "IQD"
@@ -51,6 +52,7 @@ def after_install():
 	setup_default_views()
 	setup_arabic_lists()
 	setup_clinical_lists()
+	setup_surgery()
 	frappe.db.commit()
 
 
@@ -74,6 +76,7 @@ def after_setup_wizard(args=None):
 	setup_radiology()
 	setup_arabic_lists()
 	setup_letter_head()
+	setup_surgery()
 
 
 def use_arabic():
