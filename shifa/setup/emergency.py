@@ -1,6 +1,7 @@
 """Emergency department defaults on top of Marley's Emergency Record: an ED fee item and an ED ward."""
 
 import frappe
+from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 EMERGENCY_ITEM = "كشفية طوارئ"
 ED_BED_TYPE = "سرير طوارئ"
@@ -31,6 +32,26 @@ def setup_emergency():
 	_ensure_bed_type()
 	for company in frappe.get_all("Company", pluck="name"):
 		_ensure_ward(company)
+	setup_er_medicines()
+
+
+# Medicines given in the ED, each recorded as given by the nurse (shifa.emergency_room.medicines).
+MEDICINE_FIELDS = {
+	"Medication Request": [
+		{"fieldname": "shifa_given_by", "fieldtype": "Link", "label": "Given By", "options": "User", "read_only": 1, "insert_after": "qty_invoiced"},
+		{"fieldname": "shifa_given_at", "fieldtype": "Datetime", "label": "Given At", "read_only": 1, "insert_after": "shifa_given_by"},
+	],
+	"Emergency Record": [
+		{"fieldname": "shifa_medicines_section", "fieldtype": "Section Break", "label": "Medicines Given", "insert_after": "nursing_snapshot"},
+		{"fieldname": "shifa_medicines_html", "fieldtype": "HTML", "label": "Medicines", "insert_after": "shifa_medicines_section"},
+	],
+}
+
+
+def setup_er_medicines():
+	"""Idempotent."""
+	if frappe.db.exists("DocType", "Emergency Record"):
+		create_custom_fields(MEDICINE_FIELDS, ignore_validate=True)
 
 
 def _ensure_bed_type():

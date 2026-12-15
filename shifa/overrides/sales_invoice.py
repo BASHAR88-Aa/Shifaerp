@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from shifa.emergency_room.medicines import use_emergency_store
 from shifa.inpatient.bed_days import bed_days
 from shifa.setup.stores import hospital_stores, pharmacy_warehouse
 
@@ -39,13 +40,13 @@ def set_pharmacy_stock(doc):
 		return
 	pharmacy = pharmacy_warehouse(doc.company)
 	stores = hospital_stores(doc.company)
-	dispensed = False
+	dispensed = []
 	for item in doc.items:
 		if item.get("reference_dt") not in PRESCRIPTION_REFERENCES:
 			continue
 		if not frappe.get_cached_value("Item", item.item_code, "is_stock_item"):
 			continue
-		dispensed = True
+		dispensed.append(item)
 		# a store the pharmacist picked on purpose is kept; ERPNext's own default store is not one
 		if pharmacy and item.warehouse not in stores:
 			item.warehouse = pharmacy
@@ -53,6 +54,7 @@ def set_pharmacy_stock(doc):
 		doc.update_stock = 1
 		if pharmacy and doc.get("set_warehouse") not in stores:
 			doc.set_warehouse = pharmacy
+		use_emergency_store(doc, dispensed)
 
 
 def set_medication_request_status(doc):
