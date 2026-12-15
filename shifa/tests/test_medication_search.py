@@ -22,6 +22,8 @@ def make_item(item_code, **values):
 def make_medication(generic_name):
 	if not frappe.db.exists("Dosage Form", "Tablet"):
 		frappe.get_doc({"doctype": "Dosage Form", "dosage_form": "Tablet"}).insert(ignore_permissions=True)
+	if not frappe.db.exists("Medication Class", "_Test Shifa Class"):
+		frappe.get_doc({"doctype": "Medication Class", "medication_class": "_Test Shifa Class"}).insert(ignore_permissions=True)
 	doc = frappe.get_doc(
 		{
 			"doctype": "Medication",
@@ -29,6 +31,7 @@ def make_medication(generic_name):
 			"dosage_form": "Tablet",
 			"strength": 500,
 			"strength_uom": "Nos",
+			"medication_class": "_Test Shifa Class",
 		}
 	).insert(ignore_permissions=True)
 	return doc.name

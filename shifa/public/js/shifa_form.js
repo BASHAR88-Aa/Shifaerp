@@ -252,7 +252,7 @@ shifa.show_clearance = function (frm, open_statuses) {
 		.call("shifa.accounts.clearance.get_balance", { patient: frm.doc.patient, company: frm.doc.company })
 		.then((r) => {
 			const owed = r.message || 0;
-			const amount = format_currency(Math.abs(owed), frappe.defaults.get_default("currency"));
+			const amount = format_currency(Math.abs(owed), frappe.defaults.get_default("currency"), 0);
 			if (owed > 0) {
 				frm.dashboard.set_headline_alert(__("The patient owes {0}: settle at the cashier before discharge.", [amount]), "red");
 			} else {

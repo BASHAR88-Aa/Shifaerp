@@ -8752,3 +8752,141 @@ msgstr "النسخة الاحتياطية المأخوذة قبل التصفير
 
 msgid "Clearing patients and transactions"
 msgstr "جاري تصفير المرضى والحركات"
+
+msgid "A bed a patient leaves shows \"Cleaning\" and is not offered for admission until a nurse marks it ready (Bed Occupancy report)."
+msgstr "السرير الذي يغادره المريض يظهر «قيد التنظيف» ولا يُعرض للإدخال حتى يؤشره الممرض جاهزاً (تقرير إشغال الأسرّة)."
+
+msgid "A manager lets the patient leave before their account is settled."
+msgstr "يسمح المدير بخروج المريض قبل تسديد حسابه."
+
+msgid "Account settled, {0} paid in advance."
+msgstr "الحساب مسدد، وله {0} مدفوعة مقدماً."
+
+msgid "Account settled."
+msgstr "الحساب مسدد."
+
+msgid "Already There"
+msgstr "موجود مسبقاً"
+
+msgid "Already recorded as given"
+msgstr "مسجل مسبقاً أنه أُعطي"
+
+msgid "An inpatient is discharged, and an emergency patient sent home, only once their account is settled. A manager can let a patient leave with a balance by ticking \"Leave With Balance\" on the record."
+msgstr "لا يُخرَّج الراقد ولا يُصرف مريض الطوارئ إلى البيت إلا بعد تسديد حسابه (براءة ذمة). يستطيع المدير السماح بالخروج مع رصيد بتأشير «خروج مع رصيد» في السجل."
+
+msgid "Approved By"
+msgstr "وافق عليه"
+
+msgid "Bed / Room"
+msgstr "سرير / غرفة"
+
+msgid "Bed {0} is ready"
+msgstr "السرير {0} جاهز"
+
+msgid "Billed at Zero (30 days)"
+msgstr "قُيّد بصفر (30 يوماً)"
+
+msgid "Billed at Zero Lately"
+msgstr "قُيّد بصفر مؤخراً"
+
+msgid "Check the prices before the first patient: report Items Without Price."
+msgstr "راجع الأسعار قبل أول مريض: تقرير مواد بلا سعر."
+
+msgid "Clean Beds Before Reuse"
+msgstr "تنظيف السرير قبل إعادة استخدامه"
+
+msgid "Cleaning"
+msgstr "قيد التنظيف"
+
+msgid "Clearance Before Discharge"
+msgstr "براءة الذمة قبل الخروج"
+
+msgid "Consultation"
+msgstr "كشفية"
+
+msgid "Given At"
+msgstr "وقت الإعطاء"
+
+msgid "Given By"
+msgstr "أعطاه"
+
+msgid "Imaging Exams"
+msgstr "فحوصات الأشعة"
+
+msgid "Include Store Items"
+msgstr "تضمين مواد المخازن"
+
+msgid "Items Without Price"
+msgstr "مواد بلا سعر"
+
+msgid "Leave With Balance"
+msgstr "خروج مع رصيد"
+
+msgid "Load Starter Lists"
+msgstr "تحميل القوائم الجاهزة"
+
+msgid "Loading starter lists"
+msgstr "جاري تحميل القوائم الجاهزة"
+
+msgid "Mark Given"
+msgstr "تأشير: أُعطي"
+
+msgid "Medicine"
+msgstr "الدواء"
+
+msgid "Medicines Given"
+msgstr "الأدوية المعطاة"
+
+msgid "No Clearance"
+msgstr "لا توجد براءة ذمة"
+
+msgid "No medicines ordered in this visit yet."
+msgstr "لم يُطلب أي دواء في هذه الزيارة بعد."
+
+msgid "Not billed yet: {0}."
+msgstr "لم تُقيّد بعد: {0}."
+
+msgid "Only a manager can let a patient leave with an unpaid balance"
+msgstr "فقط المدير يستطيع السماح بخروج مريض عليه رصيد غير مسدد"
+
+msgid "Only a nurse or a doctor records a medicine as given"
+msgstr "فقط الممرض أو الطبيب يسجل إعطاء الدواء"
+
+msgid "Operation / Procedure"
+msgstr "عملية / إجراء"
+
+msgid "Scan / Observation"
+msgstr "أشعة / فحص"
+
+msgid "Settle the account at the cashier first, or a manager ticks \"Leave With Balance\" on this record."
+msgstr "سدّد الحساب عند الكاشير أولاً، أو يؤشر المدير «خروج مع رصيد» في هذا السجل."
+
+msgid "Starter lists are ready"
+msgstr "القوائم الجاهزة حُمّلت"
+
+msgid "Starter lists were not loaded"
+msgstr "لم تُحمّل القوائم الجاهزة"
+
+msgid "The patient owes {0}."
+msgstr "على المريض مبلغ {0}."
+
+msgid "The patient owes {0}: settle at the cashier before discharge."
+msgstr "على المريض مبلغ {0}: يُسدد عند الكاشير قبل الخروج."
+
+msgid "These have no price and are billed at zero: {0}. Ask the manager to set their price (report: Items Without Price)."
+msgstr "هذه المواد بلا سعر وقُيّدت بصفر: {0}. اطلب من المدير تحديد سعرها (تقرير: مواد بلا سعر)."
+
+msgid "This adds the common lab tests, imaging exams, medicines and operations with starting prices. Anything already on the site is left as it is. Continue?"
+msgstr "يضيف هذا فحوصات المختبر والأشعة والأدوية والعمليات الشائعة بأسعار أولية. ما هو موجود في النظام يبقى كما هو. هل تستمر؟"
+
+msgid "This bed is not waiting for cleaning"
+msgstr "هذا السرير ليس بانتظار التنظيف"
+
+msgid "This medicine order is not active"
+msgstr "طلب الدواء هذا غير فعال"
+
+msgid "Used For"
+msgstr "يُستخدم في"
+
+msgid "the emergency visit"
+msgstr "زيارة الطوارئ"
