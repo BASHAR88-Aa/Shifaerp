@@ -71,6 +71,8 @@ EXTRA_READ = {
 		"Observation Template",
 		"Healthcare Service Unit Type",
 		"Price List",
+		# what the nurses gave of the doctor's medication orders
+		"Inpatient Medication Entry",
 	],
 	"Nursing User": [
 		"Appointment Type",
@@ -84,6 +86,8 @@ EXTRA_READ = {
 		"Patient Encounter",
 		"Lab Test",
 		"Discharge Summary",
+		# giving a ward patient their dose (Inpatient Medication Entry) looks up the medicine's item
+		"Item",
 	],
 	"Accounts User": [
 		"Patient",
@@ -111,9 +115,13 @@ EXTRA_READ = {
 }
 
 # role -> doctype -> rights beyond read. Healthcare gives the Discharge Summary to the System
-# Manager only, so the doctor who discharges a patient could not write one.
+# Manager only, so the doctor who discharges a patient could not write one; and the inpatient
+# medication order to the nurses only, so the doctor could not order a ward patient's doses.
 EXTRA_RIGHTS = {
-	"Physician": {"Discharge Summary": ("write", "create", "submit", "cancel", "amend", "print")},
+	"Physician": {
+		"Discharge Summary": ("write", "create", "submit", "cancel", "amend", "print"),
+		"Inpatient Medication Order": ("write", "create", "submit", "cancel", "amend", "print"),
+	},
 }
 
 

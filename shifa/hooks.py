@@ -119,6 +119,7 @@ standard_portal_menu_items = [
 # Completing an operation adds its operating room, anaesthetist and consumables (shifa.surgery).
 override_doctype_class = {
 	"Clinical Procedure": "shifa.surgery.procedure.ShifaClinicalProcedure",
+	"Inpatient Medication Entry": "shifa.overrides.inpatient_medication_entry.ShifaInpatientMedicationEntry",
 }
 
 # "Get Items From > Healthcare Services" also offers those operation charges.
