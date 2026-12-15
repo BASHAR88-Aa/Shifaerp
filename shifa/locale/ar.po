@@ -8650,3 +8650,33 @@ msgstr "المريض أو ذويه"
 
 msgid "Hospital Accounts"
 msgstr "حسابات المستشفى"
+
+msgid "Operating Rooms"
+msgstr "صالات العمليات"
+
+msgid "Booked"
+msgstr "محجوزة بموعد"
+
+msgid "In the Theatre"
+msgstr "داخل الصالة"
+
+msgid "Finished"
+msgstr "منتهية"
+
+msgid "Planned"
+msgstr "مجدولة"
+
+msgid "New Operation"
+msgstr "عملية جديدة"
+
+msgid "Operation"
+msgstr "عملية"
+
+msgid "No operations"
+msgstr "لا توجد عمليات"
+
+msgid "In use"
+msgstr "مشغولة الآن"
+
+msgid "No operating rooms yet. Add a service unit of the operating room type."
+msgstr "لا توجد صالات عمليات بعد. أضف وحدة خدمة من نوع صالة عمليات."
