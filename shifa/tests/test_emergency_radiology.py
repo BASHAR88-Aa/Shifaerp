@@ -75,6 +75,32 @@ class TestEmergency(IntegrationTestCase):
 		self.assertEqual(record.consultation_item, EMERGENCY_ITEM)
 		self.assertEqual(flt(record.consultation_charge), ED_FEE)
 
+	def test_ed_encounter_is_not_billed_again(self):
+		from shifa.setup.outpatient import EMERGENCY_APPOINTMENT_TYPE, setup_outpatient
+
+		setup_outpatient()
+		practitioner = make_practitioner()
+		record = emergency_record(make_patient(), practitioner=practitioner)
+		encounter = frappe.get_doc(
+			{
+				"doctype": "Patient Encounter",
+				"patient": record.patient,
+				"practitioner": practitioner.name,
+				"emergency_record": record.name,
+				"encounter_date": frappe.utils.nowdate(),
+				"company": company(),
+			}
+		).insert(ignore_permissions=True)
+		encounter.submit()
+		# an emergency visit, paid by the ED fee on the Emergency Record, not the doctor's fee too
+		self.assertEqual(encounter.appointment_type, EMERGENCY_APPOINTMENT_TYPE)
+		self.assertEqual(encounter.invoiced, 1)
+
+		from healthcare.healthcare.utils import get_encounters_to_invoice
+
+		patient = frappe.get_doc("Patient", record.patient)
+		self.assertFalse([row for row in get_encounters_to_invoice(patient, company()) if row["reference_name"] == encounter.name])
+
 	def test_unidentified_patient_gets_a_short_name(self):
 		record = frappe.get_doc(
 			{

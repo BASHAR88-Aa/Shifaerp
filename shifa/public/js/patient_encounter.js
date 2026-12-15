@@ -8,6 +8,14 @@ frappe.ui.form.on("Patient Encounter", {
 			filters: { observation_category: ["!=", "Imaging"] },
 		}));
 	},
+	// An encounter opened from the Emergency Record is an emergency visit; the ED fee covers it.
+	onload(frm) {
+		if (frm.is_new() && frm.doc.emergency_record && !frm.doc.appointment_type) {
+			frappe.db.exists("Appointment Type", "طوارئ").then((exists) => {
+				if (exists && !frm.doc.appointment_type) frm.set_value("appointment_type", "طوارئ");
+			});
+		}
+	},
 	refresh(frm) {
 		const grid = frm.fields_dict.shifa_imaging_prescription?.grid;
 		if (!grid || grid.shifa_imaging_columns) return;
