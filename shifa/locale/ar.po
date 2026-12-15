@@ -8719,3 +8719,36 @@ msgstr "افتح النظام"
 
 msgid "Owner Dashboard"
 msgstr "لوحة المالك"
+
+msgid "Clear Patients and Transactions"
+msgstr "تصفير المرضى والحركات"
+
+msgid "This deletes every patient and everything recorded for them: appointments, visits, lab tests, admissions, invoices, payments, journal entries, stock movements and payroll runs. Numbering starts again from 1."
+msgstr "هذا يمسح كل المرضى وكل ما سُجّل لهم: المواعيد والكشوفات والتحاليل والرقود والفواتير والدفعات والقيود وحركات المخزون والرواتب. والترقيم يرجع يبدأ من 1."
+
+msgid "It keeps the setup: doctors, staff and their logins, wards and beds, items, medicines, prices, accounts and settings."
+msgstr "ويبقي الإعداد: الأطباء والموظفين وحساباتهم، الردهات والأسرّة، المواد والأدوية والأسعار، الدليل المحاسبي والإعدادات."
+
+msgid "A database backup is taken first. Use it to start real work after testing, never on a hospital that is already working."
+msgstr "تُؤخذ نسخة احتياطية من قاعدة البيانات قبل المسح. استخدمه لبدء العمل الفعلي بعد التجربة، ولا تستخدمه أبداً بمستشفى يشتغل فعلياً."
+
+msgid "Type {0} to confirm"
+msgstr "اكتب {0} للتأكيد"
+
+msgid "Type {0} to confirm."
+msgstr "اكتب {0} للتأكيد."
+
+msgid "Clear Now"
+msgstr "صفّر الآن"
+
+msgid "Nothing was deleted"
+msgstr "لم يُمسح شيء"
+
+msgid "Patients and transactions cleared"
+msgstr "تم تصفير المرضى والحركات"
+
+msgid "Backup taken before clearing:"
+msgstr "النسخة الاحتياطية المأخوذة قبل التصفير:"
+
+msgid "Clearing patients and transactions"
+msgstr "جاري تصفير المرضى والحركات"

@@ -5,6 +5,7 @@ frappe.ui.form.on("Shifa Settings", {
 		}
 		if (frappe.user.has_role("System Manager")) {
 			frm.add_custom_button(__("Load Demo Hospital"), () => shifa_load_demo());
+			frm.add_custom_button(__("Clear Patients and Transactions"), () => shifa_clear_data());
 		}
 	},
 });
@@ -38,4 +39,51 @@ function shifa_load_demo() {
 			});
 		}
 	);
+}
+
+function shifa_clear_data() {
+	const confirm_word = "تصفير";
+	const d = new frappe.ui.Dialog({
+		title: __("Clear Patients and Transactions"),
+		fields: [
+			{
+				fieldtype: "HTML",
+				options: `<p>${__("This deletes every patient and everything recorded for them: appointments, visits, lab tests, admissions, invoices, payments, journal entries, stock movements and payroll runs. Numbering starts again from 1.")}</p>
+					<p>${__("It keeps the setup: doctors, staff and their logins, wards and beds, items, medicines, prices, accounts and settings.")}</p>
+					<p>${__("A database backup is taken first. Use it to start real work after testing, never on a hospital that is already working.")}</p>`,
+			},
+			{ fieldtype: "Data", fieldname: "confirm", label: __("Type {0} to confirm", [confirm_word]), reqd: 1 },
+		],
+		primary_action_label: __("Clear Now"),
+		primary_action(values) {
+			if ((values.confirm || "").trim() !== confirm_word) {
+				frappe.msgprint(__("Type {0} to confirm.", [confirm_word]));
+				return;
+			}
+			d.hide();
+			frappe.realtime.off("shifa_data_cleared");
+			frappe.realtime.on("shifa_data_cleared", (data) => {
+				frappe.realtime.off("shifa_data_cleared");
+				frappe.hide_progress();
+				if (data.error) {
+					frappe.msgprint({ title: __("Nothing was deleted"), indicator: "red", message: `<pre>${frappe.utils.escape_html(data.error)}</pre>` });
+					return;
+				}
+				const rows = Object.entries(data.deleted || {})
+					.map(([doctype, count]) => `<tr><td>${frappe.utils.escape_html(__(doctype))}</td><td>${count}</td></tr>`)
+					.join("");
+				frappe.msgprint({
+					title: __("Patients and transactions cleared"),
+					indicator: "green",
+					message: `<p>${__("Backup taken before clearing:")} <code dir="ltr">${frappe.utils.escape_html(data.backup || "")}</code></p>
+						<table class="table table-bordered"><tbody>${rows}</tbody></table>`,
+				});
+			});
+			frappe.call({ method: "shifa.setup.clear_data.start_clear", args: { confirm: values.confirm } }).then(() => {
+				frappe.show_progress(__("Clearing patients and transactions"), 1, 2, __("This takes a few minutes..."));
+			});
+		},
+	});
+	d.get_primary_btn().removeClass("btn-primary").addClass("btn-danger");
+	d.show();
 }
