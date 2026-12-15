@@ -21,7 +21,9 @@
   "on_call_day_rate",
   "on_call_night_rate",
   "emergency_section",
-  "emergency_item"
+  "emergency_item",
+  "billing_section",
+  "outpatient_pay_first"
  ],
  "fields": [
   {
@@ -135,6 +137,18 @@
    "fieldtype": "Link",
    "label": "Emergency Fee Item",
    "options": "Item"
+  },
+  {
+   "fieldname": "billing_section",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "default": "1",
+   "fieldname": "outpatient_pay_first",
+   "fieldtype": "Check",
+   "label": "Clinic Tests After Payment",
+   "description": "A clinic patient's lab tests and scans reach the lab and radiology once the cashier submits their invoice. Emergency and inpatient orders always go ahead and are billed at the end."
   }
  ],
  "issingle": 1,

@@ -71,18 +71,28 @@ doc_events = {
 	"Sales Invoice": {
 		"before_validate": "shifa.overrides.sales_invoice.before_validate",
 		"validate": "shifa.overrides.sales_invoice.validate",
-		"on_submit": "shifa.overrides.sales_invoice.on_submit",
+		"on_submit": [
+			"shifa.overrides.sales_invoice.on_submit",
+			"shifa.laboratory.orders.release_paid_orders",
+		],
 		"on_cancel": "shifa.overrides.sales_invoice.on_cancel",
 	},
 	"Healthcare Practitioner": {
 		"validate": "shifa.overrides.healthcare_practitioner.validate",
 	},
 	"Patient Encounter": {
+		"before_validate": "shifa.overrides.patient_encounter.before_validate",
 		"validate": "shifa.overrides.patient_encounter.validate",
 		"on_submit": "shifa.overrides.patient_encounter.on_submit",
 	},
 	"Lab Test Template": {
 		"before_validate": "shifa.laboratory.orders.default_template_sample",
+	},
+	"Lab Test": {
+		"before_insert": "shifa.laboratory.orders.refuse_unpaid",
+	},
+	"Observation": {
+		"before_insert": "shifa.laboratory.orders.refuse_unpaid",
 	},
 	"Service Request": {
 		"on_submit": "shifa.laboratory.orders.make_lab_test_for_order",

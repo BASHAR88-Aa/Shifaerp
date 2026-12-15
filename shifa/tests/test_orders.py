@@ -50,7 +50,13 @@ class TestEncounterOrders(IntegrationTestCase):
 		doc.submit()
 		return doc
 
+	def pay_after(self, value):
+		previous = frappe.db.get_single_value("Shifa Settings", "outpatient_pay_first")
+		frappe.db.set_single_value("Shifa Settings", "outpatient_pay_first", value)
+		self.addCleanup(frappe.db.set_single_value, "Shifa Settings", "outpatient_pay_first", previous)
+
 	def test_lab_order_reaches_the_lab_with_its_sample(self):
+		self.pay_after(0)
 		template = lab_template()
 		self.assertEqual(template.sample, DEFAULT_SAMPLE)
 		encounter = self.encounter(lab_test_prescription=[{"lab_test_code": template.name}])
@@ -60,6 +66,32 @@ class TestEncounterOrders(IntegrationTestCase):
 		self.assertTrue(lab_test, "the lab test is made from the doctor's order")
 		self.assertTrue(lab_test.sample, "and its sample is waiting to be collected")
 		self.assertEqual(frappe.db.get_value("Sample Collection", lab_test.sample, "docstatus"), 0)
+
+	def test_clinic_lab_order_waits_for_the_cashier(self):
+		from shifa.laboratory.orders import make_lab_test_for_order, refuse_unpaid, waits_for_payment
+
+		self.pay_after(1)
+		encounter = self.encounter(lab_test_prescription=[{"lab_test_code": lab_template().name}])
+		order = encounter.lab_test_prescription[0].service_request
+		self.assertTrue(waits_for_payment(order))
+		self.assertFalse(frappe.db.exists("Lab Test", {"service_request": order}), "no test before payment")
+		self.assertRaises(frappe.ValidationError, refuse_unpaid, frappe._dict(service_request=order))
+
+		# the cashier's invoice marks the order billed; submitting it releases the test
+		frappe.db.set_value("Service Request", order, "billing_status", "Invoiced")
+		self.assertFalse(waits_for_payment(order))
+		make_lab_test_for_order(frappe.get_doc("Service Request", order))
+		self.assertTrue(frappe.db.exists("Lab Test", {"service_request": order}))
+
+	def test_emergency_and_inpatient_orders_go_ahead(self):
+		from shifa.laboratory.orders import waits_for_payment
+
+		self.pay_after(1)
+		self.assertFalse(waits_for_payment({"billing_status": "Pending", "emergency_record": "HLC-ED-1"}))
+		self.assertFalse(waits_for_payment({"billing_status": "Pending", "inpatient_record": "HLC-INP-1"}))
+		self.assertTrue(waits_for_payment({"billing_status": "Pending"}))
+		self.pay_after(0)
+		self.assertFalse(waits_for_payment({"billing_status": "Pending"}))
 
 	def test_imaging_has_its_own_table(self):
 		encounter = self.encounter(shifa_imaging_prescription=[{"observation_template": EXAMS[0][0]}])

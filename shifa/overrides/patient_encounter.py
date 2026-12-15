@@ -8,6 +8,8 @@ import frappe
 from frappe import _
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
+from shifa.setup.outpatient import EMERGENCY_APPOINTMENT_TYPE
+
 IMAGING_TABLE = "shifa_imaging_prescription"
 IMAGING_CATEGORY = "Imaging"
 
@@ -28,6 +30,16 @@ ENCOUNTER_FIELDS = {
 def setup_encounter_fields():
 	if frappe.db.exists("DocType", "Patient Encounter"):
 		create_custom_fields(ENCOUNTER_FIELDS, ignore_validate=True)
+
+
+def before_validate(doc, method=None):
+	"""An emergency encounter is an "Emergency" visit, and its fee is the Emergency Record's ED fee.
+	Billed again as the doctor's own consultation, the ED patient paid two fees for one visit."""
+	if not doc.get("emergency_record"):
+		return
+	if not doc.appointment_type and frappe.db.exists("Appointment Type", EMERGENCY_APPOINTMENT_TYPE):
+		doc.appointment_type = EMERGENCY_APPOINTMENT_TYPE
+	doc.invoiced = 1
 
 
 def validate(doc, method=None):
@@ -56,7 +68,8 @@ def split_lab_rows(doc):
 			row.observation_template = None
 			split.append(other)
 	doc.set("lab_test_prescription", [])
-	for row in split:
+	for idx, row in enumerate(split, 1):
+		row.idx = idx
 		doc.append("lab_test_prescription", row)
 
 
