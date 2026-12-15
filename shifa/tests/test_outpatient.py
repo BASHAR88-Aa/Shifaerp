@@ -158,3 +158,23 @@ class TestBillConsultationFee(IntegrationTestCase):
 		self.assertEqual(rows[0].paid_amount, 25000)
 		self.assertEqual(rows[0].ref_sales_invoice, invoice.name)
 		self.assertEqual(summary[3]["value"], 25000)
+
+		# a follow-up with the same doctor within the week is free
+		from shifa.setup.outpatient import FREE_FOLLOW_UP_DAYS
+
+		self.assertEqual(frappe.db.get_single_value("Healthcare Settings", "valid_days"), FREE_FOLLOW_UP_DAYS)
+		follow_up = frappe.get_doc(
+			{
+				"doctype": "Patient Appointment",
+				"patient": appointment.patient,
+				"practitioner": practitioner.name,
+				"appointment_type": APPOINTMENT_TYPES[1][0],
+				"appointment_date": nowdate(),
+				"appointment_time": "10:30:00",
+				"duration": 10,
+				"company": company,
+			}
+		)
+		follow_up.flags.ignore_mandatory = True
+		follow_up.insert(ignore_permissions=True)
+		self.assertRaises(frappe.ValidationError, make_fee_invoice, follow_up.name)

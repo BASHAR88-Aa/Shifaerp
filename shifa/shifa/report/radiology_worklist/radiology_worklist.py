@@ -4,6 +4,8 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime, now_datetime, time_diff_in_seconds
 
+from shifa.laboratory.orders import waits_for_payment
+
 DONE = ("Final", "Amended", "Corrected", "Cancelled", "Entered in Error")
 CLOSED_REQUESTS = ("completed-Request Status", "revoked-Request Status", "entered-in-error-Request Status")
 
@@ -73,7 +75,10 @@ def get_rows(filters):
 	requests = frappe.get_all(
 		"Service Request",
 		filters=request_filters,
-		fields=["name", "creation", "patient_name", "template_dn", "practitioner_name", "emergency_record", "inpatient_record"],
+		fields=[
+			"name", "creation", "patient_name", "template_dn", "practitioner_name", "emergency_record",
+			"inpatient_record", "billing_status",
+		],
 	)
 	started = set(
 		frappe.get_all(
@@ -88,7 +93,8 @@ def get_rows(filters):
 		rows.append(
 			_row(
 				req.creation, req.patient_name, req.template_dn, req.emergency_record, req.inpatient_record,
-				req.practitioner_name, _("Ordered"), now, service_request=req.name,
+				req.practitioner_name, _("Awaiting Payment") if waits_for_payment(req) else _("Ordered"), now,
+				service_request=req.name,
 			)
 		)
 

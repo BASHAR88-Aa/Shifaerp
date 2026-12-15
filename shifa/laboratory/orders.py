@@ -35,12 +35,50 @@ def default_template_sample(doc, method=None):
 		doc.sample_qty = doc.sample_qty or 1  # Healthcare refuses a sample of quantity 0
 
 
+def waits_for_payment(order):
+	"""A clinic patient's test or scan starts once the cashier has billed it, so nobody leaves with
+	results they never paid for. Emergency and inpatient orders go ahead and are billed at the end.
+	`order` is a Service Request (doc, dict or name)."""
+	if not frappe.db.get_single_value("Shifa Settings", "outpatient_pay_first"):
+		return False
+	if isinstance(order, str):
+		order = frappe.db.get_value(
+			"Service Request", order, ["billing_status", "inpatient_record", "emergency_record"], as_dict=True
+		)
+	if not order:
+		return False
+	return order.get("billing_status") != "Invoiced" and not order.get("inpatient_record") and not order.get(
+		"emergency_record"
+	)
+
+
+def refuse_unpaid(doc, method=None):
+	"""Lab Test / Observation before_insert: not for a clinic order the cashier has not billed yet."""
+	order = doc.get("service_request")
+	if order and waits_for_payment(order):
+		frappe.throw(
+			_("The patient has not paid for this request yet. Send them to the cashier first."),
+			title=_("Payment Required"),
+		)
+
+
+def release_paid_orders(invoice, method=None):
+	"""Sales Invoice.on_submit: the lab tests of the clinic orders just billed reach the lab."""
+	for item in invoice.items:
+		if item.get("reference_dt") == "Service Request" and item.get("reference_dn"):
+			order = frappe.get_doc("Service Request", item.reference_dn)
+			make_lab_test_for_order(order)
+
+
 def make_lab_test_for_order(doc, method=None):
 	"""Service Request.on_submit: the Lab Test (and so its sample) for a lab order."""
 	if doc.template_dt != "Lab Test Template" or not doc.template_dn:
 		return
 	if frappe.db.get_single_value("Healthcare Settings", "process_service_request_only_if_paid"):
-		return  # the cashier's invoice comes first; the lab makes the test from the paid order
+		if doc.billing_status != "Invoiced":
+			return  # the cashier's invoice comes first; the lab makes the test from the paid order
+	if waits_for_payment(doc):
+		return  # made when the cashier submits the invoice (release_paid_orders)
 	if frappe.db.exists("Lab Test", {"service_request": doc.name, "docstatus": ("!=", 2)}):
 		return
 

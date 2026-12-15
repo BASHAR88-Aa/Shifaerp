@@ -8333,6 +8333,18 @@ msgstr "حدّد مادة الدواء في الطلب قبل صرفه"
 msgid "This medication request is already fully dispensed"
 msgstr "هذا الطلب صُرف بالكامل"
 
+msgid "Clinic Tests After Payment"
+msgstr "فحوصات العيادة بعد الدفع"
+
+msgid "A clinic patient's lab tests and scans reach the lab and radiology once the cashier submits their invoice. Emergency and inpatient orders always go ahead and are billed at the end."
+msgstr "تحاليل وأشعة مريض العيادة توصل للمختبر والأشعة بعد ما الكاشير يسجّل فاتورته. طلبات الطوارئ والراقدين تمشي فوراً وتنحسب بالأخير."
+
+msgid "Awaiting Payment"
+msgstr "بانتظار الدفع"
+
+msgid "The patient has not paid for this request yet. Send them to the cashier first."
+msgstr "المريض بعده ما دفع لهذا الطلب. ادزّه للكاشير أولاً."
+
 msgid "Pharmacy and Stock"
 msgstr "الصيدلية والمخزون"
 
