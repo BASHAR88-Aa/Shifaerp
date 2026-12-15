@@ -8425,3 +8425,36 @@ msgstr "لا يوجد مراجعون بالانتظار"
 
 msgid "Please wait to be called"
 msgstr "بانتظار النداء"
+
+msgid "Load Demo Hospital"
+msgstr "تحميل مستشفى تجريبي"
+
+msgid "This fills the site with demo doctors, staff logins, wards, medicines and today's patients, to show the system to a customer. Use it on a separate demo site only. Continue?"
+msgstr "هذا يملأ الموقع بأطباء وحسابات موظفين وردهات وأدوية ومرضى اليوم بشكل تجريبي، لعرض النظام على الزبون. استخدمه على موقع تجريبي منفصل فقط. هل تريد المتابعة؟"
+
+msgid "Demo data was not loaded"
+msgstr "لم يتم تحميل البيانات التجريبية"
+
+msgid "Demo hospital is ready"
+msgstr "المستشفى التجريبي جاهز"
+
+msgid "Staff logins (the password is shown once, write it down):"
+msgstr "حسابات الموظفين (كلمة المرور تظهر مرة واحدة، اكتبها عندك):"
+
+msgid "Open the waiting-room screen"
+msgstr "افتح شاشة الانتظار"
+
+msgid "Loading demo hospital"
+msgstr "جاري تحميل المستشفى التجريبي"
+
+msgid "This takes a few minutes..."
+msgstr "هذا يستغرق بضع دقائق..."
+
+msgid "This site already has patients. Demo data is for a separate demo site, so it was not loaded."
+msgstr "هذا الموقع فيه مرضى. البيانات التجريبية مخصصة لموقع تجريبي منفصل، لذلك لم تُحمّل."
+
+msgid "Not a Demo Site"
+msgstr "ليس موقعاً تجريبياً"
+
+msgid "Finish the setup wizard first."
+msgstr "أكمل معالج الإعداد أولاً."
