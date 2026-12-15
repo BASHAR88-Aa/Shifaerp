@@ -58,6 +58,8 @@ jinja = {
 }
 
 after_install = "shifa.setup.install.after_install"
+# PDFs use the server's own Chromium instead of downloading one on first use (shifa.setup.pdf).
+after_migrate = ["shifa.setup.pdf.use_system_chromium"]
 boot_session = "shifa.boot.boot_session"
 
 # Create clinic, pharmacy and ward masters once the wizard has made the company.
