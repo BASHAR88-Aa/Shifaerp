@@ -130,3 +130,24 @@ class TestInpatient(IntegrationTestCase):
 		record = self.admit(ward["beds"][0])
 		frappe.db.set_value("Inpatient Record", record.name, "status", "Discharged")
 		self.assertRaises(frappe.ValidationError, collect_deposit, record.name, 1000)
+
+	def test_bed_cleaned_before_the_next_patient(self):
+		from shifa.inpatient.cleaning import CLEANING, mark_bed_clean
+		from shifa.setup.clearance import setup_bed_cleaning
+
+		setup_bed_cleaning()
+		frappe.db.set_single_value("Shifa Settings", "bed_cleaning", 1)
+		bed, other = self.make_ward(2)["beds"]
+		record = self.admit(bed)
+		record.transfer(other, now_datetime(), leave_from=bed)
+		self.assertEqual(frappe.db.get_value("Healthcare Service Unit", bed, "occupancy_status"), CLEANING)
+		self.assertEqual(frappe.db.get_value("Healthcare Service Unit", other, "occupancy_status"), "Occupied")
+
+		rows = {row.bed: row for row in bed_occupancy({"company": self.company, "status": CLEANING})[1]}
+		self.assertTrue(rows[bed].cleaning)
+
+		# not offered for the next admission until it is ready
+		self.assertRaises(frappe.ValidationError, self.admit, bed)
+		mark_bed_clean(bed)
+		self.assertEqual(frappe.db.get_value("Healthcare Service Unit", bed, "occupancy_status"), "Vacant")
+		self.admit(bed)

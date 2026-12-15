@@ -113,6 +113,7 @@ doc_events = {
 			"shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
 			"shifa.accounts.clearance.inpatient_record",
 		],
+		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
 	},
 	"Emergency Record": {
 		"before_validate": "shifa.overrides.emergency_record.before_validate",
@@ -120,6 +121,7 @@ doc_events = {
 			"shifa.overrides.emergency_record.validate",
 			"shifa.accounts.clearance.emergency_record",
 		],
+		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
 	},
 }
 

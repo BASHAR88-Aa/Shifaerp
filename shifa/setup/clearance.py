@@ -1,6 +1,8 @@
-"""Clearance before discharge: the manager's "Leave With Balance" on the inpatient and emergency
-records (shifa.accounts.clearance)."""
+"""Leaving the hospital: the manager's "Leave With Balance" on the inpatient and emergency
+records (shifa.accounts.clearance), and the bed's "Cleaning" status after a patient leaves
+(shifa.inpatient.cleaning)."""
 
+import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 
@@ -40,4 +42,21 @@ def setup_clearance():
 			"Emergency Record": _fields("disposition_notes"),
 		},
 		ignore_validate=True,
+	)
+
+
+def setup_bed_cleaning():
+	"""Idempotent. A bed's "Cleaning" status (shifa.inpatient.cleaning)."""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	options = frappe.get_meta("Healthcare Service Unit").get_field("occupancy_status").options or ""
+	if "Cleaning" in options.split("\n"):
+		return
+	make_property_setter(
+		"Healthcare Service Unit",
+		"occupancy_status",
+		"options",
+		"\n".join([*filter(None, options.split("\n")), "Cleaning"]),
+		"Text",
+		validate_fields_for_doctype=False,
 	)

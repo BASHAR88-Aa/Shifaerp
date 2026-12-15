@@ -58,7 +58,36 @@ COMPLAINTS = [
 ]
 
 
+# Injection schedules Healthcare lacks: a single dose given now (STAT) and round-the-clock doses.
+# A STAT dose is due at midnight of the day it is ordered, so it shows on the nurse's list as due
+# straight away.
+DOSAGES = {
+	"STAT": ["00:00:00"],
+	"q6h": ["06:00:00", "12:00:00", "18:00:00", "23:59:00"],
+	"q8h": ["06:00:00", "14:00:00", "22:00:00"],
+	"q12h": ["08:00:00", "20:00:00"],
+}
+ONE_DOSE = "1 Day"
+
+
+def setup_dosages():
+	if not frappe.db.exists("DocType", "Prescription Dosage"):
+		return
+	for name, times in DOSAGES.items():
+		if not frappe.db.exists("Prescription Dosage", name):
+			frappe.get_doc(
+				{
+					"doctype": "Prescription Dosage",
+					"dosage": name,
+					"dosage_strength": [{"strength": 1, "strength_time": time} for time in times],
+				}
+			).insert(ignore_permissions=True)
+	if not frappe.db.exists("Prescription Duration", ONE_DOSE):
+		frappe.get_doc({"doctype": "Prescription Duration", "number": 1, "period": "Day"}).insert(ignore_permissions=True)
+
+
 def setup_clinical_lists():
+	setup_dosages()
 	if frappe.db.exists("DocType", "Diagnosis"):
 		for name, code in DIAGNOSES:
 			label = f"{name} ({code})"

@@ -2,13 +2,17 @@
 
 import frappe
 
-from shifa.setup.clearance import setup_clearance
+from shifa.setup.clearance import setup_bed_cleaning, setup_clearance
+from shifa.setup.clinical_lists import setup_dosages
 
 
 def execute():
 	frappe.reload_doc("shifa", "doctype", "shifa_settings")
 	setup_clearance()
 	frappe.db.set_single_value("Shifa Settings", "clearance_before_discharge", 1)
+	setup_bed_cleaning()
+	frappe.db.set_single_value("Shifa Settings", "bed_cleaning", 1)
+	setup_dosages()
 	_operating_room_bookings()
 
 

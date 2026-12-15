@@ -14,6 +14,7 @@
   "allow_negative_stock",
   "inpatient_section",
   "bed_day_rule",
+  "bed_cleaning",
   "hr_section",
   "employee_social_security_rate",
   "employer_social_security_rate",
@@ -89,6 +90,13 @@
    "label": "Bed Days",
    "options": "Calendar Days\nStarted 24 Hours\nExact Hours",
    "description": "Calendar Days: in on the 6th, out on the 8th is 3 days. Started 24 Hours: 26 hours is 2 days. Exact Hours: 26 hours is 1.08 days."
+  },
+  {
+   "default": "1",
+   "fieldname": "bed_cleaning",
+   "fieldtype": "Check",
+   "label": "Clean Beds Before Reuse",
+   "description": "A bed a patient leaves shows \"Cleaning\" and is not offered for admission until a nurse marks it ready (Bed Occupancy report)."
   },
   {
    "fieldname": "hr_section",

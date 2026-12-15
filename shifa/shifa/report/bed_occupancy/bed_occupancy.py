@@ -1,9 +1,11 @@
-"""Every bed with who is in it, grouped by ward, plus occupancy totals."""
+"""Every bed with who is in it, grouped by ward, plus occupancy totals. A bed a patient left
+shows "Cleaning" until it is marked ready."""
 
 import frappe
 from frappe import _
 from frappe.utils import date_diff, getdate, nowdate
 
+from shifa.inpatient.cleaning import CLEANING
 from shifa.management import ward_bed_conditions
 
 
@@ -62,17 +64,18 @@ def get_data(filters):
 	rows = []
 	for bed in beds:
 		who = occupants.get(bed.name)
-		if filters.get("status") == "Vacant" and who:
-			continue
-		if filters.get("status") == "Occupied" and not who:
+		cleaning = not who and bed.occupancy_status == CLEANING
+		status = "Occupied" if who else CLEANING if cleaning else "Vacant"
+		if filters.get("status") and filters.status != status:
 			continue
 		rows.append(
 			frappe._dict(
 				ward=bed.parent_healthcare_service_unit,
 				bed=bed.name,
 				service_unit_type=bed.service_unit_type,
-				occupancy_status=_("Occupied") if who else _("Vacant"),
+				occupancy_status=_(status),
 				occupied=bool(who),
+				cleaning=cleaning,
 				patient_name=who.patient_name if who else None,
 				inpatient_record=who.name if who else None,
 				practitioner=(
@@ -90,11 +93,13 @@ def get_data(filters):
 def get_summary(rows):
 	total = len(rows)
 	occupied = len([r for r in rows if r.occupied])
+	cleaning = len([r for r in rows if r.cleaning])
 	rate = round(occupied * 100 / total) if total else 0
 	return [
 		{"label": _("Beds"), "value": total, "datatype": "Int"},
 		{"label": _("Occupied"), "value": occupied, "datatype": "Int", "indicator": "Red"},
-		{"label": _("Vacant"), "value": total - occupied, "datatype": "Int", "indicator": "Green"},
+		{"label": _("Vacant"), "value": total - occupied - cleaning, "datatype": "Int", "indicator": "Green"},
+		{"label": _("Cleaning"), "value": cleaning, "datatype": "Int", "indicator": "Orange"},
 		{"label": _("Occupancy %"), "value": rate, "datatype": "Percent", "indicator": "Blue"},
 	]
 

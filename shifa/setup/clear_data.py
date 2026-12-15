@@ -191,7 +191,9 @@ def clear_patients_and_transactions(backup=True, commit=True):
 		if count:
 			deleted[doctype] = count
 
-	frappe.db.set_value("Healthcare Service Unit", {"occupancy_status": "Occupied"}, "occupancy_status", "Vacant")
+	frappe.db.set_value(
+		"Healthcare Service Unit", {"occupancy_status": ("in", ("Occupied", "Cleaning"))}, "occupancy_status", "Vacant"
+	)
 	reset_series(PATIENT_FILE_SERIES)
 	delete_contacts_of({"Patient"} | ({"Customer"} if customers else set()), customers)
 	deleted_customers = delete_patient_customers(customers)
