@@ -1,4 +1,5 @@
 import frappe
+from frappe import _
 from frappe.utils import flt
 
 from shifa.inpatient.bed_days import bed_days
@@ -77,6 +78,38 @@ def set_medication_request_status(doc):
 def validate(doc, method=None):
 	set_bed_days(doc)
 	set_line_practitioners(doc)
+	warn_zero_prices(doc)
+
+
+def zero_priced(doc):
+	"""Lines billed at zero because the item has no price; a line made free on purpose (a
+	discount, a package, a free item) is not one."""
+	return [
+		item
+		for item in doc.items
+		if not flt(item.rate)
+		and not flt(item.price_list_rate)
+		and not flt(item.get("discount_percentage"))
+		and not item.get("is_free_item")
+	]
+
+
+def warn_zero_prices(doc):
+	"""The cashier saw nothing wrong when a service without a price went on the bill at zero."""
+	if doc.get("is_return"):
+		return
+	lines = zero_priced(doc)
+	if not lines:
+		return
+	names = ", ".join(frappe.bold(item.item_name or item.item_code) for item in lines)
+	frappe.msgprint(
+		_("These have no price and are billed at zero: {0}. Ask the manager to set their price (report: Items Without Price).").format(
+			names
+		),
+		title=_("Items Without Price"),
+		indicator="orange",
+		alert=False,
+	)
 
 
 # Where each billed service records its doctor.
