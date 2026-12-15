@@ -65,7 +65,10 @@ setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
 
 doc_events = {
 	"Patient Appointment": {
-		"before_validate": "shifa.reception.queue.number_in_queue",
+		"before_validate": [
+			"shifa.reception.queue.number_in_queue",
+			"shifa.surgery.booking.bill_operation_not_consultation",
+		],
 	},
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",

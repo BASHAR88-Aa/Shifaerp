@@ -56,8 +56,10 @@ def operation_charges(procedure):
 			}
 		)
 
-	# Healthcare bills the consumables itself only for a procedure made without an order
-	healthcare_bills_them = procedure.get("invoice_separately_as_consumables") and not procedure.service_request
+	# Healthcare bills the consumables itself only for a procedure made without an order or a booking
+	healthcare_bills_them = (
+		procedure.get("invoice_separately_as_consumables") and not procedure.service_request and not procedure.appointment
+	)
 	if procedure.consume_stock and not healthcare_bills_them:
 		for row in procedure.items:
 			if flt(row.qty) > 0:
