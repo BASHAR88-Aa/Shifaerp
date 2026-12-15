@@ -8410,3 +8410,18 @@ msgstr "أجر عملية"
 
 msgid "Signature"
 msgstr "التوقيع"
+
+msgid "Waiting Room"
+msgstr "شاشة الانتظار"
+
+msgid "With the doctor"
+msgstr "عند الطبيب"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No patients waiting"
+msgstr "لا يوجد مراجعون بالانتظار"
+
+msgid "Please wait to be called"
+msgstr "بانتظار النداء"

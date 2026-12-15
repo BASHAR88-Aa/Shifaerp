@@ -63,6 +63,9 @@ boot_session = "shifa.boot.boot_session"
 setup_wizard_complete = "shifa.setup.install.after_setup_wizard"
 
 doc_events = {
+	"Patient Appointment": {
+		"before_validate": "shifa.reception.queue.number_in_queue",
+	},
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",
 		"validate": "shifa.overrides.patient.validate",
