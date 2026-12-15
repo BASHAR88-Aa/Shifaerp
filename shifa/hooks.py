@@ -103,6 +103,10 @@ doc_events = {
 	},
 	"Lab Test": {
 		"before_insert": "shifa.laboratory.orders.refuse_unpaid",
+		"on_submit": "shifa.laboratory.samples.collect_lab_test_sample",
+	},
+	"Sample Collection": {
+		"validate": "shifa.laboratory.samples.collection_status",
 	},
 	"Observation": {
 		"before_insert": "shifa.laboratory.orders.refuse_unpaid",

@@ -8890,3 +8890,15 @@ msgstr "يُستخدم في"
 
 msgid "the emergency visit"
 msgstr "زيارة الطوارئ"
+
+msgid "Approve Result"
+msgstr "مصادقة النتيجة"
+
+msgid "Reject Result"
+msgstr "رفض النتيجة"
+
+msgid "Reject this result?"
+msgstr "هل تريد رفض هذه النتيجة؟"
+
+msgid "Sample {0} not marked collected"
+msgstr "لم تُسجَّل العينة {0} كمسحوبة"
