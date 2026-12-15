@@ -8314,3 +8314,12 @@ msgstr "جداول دوام الأطباء"
 
 msgid "Medical Departments"
 msgstr "الأقسام الطبية"
+
+msgid "Pharmacy and Stock"
+msgstr "الصيدلية والمخزون"
+
+msgid "Allow Negative Stock"
+msgstr "السماح بالبيع بالسالب"
+
+msgid "When ticked, the cashier and pharmacy can sell or issue an item even if the warehouse shows less than the quantity, and the balance goes below zero until the purchase is entered. When not ticked, the sale is stopped until there is enough stock. Batch-tracked items still need a batch that has stock."
+msgstr "عند التفعيل يستطيع الصندوق والصيدلية بيع أو صرف المادة حتى لو كان رصيدها في المخزن أقل من الكمية، فيصير الرصيد بالسالب إلى أن تُدخل فاتورة الشراء. وعند الإلغاء تُمنع المعاملة حتى يتوفر الرصيد الكافي. المواد التي تُدار بالوجبات (Batch) تحتاج وجبة فيها رصيد في كل الأحوال."
