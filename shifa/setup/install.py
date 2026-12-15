@@ -6,6 +6,7 @@ from shifa.laboratory.orders import setup_lab_orders
 from shifa.overrides.patient_encounter import setup_encounter_fields
 from shifa.portal import setup_portal
 from shifa.setup.arabic import setup_arabic_lists
+from shifa.setup.clearance import setup_clearance
 from shifa.setup.clinical_lists import setup_clinical_lists
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.forms import setup_default_views, setup_form_layout, setup_patient_links
@@ -53,6 +54,7 @@ def after_install():
 	setup_arabic_lists()
 	setup_clinical_lists()
 	setup_surgery()
+	setup_clearance()
 	frappe.db.commit()
 
 
@@ -77,6 +79,7 @@ def after_setup_wizard(args=None):
 	setup_arabic_lists()
 	setup_letter_head()
 	setup_surgery()
+	setup_clearance()
 
 
 def use_arabic():

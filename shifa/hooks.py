@@ -109,11 +109,17 @@ doc_events = {
 		"on_submit": "shifa.laboratory.orders.make_lab_test_for_order",
 	},
 	"Inpatient Record": {
-		"validate": "shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
+		"validate": [
+			"shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
+			"shifa.accounts.clearance.inpatient_record",
+		],
 	},
 	"Emergency Record": {
 		"before_validate": "shifa.overrides.emergency_record.before_validate",
-		"validate": "shifa.overrides.emergency_record.validate",
+		"validate": [
+			"shifa.overrides.emergency_record.validate",
+			"shifa.accounts.clearance.emergency_record",
+		],
 	},
 }
 

@@ -1,6 +1,7 @@
 // Deposit and statement buttons on the admission form.
 frappe.ui.form.on("Inpatient Record", {
 	refresh(frm) {
+		shifa.show_clearance(frm, ["Admitted", "Discharge Scheduled"]);
 		if (frm.is_new()) return;
 		if (frm.doc.patient && !["Discharged", "Cancelled"].includes(frm.doc.status)) {
 			frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.patient));
