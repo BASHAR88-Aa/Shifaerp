@@ -8458,3 +8458,60 @@ msgstr "ليس موقعاً تجريبياً"
 
 msgid "Finish the setup wizard first."
 msgstr "أكمل معالج الإعداد أولاً."
+
+msgid "Patient Visit"
+msgstr "زيارة المريض"
+
+msgid "Today's Visit"
+msgstr "زيارة اليوم"
+
+msgid "Appointment with {0}"
+msgstr "موعد مع {0}"
+
+msgid "Queue No. {0}"
+msgstr "رقم الدور {0}"
+
+msgid "Seen by {0}"
+msgstr "كشف عند {0}"
+
+msgid "Ordered: {0}"
+msgstr "طلب: {0}"
+
+msgid "Medicine: {0}"
+msgstr "دواء: {0}"
+
+msgid "Lab test: {0}"
+msgstr "تحليل: {0}"
+
+msgid "Imaging: {0}"
+msgstr "أشعة: {0}"
+
+msgid "Invoice {0}"
+msgstr "فاتورة {0}"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Choose a patient to see their visit"
+msgstr "اختر مريضاً لعرض زيارته"
+
+msgid "Nothing recorded for this patient on this day"
+msgstr "لا يوجد شيء مسجل لهذا المريض في هذا اليوم"
+
+msgid "Not billed yet"
+msgstr "غير محاسب بعد"
+
+msgid "Bill everything left"
+msgstr "حاسب كل الباقي"
+
+msgid "Everything is billed"
+msgstr "كل شيء محاسب"
+
+msgid "Billed today"
+msgstr "المحاسب اليوم"
+
+msgid "Paid today"
+msgstr "المدفوع اليوم"
+
+msgid "Still owed"
+msgstr "الباقي بذمته"
