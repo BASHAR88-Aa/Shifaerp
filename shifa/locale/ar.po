@@ -7761,6 +7761,15 @@ msgstr "تسجيل وصول {0}"
 msgid "Patient marked as arrived"
 msgstr "تم تسجيل وصول المريض"
 
+msgid "Patient marked as arrived, appointment moved to today"
+msgstr "تم تسجيل وصول المريض ونُقل الموعد إلى اليوم"
+
+msgid "This appointment is booked for {0}. Mark the patient as arrived and move the appointment to today?"
+msgstr "هذا الموعد محجوز بتاريخ {0}. تسجيل وصول المريض ونقل الموعد إلى اليوم؟"
+
+msgid "Cannot mark a {0} appointment as arrived"
+msgstr "لا يمكن تسجيل وصول لموعد حالته {0}"
+
 msgid "A doctor's record cannot be linked to the {0} account"
 msgstr "ما يصير تربط سجل الطبيب بحساب {0}"
 

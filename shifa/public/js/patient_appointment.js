@@ -2,6 +2,8 @@ const DEFAULT_APPOINTMENT_TYPE = "كشف جديد";
 
 // Reception marks the patient as arrived; the doctor's "waiting" list and queue number come
 // from this. Healthcare only offers "Check In" when the appointment type is walk-in based.
+// The button used to show only on the booked day, so a patient who came on another day could
+// not be checked in at all.
 frappe.ui.form.on("Patient Appointment", {
 	// A new booking starts on today with the usual visit type, which reception changes when needed.
 	onload(frm) {
@@ -30,7 +32,7 @@ frappe.ui.form.on("Patient Appointment", {
 			});
 		}
 		if (!can_mark_arrived(frm.doc) || !frm.perm[0]?.write) return;
-		frm.add_custom_button(__("Patient Arrived"), () => mark_arrived(frm.doc.name).then(() => frm.reload_doc())).addClass(
+		frm.add_custom_button(__("Patient Arrived"), () => mark_arrived(frm.doc).then(() => frm.reload_doc())).addClass(
 			"btn-primary"
 		);
 	},
@@ -48,22 +50,37 @@ function use_standard_save_button(frm) {
 	});
 }
 
+// Any booking still waiting for the patient can be marked arrived, whatever its date: a patient
+// who comes on another day than the one booked is moved to today (shifa.reception.arrival).
+const ARRIVING = ["Scheduled", "Open", "Confirmed", "No Show"];
+
 function can_mark_arrived(doc) {
-	return (
-		!doc.__islocal &&
-		["Scheduled", "Open", "Confirmed"].includes(doc.status) &&
-		doc.appointment_date === frappe.datetime.get_today()
-	);
+	return !doc.__islocal && ARRIVING.includes(doc.status);
 }
 
-function mark_arrived(name) {
-	return frappe
-		.call({
-			method: "healthcare.healthcare.doctype.patient_appointment.patient_appointment.check_in_appointment",
-			args: { appointment_id: name },
-			freeze: true,
-		})
-		.then(() => frappe.show_alert({ message: __("Patient marked as arrived"), indicator: "green" }));
+function mark_arrived(doc) {
+	const go = () =>
+		frappe
+			.call({ method: "shifa.reception.arrival.mark_arrived", args: { appointment: doc.name }, freeze: true })
+			.then(({ message }) => {
+				const moved = message?.moved_from;
+				frappe.show_alert({
+					message: moved
+						? __("Patient marked as arrived, appointment moved to today")
+						: __("Patient marked as arrived"),
+					indicator: "green",
+				});
+				return message;
+			});
+	if (doc.appointment_date === frappe.datetime.get_today()) return go();
+	return new Promise((resolve) =>
+		frappe.confirm(
+			__("This appointment is booked for {0}. Mark the patient as arrived and move the appointment to today?", [
+				frappe.datetime.str_to_user(doc.appointment_date),
+			]),
+			() => go().then(resolve)
+		)
+	);
 }
 
 // The cashier bills the consultation fee from the appointment in one step.
