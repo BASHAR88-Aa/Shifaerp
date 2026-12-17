@@ -1,9 +1,10 @@
 """Surgical safety checklist and operative note, ESI triage and medico-legal emergency cases,
 contract shares by service type and pre-approval, duty rosters, the night surcharge and
-duplicate patient matching."""
+duplicate patient matching, purchase invoices for visiting doctors' shares."""
 
 import frappe
 
+from shifa.accounts.doctor_bills import setup_doctor_bills
 from shifa.reception.duplicates import backfill_match_keys
 from shifa.setup.emergency import setup_triage_and_medico_legal
 from shifa.setup.patient_fields import setup_patient_fields
@@ -29,3 +30,4 @@ def execute():
 	setup_patient_fields()
 	setup_roster()
 	backfill_match_keys()
+	setup_doctor_bills()

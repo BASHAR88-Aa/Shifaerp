@@ -2,6 +2,7 @@
 
 import frappe
 
+from shifa.accounts.doctor_bills import setup_doctor_bills
 from shifa.laboratory.orders import setup_lab_orders
 from shifa.overrides.patient_encounter import setup_encounter_fields
 from shifa.portal import setup_portal
@@ -67,6 +68,7 @@ def after_install():
 	setup_clinical_documents()
 	setup_cashier()
 	setup_icu()
+	setup_doctor_bills()
 	use_system_chromium()
 	frappe.db.commit()
 
@@ -96,6 +98,7 @@ def after_setup_wizard(args=None):
 	setup_clearance()
 	setup_bed_cleaning()
 	setup_icu()
+	setup_doctor_bills()
 
 
 def use_arabic():
