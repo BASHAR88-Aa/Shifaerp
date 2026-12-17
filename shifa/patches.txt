@@ -51,3 +51,4 @@ shifa.patches.v0_27.specialty_clinics_phase_b
 shifa.patches.v0_28.support_services
 shifa.patches.v0_29.external_connections
 shifa.patches.v0_30.integrations
+shifa.patches.v0_31.kurdish

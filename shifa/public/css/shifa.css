@@ -1005,3 +1005,10 @@ body[data-route^="Form/"] .page-head .page-back-button::after {
 		height: 14px;
 	}
 }
+
+/* Frappe Charts measures label text in a hidden box at left:-9999px. In a
+   right-to-left page that negative offset becomes scrollable width (~11,000px)
+   and the form can render blank. Keep the box measurable but move it up only. */
+html[dir="rtl"] body > div[style*="left: -9999px"] {
+	left: 0 !important;
+}

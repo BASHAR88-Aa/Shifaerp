@@ -30,7 +30,7 @@ REDACTED = "[redacted]"
 
 CASE_SUMMARY, DIFFERENTIAL, DISCHARGE = "Case Summary", "Differential Diagnosis", "Discharge Summary"
 
-LANGUAGES = {"ar": "Arabic", "ku": "Kurdish (Sorani, Arabic script)", "en": "English", "tr": "Turkish", "fr": "French"}
+LANGUAGES = {"ar": "Arabic", "ckb": "Central Kurdish (Sorani, Arabic script)", "ku": "Kurdish (Sorani, Arabic script)", "en": "English", "tr": "Turkish", "fr": "French"}
 
 SYSTEM_PROMPT = """You are a clinical documentation assistant inside a hospital information system in Iraq.
 You help licensed doctors by summarising patient records and suggesting differential diagnoses.
