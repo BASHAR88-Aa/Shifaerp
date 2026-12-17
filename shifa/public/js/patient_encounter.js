@@ -127,6 +127,11 @@ frappe.ui.form.on("Patient Encounter", {
 			inpatient_record: frm.doc.inpatient_record || undefined,
 			practitioner: frm.doc.practitioner,
 		});
+		if (!frm.is_new() && frm.doc.patient) {
+			frappe.db.get_value("Patient", frm.doc.patient, ["sex", "dob"]).then(({ message }) =>
+				shifa.add_specialty_buttons(frm, { patient: frm.doc.patient, encounter: frm.doc.name, ...(message || {}) })
+			);
+		}
 		if (frm.doc.docstatus === 0 && (frm.doc.drug_prescription || []).length) shifa_show_drug_alerts(frm);
 	},
 });

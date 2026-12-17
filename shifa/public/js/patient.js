@@ -10,6 +10,7 @@ frappe.ui.form.on("Patient", {
 		frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.name)).addClass("btn-primary");
 		frm.add_custom_button(__("Today's Visit"), () => frappe.set_route("patient-visit", frm.doc.name));
 		shifa.add_document_buttons(frm, { patient: frm.doc.name });
+		shifa.add_specialty_buttons(frm, { patient: frm.doc.name, sex: frm.doc.sex, dob: frm.doc.dob });
 		if (frappe.model.can_create("Payment Entry")) {
 			// a deposit without an admission: the patient's next invoices use it
 			frm.add_custom_button(
