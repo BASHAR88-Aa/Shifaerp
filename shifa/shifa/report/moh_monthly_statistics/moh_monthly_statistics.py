@@ -288,7 +288,7 @@ def operations(filters, company, patients):
 	for procedure in procedures:
 		by_category.setdefault(categories.get(procedure.procedure_template) or "", []).append(procedure)
 	rows = [tally(section, _("Operations Performed"), [(p.patient, p.start_date) for p in procedures], patients)]
-	for category in ("Minor", "Intermediate", "Major", "Super Major", ""):
+	for category in ("Minor Operation", "Intermediate Operation", "Major Operation", "Super Major Operation", ""):
 		group = by_category.get(category)
 		if group:
 			label = _(category) if category else _("Category Not Set")

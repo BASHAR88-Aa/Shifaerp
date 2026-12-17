@@ -9,9 +9,9 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-SIGN_IN = "Sign In"
-TIME_OUT = "Time Out"
-SIGN_OUT = "Sign Out"
+SIGN_IN = "Sign In (before anaesthesia)"
+TIME_OUT = "Time Out (before the incision)"
+SIGN_OUT = "Sign Out (before leaving the theatre)"
 
 # phase -> [(fieldname, label)]
 CHECKLIST = {

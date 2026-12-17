@@ -128,10 +128,10 @@ class TestMohStatistics(IntegrationTestCase):
 				"item_code": f"MOH-{frappe.generate_hash(length=6)}",
 				"item_group": "Services",
 				"description": "test",
-				"shifa_operation_category": "Major",
+				"shifa_operation_category": "Major Operation",
 			}
 		).insert(ignore_permissions=True)
-		before = self.rows().get((frappe._("Operations"), frappe._("Major")))
+		before = self.rows().get((frappe._("Operations"), frappe._("Major Operation")))
 		doc = frappe.get_doc(
 			{
 				"doctype": "Clinical Procedure",
@@ -146,7 +146,7 @@ class TestMohStatistics(IntegrationTestCase):
 			}
 		)
 		doc.db_insert()
-		after = self.rows()[(frappe._("Operations"), frappe._("Major"))]
+		after = self.rows()[(frappe._("Operations"), frappe._("Major Operation"))]
 		self.assertEqual(after.total - (before.total if before else 0), 1)
 
 	def test_downtime_census(self):

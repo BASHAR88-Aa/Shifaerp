@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-08 10:00:00.000000",
+ "modified": "2026-12-17 15:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -20,7 +20,7 @@
  "parent_page": "",
  "sequence_id": 6.0,
  "type": "Workspace",
- "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Emergency Patient\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Board\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Records\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Times\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-in_emergency_now\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"In Emergency Now\", \"col\": 6}}, {\"id\": \"card-emergency_visits_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Emergency Visits Today\", \"col\": 6}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"In Emergency Now\", \"col\": 12}}]",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Emergency Patient\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Board\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Records\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Times\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Medico-Legal Register\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-in_emergency_now\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"In Emergency Now\", \"col\": 6}}, {\"id\": \"card-emergency_visits_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Emergency Visits Today\", \"col\": 6}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"In Emergency Now\", \"col\": 12}}]",
  "charts": [],
  "custom_blocks": [],
  "links": [],
@@ -84,6 +84,15 @@
    "kanban_board": "",
    "color": "Grey",
    "icon": "timer"
+  },
+  {
+   "label": "Medico-Legal Register",
+   "type": "Report",
+   "link_to": "Medico-Legal Register",
+   "doc_view": "",
+   "kanban_board": "",
+   "color": "Red",
+   "icon": "shield-alert"
   }
  ],
  "quick_lists": [

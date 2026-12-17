@@ -9898,3 +9898,660 @@ msgstr "إرجاع"
 
 msgid "Received by (accounts)"
 msgstr "المستلم (الحسابات)"
+
+msgid "Contract {0} requires a pre-approval number for: {1}. Enter the Approval Number on the invoice first."
+msgstr "العقد {0} يتطلب رقم موافقة مسبقة لـ: {1}. اكتب رقم الموافقة على الفاتورة أولاً."
+
+msgid "Pre-approval Required"
+msgstr "مطلوب موافقة مسبقة"
+
+msgid "Not linked to a supplier"
+msgstr "غير مربوط بمورّد"
+
+msgid "Already billed for this period"
+msgstr "سبق تسجيل فاتورته لهذه الفترة"
+
+msgid "Doctor share of {0} from {1} to {2}: {3} services"
+msgstr "حصة الطبيب {0} من {1} إلى {2}: {3} خدمة"
+
+msgid "Doctor share {0} - {1}"
+msgstr "حصة الطبيب {0} - {1}"
+
+msgid "Doctor Share Of"
+msgstr "حصة الطبيب"
+
+msgid "Share From"
+msgstr "الحصة من"
+
+msgid "Share To"
+msgstr "الحصة إلى"
+
+msgid "Medico-Legal Register"
+msgstr "سجل حالات الطب العدلي"
+
+msgid "Please enter the facility the patient is transferred to."
+msgstr "يرجى إدخال الجهة التي نُقل إليها المريض."
+
+msgid "Critical triage level {0}: {1}"
+msgstr "مستوى فرز حرج {0}: {1}"
+
+msgid "Critical ER patient"
+msgstr "مريض طوارئ حرج"
+
+msgid "Shift Type {0} not found"
+msgstr "نوع الدوام {0} غير موجود"
+
+msgid "The rotation pattern is empty."
+msgstr "نمط التدوير فارغ."
+
+msgid "Unknown shift code: {0}"
+msgstr "رمز دوام غير معروف: {0}"
+
+msgid "The end date must be after the start date."
+msgstr "يجب أن يكون تاريخ النهاية بعد تاريخ البداية."
+
+msgid "{0} already has a shift on {1}."
+msgstr "{0} لديه دوام مسبقاً بتاريخ {1}."
+
+msgid "Overlapping Shifts"
+msgstr "تداخل الدوامات"
+
+msgid "{0} needs at least {1} hours of rest between the shifts of {2} and {3}."
+msgstr "{0} يحتاج {1} ساعات راحة على الأقل بين دوامي {2} و {3}."
+
+msgid "Minimum Rest Between Shifts"
+msgstr "أقل راحة بين الدوامات"
+
+msgid "Shift"
+msgstr "الدوام"
+
+msgid "On-Call"
+msgstr "خفارة"
+
+msgid "{0} means a day off in rotation patterns; choose another code."
+msgstr "{0} يعني يوم استراحة في نمط التدوير؛ اختر رمزاً آخر."
+
+msgid "The shift code {0} is already used by {1}."
+msgstr "رمز الدوام {0} مستخدم مسبقاً لـ {1}."
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Police Report No."
+msgstr "رقم الإخبار"
+
+msgid "No police report number yet"
+msgstr "لا يوجد رقم إخبار بعد"
+
+msgid "Medico-Legal Case"
+msgstr "حالة طب عدلي"
+
+msgid "Use Suggested ESI Level"
+msgstr "استخدم مستوى الفرز المقترح"
+
+msgid "This patient may have another file ({0})."
+msgstr "قد يكون لهذا المريض ملف آخر ({0})."
+
+msgid "Show"
+msgstr "عرض"
+
+msgid "Possible Duplicates"
+msgstr "ملفات مكررة محتملة"
+
+msgid "Merge Into This File"
+msgstr "دمج في هذا الملف"
+
+msgid "Move every visit, invoice, test and admission of {0} to this file and delete {0}? This cannot be undone."
+msgstr "نقل كل زيارات وفواتير وتحاليل ورقود {0} إلى هذا الملف وحذف {0}؟ لا يمكن التراجع عن ذلك."
+
+msgid "Merging Patient Files..."
+msgstr "جاري دمج ملفات المرضى..."
+
+msgid "Patient files merged"
+msgstr "تم دمج ملفات المرضى"
+
+msgid "This patient may already have a file: {0}. Check before using the new file; a Healthcare Administrator can merge the files."
+msgstr "قد يكون لهذا المريض ملف مسبقاً: {0}. تأكد قبل استخدام الملف الجديد؛ مدير الرعاية الصحية يستطيع دمج الملفات."
+
+msgid "Possible Duplicate Patient"
+msgstr "مريض مكرر محتمل"
+
+msgid "Only a Healthcare Administrator can merge patient files"
+msgstr "دمج ملفات المرضى لمدير الرعاية الصحية فقط"
+
+msgid "Select a different patient file to merge"
+msgstr "اختر ملف مريض آخر للدمج"
+
+msgid "Both files have an open admission. Discharge one first."
+msgstr "الملفان عليهما رقود مفتوح. أخرِج أحدهما أولاً."
+
+msgid "Merged patient file {0} into this file"
+msgstr "دُمج ملف المريض {0} في هذا الملف"
+
+msgid "On Duty Now"
+msgstr "المناوبون الآن"
+
+msgid "Triage Vital Signs"
+msgstr "العلامات الحيوية للفرز"
+
+msgid "Systolic BP"
+msgstr "الضغط الانقباضي"
+
+msgid "Diastolic BP"
+msgstr "الضغط الانبساطي"
+
+msgid "Pulse (bpm)"
+msgstr "النبض (نبضة/دقيقة)"
+
+msgid "Temperature (°C)"
+msgstr "درجة الحرارة (°م)"
+
+msgid "GCS (3-15)"
+msgstr "GCS (3-15)"
+
+msgid "Pain (0-10)"
+msgstr "الألم (0-10)"
+
+msgid "Suggested ESI Level"
+msgstr "مستوى الفرز المقترح (ESI)"
+
+msgid "From the vital signs and GCS"
+msgstr "من العلامات الحيوية وGCS"
+
+msgid "ESI Level"
+msgstr "مستوى الفرز (ESI)"
+
+msgid "The level decided by the triage staff; starts as the suggestion"
+msgstr "المستوى الذي يقرره كادر الفرز؛ يبدأ بالمقترح"
+
+msgid "1 - Resuscitation"
+msgstr "1 - إنعاش"
+
+msgid "2 - Emergent"
+msgstr "2 - طارئ"
+
+msgid "3 - Urgent"
+msgstr "3 - عاجل"
+
+msgid "4 - Less Urgent"
+msgstr "4 - أقل عجلة"
+
+msgid "5 - Non-Urgent"
+msgstr "5 - غير عاجل"
+
+msgid "Case Type and Medico-Legal"
+msgstr "نوع الحالة والطب العدلي"
+
+msgid "Case Type"
+msgstr "نوع الحالة"
+
+msgid "Medical"
+msgstr "مرضية"
+
+msgid "Trauma"
+msgstr "إصابة"
+
+msgid "Road Traffic Accident"
+msgstr "حادث سير"
+
+msgid "Assault"
+msgstr "اعتداء"
+
+msgid "Fall"
+msgstr "سقوط"
+
+msgid "Burn"
+msgstr "حرق"
+
+msgid "Poisoning"
+msgstr "تسمم"
+
+msgid "Gunshot / Blast Injury"
+msgstr "طلق ناري / انفجار"
+
+msgid "Obstetric"
+msgstr "نسائية وتوليد"
+
+msgid "Pediatric"
+msgstr "أطفال"
+
+msgid "Psychiatric"
+msgstr "نفسية"
+
+msgid "Brought By / Companion"
+msgstr "الجالب / المرافق"
+
+msgid "Companion Phone"
+msgstr "هاتف المرافق"
+
+msgid "Police Station"
+msgstr "مركز الشرطة"
+
+msgid "Police Notified At"
+msgstr "وقت إبلاغ الشرطة"
+
+msgid "Seen by Doctor"
+msgstr "فحصه الطبيب"
+
+msgid "Set when the attending doctor is named; correct it if the doctor saw the patient earlier"
+msgstr "يُسجَّل عند تحديد الطبيب المعالج؛ صحّحه إذا فحص الطبيب المريض قبل ذلك"
+
+msgid "Transferred To"
+msgstr "نُقل إلى"
+
+msgid "Referred to Clinic"
+msgstr "محال للعيادة الخارجية"
+
+msgid "Left Against Medical Advice"
+msgstr "خرج على مسؤوليته"
+
+msgid "Name Key"
+msgstr "مفتاح الاسم"
+
+msgid "Mother Name Key"
+msgstr "مفتاح اسم الأم"
+
+msgid "Approval Number"
+msgstr "رقم الموافقة"
+
+msgid "The contracted company's pre-approval number, for services that need it"
+msgstr "رقم الموافقة المسبقة من الشركة المتعاقدة، للخدمات التي تحتاجها"
+
+msgid "Night / Friday Surcharge %"
+msgstr "نسبة أجور الليل / الجمعة %"
+
+msgid "Added to the visit fee because the visit was at night or on a Friday (Shifa Settings)"
+msgstr "أضيفت لأجور الزيارة لأنها كانت ليلاً أو يوم جمعة (إعدادات شفاء)"
+
+msgid "Code"
+msgstr "الرمز"
+
+msgid "Short code used in duty roster rotation patterns, e.g. M, E, N"
+msgstr "رمز قصير يُستخدم في نمط تدوير جدول المناوبات، مثل M و E و N"
+
+msgid "On-call shifts are exempt from the minimum rest between shifts"
+msgstr "دوامات الخفارة مستثناة من أقل راحة بين الدوامات"
+
+msgid "Duty Roster"
+msgstr "جدول المناوبات"
+
+msgid "Duty Rosters"
+msgstr "جداول المناوبات"
+
+msgid "Duty Roster Employee"
+msgstr "موظف جدول المناوبات"
+
+msgid "ASA Class"
+msgstr "تصنيف ASA"
+
+msgid "Elective"
+msgstr "مخطط لها"
+
+msgid "Laterality"
+msgstr "الجهة"
+
+msgid "Not Applicable"
+msgstr "لا ينطبق"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Bilateral"
+msgstr "الجهتين"
+
+msgid "Regional Block"
+msgstr "تخدير ناحي"
+
+msgid "Surgical Safety Checklist"
+msgstr "قائمة التحقق لسلامة الجراحة"
+
+msgid "Sign In (before anaesthesia)"
+msgstr "قبل التخدير (Sign In)"
+
+msgid "Time Out (before the incision)"
+msgstr "وقفة التأكد قبل الشق (Time Out)"
+
+msgid "Sign Out (before leaving the theatre)"
+msgstr "قبل مغادرة الصالة (Sign Out)"
+
+msgid "Checklist (%)"
+msgstr "قائمة التحقق (%)"
+
+msgid "WHO checklist - {0} incomplete:"
+msgstr "قائمة منظمة الصحة العالمية - {0} غير مكتملة:"
+
+msgid "Patient identity, site and procedure confirmed"
+msgstr "تم تأكيد هوية المريض والموضع والعملية"
+
+msgid "Surgical site marked"
+msgstr "تم تأشير موضع العملية"
+
+msgid "Consent signed"
+msgstr "تم توقيع الموافقة"
+
+msgid "Anaesthesia machine and medication check complete"
+msgstr "اكتمل فحص جهاز وأدوية التخدير"
+
+msgid "Known allergies reviewed"
+msgstr "تمت مراجعة الحساسية المعروفة"
+
+msgid "All team members introduced by name and role"
+msgstr "تم تعريف كل أعضاء الفريق بالاسم والدور"
+
+msgid "Antibiotic prophylaxis given within the last 60 minutes"
+msgstr "أُعطي المضاد الحيوي الوقائي خلال آخر 60 دقيقة"
+
+msgid "Essential imaging displayed"
+msgstr "الصور الأساسية معروضة"
+
+msgid "Name of the procedure recorded"
+msgstr "تم تسجيل اسم العملية"
+
+msgid "Instrument, sponge and needle counts correct"
+msgstr "عدّ الآلات والشاش والإبر صحيح"
+
+msgid "Specimen labelled"
+msgstr "تم تأشير العينة"
+
+msgid "Equipment problems addressed"
+msgstr "تمت معالجة مشاكل الأجهزة"
+
+msgid "Pre-operative Diagnosis"
+msgstr "التشخيص قبل العملية"
+
+msgid "Post-operative Diagnosis"
+msgstr "التشخيص بعد العملية"
+
+msgid "Complications"
+msgstr "المضاعفات"
+
+msgid "Estimated Blood Loss (ml)"
+msgstr "النزف التقديري (مل)"
+
+msgid "Blood Units Transfused"
+msgstr "وحدات الدم المنقولة"
+
+msgid "Specimen Sent to Histopathology"
+msgstr "أُرسلت عينة للنسيج"
+
+msgid "Operation Category"
+msgstr "صنف العملية"
+
+msgid "Minor Operation"
+msgstr "عملية صغرى"
+
+msgid "Intermediate Operation"
+msgstr "عملية متوسطة"
+
+msgid "Major Operation"
+msgstr "عملية كبرى"
+
+msgid "Super Major Operation"
+msgstr "عملية فوق الكبرى"
+
+msgid "Minor, intermediate, major or super major: how operations are counted in the Ministry of Health statistics."
+msgstr "صغرى أو متوسطة أو كبرى أو فوق الكبرى: كيف تُحسب العمليات في إحصائية وزارة الصحة."
+
+msgid "Generate Again"
+msgstr "إعادة التوليد"
+
+msgid "Generate Shift Assignments"
+msgstr "توليد تعيينات الدوام"
+
+msgid "{0} shifts assigned"
+msgstr "تم تعيين {0} دوام"
+
+msgid "The shifts made by this roster are cancelled and made again. Continue?"
+msgstr "الدوامات التي عملها هذا الجدول تُلغى وتُعمل من جديد. متابعة؟"
+
+msgid "Shift Assignments"
+msgstr "تعيينات الدوام"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Generated"
+msgstr "تم التوليد"
+
+msgid "Rotation"
+msgstr "التدوير"
+
+msgid "Rotation Pattern"
+msgstr "نمط التدوير"
+
+msgid "Shift codes separated by commas (the Code on each Shift Type); O is a day off. The pattern repeats over the period."
+msgstr "رموز الدوامات مفصولة بفوارز (الرمز في كل نوع دوام)؛ O يعني استراحة. يتكرر النمط على طول الفترة."
+
+msgid "Stagger Start"
+msgstr "بداية متدرجة"
+
+msgid "Each employee starts further along the pattern, so every shift is covered every day"
+msgstr "كل موظف يبدأ من نقطة أبعد في النمط، فيُغطّى كل دوام كل يوم"
+
+msgid "Shifts"
+msgstr "الدوامات"
+
+msgid "Row {0}: {1} is listed twice"
+msgstr "السطر {0}: {1} مكرر"
+
+msgid "Designation"
+msgstr "المسمى الوظيفي"
+
+msgid "Patient Share by Service Type"
+msgstr "نسبة تحمّل المريض حسب نوع الخدمة"
+
+msgid "A different patient share for some service types (medicines 25%, bed days 10%...). Services of other types keep the share above."
+msgstr "نسبة تحمّل مختلفة لبعض أنواع الخدمات (الأدوية 25%، أيام الرقود 10%...). بقية الخدمات تبقى على النسبة أعلاه."
+
+msgid "Pre-approval"
+msgstr "الموافقة المسبقة"
+
+msgid "Services the company must approve first: the invoice is not split without the approval number."
+msgstr "خدمات يجب أن توافق عليها الشركة أولاً: لا تُقسَم الفاتورة بدون رقم الموافقة."
+
+msgid "Items Requiring Pre-approval"
+msgstr "مواد تحتاج موافقة مسبقة"
+
+msgid "Row {0}: Patient Share % must be between 0 and 100"
+msgstr "السطر {0}: نسبة تحمّل المريض يجب أن تكون بين 0 و 100"
+
+msgid "Payer Contract Approval Item"
+msgstr "مادة تحتاج موافقة الجهة المتعاقدة"
+
+msgid "Payer Contract Service Share"
+msgstr "نسبة التحمّل حسب الخدمة"
+
+msgid "Part of these services the patient pays; the contract-wide share applies to the other services."
+msgstr "الجزء الذي يدفعه المريض من هذه الخدمات؛ نسبة العقد العامة تُطبق على بقية الخدمات."
+
+msgid "Requires Pre-approval"
+msgstr "يتطلب موافقة مسبقة"
+
+msgid "Minimum Rest Between Shifts (Hours)"
+msgstr "أقل راحة بين الدوامات (ساعة)"
+
+msgid "Hours an employee must rest between two shifts; on-call shift types are exempt. Two shifts may never overlap."
+msgstr "الساعات التي يجب أن يرتاحها الموظف بين دوامين؛ دوامات الخفارة مستثناة. لا يجوز تداخل دوامين أبداً."
+
+msgid "Night and Friday Surcharge"
+msgstr "أجور الليل والجمعة"
+
+msgid "Surcharge %"
+msgstr "نسبة الزيادة %"
+
+msgid "Added to the visit fee of a visit at night or on Friday. 0 turns the surcharge off."
+msgstr "تضاف لأجور الزيارة ليلاً أو يوم الجمعة. 0 يوقف الزيادة."
+
+msgid "Night Starts At"
+msgstr "يبدأ الليل الساعة"
+
+msgid "Night Ends At"
+msgstr "ينتهي الليل الساعة"
+
+msgid "Surcharge on Fridays"
+msgstr "زيادة يوم الجمعة"
+
+msgid "The whole of Friday counts as night."
+msgstr "يوم الجمعة كله يُحسب ليلاً."
+
+msgid "On Clinic Consultations"
+msgstr "على كشفيات العيادات"
+
+msgid "The doctor's fee of a clinic appointment, by its booked time."
+msgstr "أجور الطبيب لموعد العيادة، حسب وقت الحجز."
+
+msgid "On Emergency Visits"
+msgstr "على مراجعات الطوارئ"
+
+msgid "The emergency visit fee, by the arrival time."
+msgstr "أجور مراجعة الطوارئ، حسب وقت الوصول."
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Theatre List"
+msgstr "قائمة عمليات اليوم"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "None"
+msgstr "لا يوجد"
+
+msgid "Purchase Invoices for Visiting Doctors"
+msgstr "فواتير شراء للأطباء الزائرين"
+
+msgid "Make a draft purchase invoice for the share of each doctor who is not an employee and has a supplier?"
+msgstr "عمل فاتورة شراء (مسودة) لحصة كل طبيب غير موظف ومربوط بمورّد؟"
+
+msgid "Draft purchase invoices: {0}"
+msgstr "فواتير شراء مسودة: {0}"
+
+msgid "Purchase Invoices"
+msgstr "فواتير الشراء"
+
+msgid "Downtime Census"
+msgstr "كشف المرضى عند انقطاع النظام"
+
+msgid "Keep this copy on the ward. If the system is unavailable, tick the doses given on it and enter them in the system when it is back."
+msgstr "احتفظ بهذه النسخة في الردهة. إذا توقف النظام، أشّر الجرعات المعطاة عليها وأدخلها في النظام عند رجوعه."
+
+msgid "Doses to Give"
+msgstr "الجرعات المطلوبة"
+
+msgid "No admitted patients."
+msgstr "لا يوجد مرضى راقدون."
+
+msgid "Age / Gender"
+msgstr "العمر / الجنس"
+
+msgid "Active Medication Orders"
+msgstr "أوامر الأدوية الجارية"
+
+msgid "{0} Years"
+msgstr "{0} سنة"
+
+msgid "{0} Months"
+msgstr "{0} شهر"
+
+msgid "Minutes to Doctor"
+msgstr "دقائق حتى الطبيب"
+
+msgid "Average Minutes to Doctor"
+msgstr "متوسط الدقائق حتى الطبيب"
+
+msgid "Missing"
+msgstr "غير موجود"
+
+msgid "Medico-Legal Cases"
+msgstr "حالات الطب العدلي"
+
+msgid "Without Police Report No."
+msgstr "بدون رقم إخبار"
+
+msgid "MoH Monthly Statistics"
+msgstr "الإحصائية الشهرية لوزارة الصحة"
+
+msgid "Section"
+msgstr "القسم"
+
+msgid "Indicator"
+msgstr "المؤشر"
+
+msgid "Total"
+msgstr "المجموع"
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "New"
+msgstr "جديد"
+
+msgid "Follow-up"
+msgstr "مراجعة"
+
+msgid "Under 1"
+msgstr "أقل من سنة"
+
+msgid "Total Outpatient Visits"
+msgstr "مجموع مراجعات العيادات"
+
+msgid "Admitted from Emergency"
+msgstr "رقود من الطوارئ"
+
+msgid "Deaths"
+msgstr "الوفيات"
+
+msgid "Occupied Bed-Days"
+msgstr "أيام الأسرّة المشغولة"
+
+msgid "Bed Occupancy Rate (%)"
+msgstr "نسبة إشغال الأسرّة (%)"
+
+msgid "Average Length of Stay (Days)"
+msgstr "معدل مدة الرقود (أيام)"
+
+msgid "Operations Performed"
+msgstr "العمليات المنجزة"
+
+msgid "Category Not Set"
+msgstr "الصنف غير محدد"
+
+msgid "Deliveries"
+msgstr "الولادات"
+
+msgid "Caesarean Sections"
+msgstr "العمليات القيصرية"
+
+msgid "Live Births"
+msgstr "ولادات حية"
+
+msgid "Stillbirths"
+msgstr "ولادات ميتة"
+
+msgid "At"
+msgstr "في"
+
+msgid "Leave empty for now"
+msgstr "اتركه فارغاً للوقت الحالي"
+
+msgid "From"
+msgstr "من"
+
+msgid "To"
+msgstr "إلى"
+
+msgid "On Duty"
+msgstr "على الدوام"
+
+msgid "Shift Type"
+msgstr "نوع الدوام"

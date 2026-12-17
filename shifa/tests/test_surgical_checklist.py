@@ -47,7 +47,7 @@ class TestSurgicalChecklist(IntegrationTestCase):
 					"is_billable": 1,
 					"rate": 1000000,
 					"description": "test",
-					"shifa_operation_category": "Major",
+					"shifa_operation_category": "Major Operation",
 				}
 			)
 			.insert(ignore_permissions=True)

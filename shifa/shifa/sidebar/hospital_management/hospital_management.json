@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 00:00:00.000000",
- "modified": "2026-12-17 00:00:00.000000",
+ "modified": "2026-12-17 15:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -44,6 +44,22 @@
    "show_arrow": 0,
    "type": "Link",
    "icon": "chart-pie"
+  },
+  {
+   "type": "Link",
+   "label": "MoH Monthly Statistics",
+   "link_type": "Report",
+   "link_to": "MoH Monthly Statistics",
+   "icon": "landmark",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
   },
   {
    "added": 0,
@@ -171,6 +187,22 @@
    "type": "Link"
   },
   {
+   "type": "Link",
+   "label": "Medico-Legal Register",
+   "link_type": "Report",
+   "link_to": "Medico-Legal Register",
+   "icon": "shield-alert",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
+  },
+  {
    "added": 0,
    "child": 1,
    "collapsible": 1,
@@ -217,6 +249,22 @@
    "url": "/desk/operating-rooms"
   },
   {
+   "type": "Link",
+   "label": "Theatre List",
+   "link_type": "Report",
+   "link_to": "Theatre List",
+   "icon": "list-ordered",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
+  },
+  {
    "added": 0,
    "child": 1,
    "collapsible": 1,
@@ -230,6 +278,22 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "type": "Link",
+   "label": "Downtime Census",
+   "link_type": "Report",
+   "link_to": "Downtime Census",
+   "icon": "printer",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
   },
   {
    "added": 0,
@@ -457,6 +521,54 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "type": "Link",
+   "label": "Duty Roster",
+   "link_type": "DocType",
+   "link_to": "Duty Roster",
+   "icon": "calendar-range",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 1,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
+  },
+  {
+   "type": "Link",
+   "label": "Shift Type",
+   "link_type": "DocType",
+   "link_to": "Shift Type",
+   "icon": "clock",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 1,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
+  },
+  {
+   "type": "Link",
+   "label": "On Duty Now",
+   "link_type": "Report",
+   "link_to": "On Duty Now",
+   "icon": "users",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
   },
   {
    "added": 0,

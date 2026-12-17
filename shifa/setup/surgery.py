@@ -21,7 +21,7 @@ ANAESTHESIA_ITEM = "أجور التخدير"
 PRINT_FORMAT = "Shifa Operation Report"
 ANAESTHESIA_TYPES = "\nGeneral Anaesthesia\nSpinal Anaesthesia\nEpidural Anaesthesia\nRegional Block\nLocal Anaesthesia\nSedation"
 ASA_CLASSES = "\nASA I\nASA II\nASA III\nASA IV\nASA V\nASA VI"
-OPERATION_CATEGORIES = "\nMinor\nIntermediate\nMajor\nSuper Major"
+OPERATION_CATEGORIES = "\nMinor Operation\nIntermediate Operation\nMajor Operation\nSuper Major Operation"
 
 PROCEDURE_FIELDS = {
 	"Clinical Procedure": [
@@ -35,17 +35,17 @@ PROCEDURE_FIELDS = {
 		{"fieldname": "shifa_laterality", "fieldtype": "Select", "label": "Laterality", "options": "Not Applicable\nLeft\nRight\nBilateral", "default": "Not Applicable", "allow_on_submit": 1, "insert_after": "shifa_urgency"},
 		# WHO Surgical Safety Checklist (shifa.surgery.checklist): ticked on the submitted operation
 		{"fieldname": "shifa_checklist_section", "fieldtype": "Section Break", "label": "Surgical Safety Checklist", "insert_after": "shifa_laterality", "depends_on": "eval:doc.docstatus==1"},
-		{"fieldname": "shifa_sign_in_column", "fieldtype": "Column Break", "label": "Sign In", "insert_after": "shifa_checklist_section"},
+		{"fieldname": "shifa_sign_in_column", "fieldtype": "Column Break", "label": SIGN_IN, "insert_after": "shifa_checklist_section"},
 		*[
 			{"fieldname": field, "fieldtype": "Check", "label": label, "allow_on_submit": 1, "insert_after": after}
 			for field, label, after in _chain(CHECKLIST[SIGN_IN], "shifa_sign_in_column")
 		],
-		{"fieldname": "shifa_time_out_column", "fieldtype": "Column Break", "label": "Time Out", "insert_after": CHECKLIST[SIGN_IN][-1][0]},
+		{"fieldname": "shifa_time_out_column", "fieldtype": "Column Break", "label": TIME_OUT, "insert_after": CHECKLIST[SIGN_IN][-1][0]},
 		*[
 			{"fieldname": field, "fieldtype": "Check", "label": label, "allow_on_submit": 1, "insert_after": after}
 			for field, label, after in _chain(CHECKLIST[TIME_OUT], "shifa_time_out_column")
 		],
-		{"fieldname": "shifa_sign_out_column", "fieldtype": "Column Break", "label": "Sign Out", "insert_after": CHECKLIST[TIME_OUT][-1][0]},
+		{"fieldname": "shifa_sign_out_column", "fieldtype": "Column Break", "label": SIGN_OUT, "insert_after": CHECKLIST[TIME_OUT][-1][0]},
 		*[
 			{"fieldname": field, "fieldtype": "Check", "label": label, "allow_on_submit": 1, "insert_after": after}
 			for field, label, after in _chain(CHECKLIST[SIGN_OUT], "shifa_sign_out_column")
