@@ -38,6 +38,7 @@ doctype_js = {
 	"Lab Test": "public/js/lab_test.js",
 	"Patient Encounter": "public/js/patient_encounter.js",
 	"Medication Request": "public/js/medication_request.js",
+	"Therapy Plan": "public/js/therapy_plan.js",
 }
 
 page_js = {"setup-wizard": "public/js/setup_wizard.js"}
@@ -109,6 +110,12 @@ doc_events = {
 	"Vital Signs": {
 		"on_submit": "shifa.specialty.pediatrics.growth_from_vital_signs",
 	},
+	"Therapy Plan": {
+		"validate": "shifa.specialty.physiotherapy.plan_progress",
+	},
+	"Therapy Session": {
+		"validate": "shifa.specialty.physiotherapy.validate_session",
+	},
 	"Inpatient Medication Order": {
 		"validate": "shifa.pharmacy.safety.check_medication_order",
 	},
@@ -166,6 +173,7 @@ scheduler_events = {
 	"daily": [
 		"shifa.specialty.vaccination.mark_overdue",
 		"shifa.specialty.obstetrics.post_term_alerts",
+		"shifa.specialty.dialysis.generate_coming_week",
 	],
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }

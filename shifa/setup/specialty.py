@@ -1,8 +1,12 @@
-"""Specialty clinics: obstetrics, paediatrics and vaccinations.
+"""Specialty clinics: obstetrics, paediatrics, vaccinations, dental, ophthalmology, physiotherapy
+and haemodialysis.
 
 Seeds the pregnancy risk factors, the developmental milestones, the vaccines and the Iraqi national
 immunization schedule (EPI), the billing items of the paid vaccines, a head circumference on the
-vital signs, and the antenatal card as the pregnancy's print format. Idempotent: a record the
+vital signs, and the antenatal card as the pregnancy's print format; the dental procedures with
+their items and prices, the physiotherapy modalities and session, the physiotherapy fields on
+Marley's therapy plan and session, the dialysis complications and session item, and the dental
+estimate and glasses prescription print formats. Idempotent: a record the
 hospital already has (or edited) is kept as it is."""
 
 import frappe
@@ -12,6 +16,8 @@ from shifa.setup.clinical_documents import _default_print_format
 
 ANTENATAL_PRINT_FORMAT = "Shifa Antenatal Card"
 VACCINATION_CARD_PRINT_FORMAT = "Shifa Vaccination Card"
+DENTAL_ESTIMATE_PRINT_FORMAT = "Shifa Dental Estimate"
+GLASSES_PRINT_FORMAT = "Shifa Glasses Prescription"
 
 RISK_FACTORS = [
 	"السكري / سكري الحمل",
@@ -123,6 +129,104 @@ SPECIALTY_FIELDS = {
 }
 
 
+# The Odoo suite's dental catalogue and Iraqi prices (dinars):
+# procedure (also its billing item), code, price, what the tooth becomes on the chart
+DENTAL_PROCEDURES = [
+	("فحص الأسنان وتخطيطها", "D-EXAM", 10000, ""),
+	("أشعة ذروية (Periapical)", "D-PA", 7500, ""),
+	("أشعة بانورامية (OPG)", "D-OPG", 25000, ""),
+	("تنظيف وتلميع الأسنان", "D-SCAL", 30000, ""),
+	("حشوة تجميلية (كومبوزيت)", "D-COMP", 35000, "Filled"),
+	("حشوة أملغم", "D-AMAL", 25000, "Filled"),
+	("علاج عصب - سن أمامي", "D-RCT1", 100000, "Root Canal Treated"),
+	("علاج عصب - ضرس طاحن", "D-RCT3", 150000, "Root Canal Treated"),
+	("قلع بسيط", "D-EXT", 20000, "Missing"),
+	("قلع جراحي (ضرس العقل)", "D-SEXT", 75000, "Missing"),
+	("تاج خزف على معدن", "D-PFM", 125000, "Crown"),
+	("تاج زركونيا", "D-ZIR", 250000, "Crown"),
+	("زراعة سن", "D-IMP", 750000, "Implant"),
+	("بتر لب (سن لبني)", "D-PULP", 40000, "Filled"),
+	("سادّ الشقوق", "D-SEAL", 15000, ""),
+	("تطبيق الفلورايد", "D-FLU", 15000, ""),
+	("تبييض الأسنان (بالعيادة)", "D-WHT", 200000, ""),
+	("طقم أسنان كامل (لكل فك)", "D-DEN", 350000, ""),
+]
+DENTAL_COMPOSITE = DENTAL_PROCEDURES[4][0]
+
+PHYSIO_MODALITIES = [
+	"تمارين علاجية",
+	"علاج يدوي / تحريك المفاصل",
+	"تحفيز كهربائي (TENS)",
+	"الموجات فوق الصوتية العلاجية",
+	"كمادات حارة / أشعة تحت الحمراء",
+	"العلاج بالتبريد",
+	"الشد (Traction)",
+	"الموجات التصادمية (Shockwave)",
+	"العلاج بالليزر",
+	"تدريب المشي",
+	"العلاج الطبيعي التنفسي",
+]
+# Marley therapy type of one physiotherapy session, billed per session (the Odoo price)
+PHYSIO_SESSION = ("جلسة علاج طبيعي", 15000)
+
+DIALYSIS_COMPLICATIONS = [
+	"هبوط الضغط",
+	"تشنج العضلات",
+	"غثيان / تقيؤ",
+	"صداع",
+	"ألم الصدر",
+	"حمى / قشعريرة",
+	"تخثر الدائرة",
+	"مشكلة بالوصلة / ضعف الجريان",
+	"نزف من الوصلة",
+]
+DIALYSIS_ITEM = ("جلسة غسل الكلى", 100000)
+
+PHYSIO_FIELDS = {
+	"Therapy Session": [
+		{
+			"fieldname": "shifa_physio_section",
+			"fieldtype": "Section Break",
+			"label": "Physiotherapy Assessment",
+			"insert_after": "exercises",
+		},
+		{"fieldname": "shifa_pain_before", "fieldtype": "Int", "label": "Pain Before (0-10)", "insert_after": "shifa_physio_section"},
+		{"fieldname": "shifa_pain_after", "fieldtype": "Int", "label": "Pain After (0-10)", "insert_after": "shifa_pain_before"},
+		{"fieldname": "shifa_physio_column", "fieldtype": "Column Break", "insert_after": "shifa_pain_after"},
+		{
+			"fieldname": "shifa_modalities",
+			"fieldtype": "Table MultiSelect",
+			"label": "Modalities",
+			"options": "Therapy Session Modality",
+			"insert_after": "shifa_physio_column",
+		},
+		{"fieldname": "shifa_range_of_motion", "fieldtype": "Small Text", "label": "Range of Motion", "insert_after": "shifa_modalities"},
+		{"fieldname": "shifa_session_notes", "fieldtype": "Small Text", "label": "Therapist Notes", "insert_after": "shifa_range_of_motion"},
+	],
+	"Therapy Plan": [
+		{
+			"fieldname": "shifa_progress_section",
+			"fieldtype": "Section Break",
+			"label": "Physiotherapy Progress",
+			"insert_after": "therapy_plan_details",
+		},
+		{"fieldname": "shifa_remaining_sessions", "fieldtype": "Int", "label": "Remaining Sessions", "read_only": 1, "insert_after": "shifa_progress_section"},
+		{"fieldname": "shifa_missed_sessions", "fieldtype": "Int", "label": "Missed Sessions", "read_only": 1, "insert_after": "shifa_remaining_sessions"},
+		{"fieldname": "shifa_progress", "fieldtype": "Percent", "label": "Progress", "read_only": 1, "insert_after": "shifa_missed_sessions"},
+		{"fieldname": "shifa_progress_column", "fieldtype": "Column Break", "insert_after": "shifa_progress"},
+		{"fieldname": "shifa_first_pain", "fieldtype": "Int", "label": "Pain at First Session", "read_only": 1, "insert_after": "shifa_progress_column"},
+		{"fieldname": "shifa_last_pain", "fieldtype": "Int", "label": "Pain at Last Session", "read_only": 1, "insert_after": "shifa_first_pain"},
+		{
+			"fieldname": "shifa_missed_session_log",
+			"fieldtype": "Table",
+			"label": "Missed Session Log",
+			"options": "Missed Therapy Session",
+			"insert_after": "shifa_last_pain",
+		},
+	],
+}
+
+
 def setup_specialty_clinics():
 	if not frappe.db.exists("DocType", "Pregnancy"):
 		return
@@ -134,6 +238,70 @@ def setup_specialty_clinics():
 	setup_schedule()
 	setup_vaccine_items()
 	_default_print_format("Pregnancy", ANTENATAL_PRINT_FORMAT)
+	setup_dental_ophthalmology_physio_dialysis()
+
+
+def setup_dental_ophthalmology_physio_dialysis():
+	"""Phase 3B: dental, ophthalmology, physiotherapy (on Marley's therapy plan) and dialysis."""
+	if not frappe.db.exists("DocType", "Dental Procedure"):
+		return
+	if frappe.db.exists("DocType", "Therapy Session"):
+		create_custom_fields(PHYSIO_FIELDS, ignore_validate=True, update=True)
+	for name in PHYSIO_MODALITIES:
+		if not frappe.db.exists("Physiotherapy Modality", name):
+			frappe.get_doc({"doctype": "Physiotherapy Modality", "modality_name": name}).insert(ignore_permissions=True)
+	for name in DIALYSIS_COMPLICATIONS:
+		if not frappe.db.exists("Dialysis Complication", name):
+			frappe.get_doc({"doctype": "Dialysis Complication", "complication": name}).insert(ignore_permissions=True)
+	uom = _service_uom()
+	for sequence, (name, code, price, result) in enumerate(DENTAL_PROCEDURES):
+		item = ensure_service_item(name, price, uom) if uom else None
+		if not frappe.db.exists("Dental Procedure", name):
+			frappe.get_doc(
+				{
+					"doctype": "Dental Procedure",
+					"procedure_name": name,
+					"code": code,
+					"item": item,
+					"result_condition": result,
+					"sequence": sequence,
+				}
+			).insert(ignore_permissions=True)
+		elif item and not frappe.db.get_value("Dental Procedure", name, "item"):
+			frappe.db.set_value("Dental Procedure", name, "item", item, update_modified=False)
+	if uom:
+		item = ensure_service_item(DIALYSIS_ITEM[0], DIALYSIS_ITEM[1], uom)
+		if not frappe.db.get_single_value("Shifa Settings", "dialysis_item"):
+			frappe.db.set_single_value("Shifa Settings", "dialysis_item", item)
+		setup_physio_session(uom)
+	_default_print_format("Dental Treatment Plan", DENTAL_ESTIMATE_PRINT_FORMAT)
+	_default_print_format("Eye Examination", GLASSES_PRINT_FORMAT)
+
+
+def _service_uom():
+	if not frappe.db.exists("Item Group", "Services"):
+		return None
+	return "Nos" if frappe.db.exists("UOM", "Nos") else frappe.db.get_value("UOM", {}, "name")
+
+
+def setup_physio_session(uom):
+	"""Marley's therapy type for a physiotherapy session: Marley creates its billing item and price."""
+	name, rate = PHYSIO_SESSION
+	if frappe.db.exists("Therapy Type", name) or frappe.db.exists("Item", name):
+		return
+	frappe.get_doc(
+		{
+			"doctype": "Therapy Type",
+			"therapy_type": name,
+			"item_code": name,
+			"item_name": name,
+			"item_group": "Services",
+			"is_billable": 1,
+			"rate": rate,
+			"default_duration": 45,
+			"description": name,
+		}
+	).insert(ignore_permissions=True)
 
 
 def setup_risk_factors():
@@ -199,24 +367,32 @@ def setup_vaccine_items():
 	uom = "Nos" if frappe.db.exists("UOM", "Nos") else frappe.db.get_value("UOM", {}, "name")
 	if not uom:
 		return
-	price_list = frappe.db.get_single_value("Selling Settings", "selling_price_list")
 	for key, (item_code, price) in PAID_VACCINES.items():
-		if not frappe.db.exists("Item", item_code):
-			frappe.get_doc(
-				{
-					"doctype": "Item",
-					"item_code": item_code,
-					"item_name": item_code,
-					"item_group": "Services",
-					"stock_uom": uom,
-					"is_stock_item": 0,
-					"is_sales_item": 1,
-				}
-			).insert(ignore_permissions=True)
-			if price_list and frappe.db.exists("Price List", price_list):
-				frappe.get_doc(
-					{"doctype": "Item Price", "item_code": item_code, "price_list": price_list, "price_list_rate": price}
-				).insert(ignore_permissions=True)
+		ensure_service_item(item_code, price, uom)
 		vaccine = VACCINES[key][0]
 		if frappe.db.exists("Vaccine", vaccine) and not frappe.db.get_value("Vaccine", vaccine, "item"):
 			frappe.db.set_value("Vaccine", vaccine, "item", item_code, update_modified=False)
+
+
+def ensure_service_item(item_code, price, uom, item_group="Services"):
+	"""A non-stock sales item with its price on the standard selling price list, unless the hospital
+	already has it (its price is then kept)."""
+	if frappe.db.exists("Item", item_code):
+		return item_code
+	frappe.get_doc(
+		{
+			"doctype": "Item",
+			"item_code": item_code,
+			"item_name": item_code,
+			"item_group": item_group,
+			"stock_uom": uom,
+			"is_stock_item": 0,
+			"is_sales_item": 1,
+		}
+	).insert(ignore_permissions=True)
+	price_list = frappe.db.get_single_value("Selling Settings", "selling_price_list")
+	if price and price_list and frappe.db.exists("Price List", price_list):
+		frappe.get_doc(
+			{"doctype": "Item Price", "item_code": item_code, "price_list": price_list, "price_list_rate": price}
+		).insert(ignore_permissions=True)
+	return item_code

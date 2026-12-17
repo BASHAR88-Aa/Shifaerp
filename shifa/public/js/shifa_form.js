@@ -335,6 +335,7 @@ shifa.add_specialty_buttons = function (frm, values) {
 		}
 		frm.add_custom_button(__("Pregnancies"), () => frappe.set_route("List", "Pregnancy", { patient: values.patient }), group);
 	}
+	shifa.add_clinic_buttons(frm, values, group);
 	if (years === null || years >= 18) return;
 	if (frappe.model.can_read("Growth Measurement")) {
 		frm.add_custom_button(__("Growth Chart"), () => shifa.show_growth_charts(values.patient), group);
@@ -379,6 +380,60 @@ shifa.add_specialty_buttons = function (frm, values) {
 		}
 		frm.add_custom_button(__("Print Vaccination Card"), () => shifa.print_vaccination_card(values.patient), group);
 	}
+};
+
+// Dental, eye, physiotherapy and dialysis buttons, for any age.
+shifa.add_clinic_buttons = function (frm, values, group) {
+	const { patient, encounter } = values;
+	if (frappe.model.can_read("Dental Chart")) {
+		frm.add_custom_button(__("Dental Chart"), () =>
+			frappe.call("shifa.specialty.dental.open_chart", { patient, encounter }).then(({ message }) => frappe.set_route("Form", "Dental Chart", message)),
+			group
+		);
+	}
+	if (frappe.model.can_read("Dental Treatment Plan")) {
+		frm.add_custom_button(__("Dental Treatment Plan"), () => shifa.dental_plan(patient, encounter), group);
+	}
+	if (frappe.model.can_read("Eye Examination")) {
+		if (encounter && frappe.model.can_create("Eye Examination")) {
+			frm.add_custom_button(__("Eye Examination"), () =>
+				frappe.call("shifa.specialty.ophthalmology.open_exam", { encounter }).then(({ message }) => {
+					if (message.name) frappe.set_route("Form", "Eye Examination", message.name);
+					else frappe.new_doc("Eye Examination", message.new);
+				}),
+				group
+			);
+		}
+		frm.add_custom_button(__("Eye Examinations"), () => frappe.set_route("List", "Eye Examination", { patient }), group);
+	}
+	if (frappe.model.can_read("Therapy Plan")) {
+		frm.add_custom_button(__("Physiotherapy Plans"), () => frappe.set_route("List", "Therapy Plan", { patient }), group);
+		if (encounter && frappe.model.can_create("Therapy Plan")) {
+			frm.add_custom_button(__("New Physiotherapy Plan"), () =>
+				frappe.new_doc("Therapy Plan", { patient, practitioner: frm.doc.practitioner, company: frm.doc.company, start_date: frappe.datetime.get_today() }),
+				group
+			);
+		}
+	}
+	if (frappe.model.can_read("Dialysis Patient")) {
+		frm.add_custom_button(__("Dialysis Profile"), () =>
+			frappe.call("shifa.specialty.dialysis.open_profile", { patient }).then(({ message }) => {
+				if (message.name) frappe.set_route("Form", "Dialysis Patient", message.name);
+				else frappe.new_doc("Dialysis Patient", message.new);
+			}),
+			group
+		);
+	}
+	if (frappe.model.can_read("Dialysis Session")) {
+		frm.add_custom_button(__("Dialysis Sessions"), () => frappe.set_route("List", "Dialysis Session", { patient }), group);
+	}
+};
+
+shifa.dental_plan = function (patient, encounter) {
+	frappe.call("shifa.specialty.dental.open_plan", { patient, encounter }).then(({ message }) => {
+		if (message.name) frappe.set_route("Form", "Dental Treatment Plan", message.name);
+		else frappe.new_doc("Dental Treatment Plan", message.new);
+	});
 };
 
 shifa.print_vaccination_card = function (patient) {
