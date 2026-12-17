@@ -1,0 +1,295 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "patient_name",
+  "practitioner",
+  "dialysis_since",
+  "active",
+  "column_break_2",
+  "vascular_access",
+  "access_date",
+  "access_site",
+  "dry_weight",
+  "section_3",
+  "hbv_status",
+  "hcv_status",
+  "hiv_status",
+  "column_break_4",
+  "viral_tests_date",
+  "hbv_vaccinated",
+  "isolation",
+  "section_5",
+  "schedule",
+  "section_6",
+  "dialyser",
+  "dialysate",
+  "duration",
+  "column_break_7",
+  "blood_flow",
+  "dialysate_flow",
+  "heparin_bolus",
+  "heparin_hourly",
+  "section_8",
+  "last_ktv",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1,
+   "unique": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "fetch_from": "patient.patient_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "label": "Nephrologist",
+   "options": "Healthcare Practitioner"
+  },
+  {
+   "fieldname": "dialysis_since",
+   "fieldtype": "Date",
+   "label": "Dialysis Since"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vascular_access",
+   "fieldtype": "Select",
+   "label": "Vascular Access",
+   "options": "\nAV Fistula\nAV Graft\nTunnelled Catheter\nTemporary Catheter",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "access_date",
+   "fieldtype": "Date",
+   "label": "Access Created On"
+  },
+  {
+   "fieldname": "access_site",
+   "fieldtype": "Data",
+   "label": "Access Site",
+   "description": "e.g. left radiocephalic fistula"
+  },
+  {
+   "fieldname": "dry_weight",
+   "fieldtype": "Float",
+   "label": "Dry Weight (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Viral Status"
+  },
+  {
+   "fieldname": "hbv_status",
+   "fieldtype": "Select",
+   "label": "HBsAg",
+   "options": "Unknown\nNegative\nPositive",
+   "default": "Unknown"
+  },
+  {
+   "fieldname": "hcv_status",
+   "fieldtype": "Select",
+   "label": "Anti-HCV",
+   "options": "Unknown\nNegative\nPositive",
+   "default": "Unknown"
+  },
+  {
+   "fieldname": "hiv_status",
+   "fieldtype": "Select",
+   "label": "HIV",
+   "options": "Unknown\nNegative\nPositive",
+   "default": "Unknown"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "viral_tests_date",
+   "fieldtype": "Date",
+   "label": "Viral Tests Date"
+  },
+  {
+   "fieldname": "hbv_vaccinated",
+   "fieldtype": "Check",
+   "label": "HBV Vaccinated"
+  },
+  {
+   "fieldname": "isolation",
+   "fieldtype": "Select",
+   "label": "Isolation",
+   "options": "Negative\nHBV Positive\nHCV Positive\nHIV Positive",
+   "default": "Negative",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "From the viral status: the machines this patient may use"
+  },
+  {
+   "fieldname": "section_5",
+   "fieldtype": "Section Break",
+   "label": "Weekly Schedule"
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Table",
+   "label": "Weekly Schedule",
+   "options": "Dialysis Schedule Slot"
+  },
+  {
+   "fieldname": "section_6",
+   "fieldtype": "Section Break",
+   "label": "Dialysis Prescription",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "dialyser",
+   "fieldtype": "Data",
+   "label": "Dialyser",
+   "description": "e.g. FX80, F7HPS"
+  },
+  {
+   "fieldname": "dialysate",
+   "fieldtype": "Data",
+   "label": "Dialysate (K / Ca / Na)",
+   "default": "K 2 / Ca 1.5 / Na 138"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Float",
+   "label": "Duration (h)",
+   "default": "4"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blood_flow",
+   "fieldtype": "Int",
+   "label": "Blood Flow (ml/min)",
+   "default": "300"
+  },
+  {
+   "fieldname": "dialysate_flow",
+   "fieldtype": "Int",
+   "label": "Dialysate Flow (ml/min)",
+   "default": "500"
+  },
+  {
+   "fieldname": "heparin_bolus",
+   "fieldtype": "Int",
+   "label": "Heparin Bolus (IU)"
+  },
+  {
+   "fieldname": "heparin_hourly",
+   "fieldtype": "Int",
+   "label": "Heparin Hourly (IU/h)"
+  },
+  {
+   "fieldname": "section_8",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "last_ktv",
+   "fieldtype": "Float",
+   "label": "Last Kt/V",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Dialysis Patient",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Physician"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:patient",
+ "naming_rule": "By fieldname",
+ "title_field": "patient_name",
+ "search_fields": "patient_name",
+ "show_title_field_in_link": 1
+}

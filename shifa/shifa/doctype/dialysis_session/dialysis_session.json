@@ -1,0 +1,419 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "patient_name",
+  "isolation",
+  "vascular_access",
+  "dry_weight",
+  "column_break_9",
+  "session_date",
+  "shift",
+  "start_time",
+  "duration",
+  "machine",
+  "column_break_10",
+  "status",
+  "practitioner",
+  "nurse",
+  "company",
+  "invoiced",
+  "section_11",
+  "pre_weight",
+  "post_weight",
+  "uf_goal",
+  "uf_achieved",
+  "column_break_12",
+  "pre_systolic",
+  "pre_diastolic",
+  "pre_pulse",
+  "column_break_13",
+  "post_systolic",
+  "post_diastolic",
+  "post_pulse",
+  "section_14",
+  "blood_flow",
+  "dialysate_flow",
+  "dialyser",
+  "column_break_15",
+  "dialysate",
+  "heparin_bolus",
+  "heparin_hourly",
+  "epo_given",
+  "section_16",
+  "pre_urea",
+  "post_urea",
+  "column_break_17",
+  "urr",
+  "ktv",
+  "adequate",
+  "section_18",
+  "observations",
+  "section_19",
+  "complications",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "fetch_from": "patient.patient_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "isolation",
+   "fieldtype": "Select",
+   "label": "Isolation",
+   "options": "Negative\nHBV Positive\nHCV Positive\nHIV Positive",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vascular_access",
+   "fieldtype": "Data",
+   "label": "Vascular Access",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dry_weight",
+   "fieldtype": "Float",
+   "label": "Dry Weight (kg)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "session_date",
+   "fieldtype": "Date",
+   "label": "Session Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Dialysis Shift",
+   "options": "\nMorning (07:00)\nMidday (11:30)\nAfternoon (16:00)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Float",
+   "label": "Duration (h)",
+   "default": "4"
+  },
+  {
+   "fieldname": "machine",
+   "fieldtype": "Link",
+   "label": "Dialysis Machine",
+   "options": "Dialysis Machine",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Scheduled\nOn Dialysis\nCompleted\nMissed\nCancelled",
+   "default": "Scheduled",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "label": "Nephrologist",
+   "options": "Healthcare Practitioner"
+  },
+  {
+   "fieldname": "nurse",
+   "fieldtype": "Link",
+   "label": "Nurse",
+   "options": "User"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "invoiced",
+   "fieldtype": "Check",
+   "label": "Invoiced",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_11",
+   "fieldtype": "Section Break",
+   "label": "Weight and Vital Signs"
+  },
+  {
+   "fieldname": "pre_weight",
+   "fieldtype": "Float",
+   "label": "Pre Weight (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "post_weight",
+   "fieldtype": "Float",
+   "label": "Post Weight (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "uf_goal",
+   "fieldtype": "Float",
+   "label": "UF Goal (L)",
+   "precision": "2",
+   "description": "Pre weight minus dry weight, unless changed"
+  },
+  {
+   "fieldname": "uf_achieved",
+   "fieldtype": "Float",
+   "label": "UF Achieved (L)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pre_systolic",
+   "fieldtype": "Int",
+   "label": "Pre SBP"
+  },
+  {
+   "fieldname": "pre_diastolic",
+   "fieldtype": "Int",
+   "label": "Pre DBP"
+  },
+  {
+   "fieldname": "pre_pulse",
+   "fieldtype": "Int",
+   "label": "Pre Pulse"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "post_systolic",
+   "fieldtype": "Int",
+   "label": "Post SBP"
+  },
+  {
+   "fieldname": "post_diastolic",
+   "fieldtype": "Int",
+   "label": "Post DBP"
+  },
+  {
+   "fieldname": "post_pulse",
+   "fieldtype": "Int",
+   "label": "Post Pulse"
+  },
+  {
+   "fieldname": "section_14",
+   "fieldtype": "Section Break",
+   "label": "Dialysis Prescription"
+  },
+  {
+   "fieldname": "blood_flow",
+   "fieldtype": "Int",
+   "label": "Blood Flow (ml/min)",
+   "default": "300"
+  },
+  {
+   "fieldname": "dialysate_flow",
+   "fieldtype": "Int",
+   "label": "Dialysate Flow (ml/min)",
+   "default": "500"
+  },
+  {
+   "fieldname": "dialyser",
+   "fieldtype": "Data",
+   "label": "Dialyser"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dialysate",
+   "fieldtype": "Data",
+   "label": "Dialysate (K / Ca / Na)"
+  },
+  {
+   "fieldname": "heparin_bolus",
+   "fieldtype": "Int",
+   "label": "Heparin Bolus (IU)"
+  },
+  {
+   "fieldname": "heparin_hourly",
+   "fieldtype": "Int",
+   "label": "Heparin Hourly (IU/h)"
+  },
+  {
+   "fieldname": "epo_given",
+   "fieldtype": "Data",
+   "label": "EPO / Iron Given"
+  },
+  {
+   "fieldname": "section_16",
+   "fieldtype": "Section Break",
+   "label": "Adequacy"
+  },
+  {
+   "fieldname": "pre_urea",
+   "fieldtype": "Float",
+   "label": "Pre Urea (mg/dL)"
+  },
+  {
+   "fieldname": "post_urea",
+   "fieldtype": "Float",
+   "label": "Post Urea (mg/dL)"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "urr",
+   "fieldtype": "Float",
+   "label": "URR (%)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ktv",
+   "fieldtype": "Float",
+   "label": "Kt/V",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "adequate",
+   "fieldtype": "Check",
+   "label": "Adequate Dialysis",
+   "read_only": 1,
+   "description": "Kt/V 1.2 or more and URR 65% or more"
+  },
+  {
+   "fieldname": "section_18",
+   "fieldtype": "Section Break",
+   "label": "Intradialytic Observations"
+  },
+  {
+   "fieldname": "observations",
+   "fieldtype": "Table",
+   "label": "Intradialytic Observations",
+   "options": "Dialysis Observation"
+  },
+  {
+   "fieldname": "section_19",
+   "fieldtype": "Section Break",
+   "label": "Complications"
+  },
+  {
+   "fieldname": "complications",
+   "fieldtype": "Table MultiSelect",
+   "label": "Complications",
+   "options": "Dialysis Session Complication"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Dialysis Session",
+ "owner": "Administrator",
+ "sort_field": "session_date",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Physician"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:HD-{YYYY}-{######}",
+ "naming_rule": "Expression",
+ "title_field": "patient_name",
+ "search_fields": "patient_name"
+}

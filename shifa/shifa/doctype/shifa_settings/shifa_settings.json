@@ -16,6 +16,7 @@
   "bed_day_rule",
   "bed_cleaning",
   "ventilator_item",
+  "dialysis_item",
   "hr_section",
   "employee_social_security_rate",
   "employer_social_security_rate",
@@ -115,6 +116,13 @@
    "fieldname": "ventilator_item",
    "fieldtype": "Link",
    "label": "Ventilator Day Item",
+   "options": "Item"
+  },
+  {
+   "description": "Billed once for each completed haemodialysis session. Its price comes from the standard selling price list.",
+   "fieldname": "dialysis_item",
+   "fieldtype": "Link",
+   "label": "Dialysis Session Item",
    "options": "Item"
   },
   {
@@ -257,7 +265,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-17 14:00:00.000000",
+ "modified": "2026-12-17 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",
