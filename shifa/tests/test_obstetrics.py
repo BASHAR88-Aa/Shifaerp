@@ -61,6 +61,7 @@ class TestObstetrics(IntegrationTestCase):
 		self.assertEqual(pregnancy.gestational_age, "21+3")
 		self.assertEqual(pregnancy.trimester, frappe._("Second Trimester"))
 		self.assertEqual(pregnancy.rh_negative, 1)
+		self.assertEqual(frappe.get_doc("Pregnancy", pregnancy.name).as_dict()["gestational_age"], "21+3")
 		self.assertEqual(pregnancy.risk_level, "Low Risk")
 		# one ongoing pregnancy per mother
 		self.assertRaises(frappe.ValidationError, self.pregnancy, mother, 50)

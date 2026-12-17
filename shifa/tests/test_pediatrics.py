@@ -61,6 +61,11 @@ class TestPediatrics(IntegrationTestCase):
 		self.assertIn("<svg", charts["charts"]["wfa"])
 		self.assertIn("<circle", charts["charts"]["lhfa"])
 		self.assertEqual(charts["is_abnormal"], 1)
+		# the form shows the charts under the measurement
+		from frappe.desk.form.load import getdoc
+
+		getdoc("Growth Measurement", normal.name)
+		self.assertIn("<svg", frappe.response.docs[-1].get("__onload")["growth_charts"]["hcfa"])
 		adult = frappe.get_doc(
 			{"doctype": "Patient", "first_name": f"بالغ {frappe.generate_hash(length=4)}", "sex": "Male", "dob": "1990-01-01"}
 		).insert(ignore_permissions=True)
