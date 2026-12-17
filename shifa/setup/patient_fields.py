@@ -125,6 +125,15 @@ PATIENT_FIELDS = {
 			"depends_on": "shifa_payer_contract",
 			"no_copy": 1,
 		},
+		{
+			"fieldname": "shifa_approval_number",
+			"fieldtype": "Data",
+			"label": "Approval Number",
+			"insert_after": "shifa_contract_pair",
+			"depends_on": "patient",
+			"allow_on_submit": 1,
+			"description": "The contracted company's pre-approval number, for services that need it",
+		},
 	],
 	"Payment Entry": [
 		{

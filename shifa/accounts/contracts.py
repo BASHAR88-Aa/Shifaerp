@@ -31,7 +31,7 @@ def split_for_contract(sales_invoice):
 
 	contract = active_contract(invoice.patient, invoice.posting_date)
 	discount = flt(contract.discount_percentage)
-	patient_part = flt(contract.patient_share_percentage) / 100
+	shares = patient_shares(contract, invoice)
 
 	claim = frappe.copy_doc(invoice)
 	claim.customer = contract.customer
@@ -49,7 +49,7 @@ def split_for_contract(sales_invoice):
 
 	for own, theirs in zip(invoice.items, claim.items, strict=True):
 		net_rate = flt(own.rate) * (1 - discount / 100)
-		own.rate = flt(net_rate * patient_part, own.precision("rate"))
+		own.rate = flt(net_rate * shares[own.idx] / 100, own.precision("rate"))
 		theirs.rate = flt(net_rate - own.rate, theirs.precision("rate"))
 		for row in (own, theirs):
 			row.discount_percentage = 0
@@ -68,6 +68,35 @@ def split_for_contract(sales_invoice):
 	invoice.save()
 	claim.db_set("shifa_contract_pair", invoice.name)
 	return {"patient_invoice": invoice.name, "contract_invoice": claim.name}
+
+
+def patient_shares(contract, invoice):
+	"""Line idx -> the patient's share % of that line, by the service type's own share when the
+	contract has one. Refuses when a line needs the company's pre-approval and the invoice has no
+	approval number."""
+	from shifa.management import item_service_lines, service_line
+
+	lines = item_service_lines()
+	shares, needs_approval = {}, []
+	for item in invoice.items:
+		row = frappe._dict(
+			reference_dt=item.get("reference_dt"),
+			item_code=item.item_code,
+			item_group=item.get("item_group") or frappe.get_cached_value("Item", item.item_code, "item_group"),
+			is_stock_item=frappe.get_cached_value("Item", item.item_code, "is_stock_item"),
+		)
+		share, approval = contract.service_rule(service_line(row, lines))
+		shares[item.idx] = share
+		if approval or contract.item_requires_approval(row.item_code, row.item_group):
+			needs_approval.append(item.item_name or item.item_code)
+	if needs_approval and not (invoice.get("shifa_approval_number") or "").strip():
+		frappe.throw(
+			_("Contract {0} requires a pre-approval number for: {1}. Enter the Approval Number on the invoice first.").format(
+				frappe.bold(contract.name), ", ".join(frappe.bold(n) for n in needs_approval)
+			),
+			title=_("Pre-approval Required"),
+		)
+	return shares
 
 
 def active_contract(patient, date):

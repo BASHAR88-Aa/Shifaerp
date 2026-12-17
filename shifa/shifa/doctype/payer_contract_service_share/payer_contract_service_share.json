@@ -1,0 +1,28 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "service_type",
+  "patient_share_percentage",
+  "requires_approval"
+ ],
+ "fields": [
+  {"fieldname": "service_type", "fieldtype": "Select", "in_list_view": 1, "label": "Service Type", "options": "Consultations\nLaboratory\nRadiology\nRooms and Beds\nOperations\nPharmacy and Supplies\nOther Services", "reqd": 1},
+  {"description": "Part of these services the patient pays; the contract-wide share applies to the other services.", "fieldname": "patient_share_percentage", "fieldtype": "Percent", "in_list_view": 1, "label": "Patient Share %"},
+  {"default": "0", "fieldname": "requires_approval", "fieldtype": "Check", "in_list_view": 1, "label": "Requires Pre-approval"}
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-17 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Payer Contract Service Share",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

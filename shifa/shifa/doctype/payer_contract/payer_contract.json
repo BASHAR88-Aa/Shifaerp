@@ -15,7 +15,11 @@
   "discount_percentage",
   "column_break_b",
   "patient_share_percentage",
-  "notes"
+  "notes",
+  "section_service_shares",
+  "service_shares",
+  "section_approval",
+  "approval_items"
  ],
  "fields": [
   {"fieldname": "contract_name", "fieldtype": "Data", "in_list_view": 1, "label": "Contract Name", "reqd": 1, "unique": 1},
@@ -28,10 +32,14 @@
   {"description": "Discount the hospital gives this contract on its prices.", "fieldname": "discount_percentage", "fieldtype": "Percent", "in_list_view": 1, "label": "Discount %"},
   {"fieldname": "column_break_b", "fieldtype": "Column Break"},
   {"description": "Part of the discounted bill the patient pays in cash; the rest is billed to the customer above.", "fieldname": "patient_share_percentage", "fieldtype": "Percent", "in_list_view": 1, "label": "Patient Share %"},
-  {"fieldname": "notes", "fieldtype": "Small Text", "label": "Notes"}
+  {"fieldname": "notes", "fieldtype": "Small Text", "label": "Notes"},
+  {"collapsible": 1, "collapsible_depends_on": "service_shares", "description": "A different patient share for some service types (medicines 25%, bed days 10%...). Services of other types keep the share above.", "fieldname": "section_service_shares", "fieldtype": "Section Break", "label": "Patient Share by Service Type"},
+  {"fieldname": "service_shares", "fieldtype": "Table", "label": "Patient Share by Service Type", "options": "Payer Contract Service Share"},
+  {"collapsible": 1, "collapsible_depends_on": "approval_items", "description": "Services the company must approve first: the invoice is not split without the approval number.", "fieldname": "section_approval", "fieldtype": "Section Break", "label": "Pre-approval"},
+  {"fieldname": "approval_items", "fieldtype": "Table", "label": "Items Requiring Pre-approval", "options": "Payer Contract Approval Item"}
  ],
  "links": [],
- "modified": "2026-12-02 00:00:00.000000",
+ "modified": "2026-12-17 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Payer Contract",
