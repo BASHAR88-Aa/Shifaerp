@@ -8911,3 +8911,456 @@ msgstr "هل تريد رفض هذه النتيجة؟"
 
 msgid "Sample {0} not marked collected"
 msgstr "لم تُسجَّل العينة {0} كمسحوبة"
+
+msgid "Drug Interaction"
+msgstr "تداخل دوائي"
+
+msgid "Drug Interactions"
+msgstr "التداخلات الدوائية"
+
+msgid "Ingredient A"
+msgstr "المادة الفعالة أ"
+
+msgid "Ingredient B"
+msgstr "المادة الفعالة ب"
+
+msgid "Minor"
+msgstr "طفيف"
+
+msgid "Major"
+msgstr "شديد"
+
+msgid "Effect"
+msgstr "التأثير"
+
+msgid "Active ingredient (generic name) as written on the medicine, e.g. Warfarin."
+msgstr "المادة الفعالة (الاسم العلمي) كما هي مكتوبة على الدواء، مثلاً Warfarin."
+
+msgid "Major and Contraindicated stop the prescription unless the doctor overrides with a reason; Moderate and Minor only warn."
+msgstr "الشديد وممنوع الجمع يوقفان الوصفة إلا إذا تجاوزها الطبيب مع ذكر السبب، والمتوسط والطفيف تنبيه فقط."
+
+msgid "An interaction needs two different ingredients"
+msgstr "التداخل يحتاج مادتين فعالتين مختلفتين"
+
+msgid "This interaction is already recorded: {0}"
+msgstr "هذا التداخل مسجل مسبقاً: {0}"
+
+msgid "Controlled Drug"
+msgstr "دواء خاضع للرقابة"
+
+msgid "Narcotic / psychotropic drug recorded in the controlled drugs register."
+msgstr "دواء مخدر / مؤثر عقلي يُسجل في سجل الأدوية الخاضعة للرقابة."
+
+msgid "Controlled Drugs Register"
+msgstr "سجل الأدوية الخاضعة للرقابة"
+
+msgid "Related Ingredients"
+msgstr "المواد الفعالة المرتبطة"
+
+msgid "Comma separated active ingredients that trigger this allergy, and the names staff type for it, e.g. \"amoxicillin, ampicillin, بنسلين\"."
+msgstr "المواد الفعالة المسببة لهذه الحساسية مفصولة بفواصل، والأسماء التي يكتبها الكادر لها، مثلاً \"amoxicillin, ampicillin, بنسلين\"."
+
+msgid "Drug Safety Alerts"
+msgstr "تنبيهات سلامة الأدوية"
+
+msgid "Override Drug Safety Alerts"
+msgstr "تجاوز تنبيهات سلامة الأدوية"
+
+msgid "Prescribe despite an allergy or a major interaction. Write the reason below."
+msgstr "الوصف رغم الحساسية أو التداخل الشديد. اكتب السبب في الأسفل."
+
+msgid "Override Reason"
+msgstr "سبب التجاوز"
+
+msgid "Overridden By"
+msgstr "تجاوزها"
+
+msgid "Drug Safety"
+msgstr "سلامة الأدوية"
+
+msgid "Allergy: the patient is allergic to {0} and {1} contains {2}"
+msgstr "حساسية: المريض لديه حساسية من {0} والدواء {1} يحتوي على {2}"
+
+msgid "Interaction ({0}): {1} with {2}"
+msgstr "تداخل ({0}): {1} مع {2}"
+
+msgid "Advice: {0}"
+msgstr "النصيحة: {0}"
+
+msgid "Duplicate: {0} and {1} have the same active ingredient ({2})"
+msgstr "تكرار: {0} و {1} لهما نفس المادة الفعالة ({2})"
+
+msgid "Tick \"Override Drug Safety Alerts\" and write the reason to prescribe anyway."
+msgstr "لكتابة الوصفة رغم ذلك، أشّر على \"تجاوز تنبيهات سلامة الأدوية\" واكتب السبب."
+
+msgid "Prescribed By"
+msgstr "وصفه الطبيب"
+
+msgid "Balance After"
+msgstr "الرصيد بعد الصرف"
+
+msgid "Dispensed By"
+msgstr "صرفه"
+
+msgid "Consent Template"
+msgstr "قالب الموافقة"
+
+msgid "Consent Type"
+msgstr "نوع الموافقة"
+
+msgid "General Treatment"
+msgstr "علاج عام"
+
+msgid "Surgery / Procedure"
+msgstr "عملية / إجراء"
+
+msgid "Blood Transfusion"
+msgstr "نقل الدم"
+
+msgid "Contrast Media"
+msgstr "المادة الظليلة"
+
+msgid "Discharge Against Medical Advice"
+msgstr "خروج على مسؤولية المريض"
+
+msgid "Photography / Recording"
+msgstr "تصوير / تسجيل"
+
+msgid "Research / Clinical Trial"
+msgstr "بحث / تجربة سريرية"
+
+msgid "Requires Witness"
+msgstr "تتطلب شاهداً"
+
+msgid "Requires Doctor Signature"
+msgstr "تتطلب توقيع الطبيب"
+
+msgid "Consent Text"
+msgstr "نص الموافقة"
+
+msgid "Placeholders filled for each patient: {patient}, {age}, {national_id}, {file_number}, {doctor}, {procedure}, {date}, {hospital}"
+msgstr "المتغيرات التي تُملأ لكل مريض: {patient} اسم المريض، {age} العمر، {national_id} رقم البطاقة الوطنية، {file_number} رقم الملف، {doctor} الطبيب، {procedure} العملية، {date} التاريخ، {hospital} المستشفى"
+
+msgid "Patient Consent"
+msgstr "موافقة المريض"
+
+msgid "To Sign"
+msgstr "بانتظار التوقيع"
+
+msgid "Signed"
+msgstr "موقّعة"
+
+msgid "Revoked"
+msgstr "مسحوبة"
+
+msgid "Explaining Doctor"
+msgstr "الطبيب الشارح"
+
+msgid "Doctor Name"
+msgstr "اسم الطبيب"
+
+msgid "Procedure / Treatment"
+msgstr "العملية / العلاج"
+
+msgid "Related To"
+msgstr "مرتبطة بـ"
+
+msgid "Filled from the template with the patient's details. It is frozen once the consent is signed."
+msgstr "يُملأ من القالب ببيانات المريض، ويُثبَّت عند توقيع الموافقة."
+
+msgid "Additional Notes"
+msgstr "ملاحظات إضافية"
+
+msgid "Signed By"
+msgstr "الموقّع"
+
+msgid "Signer"
+msgstr "الموقّع"
+
+msgid "Guardian / Relative"
+msgstr "ولي الأمر / قريب"
+
+msgid "Signer Name"
+msgstr "اسم الموقّع"
+
+msgid "Relation to Patient"
+msgstr "صلة القرابة بالمريض"
+
+msgid "Signer ID No."
+msgstr "رقم هوية الموقّع"
+
+msgid "Reason the Patient Cannot Sign"
+msgstr "سبب عدم توقيع المريض"
+
+msgid "Minor, unconscious, lacks capacity..."
+msgstr "قاصر، فاقد الوعي، غير أهل للتوقيع..."
+
+msgid "Witness"
+msgstr "الشاهد"
+
+msgid "Witness Name"
+msgstr "اسم الشاهد"
+
+msgid "Witness Signature"
+msgstr "توقيع الشاهد"
+
+msgid "Doctor Signature"
+msgstr "توقيع الطبيب"
+
+msgid "Signed On"
+msgstr "وقت التوقيع"
+
+msgid "Refusal / Revocation"
+msgstr "الرفض / السحب"
+
+msgid "Refusal Reason"
+msgstr "سبب الرفض"
+
+msgid "Revocation Reason"
+msgstr "سبب السحب"
+
+msgid "Revoked On"
+msgstr "وقت السحب"
+
+msgid "Consent template {0} is disabled"
+msgstr "قالب الموافقة {0} معطّل"
+
+msgid "Please write the reason of the refusal."
+msgstr "يرجى كتابة سبب الرفض."
+
+msgid "Please write the reason of the revocation."
+msgstr "يرجى كتابة سبب السحب."
+
+msgid "The signer name and signature are required."
+msgstr "اسم الموقّع وتوقيعه مطلوبان."
+
+msgid "Enter the relation of the guardian and why the patient cannot sign."
+msgstr "أدخل صلة قرابة ولي الأمر وسبب عدم توقيع المريض."
+
+msgid "This consent requires a witness name and signature."
+msgstr "هذه الموافقة تتطلب اسم الشاهد وتوقيعه."
+
+msgid "This consent requires the doctor signature."
+msgstr "هذه الموافقة تتطلب توقيع الطبيب."
+
+msgid "Only a consent waiting for a signature can be refused."
+msgstr "فقط الموافقة التي بانتظار التوقيع يمكن رفضها."
+
+msgid "Only a signed consent can be revoked."
+msgstr "فقط الموافقة الموقّعة يمكن سحبها."
+
+msgid "Consent revoked: {0}"
+msgstr "سُحبت الموافقة: {0}"
+
+msgid "{0} {1} belongs to another patient"
+msgstr "{0} {1} يعود لمريض آخر"
+
+msgid "Sign"
+msgstr "توقيع"
+
+msgid "Patient Refused"
+msgstr "المريض رفض"
+
+msgid "Revoke Consent"
+msgstr "سحب الموافقة"
+
+msgid "Reason of the refusal"
+msgstr "سبب الرفض"
+
+msgid "Reason of the revocation"
+msgstr "سبب السحب"
+
+msgid "Draft: not signed yet"
+msgstr "مسودة: لم تُوقَّع بعد"
+
+msgid "The patient refused"
+msgstr "رفض المريض"
+
+msgid "Consent revoked"
+msgstr "الموافقة مسحوبة"
+
+msgid "Medical Certificate"
+msgstr "شهادة طبية"
+
+msgid "Medical Certificates"
+msgstr "الشهادات الطبية"
+
+msgid "Document Type"
+msgstr "نوع المستند"
+
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+msgid "Addressed To"
+msgstr "موجه إلى"
+
+msgid "e.g. the employer, the court, the ministry..."
+msgstr "مثلاً: جهة العمل، المحكمة، الوزارة..."
+
+msgid "Report Details"
+msgstr "التقرير"
+
+msgid "Clinical findings, history, investigations..."
+msgstr "الموجودات السريرية، القصة المرضية، الفحوصات..."
+
+msgid "Findings / Report"
+msgstr "الموجودات / التقرير"
+
+msgid "Recommendations"
+msgstr "التوصيات"
+
+msgid "Sick Leave"
+msgstr "إجازة مرضية"
+
+msgid "Leave From"
+msgstr "الإجازة من"
+
+msgid "Leave To"
+msgstr "الإجازة إلى"
+
+msgid "Leave Days"
+msgstr "أيام الإجازة"
+
+msgid "Referred To"
+msgstr "محال إلى"
+
+msgid "The hospital or doctor the patient is referred to."
+msgstr "المستشفى أو الطبيب المحال إليه المريض."
+
+msgid "Department / Specialty"
+msgstr "القسم / الاختصاص"
+
+msgid "Urgency"
+msgstr "درجة الاستعجال"
+
+msgid "Transport"
+msgstr "النقل"
+
+msgid "Own Transport"
+msgstr "نقل خاص"
+
+msgid "Reason for Referral"
+msgstr "سبب الإحالة"
+
+msgid "Birth"
+msgstr "الولادة"
+
+msgid "Time of Birth"
+msgstr "وقت الولادة"
+
+msgid "Baby Gender"
+msgstr "جنس المولود"
+
+msgid "Birth Weight (g)"
+msgstr "وزن الولادة (غم)"
+
+msgid "Delivery Type"
+msgstr "نوع الولادة"
+
+msgid "Normal Vaginal"
+msgstr "طبيعية"
+
+msgid "Assisted"
+msgstr "ولادة مساعدة"
+
+msgid "Caesarean"
+msgstr "قيصرية"
+
+msgid "Birth Outcome"
+msgstr "نتيجة الولادة"
+
+msgid "Live Birth"
+msgstr "ولادة حية"
+
+msgid "Stillbirth"
+msgstr "ولادة ميتة"
+
+msgid "Death"
+msgstr "الوفاة"
+
+msgid "Time of Death"
+msgstr "وقت الوفاة"
+
+msgid "Manner of Death"
+msgstr "طريقة الوفاة"
+
+msgid "Natural"
+msgstr "طبيعية"
+
+msgid "Accident"
+msgstr "حادث"
+
+msgid "Violence"
+msgstr "عنف"
+
+msgid "Undetermined / Under investigation"
+msgstr "غير محدد / قيد التحقيق"
+
+msgid "Immediate Cause"
+msgstr "السبب المباشر"
+
+msgid "Underlying Cause"
+msgstr "السبب الأساسي"
+
+msgid "Issuing"
+msgstr "الإصدار"
+
+msgid "Verification Code"
+msgstr "رمز التحقق"
+
+msgid "Issued By"
+msgstr "أصدره"
+
+msgid "Medical Report"
+msgstr "تقرير طبي"
+
+msgid "Fitness Certificate"
+msgstr "شهادة لياقة صحية"
+
+msgid "Birth Notification"
+msgstr "إشعار ولادة"
+
+msgid "Death Notification"
+msgstr "إشعار وفاة"
+
+msgid "The sick leave must end after it starts."
+msgstr "يجب أن تنتهي الإجازة المرضية بعد بدايتها."
+
+msgid "Please fill in: {0}"
+msgstr "يرجى ملء: {0}"
+
+msgid "Draft: not issued yet"
+msgstr "مسودة: لم تصدر بعد"
+
+msgid "No."
+msgstr "رقم"
+
+msgid "To:"
+msgstr "إلى:"
+
+msgid "Hospital stamp"
+msgstr "ختم المستشفى"
+
+msgid "Verification code:"
+msgstr "رمز التحقق:"
+
+msgid "The above patient was examined and needs a sick leave of {0} day(s), from {1} to {2}."
+msgstr "فُحص المريض المذكور أعلاه ويحتاج إجازة مرضية مدتها {0} يوم، من {1} إلى {2}."
+
+msgid "The above patient was examined and found medically fit, subject to the remarks below."
+msgstr "فُحص المريض المذكور أعلاه ووُجد لائقاً صحياً، مع مراعاة الملاحظات أدناه."
+
+msgid "This document is issued at the request of the patient for official use."
+msgstr "صدر هذا المستند بطلب من المريض لتقديمه إلى الجهات الرسمية."
+
+msgid "Documents"
+msgstr "المستندات"
+
+msgid "Consent Form"
+msgstr "استمارة موافقة"
+
+msgid "Consents"
+msgstr "الموافقات"
+
+msgid "Consent Forms"
+msgstr "استمارات الموافقة"
