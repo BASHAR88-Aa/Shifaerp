@@ -9,7 +9,7 @@ from frappe.utils import add_to_date, now_datetime
 
 from shifa.setup.support import SUPPORT_ITEMS, setup_support_services
 from shifa.shifa.report.ambulance_board.ambulance_board import execute as ambulance_board
-from shifa.support.ambulance import unbilled_ambulance_trips
+from shifa.support.ambulance import new_trip, unbilled_ambulance_trips
 from shifa.tests.test_accounts import company, make_patient
 from shifa.tests.test_dental import bill
 
@@ -131,3 +131,25 @@ class TestAmbulance(IntegrationTestCase):
 		trip.complete()
 		self.assertFalse(trip.charges)
 		self.assertEqual(unbilled_ambulance_trips(patient.name, company()), [])
+
+	def test_discharge_trip_from_an_admission(self):
+		# An admission's complaints are a table: the trip used to fail asking for a chief_complaint column.
+		record = frappe.get_doc(
+			{
+				"doctype": "Inpatient Record",
+				"patient": make_patient().name,
+				"company": company(),
+				"scheduled_date": frappe.utils.nowdate(),
+				"chief_complaint": [{"complaint": self.complaint()}],
+			}
+		).insert(ignore_permissions=True)
+		values = new_trip(inpatient_record=record.name)
+		self.assertEqual(values["trip_type"], "Discharge Home")
+		self.assertEqual(values["inpatient_record"], record.name)
+		self.assertEqual(values["complaint"], self.complaint())
+
+	def complaint(self):
+		name = "ضيق نفس"
+		if not frappe.db.exists("Complaint", name):
+			frappe.get_doc({"doctype": "Complaint", "complaints": name}).insert(ignore_permissions=True)
+		return name
