@@ -241,7 +241,7 @@ class TestOnlinePayment(IntegrationTestCase):
 			remove_encrypted_password("Shifa Settings", "Shifa Settings", field)
 		frappe.clear_document_cache("Shifa Settings", "Shifa Settings")
 		txn = self.link()
-		self.assertNotIn("Qi Card", payments.available_providers())
+		self.assertEqual(payments.available_providers(), [])  # Qi Card disabled, ZainCash without its keys
 		with patch(REQUEST) as req:
 			self.assertRaises(payments.GatewayError, payments.start, txn, payments.ZAINCASH)
 		req.assert_not_called()

@@ -273,7 +273,8 @@ def reported_amount(data):
 
 
 def available_providers():
-	return [p for p in PROVIDERS if Gateway(p).mode != "Disabled"]
+	"""The providers the patient may choose: not disabled, and with their keys entered."""
+	return [p for p in PROVIDERS if Gateway(p).is_configured()]
 
 
 def public_url(path=""):
