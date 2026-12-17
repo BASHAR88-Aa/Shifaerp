@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "meal_date",
+  "meal",
+  "company",
+  "column_break_1",
+  "status",
+  "meal_count",
+  "npo_count",
+  "companion_count",
+  "section_break_2",
+  "production_summary",
+  "section_break_3",
+  "patients"
+ ],
+ "fields": [
+  {
+   "fieldname": "meal_date",
+   "fieldtype": "Date",
+   "label": "Meal Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "meal",
+   "fieldtype": "Select",
+   "label": "Meal",
+   "options": "Breakfast\nLunch\nDinner\nSnack",
+   "default": "Lunch",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Sheet Status",
+   "options": "To Prepare\nPrepared\nDelivered",
+   "default": "To Prepare",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "meal_count",
+   "fieldtype": "Int",
+   "label": "Meal Count",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "npo_count",
+   "fieldtype": "Int",
+   "label": "NPO",
+   "read_only": 1
+  },
+  {
+   "fieldname": "companion_count",
+   "fieldtype": "Int",
+   "label": "Companion Meals",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Production Summary"
+  },
+  {
+   "fieldname": "production_summary",
+   "fieldtype": "Small Text",
+   "label": "Production Summary",
+   "read_only": 1,
+   "description": "Meals to cook for each diet"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Patients"
+  },
+  {
+   "fieldname": "patients",
+   "fieldtype": "Table",
+   "label": "Patients",
+   "options": "Meal Sheet Patient"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Meal Sheet",
+ "owner": "Administrator",
+ "sort_field": "meal_date",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1
+}
