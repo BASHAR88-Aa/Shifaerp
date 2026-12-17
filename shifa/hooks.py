@@ -133,12 +133,19 @@ doc_events = {
 		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
 	},
 	"Emergency Record": {
-		"before_validate": "shifa.overrides.emergency_record.before_validate",
+		"before_validate": [
+			"shifa.overrides.emergency_record.before_validate",
+			"shifa.emergency_room.triage.before_validate",
+		],
 		"validate": [
 			"shifa.overrides.emergency_record.validate",
+			"shifa.emergency_room.triage.validate",
 			"shifa.accounts.clearance.emergency_record",
 		],
-		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
+		"on_update": [
+			"shifa.inpatient.cleaning.mark_left_beds",
+			"shifa.emergency_room.triage.on_update",
+		],
 	},
 }
 

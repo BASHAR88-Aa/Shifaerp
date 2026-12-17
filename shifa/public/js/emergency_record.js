@@ -2,6 +2,7 @@
 frappe.ui.form.on("Emergency Record", {
 	refresh(frm) {
 		add_identify_button(frm);
+		show_triage(frm);
 		shifa.show_clearance(frm, ["Registered", "Triaged", "In Treatment", "Awaiting Disposition"]);
 		render_medicines(frm);
 		if (frm.is_new() || !frm.doc.patient || ["Closed", "Cancelled"].includes(frm.doc.status)) return;
@@ -64,3 +65,55 @@ function render_medicines(frm) {
 		});
 	});
 }
+
+// ESI triage: the level suggested by the vital signs follows the nurse's typing; the level the
+// staff decide starts as the suggestion and stays theirs. A medico-legal case is flagged on top.
+const SHIFA_TRIAGE_VITALS = [
+	"shifa_systolic_bp",
+	"shifa_pulse",
+	"shifa_respiratory_rate",
+	"shifa_spo2",
+	"shifa_gcs",
+	"shifa_pain_score",
+	"shifa_temperature",
+];
+const SHIFA_MEDICO_LEGAL_CASES = ["Road Traffic Accident", "Assault", "Burn", "Poisoning", "Gunshot / Blast Injury"];
+
+function show_triage(frm) {
+	if (frm.doc.shifa_medico_legal) {
+		const report = frm.doc.shifa_police_report_number
+			? __("Police Report No.") + ": " + frappe.utils.escape_html(frm.doc.shifa_police_report_number)
+			: __("No police report number yet");
+		frm.dashboard.set_headline_alert(`<b>${__("Medico-Legal Case")}</b> · ${report}`, "red");
+	}
+	if (frm.doc.shifa_suggested_esi && frm.doc.shifa_esi_level !== frm.doc.shifa_suggested_esi && !frm.is_new()) {
+		frm.add_custom_button(__("Use Suggested ESI Level"), () => frm.set_value("shifa_esi_level", frm.doc.shifa_suggested_esi));
+	}
+}
+
+function refresh_suggested_esi(frm) {
+	const d = frm.doc;
+	frappe
+		.call("shifa.emergency_room.triage.suggest", {
+			systolic_bp: d.shifa_systolic_bp,
+			pulse: d.shifa_pulse,
+			respiratory_rate: d.shifa_respiratory_rate,
+			spo2: d.shifa_spo2,
+			gcs: d.shifa_gcs,
+			pain_score: d.shifa_pain_score,
+			temperature: d.shifa_temperature,
+		})
+		.then((r) => {
+			const suggested = r.message || "";
+			const followed = !d.shifa_esi_level || d.shifa_esi_level === d.shifa_suggested_esi;
+			frm.set_value("shifa_suggested_esi", suggested);
+			if (followed && suggested) frm.set_value("shifa_esi_level", suggested);
+		});
+}
+
+frappe.ui.form.on("Emergency Record", {
+	...Object.fromEntries(SHIFA_TRIAGE_VITALS.map((field) => [field, (frm) => refresh_suggested_esi(frm)])),
+	shifa_case_type(frm) {
+		if (SHIFA_MEDICO_LEGAL_CASES.includes(frm.doc.shifa_case_type)) frm.set_value("shifa_medico_legal", 1);
+	},
+});

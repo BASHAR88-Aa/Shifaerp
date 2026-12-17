@@ -45,3 +45,4 @@ shifa.patches.v0_21.review_fixes
 shifa.patches.v0_22.collected_lab_samples
 shifa.patches.v0_23.drug_safety_consents_certificates
 shifa.patches.v0_24.cashier_shifts_and_icu
+shifa.patches.v0_25.hospital_suite_phase_two
