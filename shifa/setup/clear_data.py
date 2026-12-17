@@ -83,6 +83,7 @@ PATIENT_RECORDS = [
 	"WhatsApp Message",
 	"Dhamani Eligibility Check",
 	"Lab Analyzer Message",
+	"AI Usage Log",
 	"Patient",
 ]
 

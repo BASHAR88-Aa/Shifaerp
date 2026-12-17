@@ -197,6 +197,29 @@ PACS_FIELDS = {
 	],
 }
 
+AI_FIELDS = {
+	"Patient Encounter": [
+		{
+			"fieldname": "shifa_ai_section",
+			"fieldtype": "Section Break",
+			"label": "AI Case Summary",
+			"insert_after": "encounter_comment",
+			"collapsible": 1,
+			"depends_on": "shifa_ai_summary",
+		},
+		{
+			"fieldname": "shifa_ai_summary",
+			"fieldtype": "Text Editor",
+			"label": "AI Case Summary",
+			"insert_after": "shifa_ai_section",
+			"read_only": 1,
+			"no_copy": 1,
+			"allow_on_submit": 1,
+			"description": "Suggestions of the AI assistant. They must be reviewed by the treating clinician.",
+		},
+	],
+}
+
 # (name, DICOM modality, AE title), as the Odoo suite seeds them; the exams are matched by their
 # abbreviation's prefix.
 MODALITIES = [
@@ -223,6 +246,7 @@ EXAM_PREFIX = {
 
 def setup_integrations():
 	create_custom_fields(DHAMANI_FIELDS, ignore_validate=True, update=True)
+	create_custom_fields(AI_FIELDS, ignore_validate=True, update=True)
 	if frappe.db.exists("DocType", "Imaging Modality"):
 		create_custom_fields(PACS_FIELDS, ignore_validate=True, update=True)
 		setup_modalities()

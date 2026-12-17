@@ -26,8 +26,34 @@ frappe.ui.form.on("Inpatient Record", {
 		}
 		add_icu_buttons(frm);
 		add_inpatient_support_buttons(frm);
+		if (frappe.boot.shifa_ai_enabled && frm.doc.status !== "Cancelled") {
+			frm.add_custom_button(__("Draft Discharge Summary"), () => ai_discharge_summary(frm), __("AI Assistant"));
+		}
 	},
 });
+
+// The AI assistant drafts the discharge note; the doctor edits and owns it.
+function ai_discharge_summary(frm) {
+	const go = (replace) =>
+		frappe
+			.call({
+				method: "shifa.connect.ai.discharge_summary",
+				args: { inpatient_record: frm.doc.name, replace: replace ? 1 : 0 },
+				freeze: true,
+				freeze_message: __("Asking the AI assistant..."),
+			})
+			.then(() => {
+				frm.reload_doc();
+				frappe.msgprint({
+					title: __("Draft Discharge Summary"),
+					indicator: "orange",
+					message: __("The draft was written into the Discharge Note. AI suggestions must be reviewed by the treating clinician before use."),
+				});
+			});
+	const note = frappe.utils.html2text(frm.doc.discharge_note || "").trim();
+	if (note) frappe.confirm(__("Replace the current discharge note with an AI draft?"), () => go(true));
+	else go(false);
+}
 
 // Blood requests, the diet order and its history, and an ambulance for a transfer or the trip home.
 function add_inpatient_support_buttons(frm) {

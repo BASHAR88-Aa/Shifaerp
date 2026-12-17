@@ -17,6 +17,7 @@ DOCTYPES = (
 	"lab_analyzer",
 	"lab_analyzer_message",
 	"imaging_modality",
+	"ai_usage_log",
 )
 
 
