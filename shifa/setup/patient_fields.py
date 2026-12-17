@@ -95,6 +95,27 @@ PATIENT_FIELDS = {
 			"depends_on": "shifa_payer_contract",
 			"insert_after": "shifa_payer_contract",
 		},
+		# Arabic-normalised names for the duplicate check (shifa.reception.duplicates)
+		{
+			"fieldname": "shifa_name_key",
+			"fieldtype": "Data",
+			"label": "Name Key",
+			"insert_after": "shifa_member_id",
+			"hidden": 1,
+			"read_only": 1,
+			"no_copy": 1,
+			"search_index": 1,
+		},
+		{
+			"fieldname": "shifa_mother_key",
+			"fieldtype": "Data",
+			"label": "Mother Name Key",
+			"insert_after": "shifa_name_key",
+			"hidden": 1,
+			"read_only": 1,
+			"no_copy": 1,
+			"search_index": 1,
+		},
 	],
 	"Sales Invoice": [
 		{

@@ -75,7 +75,11 @@ doc_events = {
 	},
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",
-		"validate": "shifa.overrides.patient.validate",
+		"validate": [
+			"shifa.overrides.patient.validate",
+			"shifa.reception.duplicates.set_match_keys",
+			"shifa.reception.duplicates.warn_duplicates",
+		],
 		"after_rename": "shifa.overrides.emergency_record.patient_renamed",
 	},
 	"Sales Invoice": {
