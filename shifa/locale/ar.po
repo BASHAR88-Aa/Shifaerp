@@ -10555,3 +10555,693 @@ msgstr "على الدوام"
 
 msgid "Shift Type"
 msgstr "نوع الدوام"
+
+msgid "Pregnancy Risk Factor"
+msgstr "عامل خطورة الحمل"
+
+msgid "Risk Factor"
+msgstr "عامل الخطورة"
+
+msgid "Pregnancy Risk Factor Item"
+msgstr "عامل خطورة الحمل (بند)"
+
+msgid "Antenatal Visit"
+msgstr "زيارة متابعة حمل"
+
+msgid "GA (w+d)"
+msgstr "عمر الحمل (أسبوع+يوم)"
+
+msgid "GA (weeks)"
+msgstr "عمر الحمل (أسابيع)"
+
+msgid "Fundal Height (cm)"
+msgstr "ارتفاع قاع الرحم (سم)"
+
+msgid "Fetal Heart Rate (bpm)"
+msgstr "نبض قلب الجنين (نبضة/د)"
+
+msgid "Fetal Movements Felt"
+msgstr "الشعور بحركة الجنين"
+
+msgid "Presentation"
+msgstr "المجيء"
+
+msgid "Not Determined"
+msgstr "غير محدد"
+
+msgid "Cephalic"
+msgstr "رأسي"
+
+msgid "Breech"
+msgstr "مقعدي"
+
+msgid "Transverse"
+msgstr "مستعرض"
+
+msgid "Urine Protein"
+msgstr "بروتين البول"
+
+msgid "Negative"
+msgstr "سالب"
+
+msgid "Trace"
+msgstr "أثر"
+
+msgid "+"
+msgstr "+"
+
+msgid "++"
+msgstr "++"
+
+msgid "+++"
+msgstr "+++"
+
+msgid "Oedema"
+msgstr "الوذمة"
+
+msgid "Hb (g/dL)"
+msgstr "الهيموغلوبين (غم/دل)"
+
+msgid "Ultrasound"
+msgstr "السونار"
+
+msgid "Pregnancy"
+msgstr "الحمل"
+
+msgid "Rh Negative"
+msgstr "Rh سالب"
+
+msgid "Obstetrician"
+msgstr "طبيب التوليد"
+
+msgid "Obstetrician Name"
+msgstr "اسم طبيب التوليد"
+
+msgid "Ongoing"
+msgstr "جارٍ"
+
+msgid "Gave Birth"
+msgstr "ولدت"
+
+msgid "Miscarriage"
+msgstr "إجهاض"
+
+msgid "Risk Level"
+msgstr "مستوى الخطورة"
+
+msgid "Low Risk"
+msgstr "منخفض الخطورة"
+
+msgid "High Risk"
+msgstr "عالي الخطورة"
+
+msgid "Last Menstrual Period"
+msgstr "آخر دورة شهرية"
+
+msgid "Expected Date of Delivery (EDD)"
+msgstr "موعد الولادة المتوقع"
+
+msgid "Naegele rule (LMP + 280 days). Can be corrected after the dating scan."
+msgstr "قاعدة نيجيل (آخر دورة + 280 يوماً). يمكن تصحيحها بعد سونار التأريخ."
+
+msgid "Gestational Age (w+d)"
+msgstr "عمر الحمل (أسبوع+يوم)"
+
+msgid "Trimester"
+msgstr "الثلث"
+
+msgid "Obstetric History"
+msgstr "السوابق التوليدية"
+
+msgid "Gravida"
+msgstr "عدد مرات الحمل (G)"
+
+msgid "Para"
+msgstr "عدد الولادات (P)"
+
+msgid "Abortions"
+msgstr "الإجهاضات (A)"
+
+msgid "Living Children"
+msgstr "الأطفال الأحياء (L)"
+
+msgid "Previous Caesareans"
+msgstr "القيصريات السابقة"
+
+msgid "Multiple Pregnancy"
+msgstr "تعدد الأجنة"
+
+msgid "Singleton"
+msgstr "مفرد"
+
+msgid "Twins"
+msgstr "توأم"
+
+msgid "Triplets or more"
+msgstr "ثلاثة توائم أو أكثر"
+
+msgid "Antenatal Visits"
+msgstr "زيارات متابعة الحمل"
+
+msgid "Delivery Newborn"
+msgstr "مولود الولادة"
+
+msgid "Baby Name"
+msgstr "اسم الطفل"
+
+msgid "Head Circumference (cm)"
+msgstr "محيط الرأس (سم)"
+
+msgid "APGAR 1 min"
+msgstr "أبغار دقيقة 1"
+
+msgid "APGAR 5 min"
+msgstr "أبغار دقيقة 5"
+
+msgid "Outcome"
+msgstr "النتيجة"
+
+msgid "Admitted to NICU"
+msgstr "أُدخل الخدج"
+
+msgid "Low Birth Weight"
+msgstr "وزن ولادة منخفض"
+
+msgid "Low APGAR"
+msgstr "أبغار منخفض"
+
+msgid "Baby File"
+msgstr "ملف الطفل"
+
+msgid "Delivery Record"
+msgstr "سجل الولادة"
+
+msgid "Delivery Time"
+msgstr "وقت الولادة"
+
+msgid "GA at Delivery"
+msgstr "عمر الحمل عند الولادة"
+
+msgid "Midwife"
+msgstr "القابلة"
+
+msgid "Labour and Delivery"
+msgstr "المخاض والولادة"
+
+msgid "Mode of Delivery"
+msgstr "طريقة الولادة"
+
+msgid "Normal Vaginal Delivery"
+msgstr "ولادة طبيعية"
+
+msgid "Vacuum Assisted"
+msgstr "بالشفط (الفاكيوم)"
+
+msgid "Forceps"
+msgstr "بالملقط"
+
+msgid "Elective Caesarean"
+msgstr "قيصرية مخططة"
+
+msgid "Emergency Caesarean"
+msgstr "قيصرية طارئة"
+
+msgid "Vaginal Breech"
+msgstr "مقعدي مهبلي"
+
+msgid "Caesarean Indication"
+msgstr "سبب العملية القيصرية"
+
+msgid "Epidural"
+msgstr "فوق الجافية"
+
+msgid "Spinal"
+msgstr "شوكي"
+
+msgid "Labour Onset"
+msgstr "بدء المخاض"
+
+msgid "Spontaneous"
+msgstr "عفوي"
+
+msgid "Induced"
+msgstr "محرَّض"
+
+msgid "No Labour"
+msgstr "بدون مخاض"
+
+msgid "Perineum"
+msgstr "العجان"
+
+msgid "Intact"
+msgstr "سليم"
+
+msgid "1st Degree Tear"
+msgstr "تمزق من الدرجة الأولى"
+
+msgid "2nd Degree Tear"
+msgstr "تمزق من الدرجة الثانية"
+
+msgid "3rd Degree Tear"
+msgstr "تمزق من الدرجة الثالثة"
+
+msgid "4th Degree Tear"
+msgstr "تمزق من الدرجة الرابعة"
+
+msgid "Episiotomy"
+msgstr "بضع العجان"
+
+msgid "Placenta"
+msgstr "المشيمة"
+
+msgid "Complete and Intact"
+msgstr "كاملة وسليمة"
+
+msgid "Incomplete"
+msgstr "غير كاملة"
+
+msgid "Manual Removal"
+msgstr "إزالة يدوية"
+
+msgid "Blood Loss (ml)"
+msgstr "فقدان الدم (مل)"
+
+msgid "Postpartum Haemorrhage"
+msgstr "نزف ما بعد الولادة"
+
+msgid "Newborns"
+msgstr "المواليد"
+
+msgid "Growth Measurement"
+msgstr "قياس النمو"
+
+msgid "Age (months)"
+msgstr "العمر (أشهر)"
+
+msgid "Measurements"
+msgstr "القياسات"
+
+msgid "Length / Height (cm)"
+msgstr "الطول (سم)"
+
+msgid "WHO Z-scores"
+msgstr "مؤشرات Z لمنظمة الصحة العالمية"
+
+msgid "Weight-for-Age Z"
+msgstr "مؤشر Z للوزن حسب العمر"
+
+msgid "Height-for-Age Z"
+msgstr "مؤشر Z للطول حسب العمر"
+
+msgid "Head Circumference Z"
+msgstr "مؤشر Z لمحيط الرأس"
+
+msgid "Has Z-scores"
+msgstr "يحتوي مؤشرات Z"
+
+msgid "Growth Problem"
+msgstr "مشكلة نمو"
+
+msgid "Growth Chart"
+msgstr "مخطط النمو"
+
+msgid "Developmental Milestone"
+msgstr "مرحلة تطور"
+
+msgid "Development Domain"
+msgstr "مجال التطور"
+
+msgid "Gross Motor"
+msgstr "الحركة الكبرى"
+
+msgid "Fine Motor"
+msgstr "الحركة الدقيقة"
+
+msgid "Social / Emotional"
+msgstr "الاجتماعي / العاطفي"
+
+msgid "Usual Age (months)"
+msgstr "العمر المعتاد (أشهر)"
+
+msgid "Refer If Not Achieved By (months)"
+msgstr "يُحال إن لم يتحقق قبل (أشهر)"
+
+msgid "Milestone Checklist Item"
+msgstr "مرحلة تطور الطفل"
+
+msgid "Achieved"
+msgstr "تحقق"
+
+msgid "Achieved at (months)"
+msgstr "تحقق عند (أشهر)"
+
+msgid "Not Yet Due"
+msgstr "لم يحن وقته"
+
+msgid "Achieved Late"
+msgstr "تحقق متأخراً"
+
+msgid "Delayed - Refer"
+msgstr "متأخر - يُحال"
+
+msgid "Milestone Checklist"
+msgstr "مراحل تطور الطفل"
+
+msgid "Delayed Milestones"
+msgstr "المراحل المتأخرة"
+
+msgid "Developmental Milestones"
+msgstr "مراحل التطور"
+
+msgid "Vaccine"
+msgstr "اللقاح"
+
+msgid "Protects Against"
+msgstr "يحمي من"
+
+msgid "Route of Administration"
+msgstr "طريقة الإعطاء"
+
+msgid "Intramuscular"
+msgstr "عضلي"
+
+msgid "Subcutaneous"
+msgstr "تحت الجلد"
+
+msgid "Intradermal"
+msgstr "داخل الجلد"
+
+msgid "Intranasal"
+msgstr "عن طريق الأنف"
+
+msgid "Default Site"
+msgstr "موضع الإعطاء الافتراضي"
+
+msgid "Left Arm"
+msgstr "الذراع الأيسر"
+
+msgid "Right Arm"
+msgstr "الذراع الأيمن"
+
+msgid "Left Thigh"
+msgstr "الفخذ الأيسر"
+
+msgid "Right Thigh"
+msgstr "الفخذ الأيمن"
+
+msgid "Mouth"
+msgstr "الفم"
+
+msgid "Supplement (not a vaccine)"
+msgstr "مكمل (ليس لقاحاً)"
+
+msgid "e.g. Vitamin A drops given with the schedule."
+msgstr "مثال: قطرات فيتامين A التي تُعطى مع الجدول."
+
+msgid "Leave empty when the vaccine is given free of charge."
+msgstr "اتركه فارغاً عندما يُعطى اللقاح مجاناً."
+
+msgid "Immunization Schedule Dose"
+msgstr "جرعة جدول التمنيع"
+
+msgid "e.g. 1st dose, Booster"
+msgstr "مثال: الجرعة الأولى، معززة"
+
+msgid "Age Unit"
+msgstr "وحدة العمر"
+
+msgid "Age (days)"
+msgstr "العمر (أيام)"
+
+msgid "Immunization Schedule"
+msgstr "جدول التمنيع"
+
+msgid "Default for Children"
+msgstr "الافتراضي للأطفال"
+
+msgid "Doses"
+msgstr "الجرعات"
+
+msgid "Vaccination"
+msgstr "التلقيح"
+
+msgid "Dose Due Date"
+msgstr "موعد الجرعة"
+
+msgid "Not Given"
+msgstr "لم تُعطَ"
+
+msgid "Schedule Dose"
+msgstr "جرعة الجدول"
+
+msgid "Given On"
+msgstr "أُعطيت في"
+
+msgid "Batch / Lot No."
+msgstr "رقم الوجبة / التشغيلة"
+
+msgid "Vaccine Expiry"
+msgstr "انتهاء صلاحية اللقاح"
+
+msgid "Given Elsewhere"
+msgstr "أُعطيت في مكان آخر"
+
+msgid "Dose given in a primary health care centre or another facility."
+msgstr "جرعة أُعطيت في مركز رعاية صحية أولية أو مؤسسة أخرى."
+
+msgid "Injection Site"
+msgstr "موضع الحقن"
+
+msgid "Adverse Event Following Immunization"
+msgstr "الأحداث الضارة التالية للتمنيع"
+
+msgid "Adverse Event (AEFI)"
+msgstr "حدث ضار بعد التلقيح (AEFI)"
+
+msgid "AEFI Details"
+msgstr "تفاصيل الحدث الضار"
+
+msgid "Severely underweight"
+msgstr "نقص وزن شديد"
+
+msgid "Possible overweight"
+msgstr "احتمال زيادة الوزن"
+
+msgid "Severely stunted"
+msgstr "تقزم شديد"
+
+msgid "Stunted"
+msgstr "تقزم"
+
+msgid "Microcephaly"
+msgstr "صغر الرأس"
+
+msgid "Macrocephaly"
+msgstr "كبر الرأس"
+
+msgid "Normal growth"
+msgstr "نمو طبيعي"
+
+msgid "The growth chart needs the child's gender and date of birth"
+msgstr "مخطط النمو يحتاج جنس الطفل وتاريخ ميلاده"
+
+msgid "Suspected pre-eclampsia"
+msgstr "اشتباه تسمم الحمل"
+
+msgid "Hypertension"
+msgstr "ارتفاع ضغط الدم"
+
+msgid "Abnormal fetal heart rate"
+msgstr "نبض جنين غير طبيعي"
+
+msgid "Anaemia"
+msgstr "فقر الدم"
+
+msgid "Severe oedema"
+msgstr "وذمة شديدة"
+
+msgid "Baby of {0}"
+msgstr "مولود {0}"
+
+msgid "Submit the delivery first"
+msgstr "أرسل (اعتمد) سجل الولادة أولاً"
+
+msgid "Post-term pregnancy (41+ weeks): {0}"
+msgstr "حمل متأخر (41 أسبوعاً فأكثر): {0}"
+
+msgid "At birth"
+msgstr "عند الولادة"
+
+msgid "Please define a default immunization schedule."
+msgstr "يرجى تحديد جدول تمنيع افتراضي."
+
+msgid "Please set the date of birth of {0}."
+msgstr "يرجى تحديد تاريخ ميلاد {0}."
+
+msgid "{0} past doses recorded as given elsewhere."
+msgstr "تم تسجيل {0} جرعات سابقة كمعطاة في مكان آخر."
+
+msgid "A pregnancy file is opened for a female patient"
+msgstr "ملف الحمل يُفتح لمريضة أنثى فقط"
+
+msgid "The last menstrual period cannot be in the future."
+msgstr "لا يمكن أن تكون آخر دورة شهرية في المستقبل."
+
+msgid "The expected delivery date must be after the LMP."
+msgstr "يجب أن يكون موعد الولادة المتوقع بعد آخر دورة شهرية."
+
+msgid "{0} already has an ongoing pregnancy ({1})."
+msgstr "لدى {0} حمل جارٍ بالفعل ({1})."
+
+msgid "Row {0}: the diastolic pressure must be lower than the systolic"
+msgstr "السطر {0}: الضغط الانبساطي يجب أن يكون أقل من الانقباضي"
+
+msgid "Antenatal visit alert ({0} weeks): {1}"
+msgstr "تنبيه زيارة متابعة الحمل ({0} أسبوع): {1}"
+
+msgid "Invalid status"
+msgstr "حالة غير صحيحة"
+
+msgid "The inpatient record is of another patient"
+msgstr "سجل الرقود يعود لمريض آخر"
+
+msgid "APGAR scores are between 0 and 10."
+msgstr "درجات أبغار بين 0 و 10."
+
+msgid "Please record the newborn(s) first."
+msgstr "يرجى تسجيل المولود (المواليد) أولاً."
+
+msgid "The pregnancy {0} is not ongoing"
+msgstr "الحمل {0} ليس جارياً"
+
+msgid "The measurement date cannot be in the future"
+msgstr "لا يمكن أن يكون تاريخ القياس في المستقبل"
+
+msgid "The measurement date is before the date of birth"
+msgstr "تاريخ القياس قبل تاريخ الميلاد"
+
+msgid "Please check the measurement values."
+msgstr "يرجى التحقق من قيم القياس."
+
+msgid "A disabled schedule cannot be the default"
+msgstr "الجدول المعطل لا يكون افتراضياً"
+
+msgid "The vaccine batch was expired on the date it was given."
+msgstr "كانت وجبة اللقاح منتهية الصلاحية في تاريخ إعطائها."
+
+msgid "This dose is already billed"
+msgstr "هذه الجرعة محاسَب عليها بالفعل"
+
+msgid "This dose is already given"
+msgstr "هذه الجرعة معطاة بالفعل"
+
+msgid "Please enter the batch / lot number of {0} before giving it."
+msgstr "يرجى إدخال رقم الوجبة / التشغيلة لـ {0} قبل إعطائه."
+
+msgid "Print Antenatal Card"
+msgstr "طباعة بطاقة متابعة الحمل"
+
+msgid "Record Delivery"
+msgstr "تسجيل الولادة"
+
+msgid "Close this pregnancy as a miscarriage?"
+msgstr "إغلاق هذا الحمل كإجهاض؟"
+
+msgid "Post-term pregnancy (41+ weeks)"
+msgstr "حمل متأخر (41 أسبوعاً فأكثر)"
+
+msgid "Last visit"
+msgstr "آخر زيارة"
+
+msgid "Give"
+msgstr "إعطاء"
+
+msgid "Print Vaccination Card"
+msgstr "طباعة بطاقة التلقيح"
+
+msgid "Give {0}"
+msgstr "إعطاء {0}"
+
+msgid "{0} delayed milestone(s): refer for assessment"
+msgstr "{0} مرحلة تطور متأخرة: يُحال للتقييم"
+
+msgid "Load Milestones"
+msgstr "تحميل مراحل التطور"
+
+msgid "Register Newborns as Patients"
+msgstr "فتح ملفات للمواليد"
+
+msgid "Specialty Clinics"
+msgstr "العيادات التخصصية"
+
+msgid "Pregnancies"
+msgstr "حالات الحمل"
+
+msgid "Growth Measurements"
+msgstr "قياسات النمو"
+
+msgid "Vaccinations"
+msgstr "التلقيحات"
+
+msgid "Generate Vaccination Plan"
+msgstr "إنشاء خطة التلقيح"
+
+msgid "{0} doses planned"
+msgstr "تمت جدولة {0} جرعة"
+
+msgid "Past Doses Given Elsewhere"
+msgstr "جرعات سابقة أُعطيت في مكان آخر"
+
+msgid "Record all overdue doses as already given in another health centre?"
+msgstr "تسجيل كل الجرعات المتأخرة على أنها أُعطيت في مركز صحي آخر؟"
+
+msgid "Last assessment:"
+msgstr "آخر تقييم:"
+
+msgid "No growth measurements yet"
+msgstr "لا توجد قياسات نمو بعد"
+
+msgid "Antenatal Card"
+msgstr "بطاقة متابعة الحمل"
+
+msgid "G/P/A/L"
+msgstr "حمل/ولادة/إجهاض/أحياء (G/P/A/L)"
+
+msgid "GA"
+msgstr "عمر الحمل"
+
+msgid "FHR"
+msgstr "نبض الجنين"
+
+msgid "Please bring this card on every visit."
+msgstr "يرجى إحضار هذه البطاقة في كل زيارة."
+
+msgid "Vaccination Card"
+msgstr "بطاقة التلقيح"
+
+msgid "AEFI"
+msgstr "حدث ضار"
+
+msgid "Weeks"
+msgstr "أسابيع"
+
+msgid "Weight-for-age (kg)"
+msgstr "الوزن حسب العمر (كغم)"
+
+msgid "Length/height-for-age (cm)"
+msgstr "الطول حسب العمر (سم)"
+
+msgid "Head circumference-for-age (cm)"
+msgstr "محيط الرأس حسب العمر (سم)"
+
+msgid "First Trimester"
+msgstr "الثلث الأول"
+
+msgid "Second Trimester"
+msgstr "الثلث الثاني"
+
+msgid "Third Trimester"
+msgstr "الثلث الثالث"
+
+msgid "For children: goes to the growth measurement with the weight and height"
+msgstr "للأطفال: يُنقل إلى قياس النمو مع الوزن والطول"

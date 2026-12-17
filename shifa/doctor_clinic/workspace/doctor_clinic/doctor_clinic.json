@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-17 00:00:00.000000",
+ "modified": "2026-12-17 16:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -20,7 +20,7 @@
  "parent_page": "",
  "sequence_id": 3.0,
  "type": "Workspace",
- "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Patients Today\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Encounter\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Encounters\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vital Signs\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Patient History\", \"col\": 4}}, {\"id\": \"sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Tests\", \"col\": 4}}, {\"id\": \"sc-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Forms\", \"col\": 4}}, {\"id\": \"sc-7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Medical Certificates\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-waiting_for_doctor\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Waiting For Doctor\", \"col\": 4}}, {\"id\": \"card-appointments_left_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Appointments Left Today\", \"col\": 4}}, {\"id\": \"card-open_encounters\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Encounters\", \"col\": 4}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Waiting\", \"col\": 6}}, {\"id\": \"ql-1\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Encounters\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Patients Today\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Encounter\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Encounters\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vital Signs\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Patient History\", \"col\": 4}}, {\"id\": \"sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Tests\", \"col\": 4}}, {\"id\": \"sc-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Forms\", \"col\": 4}}, {\"id\": \"sc-7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Medical Certificates\", \"col\": 4}}, {\"id\": \"hdr-specialty\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Specialty Clinics</span>\", \"col\": 12}}, {\"id\": \"sc-sp-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pregnancies\", \"col\": 4}}, {\"id\": \"sc-sp-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Growth Measurements\", \"col\": 4}}, {\"id\": \"sc-sp-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vaccinations\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-waiting_for_doctor\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Waiting For Doctor\", \"col\": 4}}, {\"id\": \"card-appointments_left_today\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Appointments Left Today\", \"col\": 4}}, {\"id\": \"card-open_encounters\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Encounters\", \"col\": 4}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Waiting\", \"col\": 6}}, {\"id\": \"ql-1\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Encounters\", \"col\": 6}}]",
  "charts": [],
  "custom_blocks": [],
  "links": [],
@@ -122,6 +122,33 @@
    "kanban_board": "",
    "color": "Grey",
    "icon": "file-badge"
+  },
+  {
+   "label": "Pregnancies",
+   "type": "DocType",
+   "link_to": "Pregnancy",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Pink",
+   "icon": "baby"
+  },
+  {
+   "label": "Growth Measurements",
+   "type": "DocType",
+   "link_to": "Growth Measurement",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Grey",
+   "icon": "ruler"
+  },
+  {
+   "label": "Vaccinations",
+   "type": "DocType",
+   "link_to": "Vaccination",
+   "doc_view": "List",
+   "kanban_board": "",
+   "color": "Blue",
+   "icon": "syringe"
   }
  ],
  "quick_lists": [
