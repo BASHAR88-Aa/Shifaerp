@@ -82,6 +82,7 @@ PATIENT_RECORDS = [
 	"Medical Certificate",
 	"WhatsApp Message",
 	"Dhamani Eligibility Check",
+	"Lab Analyzer Message",
 	"Patient",
 ]
 

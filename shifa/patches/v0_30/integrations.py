@@ -13,6 +13,9 @@ DOCTYPES = (
 	"dhamani_eligibility_check",
 	"dhamani_claim_invoice",
 	"dhamani_claim",
+	"lab_analyzer_mapping",
+	"lab_analyzer",
+	"lab_analyzer_message",
 )
 
 
