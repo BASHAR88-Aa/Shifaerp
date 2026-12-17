@@ -9,6 +9,7 @@ frappe.ui.form.on("Patient", {
 		if (frm.is_new()) return;
 		frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.name)).addClass("btn-primary");
 		frm.add_custom_button(__("Today's Visit"), () => frappe.set_route("patient-visit", frm.doc.name));
+		shifa.add_document_buttons(frm, { patient: frm.doc.name });
 		if (!frappe.model.can_write("Patient")) return;
 		const label = frm.doc.user_id ? __("Reset Portal Password") : __("Give Portal Access");
 		frm.add_custom_button(label, () => shifa_portal_access(frm), __("Actions"));

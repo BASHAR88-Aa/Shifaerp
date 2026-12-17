@@ -85,5 +85,48 @@ frappe.ui.form.on("Drug Prescription", {
 		// Healthcare fills the code only when the medication has exactly one "item" link; wait
 		// for it, then fill it for medications it misses
 		setTimeout(() => shifa_fill_drug_code(cdt, cdn), 1500);
+		shifa_show_drug_alerts(frm);
+	},
+	drug_code(frm) {
+		shifa_show_drug_alerts(frm);
+	},
+	drug_prescription_remove(frm) {
+		shifa_show_drug_alerts(frm);
+	},
+});
+
+// Allergy and interaction alerts while the doctor prescribes (shifa.pharmacy.safety). Saving
+// checks again on the server, and an allergy or a major interaction needs the override.
+function shifa_show_drug_alerts(frm) {
+	const rows = (frm.doc.drug_prescription || [])
+		.filter((row) => row.medication || row.drug_code)
+		.map((row) => [row.medication || null, row.drug_code || null]);
+	if (!frm.doc.patient || frm.doc.docstatus !== 0 || !rows.length) {
+		frm.dashboard.clear_headline();
+		return;
+	}
+	frappe
+		.call({ method: "shifa.pharmacy.safety.get_alerts", args: { patient: frm.doc.patient, rows } })
+		.then((r) => {
+			const alerts = r.message || [];
+			if (!alerts.length) return frm.dashboard.clear_headline();
+			const blocking = alerts.some((a) => a.level === "block");
+			const items = alerts.map((a) => `<li>${frappe.utils.escape_html(a.message)}</li>`).join("");
+			frm.dashboard.set_headline_alert(
+				`<b>${__("Drug Safety")}</b><ul class="mb-0">${items}</ul>`,
+				blocking ? "red" : "orange"
+			);
+		});
+}
+
+frappe.ui.form.on("Patient Encounter", {
+	refresh(frm) {
+		shifa.add_document_buttons(frm, {
+			patient: frm.doc.patient,
+			patient_encounter: frm.doc.name,
+			inpatient_record: frm.doc.inpatient_record || undefined,
+			practitioner: frm.doc.practitioner,
+		});
+		if (frm.doc.docstatus === 0 && (frm.doc.drug_prescription || []).length) shifa_show_drug_alerts(frm);
 	},
 });

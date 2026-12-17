@@ -6,6 +6,11 @@ frappe.ui.form.on("Inpatient Record", {
 		if (frm.doc.patient && !["Discharged", "Cancelled"].includes(frm.doc.status)) {
 			frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.patient));
 		}
+		shifa.add_document_buttons(frm, {
+			patient: frm.doc.patient,
+			inpatient_record: frm.doc.name,
+			practitioner: frm.doc.primary_practitioner,
+		});
 		frm.add_custom_button(
 			__("Inpatient Statement"),
 			() => frappe.set_route("query-report", "Inpatient Statement", { inpatient_record: frm.doc.name }),

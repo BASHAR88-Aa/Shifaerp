@@ -263,3 +263,25 @@ shifa.show_clearance = function (frm, open_statuses) {
 			}
 		});
 };
+
+// "Documents" buttons on the patient, encounter and admission: a consent form or a medical
+// certificate for this patient, filled with the visit it is made from.
+shifa.add_document_buttons = function (frm, values) {
+	if (frm.is_new() || !values.patient) return;
+	const group = __("Documents");
+	if (frappe.model.can_create("Patient Consent")) {
+		frm.add_custom_button(__("Consent Form"), () => frappe.new_doc("Patient Consent", values), group);
+	}
+	if (frappe.model.can_create("Medical Certificate")) {
+		frm.add_custom_button(__("Medical Certificate"), () => frappe.new_doc("Medical Certificate", values), group);
+	}
+	const lists = [
+		["Patient Consent", __("Consents")],
+		["Medical Certificate", __("Medical Certificates")],
+	];
+	for (const [doctype, label] of lists) {
+		if (frappe.model.can_read(doctype)) {
+			frm.add_custom_button(label, () => frappe.set_route("List", doctype, { patient: values.patient }), group);
+		}
+	}
+};

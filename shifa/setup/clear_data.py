@@ -56,6 +56,8 @@ PATIENT_RECORDS = [
 	"Healthcare Payment Record",
 	"ABDM Request",
 	"Patient Package",
+	"Patient Consent",
+	"Medical Certificate",
 	"Patient",
 ]
 

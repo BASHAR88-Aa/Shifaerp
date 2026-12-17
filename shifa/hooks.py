@@ -95,8 +95,14 @@ doc_events = {
 	},
 	"Patient Encounter": {
 		"before_validate": "shifa.overrides.patient_encounter.before_validate",
-		"validate": "shifa.overrides.patient_encounter.validate",
+		"validate": [
+			"shifa.overrides.patient_encounter.validate",
+			"shifa.pharmacy.safety.check_encounter",
+		],
 		"on_submit": "shifa.overrides.patient_encounter.on_submit",
+	},
+	"Inpatient Medication Order": {
+		"validate": "shifa.pharmacy.safety.check_medication_order",
 	},
 	"Lab Test Template": {
 		"before_validate": "shifa.laboratory.orders.default_template_sample",

@@ -7,7 +7,9 @@ from shifa.overrides.patient_encounter import setup_encounter_fields
 from shifa.portal import setup_portal
 from shifa.setup.arabic import setup_arabic_lists
 from shifa.setup.clearance import setup_bed_cleaning, setup_clearance
+from shifa.setup.clinical_documents import setup_clinical_documents
 from shifa.setup.clinical_lists import setup_clinical_lists
+from shifa.setup.drug_safety import setup_drug_safety
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.forms import setup_default_views, setup_form_layout, setup_patient_links
 from shifa.setup.hr import setup_hr
@@ -57,6 +59,8 @@ def after_install():
 	setup_surgery()
 	setup_clearance()
 	setup_bed_cleaning()
+	setup_drug_safety()
+	setup_clinical_documents()
 	use_system_chromium()
 	frappe.db.commit()
 

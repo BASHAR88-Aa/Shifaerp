@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ingredient_a",
+  "ingredient_b",
+  "column_break_a",
+  "severity",
+  "disabled",
+  "section_effect",
+  "effect",
+  "advice",
+  "title"
+ ],
+ "fields": [
+  {"description": "Active ingredient (generic name) as written on the medicine, e.g. Warfarin.", "fieldname": "ingredient_a", "fieldtype": "Data", "in_list_view": 1, "in_standard_filter": 1, "label": "Ingredient A", "reqd": 1},
+  {"fieldname": "ingredient_b", "fieldtype": "Data", "in_list_view": 1, "in_standard_filter": 1, "label": "Ingredient B", "reqd": 1},
+  {"fieldname": "column_break_a", "fieldtype": "Column Break"},
+  {"default": "Moderate", "description": "Major and Contraindicated stop the prescription unless the doctor overrides with a reason; Moderate and Minor only warn.", "fieldname": "severity", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Severity", "options": "Minor\nModerate\nMajor\nContraindicated", "reqd": 1},
+  {"default": "0", "fieldname": "disabled", "fieldtype": "Check", "label": "Disabled"},
+  {"fieldname": "section_effect", "fieldtype": "Section Break"},
+  {"fieldname": "effect", "fieldtype": "Small Text", "in_list_view": 1, "label": "Effect"},
+  {"fieldname": "advice", "fieldtype": "Small Text", "label": "Advice"},
+  {"fieldname": "title", "fieldtype": "Data", "hidden": 1, "label": "Title", "read_only": 1}
+ ],
+ "links": [],
+ "modified": "2026-12-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Drug Interaction",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "Healthcare Administrator", "write": 1},
+  {"read": 1, "report": 1, "role": "Physician"},
+  {"read": 1, "report": 1, "role": "Nursing User"},
+  {"read": 1, "report": 1, "role": "Stock User"}
+ ],
+ "search_fields": "ingredient_a,ingredient_b",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
