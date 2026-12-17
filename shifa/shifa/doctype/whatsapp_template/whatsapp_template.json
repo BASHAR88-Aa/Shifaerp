@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "creation": "2026-12-19 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "event",
+  "enabled",
+  "column_break_1",
+  "meta_template_name",
+  "meta_language",
+  "section_body",
+  "body"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "label": "Template Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Select",
+   "label": "Sent On",
+   "options": "Appointment Booked\nAppointment Reminder\nLab Results Ready\nDischarge\nVaccination Due\nVideo Visit Link\nCustom",
+   "default": "Custom",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meta_template_name",
+   "fieldtype": "Data",
+   "label": "Meta Template Name",
+   "description": "The template's name as approved in Meta Business Manager. Its body parameters are sent in this order: patient, doctor, date, reference. Leave empty to send the text below."
+  },
+  {
+   "fieldname": "meta_language",
+   "fieldtype": "Data",
+   "label": "Meta Template Language",
+   "default": "ar"
+  },
+  {
+   "fieldname": "section_body",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Small Text",
+   "label": "Message Text",
+   "reqd": 1,
+   "description": "Placeholders: {patient} {doctor} {date} {reference} {hospital}"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-19 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "WhatsApp Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:template_name",
+ "naming_rule": "By fieldname"
+}
