@@ -51,7 +51,52 @@
   "column_break_surcharge",
   "friday_surcharge",
   "surcharge_consultations",
-  "surcharge_emergency"
+  "surcharge_emergency",
+  "connections_tab",
+  "whatsapp_section",
+  "whatsapp_enabled",
+  "whatsapp_test_mode",
+  "whatsapp_provider",
+  "whatsapp_api_url",
+  "column_break_whatsapp",
+  "whatsapp_token",
+  "whatsapp_phone_number_id",
+  "whatsapp_reminder_hours",
+  "vaccination_reminder_days",
+  "online_payment_section",
+  "payment_public_url",
+  "zaincash_section",
+  "zaincash_mode",
+  "zaincash_api_url",
+  "zaincash_client_id",
+  "zaincash_client_secret",
+  "column_break_zaincash",
+  "zaincash_api_key",
+  "zaincash_service_type",
+  "zaincash_language",
+  "zaincash_mode_of_payment",
+  "qicard_section",
+  "qicard_mode",
+  "qicard_api_url",
+  "qicard_username",
+  "qicard_password",
+  "qicard_terminal_id",
+  "column_break_qicard",
+  "qicard_public_key",
+  "qicard_locale",
+  "qicard_mode_of_payment",
+  "booking_section",
+  "public_booking_enabled",
+  "booking_days_ahead",
+  "booking_auto_confirm",
+  "column_break_booking",
+  "booking_max_per_mobile",
+  "booking_cancel_hours",
+  "telemedicine_section",
+  "video_server_url",
+  "video_room_prefix",
+  "column_break_video",
+  "video_join_minutes"
  ],
  "fields": [
   {
@@ -355,11 +400,276 @@
    "fieldname": "surcharge_emergency",
    "fieldtype": "Check",
    "label": "On Emergency Visits"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "External Connections"
+  },
+  {
+   "fieldname": "whatsapp_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp",
+   "description": "Messages to patients when an appointment is booked, before it, when lab results are ready, on discharge, before a vaccination and with the video visit link. While test mode is on, or before the access token is entered, the messages are kept in the WhatsApp Message list and nothing is sent."
+  },
+  {
+   "fieldname": "whatsapp_enabled",
+   "fieldtype": "Check",
+   "label": "Send WhatsApp Messages"
+  },
+  {
+   "fieldname": "whatsapp_test_mode",
+   "fieldtype": "Check",
+   "label": "WhatsApp Test Mode",
+   "default": "1",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "whatsapp_provider",
+   "fieldtype": "Select",
+   "label": "WhatsApp Provider",
+   "options": "Meta Cloud API\nHTTP Gateway",
+   "default": "Meta Cloud API",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "whatsapp_api_url",
+   "fieldtype": "Data",
+   "label": "WhatsApp API URL",
+   "default": "https://graph.facebook.com/v21.0",
+   "depends_on": "whatsapp_enabled",
+   "description": "Meta: the Graph API address. Gateway: the full address that receives {\"to\": ..., \"body\": ...}."
+  },
+  {
+   "fieldname": "column_break_whatsapp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "whatsapp_token",
+   "fieldtype": "Password",
+   "label": "WhatsApp Access Token",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "whatsapp_phone_number_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Phone Number ID",
+   "depends_on": "eval:doc.whatsapp_enabled && doc.whatsapp_provider == 'Meta Cloud API'"
+  },
+  {
+   "fieldname": "whatsapp_reminder_hours",
+   "fieldtype": "Int",
+   "label": "Appointment Reminder (Hours Before)",
+   "default": "24",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "vaccination_reminder_days",
+   "fieldtype": "Int",
+   "label": "Vaccination Reminder (Days Before)",
+   "default": "3",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "online_payment_section",
+   "fieldtype": "Section Break",
+   "label": "Online Payments",
+   "description": "A Payment Link on a patient's invoice opens a page where the patient pays by ZainCash or Qi Card. Test (UAT) uses the providers' test servers; nothing is taken from a patient until Production is chosen with the hospital's own keys."
+  },
+  {
+   "fieldname": "payment_public_url",
+   "fieldtype": "Data",
+   "label": "Public Hospital Address",
+   "description": "The address patients and the payment providers reach this system on, for example https://his.hospital.iq. Empty: the site's own address."
+  },
+  {
+   "fieldname": "zaincash_section",
+   "fieldtype": "Section Break",
+   "label": "ZainCash"
+  },
+  {
+   "fieldname": "zaincash_mode",
+   "fieldtype": "Select",
+   "label": "ZainCash Mode",
+   "options": "Disabled\nTest (UAT)\nProduction",
+   "default": "Test (UAT)"
+  },
+  {
+   "fieldname": "zaincash_api_url",
+   "fieldtype": "Data",
+   "label": "ZainCash API URL",
+   "description": "Empty in test mode uses ZainCash's UAT server. The production address comes from ZainCash with the merchant account."
+  },
+  {
+   "fieldname": "zaincash_client_id",
+   "fieldtype": "Data",
+   "label": "ZainCash Client ID"
+  },
+  {
+   "fieldname": "zaincash_client_secret",
+   "fieldtype": "Password",
+   "label": "ZainCash Client Secret"
+  },
+  {
+   "fieldname": "column_break_zaincash",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zaincash_api_key",
+   "fieldtype": "Password",
+   "label": "ZainCash API Key (JWT Secret)"
+  },
+  {
+   "fieldname": "zaincash_service_type",
+   "fieldtype": "Data",
+   "label": "ZainCash Service Type",
+   "default": "Hospital Services"
+  },
+  {
+   "fieldname": "zaincash_language",
+   "fieldtype": "Select",
+   "label": "ZainCash Checkout Language",
+   "options": "ar\nen\nku",
+   "default": "ar"
+  },
+  {
+   "fieldname": "zaincash_mode_of_payment",
+   "fieldtype": "Link",
+   "label": "ZainCash Mode of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "fieldname": "qicard_section",
+   "fieldtype": "Section Break",
+   "label": "Qi Card"
+  },
+  {
+   "fieldname": "qicard_mode",
+   "fieldtype": "Select",
+   "label": "Qi Card Mode",
+   "options": "Disabled\nTest (UAT)\nProduction",
+   "default": "Test (UAT)"
+  },
+  {
+   "fieldname": "qicard_api_url",
+   "fieldtype": "Data",
+   "label": "Qi Card API URL",
+   "description": "Empty in test mode uses Qi Card's UAT 3DS server."
+  },
+  {
+   "fieldname": "qicard_username",
+   "fieldtype": "Data",
+   "label": "Qi Card Username"
+  },
+  {
+   "fieldname": "qicard_password",
+   "fieldtype": "Password",
+   "label": "Qi Card Password"
+  },
+  {
+   "fieldname": "qicard_terminal_id",
+   "fieldtype": "Data",
+   "label": "Qi Card Terminal ID"
+  },
+  {
+   "fieldname": "column_break_qicard",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qicard_public_key",
+   "fieldtype": "Small Text",
+   "label": "Qi Card Webhook Public Key (PEM)",
+   "description": "Qi Card's key that signs its payment notices. Without it a notice is never trusted: the payment is checked with Qi Card instead."
+  },
+  {
+   "fieldname": "qicard_locale",
+   "fieldtype": "Select",
+   "label": "Qi Card Checkout Language",
+   "options": "ar_IQ\nen_US",
+   "default": "ar_IQ"
+  },
+  {
+   "fieldname": "qicard_mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Qi Card Mode of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "fieldname": "booking_section",
+   "fieldtype": "Section Break",
+   "label": "Online Booking",
+   "description": "The /book page: anyone books with their name and mobile, without an account."
+  },
+  {
+   "fieldname": "public_booking_enabled",
+   "fieldtype": "Check",
+   "label": "Public Booking Page"
+  },
+  {
+   "fieldname": "booking_days_ahead",
+   "fieldtype": "Int",
+   "label": "Days Open for Booking",
+   "default": "14",
+   "depends_on": "public_booking_enabled"
+  },
+  {
+   "fieldname": "booking_auto_confirm",
+   "fieldtype": "Check",
+   "label": "Confirm Online Bookings at Once",
+   "default": "1",
+   "depends_on": "public_booking_enabled"
+  },
+  {
+   "fieldname": "column_break_booking",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "booking_max_per_mobile",
+   "fieldtype": "Int",
+   "label": "Upcoming Bookings per Mobile",
+   "default": "2",
+   "depends_on": "public_booking_enabled",
+   "description": "More online bookings from the same mobile are refused; 0 for no limit."
+  },
+  {
+   "fieldname": "booking_cancel_hours",
+   "fieldtype": "Int",
+   "label": "Patients Cancel up to (Hours Before)",
+   "default": "2",
+   "description": "On My Health, a patient can cancel an appointment until this many hours before it."
+  },
+  {
+   "fieldname": "telemedicine_section",
+   "fieldtype": "Section Break",
+   "label": "Video Visits",
+   "description": "Each confirmed video visit gets its own private room. meet.jit.si works at once; a Jitsi server of the hospital's own keeps the calls on its servers and is recommended."
+  },
+  {
+   "fieldname": "video_server_url",
+   "fieldtype": "Data",
+   "label": "Video Server URL",
+   "default": "https://meet.jit.si"
+  },
+  {
+   "fieldname": "video_room_prefix",
+   "fieldtype": "Data",
+   "label": "Video Room Prefix",
+   "default": "shifa"
+  },
+  {
+   "fieldname": "column_break_video",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "video_join_minutes",
+   "fieldtype": "Int",
+   "label": "Patients Join (Minutes Before)",
+   "default": "15"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-18 09:00:00.000000",
+ "modified": "2026-12-19 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

@@ -80,10 +80,12 @@ PATIENT_RECORDS = [
 	"Patient Package",
 	"Patient Consent",
 	"Medical Certificate",
+	"WhatsApp Message",
 	"Patient",
 ]
 
 ACCOUNTS = [
+	"Online Payment Transaction",
 	"Sales Invoice",
 	"POS Invoice",
 	"Purchase Invoice",

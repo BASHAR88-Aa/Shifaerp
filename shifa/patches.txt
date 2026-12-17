@@ -49,3 +49,4 @@ shifa.patches.v0_25.hospital_suite_phase_two
 shifa.patches.v0_26.specialty_clinics
 shifa.patches.v0_27.specialty_clinics_phase_b
 shifa.patches.v0_28.support_services
+shifa.patches.v0_29.external_connections

@@ -11,6 +11,7 @@ from shifa.setup.cashier import setup_cashier
 from shifa.setup.clearance import setup_bed_cleaning, setup_clearance
 from shifa.setup.clinical_documents import setup_clinical_documents
 from shifa.setup.clinical_lists import setup_clinical_lists
+from shifa.setup.connect import setup_connections
 from shifa.setup.drug_safety import setup_drug_safety
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.forms import setup_default_views, setup_form_layout, setup_patient_links
@@ -73,6 +74,7 @@ def after_install():
 	setup_doctor_bills()
 	setup_specialty_clinics()
 	setup_support_services()
+	setup_connections()
 	use_system_chromium()
 	frappe.db.commit()
 
@@ -105,6 +107,7 @@ def after_setup_wizard(args=None):
 	setup_doctor_bills()
 	setup_specialty_clinics()
 	setup_support_services()
+	setup_connections()
 
 
 def use_arabic():

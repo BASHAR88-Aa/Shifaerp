@@ -74,6 +74,9 @@ doc_events = {
 			"shifa.reception.queue.number_in_queue",
 			"shifa.surgery.booking.bill_operation_not_consultation",
 		],
+		"validate": "shifa.connect.telemedicine.validate",
+		"after_insert": "shifa.connect.whatsapp.appointment_booked",
+		"on_update": "shifa.connect.telemedicine.send_video_link",
 	},
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",
@@ -135,7 +138,13 @@ doc_events = {
 	},
 	"Lab Test": {
 		"before_insert": "shifa.laboratory.orders.refuse_unpaid",
-		"on_submit": "shifa.laboratory.samples.collect_lab_test_sample",
+		"on_submit": [
+			"shifa.laboratory.samples.collect_lab_test_sample",
+			"shifa.connect.whatsapp.lab_test_released",
+		],
+	},
+	"Diagnostic Report": {
+		"on_update": "shifa.connect.whatsapp.diagnostic_report_approved",
 	},
 	"Sample Collection": {
 		"validate": "shifa.laboratory.samples.collection_status",
@@ -151,7 +160,10 @@ doc_events = {
 			"shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
 			"shifa.accounts.clearance.inpatient_record",
 		],
-		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
+		"on_update": [
+			"shifa.inpatient.cleaning.mark_left_beds",
+			"shifa.connect.whatsapp.inpatient_discharged",
+		],
 	},
 	"Emergency Record": {
 		"before_validate": [
@@ -178,7 +190,14 @@ scheduler_events = {
 		"shifa.support.blood_bank.expire_outdated_units",
 		"shifa.support.cssd.expire_sterile_sets",
 		"shifa.support.kitchen.generate_todays_meal_sheets",
+		"shifa.connect.whatsapp.send_vaccination_reminders",
 	],
+	"hourly": ["shifa.connect.whatsapp.send_appointment_reminders"],
+	# WhatsApp queue every five minutes; pending online payments asked from the provider every ten.
+	"cron": {
+		"*/5 * * * *": ["shifa.connect.whatsapp.send_queue"],
+		"*/10 * * * *": ["shifa.connect.payments.check_pending"],
+	},
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }
 
