@@ -109,6 +109,12 @@ doc_events = {
 		"validate": "shifa.accounts.shifts.link_to_shift",
 		"before_cancel": "shifa.accounts.shifts.refuse_cancel_in_closed_shift",
 	},
+	"Shift Assignment": {
+		"validate": "shifa.hr.roster.check_rest",
+	},
+	"Shift Type": {
+		"validate": "shifa.hr.roster.unique_code",
+	},
 	"Lab Test Template": {
 		"before_validate": "shifa.laboratory.orders.default_template_sample",
 	},

@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "autoname": "format:ROSTER-{YYYY}-{#####}",
+ "creation": "2026-12-17 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "department",
+  "company",
+  "column_break_a",
+  "from_date",
+  "to_date",
+  "status",
+  "section_rotation",
+  "pattern",
+  "column_break_b",
+  "stagger",
+  "shift_count",
+  "section_employees",
+  "employees",
+  "notes"
+ ],
+ "fields": [
+  {"fieldname": "title", "fieldtype": "Data", "in_list_view": 1, "label": "Title", "reqd": 1},
+  {"fieldname": "department", "fieldtype": "Link", "in_list_view": 1, "in_standard_filter": 1, "label": "Department", "options": "Department"},
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1, "remember_last_selected_value": 1},
+  {"fieldname": "column_break_a", "fieldtype": "Column Break"},
+  {"fieldname": "from_date", "fieldtype": "Date", "in_list_view": 1, "label": "From Date", "reqd": 1},
+  {"fieldname": "to_date", "fieldtype": "Date", "in_list_view": 1, "label": "To Date", "reqd": 1},
+  {"default": "Draft", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Draft\nGenerated", "read_only": 1},
+  {"fieldname": "section_rotation", "fieldtype": "Section Break", "label": "Rotation"},
+  {"default": "M,M,E,E,N,N,O,O", "description": "Shift codes separated by commas (the Code on each Shift Type); O is a day off. The pattern repeats over the period.", "fieldname": "pattern", "fieldtype": "Data", "label": "Rotation Pattern", "reqd": 1},
+  {"fieldname": "column_break_b", "fieldtype": "Column Break"},
+  {"default": "1", "description": "Each employee starts further along the pattern, so every shift is covered every day", "fieldname": "stagger", "fieldtype": "Check", "label": "Stagger Start"},
+  {"fieldname": "shift_count", "fieldtype": "Int", "label": "Shifts", "read_only": 1, "no_copy": 1},
+  {"fieldname": "section_employees", "fieldtype": "Section Break", "label": "Staff"},
+  {"fieldname": "employees", "fieldtype": "Table", "label": "Staff", "options": "Duty Roster Employee", "reqd": 1},
+  {"fieldname": "notes", "fieldtype": "Small Text", "label": "Notes"}
+ ],
+ "links": [
+  {"link_doctype": "Shift Assignment", "link_fieldname": "shifa_duty_roster"}
+ ],
+ "modified": "2026-12-17 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Duty Roster",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "HR Manager", "write": 1, "print": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "HR User", "write": 1, "print": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "Healthcare Administrator", "write": 1, "print": 1},
+  {"read": 1, "report": 1, "role": "Nursing User", "print": 1},
+  {"read": 1, "report": 1, "role": "Physician", "print": 1},
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1, "print": 1}
+ ],
+ "sort_field": "from_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
