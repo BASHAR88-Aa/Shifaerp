@@ -1,0 +1,151 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Book an Appointment") }}{% endblock %}
+
+{% block page_content %}
+<style>
+  .shifa-book { direction: rtl; text-align: right; max-width: 640px; margin: 0 auto; }
+  .shifa-book h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  .shifa-book .muted { color: var(--text-muted, #6b7280); }
+  .shifa-book section { margin-top: 1.25rem; }
+  .shifa-book label { font-weight: 600; display: block; margin-bottom: .35rem; }
+  .shifa-book .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .shifa-book .choice { border: 1px solid var(--border-color, #e5e7eb); border-radius: 8px; padding: .45rem .8rem; background: none; cursor: pointer; }
+  .shifa-book .choice.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .shifa-book .card-done { border: 1px solid #16a34a; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+  .shifa-book .err { color: #b91c1c; margin-top: .75rem; }
+  .shifa-book .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .shifa-book input, .shifa-book select, .shifa-book textarea { width: 100%; }
+</style>
+
+<div class="shifa-book">
+  <h1>{{ _("Book an Appointment") }}</h1>
+  <div class="muted">{{ hospital }}</div>
+
+  {% if booking %}
+  <div class="card-done">
+    <h2 style="font-size:1.2rem">{{ _("Your appointment is booked") }}</h2>
+    <p>{{ booking.patient_name }}</p>
+    <p><strong>{{ frappe.utils.formatdate(booking.appointment_date) }} · {{ frappe.utils.format_time(booking.appointment_time, "HH:mm") }}</strong></p>
+    <p>{{ booking.practitioner_name }}{% if booking.department %} · {{ booking.department }}{% endif %}{% if booking.shifa_video_visit %} · {{ _("Video Visit") }}{% endif %}</p>
+    <p class="muted">{{ _("Booking reference") }}: {{ booking.name }} · {{ _(booking.status) }}</p>
+    {% if booking.shifa_video_visit %}<p class="muted">{{ _("The video call link is sent to your WhatsApp and shown on My Health.") }}</p>{% endif %}
+    <p class="muted">{{ _("Please arrive 15 minutes early and bring your ID.") }}</p>
+  </div>
+  {% else %}
+  <form id="shifa-book-form" autocomplete="on">
+    <section>
+      <label for="department">{{ _("Department") }}</label>
+      <select id="department" class="form-control">
+        <option value="">{{ _("All") }}</option>
+        {% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+      </select>
+    </section>
+    <section>
+      <label><input type="checkbox" id="video" style="width:auto"> {{ _("Video visit from home") }}</label>
+    </section>
+    <section>
+      <label for="practitioner">{{ _("Doctor") }}</label>
+      <select id="practitioner" class="form-control" required>
+        <option value="">{{ _("Choose a doctor") }}</option>
+        {% for p in practitioners %}<option value="{{ p.name }}" data-video="{{ p.video or 0 }}" data-department="{{ p.department or '' }}">{{ p.practitioner_name }}{% if p.department %} · {{ p.department }}{% endif %}</option>{% endfor %}
+      </select>
+    </section>
+    <section id="days-section" hidden>
+      <label>{{ _("Day") }}</label>
+      <div class="choices" id="days"></div>
+      <div class="muted" id="no-days" hidden>{{ _("No free times in the coming days. Please call the hospital.") }}</div>
+    </section>
+    <section id="times-section" hidden>
+      <label>{{ _("Time") }}</label>
+      <div class="choices" id="times"></div>
+    </section>
+    <section id="details-section" hidden>
+      <label for="full_name">{{ _("Patient Full Name") }}</label>
+      <input id="full_name" class="form-control" required maxlength="140" placeholder="{{ _('First, father and grandfather names') }}">
+      <label for="mobile" style="margin-top:.75rem">{{ _("Mobile") }}</label>
+      <input id="mobile" class="form-control" required inputmode="tel" placeholder="07701234567" style="direction:ltr;text-align:right">
+      <label for="gender" style="margin-top:.75rem">{{ _("Gender") }}</label>
+      <select id="gender" class="form-control" required>
+        <option value="">-</option>
+        <option value="Male">{{ _("Male") }}</option>
+        <option value="Female">{{ _("Female") }}</option>
+      </select>
+      <label for="notes" style="margin-top:.75rem">{{ _("Reason for the visit (optional)") }}</label>
+      <textarea id="notes" class="form-control" rows="2" maxlength="500"></textarea>
+      <div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn btn-primary" style="margin-top:1rem;width:100%">{{ _("Book an Appointment") }}</button>
+    </section>
+    <div class="err" id="error" hidden></div>
+  </form>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const csrf = {{ (frappe.session.csrf_token or "") | tojson }};
+      const failed = {{ _("Something went wrong. Please try again or call the hospital.") | tojson }};
+      let days = [], chosenDay = null, chosenTime = null;
+      const showError = (message) => { $("error").textContent = message || ""; $("error").hidden = !message; };
+      const serverError = (data) => {
+        try { return JSON.parse(JSON.parse(data._server_messages)[0]).message; } catch (e) { return failed; }
+      };
+      const api = (method, args, post) => {
+        const url = "/api/method/shifa.connect.booking." + method;
+        const request = post
+          ? fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-Frappe-CSRF-Token": csrf }, body: JSON.stringify(args) })
+          : fetch(url + "?" + new URLSearchParams(args));
+        return request.then((r) => r.json().then((data) => { if (!r.ok) throw new Error(serverError(data)); return data.message; }));
+      };
+      const button = (text, onClick) => { const b = document.createElement("button"); b.type = "button"; b.className = "choice"; b.textContent = text; b.onclick = () => onClick(b); return b; };
+      const activate = (container, b) => { container.querySelectorAll(".choice").forEach((x) => x.classList.remove("active")); b.classList.add("active"); };
+      const dayLabel = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("ar-IQ", { weekday: "long", day: "numeric", month: "numeric" });
+
+      const filterDoctors = () => {
+        const department = $("department").value, video = $("video").checked;
+        [...$("practitioner").options].forEach((o, i) => {
+          if (!i) return;
+          o.hidden = (department && o.dataset.department !== department) || (video && o.dataset.video !== "1");
+        });
+        if ($("practitioner").selectedOptions[0]?.hidden) $("practitioner").value = "";
+        loadDays();
+      };
+      const loadDays = () => {
+        chosenDay = chosenTime = null;
+        ["days-section", "times-section", "details-section"].forEach((id) => ($(id).hidden = true));
+        showError("");
+        const practitioner = $("practitioner").value;
+        if (!practitioner) return;
+        api("get_days", { practitioner, video: $("video").checked ? 1 : 0 }).then((result) => {
+          days = result || [];
+          $("days").replaceChildren(...days.map((d) => button(dayLabel(d.date), (b) => { activate($("days"), b); showTimes(d); })));
+          $("no-days").hidden = !!days.length;
+          $("days-section").hidden = false;
+        }).catch((e) => showError(e.message));
+      };
+      const showTimes = (day) => {
+        chosenDay = day.date; chosenTime = null;
+        $("times").replaceChildren(...day.times.map((t) => button(t, (b) => { activate($("times"), b); chosenTime = t; $("details-section").hidden = false; })));
+        $("times-section").hidden = false;
+        $("details-section").hidden = true;
+      };
+      $("department").onchange = filterDoctors;
+      $("video").onchange = filterDoctors;
+      $("practitioner").onchange = loadDays;
+      $("shifa-book-form").onsubmit = (event) => {
+        event.preventDefault();
+        if (!chosenDay || !chosenTime) return;
+        const submit = event.target.querySelector("button[type=submit]");
+        submit.disabled = true;
+        showError("");
+        api("book", {
+          full_name: $("full_name").value, mobile: $("mobile").value, gender: $("gender").value,
+          practitioner: $("practitioner").value, date: chosenDay, time: chosenTime,
+          video: $("video").checked ? 1 : 0, notes: $("notes").value, website: $("website").value,
+        }, true).then((r) => {
+          window.location.href = "/book?" + new URLSearchParams({ appointment: r.appointment, token: r.token });
+        }).catch((e) => { submit.disabled = false; showError(e.message); });
+      };
+    })();
+  </script>
+  {% endif %}
+</div>
+{% endblock %}

@@ -31,6 +31,7 @@ frappe.ui.form.on("Patient Appointment", {
 				frappe.set_route("patient-visit", frm.doc.patient);
 			});
 		}
+		add_video_call_buttons(frm);
 		if (!can_mark_arrived(frm.doc) || !frm.perm[0]?.write) return;
 		frm.add_custom_button(__("Patient Arrived"), () => mark_arrived(frm.doc).then(() => frm.reload_doc())).addClass(
 			"btn-primary"
@@ -132,4 +133,25 @@ function fill_department_from_practitioner(d) {
 		}
 		return result;
 	};
+}
+
+// A video visit: the doctor opens the private room, which records when the call started, and
+// ends it afterwards.
+function add_video_call_buttons(frm) {
+	const doc = frm.doc;
+	if (frm.is_new() || !doc.shifa_video_visit || !frm.perm[0]?.write) return;
+	if (["Cancelled", "Closed", "No Show"].includes(doc.status)) return;
+	frm.add_custom_button(__("Start Video Call"), () => {
+		// open the tab inside the click, before the call, so the browser does not block it
+		const tab = window.open("", "_blank");
+		frappe.call({ method: "shifa.connect.telemedicine.start_video_call", args: { appointment: doc.name } }).then(({ message }) => {
+			if (tab && message) tab.location = message;
+			frm.reload_doc();
+		});
+	}).addClass(doc.shifa_call_started ? "" : "btn-primary");
+	if (doc.shifa_call_started && !doc.shifa_call_ended) {
+		frm.add_custom_button(__("End Video Call"), () =>
+			frappe.call({ method: "shifa.connect.telemedicine.end_video_call", args: { appointment: doc.name } }).then(() => frm.reload_doc())
+		);
+	}
 }

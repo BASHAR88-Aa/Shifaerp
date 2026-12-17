@@ -33,13 +33,24 @@
     <div class="sp-item soon">
       <div>
         <div class="main">{{ frappe.utils.formatdate(a.appointment_date) }}{% if a.appointment_time %} · {{ frappe.utils.format_time(a.appointment_time, "HH:mm") }}{% endif %}</div>
-        <div class="sub muted">{{ a.practitioner_name or "" }}{% if a.department %} · {{ a.department }}{% endif %}{% if data.patients|length > 1 %} · {{ a.patient_name }}{% endif %}</div>
+        <div class="sub muted">{{ a.practitioner_name or "" }}{% if a.department %} · {{ a.department }}{% endif %}{% if data.patients|length > 1 %} · {{ a.patient_name }}{% endif %}{% if a.shifa_video_visit %} · {{ _("Video Visit") }}{% endif %}</div>
       </div>
       <span class="tag">{{ _(a.status) }}</span>
+      {% if a.shifa_video_visit and a.shifa_video_url %}
+        {% if a.can_join %}
+        <a class="btn btn-sm btn-success" href="{{ a.shifa_video_url }}" target="_blank" rel="noopener">{{ _("Join Video Call") }}</a>
+        {% else %}
+        <button class="btn btn-sm btn-default" disabled title="{{ _('The video call opens a few minutes before the appointment time.') }}">{{ _("Join Video Call") }}</button>
+        {% endif %}
+      {% endif %}
+      {% if a.can_cancel %}
+      <button class="btn btn-sm btn-default sp-cancel" data-name="{{ a.name }}">{{ _("Cancel Appointment") }}</button>
+      {% endif %}
     </div>
     {% else %}
     <div class="empty muted">{{ _("No upcoming appointments") }}</div>
     {% endfor %}
+    {% if booking_open %}<div style="margin-top:.5rem"><a class="btn btn-sm btn-primary" href="/book">{{ _("Book an Appointment") }}</a></div>{% endif %}
   </section>
 
   <section>
@@ -76,4 +87,24 @@
     <a href="/update-password">{{ _("Change Password") }}</a>
   </section>
 </div>
+<script>
+  // Cancel an upcoming appointment (the server checks it is the patient's own and not too late).
+  document.querySelectorAll(".shifa-portal .sp-cancel").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!window.confirm({{ _("Cancel this appointment?") | tojson }})) return;
+      button.disabled = true;
+      fetch("/api/method/shifa.connect.booking.cancel_my_appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Frappe-CSRF-Token": {{ (frappe.session.csrf_token or "") | tojson }} },
+        body: JSON.stringify({ appointment: button.dataset.name }),
+      }).then((r) => r.json().then((data) => {
+        if (r.ok) return window.location.reload();
+        button.disabled = false;
+        let message = {{ _("The appointment could not be cancelled. Please call the hospital.") | tojson }};
+        try { message = JSON.parse(JSON.parse(data._server_messages)[0]).message || message; } catch (e) {}
+        window.alert(message);
+      }));
+    });
+  });
+</script>
 {% endblock %}
