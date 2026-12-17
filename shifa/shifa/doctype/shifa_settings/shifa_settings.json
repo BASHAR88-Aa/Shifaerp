@@ -22,12 +22,22 @@
   "column_break_hr",
   "on_call_day_rate",
   "on_call_night_rate",
+  "roster_section",
+  "min_rest_hours",
   "emergency_section",
   "emergency_item",
   "billing_section",
   "outpatient_pay_first",
   "clearance_before_discharge",
-  "require_cashier_shift"
+  "require_cashier_shift",
+  "surcharge_section",
+  "night_surcharge_percentage",
+  "night_starts",
+  "night_ends",
+  "column_break_surcharge",
+  "friday_surcharge",
+  "surcharge_consultations",
+  "surcharge_emergency"
  ],
  "fields": [
   {
@@ -181,11 +191,73 @@
    "fieldtype": "Check",
    "label": "Require an Open Cashier Shift",
    "description": "A patient's cash payment or refund is accepted only from a user who has opened a cashier shift. Every payment is linked to the open shift of the user who makes it, whether or not this is ticked."
+  },
+  {
+   "fieldname": "roster_section",
+   "fieldtype": "Section Break",
+   "label": "Duty Rosters"
+  },
+  {
+   "default": "8",
+   "description": "Hours an employee must rest between two shifts; on-call shift types are exempt. Two shifts may never overlap.",
+   "fieldname": "min_rest_hours",
+   "fieldtype": "Float",
+   "label": "Minimum Rest Between Shifts (Hours)"
+  },
+  {
+   "fieldname": "surcharge_section",
+   "fieldtype": "Section Break",
+   "label": "Night and Friday Surcharge",
+   "collapsible": 1
+  },
+  {
+   "default": "0",
+   "description": "Added to the visit fee of a visit at night or on Friday. 0 turns the surcharge off.",
+   "fieldname": "night_surcharge_percentage",
+   "fieldtype": "Percent",
+   "label": "Surcharge %"
+  },
+  {
+   "default": "22:00:00",
+   "fieldname": "night_starts",
+   "fieldtype": "Time",
+   "label": "Night Starts At"
+  },
+  {
+   "default": "07:00:00",
+   "fieldname": "night_ends",
+   "fieldtype": "Time",
+   "label": "Night Ends At"
+  },
+  {
+   "fieldname": "column_break_surcharge",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "The whole of Friday counts as night.",
+   "fieldname": "friday_surcharge",
+   "fieldtype": "Check",
+   "label": "Surcharge on Fridays"
+  },
+  {
+   "default": "1",
+   "description": "The doctor's fee of a clinic appointment, by its booked time.",
+   "fieldname": "surcharge_consultations",
+   "fieldtype": "Check",
+   "label": "On Clinic Consultations"
+  },
+  {
+   "default": "1",
+   "description": "The emergency visit fee, by the arrival time.",
+   "fieldname": "surcharge_emergency",
+   "fieldtype": "Check",
+   "label": "On Emergency Visits"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-17 12:00:00.000000",
+ "modified": "2026-12-17 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

@@ -135,6 +135,17 @@ PATIENT_FIELDS = {
 			"description": "The contracted company's pre-approval number, for services that need it",
 		},
 	],
+	"Sales Invoice Item": [
+		{
+			"fieldname": "shifa_surcharge_percentage",
+			"fieldtype": "Percent",
+			"label": "Night / Friday Surcharge %",
+			"insert_after": "rate",
+			"read_only": 1,
+			"description": "Added to the visit fee because the visit was at night or on a Friday (Shifa Settings)",
+			"depends_on": "shifa_surcharge_percentage",
+		},
+	],
 	"Payment Entry": [
 		{
 			"fieldname": "shifa_inpatient_record",

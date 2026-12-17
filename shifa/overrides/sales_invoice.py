@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from shifa.accounts.surcharge import apply_surcharge
 from shifa.emergency_room.medicines import use_emergency_store
 from shifa.inpatient.bed_days import bed_days
 from shifa.setup.stores import hospital_stores, pharmacy_warehouse
@@ -15,6 +16,7 @@ MEDICATION_COMPLETED = "completed-Medication Request Status"
 def before_validate(doc, method=None):
 	set_pharmacy_stock(doc)
 	use_patient_deposits(doc)
+	apply_surcharge(doc)
 
 
 def use_patient_deposits(doc):
