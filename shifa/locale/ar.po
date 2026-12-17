@@ -12190,3 +12190,1224 @@ msgstr "مرضى غسل الكلى"
 
 msgid "Dialysis Machines"
 msgstr "أجهزة الغسل"
+
+msgid "Blood Donor Deferral"
+msgstr "تأجيل متبرع بالدم"
+
+msgid "Deferral Date"
+msgstr "تاريخ التأجيل"
+
+msgid "Deferral Reason"
+msgstr "سبب التأجيل"
+
+msgid "Deferred Until"
+msgstr "مؤجل حتى"
+
+msgid "Leave empty with Permanent ticked for a permanent deferral"
+msgstr "اتركه فارغاً مع تأشير «تأجيل دائم» للتأجيل الدائم"
+
+msgid "Permanent Deferral"
+msgstr "تأجيل دائم"
+
+msgid "Blood Donation"
+msgstr "تبرع بالدم"
+
+msgid "Blood Donor"
+msgstr "متبرع بالدم"
+
+msgid "Donor Name"
+msgstr "اسم المتبرع"
+
+msgid "Donor Type"
+msgstr "نوع المتبرع"
+
+msgid "Voluntary"
+msgstr "طوعي"
+
+msgid "Family / Replacement"
+msgstr "عائلي / تعويضي"
+
+msgid "Autologous"
+msgstr "ذاتي"
+
+msgid "If the donor has a file at the hospital"
+msgstr "إذا كان للمتبرع ملف في المستشفى"
+
+msgid "Can Donate Now"
+msgstr "يمكنه التبرع الآن"
+
+msgid "Why Not Eligible"
+msgstr "سبب عدم الأهلية"
+
+msgid "Donation Count"
+msgstr "عدد التبرعات"
+
+msgid "Last Donation Date"
+msgstr "تاريخ آخر تبرع"
+
+msgid "Next Eligible Date"
+msgstr "تاريخ الأهلية القادم"
+
+msgid "3 months after the last donation for men, 4 months for women"
+msgstr "3 أشهر بعد آخر تبرع للرجال، و4 أشهر للنساء"
+
+msgid "Permanently Deferred"
+msgstr "مؤجل نهائياً"
+
+msgid "Deferrals"
+msgstr "التأجيلات"
+
+msgid "Donations"
+msgstr "التبرعات"
+
+msgid "Donor"
+msgstr "المتبرع"
+
+msgid "Donation Date"
+msgstr "تاريخ التبرع"
+
+msgid "Donation Status"
+msgstr "حالة التبرع"
+
+msgid "Released for Use"
+msgstr "مطلق للاستخدام"
+
+msgid "Bag Type"
+msgstr "نوع الكيس"
+
+msgid "A single bag gives whole blood; double to quadruple bags are separated into components"
+msgstr "الكيس المفرد يعطي دماً كاملاً؛ الأكياس المزدوجة إلى الرباعية تُفصل إلى مكونات"
+
+msgid "Single Bag"
+msgstr "كيس مفرد"
+
+msgid "Double Bag"
+msgstr "كيس مزدوج"
+
+msgid "Triple Bag"
+msgstr "كيس ثلاثي"
+
+msgid "Quadruple Bag"
+msgstr "كيس رباعي"
+
+msgid "Volume (ml)"
+msgstr "الحجم (مل)"
+
+msgid "Replacement For"
+msgstr "تعويض عن"
+
+msgid "The blood request this family donation replaces"
+msgstr "طلب الدم الذي يعوّضه هذا التبرع العائلي"
+
+msgid "Pre-donation Checks"
+msgstr "فحوصات ما قبل التبرع"
+
+msgid "At least 50 kg"
+msgstr "50 كغم على الأقل"
+
+msgid "Haemoglobin (g/dL)"
+msgstr "الهيموغلوبين (غم/دل)"
+
+msgid "At least 12.5 g/dL"
+msgstr "12.5 غم/دل على الأقل"
+
+msgid "Screening"
+msgstr "الفحوصات"
+
+msgid "Every unit stays in quarantine until all five tests are non-reactive. A reactive test discards the units and defers the donor permanently."
+msgstr "كل وحدة تبقى في الحجر حتى تظهر الفحوصات الخمسة غير تفاعلية. الفحص التفاعلي يتلف الوحدات ويؤجل المتبرع نهائياً."
+
+msgid "HIV 1/2"
+msgstr "HIV 1/2"
+
+msgid "Non-reactive"
+msgstr "غير تفاعلي"
+
+msgid "Reactive"
+msgstr "تفاعلي"
+
+msgid "Syphilis"
+msgstr "الزهري"
+
+msgid "Malaria"
+msgstr "الملاريا"
+
+msgid "Components to Prepare"
+msgstr "المكونات المطلوب تحضيرها"
+
+msgid "Packed Red Cells"
+msgstr "كريات حمراء مركزة"
+
+msgid "Fresh Frozen Plasma"
+msgstr "بلازما طازجة مجمدة"
+
+msgid "Platelets"
+msgstr "الصفائح الدموية"
+
+msgid "Cryoprecipitate"
+msgstr "الراسب البردي"
+
+msgid "Discard Reason"
+msgstr "سبب الإتلاف"
+
+msgid "Units"
+msgstr "الوحدات"
+
+msgid "Blood Unit"
+msgstr "وحدة دم"
+
+msgid "Whole Blood"
+msgstr "دم كامل"
+
+msgid "Hospital Donation"
+msgstr "تبرع في المستشفى"
+
+msgid "National Blood Transfusion Centre"
+msgstr "المركز الوطني لنقل الدم"
+
+msgid "Centre Unit No."
+msgstr "رقم وحدة المركز"
+
+msgid "The bag number of the National Blood Transfusion Centre"
+msgstr "رقم الكيس في المركز الوطني لنقل الدم"
+
+msgid "Unit Status"
+msgstr "حالة الوحدة"
+
+msgid "Quarantine"
+msgstr "حجر"
+
+msgid "Issued Out"
+msgstr "مصروف"
+
+msgid "Transfused"
+msgstr "تم نقلها"
+
+msgid "Collection Date"
+msgstr "تاريخ الجمع"
+
+msgid "From the collection date and the component's shelf life: whole blood 35 days, packed red cells 42, platelets 5, plasma and cryoprecipitate 365"
+msgstr "من تاريخ الجمع ومدة صلاحية المكوّن: الدم الكامل 35 يوماً، الكريات الحمراء المركزة 42، الصفائح 5، البلازما والراسب البردي 365"
+
+msgid "Days To Expiry"
+msgstr "الأيام حتى الانتهاء"
+
+msgid "Transfusion"
+msgstr "نقل الدم"
+
+msgid "Issued On"
+msgstr "تاريخ الصرف"
+
+msgid "Transfusion Start"
+msgstr "بداية نقل الدم"
+
+msgid "Transfusion End"
+msgstr "نهاية نقل الدم"
+
+msgid "Transfusion Reaction"
+msgstr "تفاعل نقل الدم"
+
+msgid "No Reaction"
+msgstr "لا يوجد تفاعل"
+
+msgid "Febrile"
+msgstr "حُموي"
+
+msgid "Allergic"
+msgstr "تحسسي"
+
+msgid "Haemolytic"
+msgstr "انحلالي"
+
+msgid "TRALI / Respiratory"
+msgstr "TRALI / تنفسي"
+
+msgid "Reaction Notes"
+msgstr "ملاحظات التفاعل"
+
+msgid "Blood Crossmatch"
+msgstr "فحص توافق الدم"
+
+msgid "Crossmatch Method"
+msgstr "طريقة فحص التوافق"
+
+msgid "Gel Card"
+msgstr "بطاقة الجل"
+
+msgid "Immediate Spin"
+msgstr "الدوران الفوري"
+
+msgid "AHG / Coombs"
+msgstr "AHG / كومبس"
+
+msgid "Electronic"
+msgstr "إلكتروني"
+
+msgid "Crossmatch Result"
+msgstr "نتيجة فحص التوافق"
+
+msgid "Compatible"
+msgstr "متوافق"
+
+msgid "Incompatible"
+msgstr "غير متوافق"
+
+msgid "Tested By"
+msgstr "فحصه"
+
+msgid "Tested On"
+msgstr "تاريخ الفحص"
+
+msgid "Blood Request"
+msgstr "طلب دم"
+
+msgid "Patient Blood Group"
+msgstr "فصيلة دم المريض"
+
+msgid "Requesting Doctor"
+msgstr "الطبيب الطالب"
+
+msgid "Crossmatched"
+msgstr "تم فحص التوافق"
+
+msgid "Requested On"
+msgstr "تاريخ الطلب"
+
+msgid "Emergency (uncrossmatched)"
+msgstr "طارئ (بدون فحص توافق)"
+
+msgid "Transfusion Consent"
+msgstr "موافقة نقل الدم"
+
+msgid "The patient's signed blood transfusion consent; the latest one is picked when the units are issued"
+msgstr "موافقة المريض الموقّعة على نقل الدم؛ تُختار آخر موافقة عند صرف الوحدات"
+
+msgid "Blood Needed"
+msgstr "الدم المطلوب"
+
+msgid "Units Requested"
+msgstr "الوحدات المطلوبة"
+
+msgid "Units Issued"
+msgstr "الوحدات المصروفة"
+
+msgid "Indication"
+msgstr "سبب الطلب"
+
+msgid "Current Hb (g/dL)"
+msgstr "الهيموغلوبين الحالي (غم/دل)"
+
+msgid "Crossmatch"
+msgstr "فحص التوافق"
+
+msgid "Select Units reserves compatible available units, the patient's own group first, then the earliest expiry."
+msgstr "«اختيار الوحدات» يحجز الوحدات المتوافقة المتوفرة: فصيلة المريض نفسها أولاً، ثم الأقرب انتهاءً."
+
+msgid "Instrument Set Item"
+msgstr "محتوى طقم الأدوات"
+
+msgid "Instrument"
+msgstr "الأداة"
+
+msgid "Instrument Set Issue"
+msgstr "صرف طقم أدوات"
+
+msgid "Sterilization Cycle"
+msgstr "دورة تعقيم"
+
+msgid "Issued To"
+msgstr "مصروف إلى"
+
+msgid "Issue Reference"
+msgstr "مرجع الصرف"
+
+msgid "Operation, patient or room"
+msgstr "العملية أو المريض أو الغرفة"
+
+msgid "Returned On"
+msgstr "تاريخ الإرجاع"
+
+msgid "Returned Complete"
+msgstr "أُعيد كاملاً"
+
+msgid "Instrument Set"
+msgstr "طقم أدوات"
+
+msgid "Set Name"
+msgstr "اسم الطقم"
+
+msgid "e.g. Major Laparotomy Set"
+msgstr "مثال: طقم فتح البطن الكبير"
+
+msgid "Owner Department"
+msgstr "القسم المالك"
+
+msgid "Sterilization Method"
+msgstr "طريقة التعقيم"
+
+msgid "Steam Autoclave"
+msgstr "أوتوكلاف بخاري"
+
+msgid "Ethylene Oxide (ETO)"
+msgstr "أكسيد الإيثيلين (ETO)"
+
+msgid "Hydrogen Peroxide Plasma"
+msgstr "بلازما بيروكسيد الهيدروجين"
+
+msgid "Dry Heat"
+msgstr "الحرارة الجافة"
+
+msgid "Sterile Shelf Life (days)"
+msgstr "مدة صلاحية التعقيم (أيام)"
+
+msgid "Instrument Count"
+msgstr "عدد الأدوات"
+
+msgid "Set Status"
+msgstr "حالة الطقم"
+
+msgid "Received Dirty"
+msgstr "مستلم ملوث"
+
+msgid "Washed and Packed"
+msgstr "مغسول ومغلّف"
+
+msgid "Sterile"
+msgstr "معقم"
+
+msgid "Sterility Expired"
+msgstr "انتهت صلاحية التعقيم"
+
+msgid "Recalled"
+msgstr "مستدعى"
+
+msgid "Sterile Until"
+msgstr "معقم حتى"
+
+msgid "Last Cycle"
+msgstr "آخر دورة"
+
+msgid "Sterilized On"
+msgstr "تاريخ التعقيم"
+
+msgid "Use Count"
+msgstr "عدد مرات الاستخدام"
+
+msgid "Contents"
+msgstr "المحتويات"
+
+msgid "Set Traceability"
+msgstr "تتبع الطقم"
+
+msgid "Issue History"
+msgstr "سجل الصرف"
+
+msgid "Sterilizer"
+msgstr "جهاز التعقيم"
+
+msgid "Sterilizer Name"
+msgstr "اسم جهاز التعقيم"
+
+msgid "Sterilizer Status"
+msgstr "حالة جهاز التعقيم"
+
+msgid "Last Bowie-Dick Test"
+msgstr "آخر اختبار بوي-ديك"
+
+msgid "A steam sterilizer runs a passed Bowie-Dick test every day before its first load"
+msgstr "جهاز التعقيم البخاري يجتاز اختبار بوي-ديك كل يوم قبل أول تحميل"
+
+msgid "Sterilization Cycle Set"
+msgstr "طقم في دورة التعقيم"
+
+msgid "Program"
+msgstr "البرنامج"
+
+msgid "134 °C - 4 min (wrapped)"
+msgstr "134 °م - 4 دقائق (مغلّف)"
+
+msgid "121 °C - 20 min (textiles / rubber)"
+msgstr "121 °م - 20 دقيقة (منسوجات / مطاط)"
+
+msgid "Bowie-Dick Test"
+msgstr "اختبار بوي-ديك"
+
+msgid "Cycle Date"
+msgstr "تاريخ الدورة"
+
+msgid "Cycle Status"
+msgstr "حالة الدورة"
+
+msgid "Being Loaded"
+msgstr "قيد التحميل"
+
+msgid "Pressure (bar)"
+msgstr "الضغط (بار)"
+
+msgid "Exposure (min)"
+msgstr "زمن التعرض (دقيقة)"
+
+msgid "Indicators"
+msgstr "المؤشرات"
+
+msgid "Bowie-Dick Result"
+msgstr "نتيجة بوي-ديك"
+
+msgid "Chemical Indicator"
+msgstr "المؤشر الكيميائي"
+
+msgid "Biological Indicator"
+msgstr "المؤشر البيولوجي"
+
+msgid "A positive biological indicator recalls every set of this cycle"
+msgstr "المؤشر البيولوجي الموجب يستدعي كل أطقم هذه الدورة"
+
+msgid "Not Used"
+msgstr "غير مستخدم"
+
+msgid "Incubating"
+msgstr "قيد الحضن"
+
+msgid "Negative (Pass)"
+msgstr "سالب (ناجح)"
+
+msgid "Positive (Fail)"
+msgstr "موجب (فشل)"
+
+msgid "Sets Loaded"
+msgstr "الأطقم المحمّلة"
+
+msgid "Sets"
+msgstr "الأطقم"
+
+msgid "Recall"
+msgstr "الاستدعاء"
+
+msgid "Recall Report"
+msgstr "تقرير الاستدعاء"
+
+msgid "Diet Type"
+msgstr "نوع الحمية"
+
+msgid "Diet Name"
+msgstr "اسم الحمية"
+
+msgid "Diet Code"
+msgstr "رمز الحمية"
+
+msgid "Nothing by Mouth (NPO)"
+msgstr "لا شيء عن طريق الفم (صائم)"
+
+msgid "Diet Order"
+msgstr "أمر الحمية"
+
+msgid "Diet Instructions"
+msgstr "تعليمات الحمية"
+
+msgid "Companion Meals per Meal"
+msgstr "وجبات المرافقين لكل وجبة"
+
+msgid "Meals for the patient's companions, billed on the admission"
+msgstr "وجبات مرافقي المريض، تُفوتر على الرقود"
+
+msgid "Ordered On"
+msgstr "تاريخ الأمر"
+
+msgid "Ordering Doctor"
+msgstr "الطبيب الآمر"
+
+msgid "Entered By"
+msgstr "أدخله"
+
+msgid "Meal Sheet Patient"
+msgstr "مريض في قائمة الوجبات"
+
+msgid "NPO"
+msgstr "صائم"
+
+msgid "Food Allergies"
+msgstr "حساسية الطعام"
+
+msgid "Companions"
+msgstr "المرافقون"
+
+msgid "Meal Sheet"
+msgstr "قائمة الوجبات"
+
+msgid "Meal Date"
+msgstr "تاريخ الوجبة"
+
+msgid "Meal"
+msgstr "الوجبة"
+
+msgid "Breakfast"
+msgstr "الفطور"
+
+msgid "Lunch"
+msgstr "الغداء"
+
+msgid "Dinner"
+msgstr "العشاء"
+
+msgid "Snack"
+msgstr "وجبة خفيفة"
+
+msgid "Sheet Status"
+msgstr "حالة القائمة"
+
+msgid "To Prepare"
+msgstr "للتحضير"
+
+msgid "Prepared"
+msgstr "محضّرة"
+
+msgid "Meal Count"
+msgstr "عدد الوجبات"
+
+msgid "Companion Meals"
+msgstr "وجبات المرافقين"
+
+msgid "Production Summary"
+msgstr "ملخص الإنتاج"
+
+msgid "Meals to cook for each diet"
+msgstr "الوجبات المطلوب طبخها لكل حمية"
+
+msgid "Ambulance Crew"
+msgstr "طاقم الإسعاف"
+
+msgid "Crew Role"
+msgstr "الدور في الطاقم"
+
+msgid "Paramedic"
+msgstr "مسعف"
+
+msgid "Call Sign"
+msgstr "رمز النداء"
+
+msgid "e.g. AMB-01"
+msgstr "مثال: AMB-01"
+
+msgid "Ambulance Type"
+msgstr "نوع الإسعاف"
+
+msgid "Basic Life Support (BLS)"
+msgstr "دعم الحياة الأساسي (BLS)"
+
+msgid "Advanced Life Support (ALS)"
+msgstr "دعم الحياة المتقدم (ALS)"
+
+msgid "Patient Transport"
+msgstr "نقل مرضى"
+
+msgid "Radio / Phone"
+msgstr "اللاسلكي / الهاتف"
+
+msgid "Ambulance Status"
+msgstr "حالة الإسعاف"
+
+msgid "On Mission"
+msgstr "في مهمة"
+
+msgid "Out of Service"
+msgstr "خارج الخدمة"
+
+msgid "Odometer (km)"
+msgstr "عداد المسافة (كم)"
+
+msgid "Crew"
+msgstr "الطاقم"
+
+msgid "Equipment"
+msgstr "المعدات"
+
+msgid "Oxygen, defibrillator, ventilator, suction..."
+msgstr "أوكسجين، جهاز صدمات، جهاز تنفس، شفط..."
+
+msgid "Trips"
+msgstr "الرحلات"
+
+msgid "Ambulance Trip Charge"
+msgstr "أجور رحلة الإسعاف"
+
+msgid "Base Fee"
+msgstr "الأجر الأساسي"
+
+msgid "Distance Fee"
+msgstr "أجر المسافة"
+
+msgid "Ambulance Trip"
+msgstr "رحلة إسعاف"
+
+msgid "Trip Type"
+msgstr "نوع الرحلة"
+
+msgid "Emergency Call"
+msgstr "بلاغ طارئ"
+
+msgid "Transfer to Another Facility"
+msgstr "تحويل إلى مؤسسة أخرى"
+
+msgid "Transfer from Another Facility"
+msgstr "تحويل من مؤسسة أخرى"
+
+msgid "Discharge Home"
+msgstr "خروج إلى المنزل"
+
+msgid "Event Standby"
+msgstr "تغطية فعالية"
+
+msgid "Call Priority"
+msgstr "أولوية البلاغ"
+
+msgid "Call Received"
+msgstr "تم استلام البلاغ"
+
+msgid "Caller Name"
+msgstr "اسم المتصل"
+
+msgid "Caller Phone"
+msgstr "هاتف المتصل"
+
+msgid "Trip Status"
+msgstr "حالة الرحلة"
+
+msgid "Dispatched"
+msgstr "مُرسل"
+
+msgid "On Scene"
+msgstr "في الموقع"
+
+msgid "Transporting"
+msgstr "جارٍ النقل"
+
+msgid "Pickup Address"
+msgstr "عنوان الاستلام"
+
+msgid "Nearest Landmark"
+msgstr "أقرب دلالة"
+
+msgid "Iraqi addresses are often given by landmark"
+msgstr "العناوين في العراق غالباً تُعطى بالدلالة"
+
+msgid "Destination Type"
+msgstr "نوع الوجهة"
+
+msgid "This Hospital"
+msgstr "هذا المستشفى"
+
+msgid "Other Facility"
+msgstr "مؤسسة أخرى"
+
+msgid "No Transport"
+msgstr "بدون نقل"
+
+msgid "Destination Address / Facility"
+msgstr "عنوان / مؤسسة الوجهة"
+
+msgid "Reason for Call"
+msgstr "سبب الاتصال"
+
+msgid "Patient (if unknown)"
+msgstr "المريض (إن كان مجهولاً)"
+
+msgid "Approximate age, gender, description"
+msgstr "العمر التقريبي، الجنس، الوصف"
+
+msgid "Related Admission"
+msgstr "الرقود المرتبط"
+
+msgid "For transfers and discharges of an inpatient"
+msgstr "لتحويل الراقد أو خروجه"
+
+msgid "Arrived on Scene"
+msgstr "الوصول للموقع"
+
+msgid "Left Scene"
+msgstr "غادر الموقع"
+
+msgid "Arrived at Destination"
+msgstr "الوصول للوجهة"
+
+msgid "Back in Service"
+msgstr "العودة للخدمة"
+
+msgid "Call-to-Dispatch (min)"
+msgstr "من الاتصال للإرسال (دقيقة)"
+
+msgid "Response Time (min)"
+msgstr "زمن الاستجابة (دقيقة)"
+
+msgid "From the call to the arrival on scene"
+msgstr "من الاتصال حتى الوصول للموقع"
+
+msgid "On-Scene Time (min)"
+msgstr "زمن البقاء في الموقع (دقيقة)"
+
+msgid "Transport Time (min)"
+msgstr "زمن النقل (دقيقة)"
+
+msgid "Patient Care Record"
+msgstr "سجل رعاية المريض"
+
+msgid "Blood Sugar (mg/dL)"
+msgstr "سكر الدم (ملغ/دسل)"
+
+msgid "Care Given on the Way"
+msgstr "الرعاية المقدمة في الطريق"
+
+msgid "Distance and Billing"
+msgstr "المسافة والفوترة"
+
+msgid "Odometer Start"
+msgstr "العداد عند البداية"
+
+msgid "Odometer End"
+msgstr "العداد عند النهاية"
+
+msgid "Distance (km)"
+msgstr "المسافة (كم)"
+
+msgid "Billable"
+msgstr "قابل للفوترة"
+
+msgid "Cancel Reason"
+msgstr "سبب الإلغاء"
+
+msgid "Trip Charges"
+msgstr "أجور الرحلة"
+
+msgid "Support Services"
+msgstr "الخدمات المساندة"
+
+msgid "Whole Blood Unit Item"
+msgstr "مادة وحدة الدم الكامل"
+
+msgid "Billed for each issued unit of this component. Its price comes from the standard selling price list."
+msgstr "تُفوتر لكل وحدة مصروفة من هذا المكوّن. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Packed Red Cells Unit Item"
+msgstr "مادة وحدة الكريات الحمراء المركزة"
+
+msgid "Fresh Frozen Plasma Unit Item"
+msgstr "مادة وحدة البلازما الطازجة المجمدة"
+
+msgid "Platelets Unit Item"
+msgstr "مادة وحدة الصفائح الدموية"
+
+msgid "Cryoprecipitate Unit Item"
+msgstr "مادة وحدة الراسب البردي"
+
+msgid "Crossmatch Test Item"
+msgstr "مادة فحص التوافق"
+
+msgid "Billed for each crossmatched unit. Its price comes from the standard selling price list."
+msgstr "تُفوتر لكل وحدة أُجري لها فحص التوافق. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Companion Meal Item"
+msgstr "مادة وجبة المرافق"
+
+msgid "Billed on the admission for each delivered companion meal. Its price comes from the standard selling price list."
+msgstr "تُفوتر على الرقود لكل وجبة مرافق موصلة. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "BLS Ambulance Trip Item"
+msgstr "مادة رحلة إسعاف BLS"
+
+msgid "The base fee of a completed trip, by the ambulance's type. Its price comes from the standard selling price list."
+msgstr "الأجر الأساسي للرحلة المكتملة حسب نوع الإسعاف. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "ALS Ambulance Trip Item"
+msgstr "مادة رحلة إسعاف ALS"
+
+msgid "Patient Transport Trip Item"
+msgstr "مادة رحلة نقل مريض"
+
+msgid "Ambulance Distance Item (per km)"
+msgstr "مادة مسافة الإسعاف (لكل كم)"
+
+msgid "Billed per kilometre driven (odometer at the end less at the start). Its price comes from the standard selling price list."
+msgstr "تُفوتر لكل كيلومتر مقطوع (العداد عند النهاية ناقص البداية). سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Blood Bank"
+msgstr "مصرف الدم"
+
+msgid "Blood Stock"
+msgstr "مخزون الدم"
+
+msgid "CSSD"
+msgstr "التعقيم المركزي"
+
+msgid "Kitchen"
+msgstr "المطبخ"
+
+msgid "Kitchen Production"
+msgstr "إنتاج المطبخ"
+
+msgid "Ambulance Board"
+msgstr "لوحة الإسعاف"
+
+msgid "Blood Requests"
+msgstr "طلبات الدم"
+
+msgid "Blood Donors"
+msgstr "المتبرعون بالدم"
+
+msgid "Instrument Sets"
+msgstr "أطقم الأدوات"
+
+msgid "Sterilization Cycles"
+msgstr "دورات التعقيم"
+
+msgid "Meal Sheets"
+msgstr "قوائم الوجبات"
+
+msgid "Ambulance Trips"
+msgstr "رحلات الإسعاف"
+
+msgid "Open Blood Requests"
+msgstr "طلبات الدم المفتوحة"
+
+msgid "Ambulance Calls"
+msgstr "بلاغات الإسعاف"
+
+msgid "Blood and Diet"
+msgstr "الدم والحمية"
+
+msgid "Diet Orders"
+msgstr "أوامر الحمية"
+
+msgid "Ambulance Transfer"
+msgstr "تحويل بالإسعاف"
+
+msgid "Diet History"
+msgstr "سجل الحمية"
+
+msgid "New Trip"
+msgstr "رحلة جديدة"
+
+msgid "The ambulance is still on a trip ({0})."
+msgstr "سيارة الإسعاف ما زالت في رحلة ({0})."
+
+msgid "Ambulance Busy"
+msgstr "الإسعاف مشغول"
+
+msgid "Open in Maps"
+msgstr "فتح في الخرائط"
+
+msgid "Complete Trip"
+msgstr "إنهاء الرحلة"
+
+msgid "Cancel Trip"
+msgstr "إلغاء الرحلة"
+
+msgid "GCS must be between 3 and 15."
+msgstr "يجب أن يكون مقياس غلاسكو بين 3 و 15."
+
+msgid "The odometer at the end must not be lower than at the start."
+msgstr "يجب ألا يكون العداد عند النهاية أقل منه عند البداية."
+
+msgid "{0} is already on another trip ({1})."
+msgstr "{0} في رحلة أخرى حالياً ({1})."
+
+msgid "This action is not possible on {0} in its current status."
+msgstr "هذا الإجراء غير ممكن على {0} بحالته الحالية."
+
+msgid "Please select an ambulance to dispatch."
+msgstr "يرجى اختيار سيارة إسعاف للإرسال."
+
+msgid "{0} is not available."
+msgstr "{0} غير متاح."
+
+msgid "This trip is already billed."
+msgstr "هذه الرحلة مفوترة مسبقاً."
+
+msgid "Reactive screening test"
+msgstr "فحص تفاعلي (إيجابي)"
+
+msgid "Release Units"
+msgstr "إطلاق الوحدات"
+
+msgid "Cancel Donation"
+msgstr "إلغاء التبرع"
+
+msgid "Cancel this donation and discard its bag?"
+msgstr "إلغاء هذا التبرع وإتلاف كيسه؟"
+
+msgid "The donor must weigh at least {0} kg."
+msgstr "يجب ألا يقل وزن المتبرع عن {0} كغم."
+
+msgid "Not Fit to Donate"
+msgstr "غير لائق للتبرع"
+
+msgid "The donor haemoglobin must be at least {0} g/dL."
+msgstr "يجب ألا يقل هيموغلوبين المتبرع عن {0} غم/دل."
+
+msgid "{0} is not eligible to donate now. {1}"
+msgstr "{0} غير مؤهل للتبرع حالياً. {1}"
+
+msgid "Not Eligible"
+msgstr "غير مؤهل"
+
+msgid "Donation {0} is already {1}."
+msgstr "التبرع {0} حالته {1} مسبقاً."
+
+msgid "Please enter the blood group of donation {0}."
+msgstr "يرجى إدخال فصيلة دم التبرع {0}."
+
+msgid "All screening tests of {0} must be completed first."
+msgstr "يجب إكمال كل فحوصات {0} أولاً."
+
+msgid "Screening Not Complete"
+msgstr "الفحوصات غير مكتملة"
+
+msgid "Separated into components"
+msgstr "فُصل إلى مكونات"
+
+msgid "Only a donation still in quarantine can be cancelled."
+msgstr "لا يُلغى إلا تبرع ما زال في الحجر."
+
+msgid "Donation cancelled"
+msgstr "أُلغي التبرع"
+
+msgid "New Donation"
+msgstr "تبرع جديد"
+
+msgid "Send to Blood Bank"
+msgstr "إرسال لمصرف الدم"
+
+msgid "Select Units"
+msgstr "اختيار الوحدات"
+
+msgid "Issue Units"
+msgstr "صرف الوحدات"
+
+msgid "Cancel Request"
+msgstr "إلغاء الطلب"
+
+msgid "Cancel this blood request and free its reserved units?"
+msgstr "إلغاء طلب الدم هذا وتحرير وحداته المحجوزة؟"
+
+msgid "Request at least one unit."
+msgstr "اطلب وحدة واحدة على الأقل."
+
+msgid "Please enter the blood group of {0}."
+msgstr "يرجى إدخال فصيلة دم {0}."
+
+msgid "Blood request {0} is already {1}."
+msgstr "طلب الدم {0} حالته {1} مسبقاً."
+
+msgid "No compatible {0} unit is available for {1}."
+msgstr "لا توجد وحدة {0} متوافقة متاحة لفصيلة {1}."
+
+msgid "No Compatible Blood"
+msgstr "لا يوجد دم متوافق"
+
+msgid "Only {0} of {1} units are available."
+msgstr "المتوفر {0} فقط من {1} وحدات."
+
+msgid "Complete the crossmatch before issuing the units."
+msgstr "أكمل فحص التوافق قبل صرف الوحدات."
+
+msgid "Crossmatch Pending"
+msgstr "فحص التوافق لم يكتمل"
+
+msgid "There is no unit ready to issue for {0}."
+msgstr "لا توجد وحدة جاهزة للصرف لـ {0}."
+
+msgid "Unit {0} is not ABO/Rh compatible with the patient."
+msgstr "الوحدة {0} غير متوافقة مع المريض في فصيلة ABO/Rh."
+
+msgid "Incompatible Blood"
+msgstr "دم غير متوافق"
+
+msgid "{0} has no signed blood transfusion consent."
+msgstr "لا توجد موافقة موقّعة على نقل الدم لـ {0}."
+
+msgid "Units were already issued; return them to stock first."
+msgstr "صُرفت وحدات مسبقاً؛ أرجعها للمخزون أولاً."
+
+msgid "Expires in {0} days"
+msgstr "تنتهي خلال {0} أيام"
+
+msgid "Transfusion Completed"
+msgstr "اكتمل نقل الدم"
+
+msgid "Return to Stock"
+msgstr "إرجاع للمخزون"
+
+msgid "Discard Unit"
+msgstr "إتلاف الوحدة"
+
+msgid "Unit {0} is already billed."
+msgstr "الوحدة {0} مفوترة مسبقاً."
+
+msgid "Unit {0} has not been issued."
+msgstr "الوحدة {0} لم تُصرف."
+
+msgid "Transfusion reaction on unit {0}: {1}. {2}"
+msgstr "تفاعل نقل دم على الوحدة {0}: {1}. {2}"
+
+msgid "Only a reserved or issued unit can be returned."
+msgstr "لا تُرجع إلا وحدة محجوزة أو مصروفة."
+
+msgid "An issued unit cannot be discarded; return it first."
+msgstr "لا تُتلف وحدة مصروفة؛ أرجعها أولاً."
+
+msgid "Replaced by a later diet order"
+msgstr "استُبدل بأمر حمية أحدث"
+
+msgid "{0} is not in hospital."
+msgstr "{0} ليس راقداً في المستشفى."
+
+msgid "Companion meals cannot be negative."
+msgstr "لا يمكن أن تكون وجبات المرافقين سالبة."
+
+msgid "Issue Set"
+msgstr "صرف الطقم"
+
+msgid "Issue Instrument Set"
+msgstr "صرف طقم الأدوات"
+
+msgid "Return Set"
+msgstr "إرجاع الطقم"
+
+msgid "Print Label"
+msgstr "طباعة الملصق"
+
+msgid "{0} is not waiting for washing."
+msgstr "{0} ليس بانتظار الغسل."
+
+msgid "{0} is not sterile and cannot be issued."
+msgstr "{0} غير معقم ولا يمكن صرفه."
+
+msgid "Not Sterile"
+msgstr "غير معقم"
+
+msgid "The sterility of {0} has expired. Send it back for re-processing."
+msgstr "انتهت صلاحية تعقيم {0}. أعده لإعادة المعالجة."
+
+msgid "{0} is not issued."
+msgstr "{0} غير مصروف."
+
+msgid "Set returned incomplete: {0}"
+msgstr "أُعيد الطقم ناقصاً: {0}"
+
+msgid "NPO: {0}"
+msgstr "صائم: {0}"
+
+msgid "Load Admitted Patients"
+msgstr "تحميل المرضى الراقدين"
+
+msgid "Confirm Delivery"
+msgstr "تأكيد التوصيل"
+
+msgid "Leave empty for every ward"
+msgstr "اتركه فارغاً لكل الردهات"
+
+msgid "This meal sheet already exists: {0}"
+msgstr "قائمة الوجبات هذه موجودة مسبقاً: {0}"
+
+msgid "The companion meals of {0} are already billed."
+msgstr "وجبات مرافقي {0} مفوترة مسبقاً."
+
+msgid "Billed companion meals cannot be removed from the sheet."
+msgstr "لا يمكن حذف وجبات مرافقين مفوترة من القائمة."
+
+msgid "The sheet {0} is already prepared."
+msgstr "القائمة {0} محضّرة مسبقاً."
+
+msgid "Mark the meals prepared first."
+msgstr "أشّر الوجبات محضّرة أولاً."
+
+msgid "Release Cycle"
+msgstr "إطلاق الدورة"
+
+msgid "These sets need another sterilization method: {0}"
+msgstr "هذه الأطقم تحتاج طريقة تعقيم أخرى: {0}"
+
+msgid "Wrong Sterilizer"
+msgstr "جهاز تعقيم غير مناسب"
+
+msgid "{0} is loaded twice."
+msgstr "{0} محمّل مرتين."
+
+msgid "Cycle {0} is already {1}."
+msgstr "الدورة {0} حالتها {1} مسبقاً."
+
+msgid "Please record the Bowie-Dick result."
+msgstr "يرجى تسجيل نتيجة بوي-ديك."
+
+msgid "Run and pass today's Bowie-Dick test on {0} first."
+msgstr "أجرِ اختبار بوي-ديك لليوم على {0} واجتزه أولاً."
+
+msgid "Add the sets loaded in the cycle."
+msgstr "أضف الأطقم المحمّلة في الدورة."
+
+msgid "These sets are not washed and packed: {0}"
+msgstr "هذه الأطقم لم تُغسل وتُغلف: {0}"
+
+msgid "Please record the chemical indicator result."
+msgstr "يرجى تسجيل نتيجة المؤشر الكيميائي."
+
+msgid "No passed Bowie-Dick test today"
+msgstr "لا يوجد اختبار بوي-ديك ناجح اليوم"
+
+msgid "New Cycle"
+msgstr "دورة جديدة"
+
+msgid "New Ambulance Trip"
+msgstr "رحلة إسعاف جديدة"
+
+msgid "Calls Waiting"
+msgstr "بلاغات بانتظار الإسعاف"
+
+msgid "Minutes Out"
+msgstr "دقائق خارج المستشفى"
+
+msgid "Blood Units"
+msgstr "وحدات الدم"
+
+msgid "Expiring in 3 Days"
+msgstr "تنتهي خلال 3 أيام"
+
+msgid "Unidentified - {0}"
+msgstr "مجهول الهوية - {0}"
+
+msgid "Patient handed over by the ambulance crew, trip {0} ({1})."
+msgstr "سلّم طاقم الإسعاف المريض، الرحلة {0} ({1})."
+
+msgid "Permanently deferred: {0}"
+msgstr "مؤجل نهائياً: {0}"
+
+msgid "Deferred until {0}: {1}"
+msgstr "مؤجل حتى {0}: {1}"
+
+msgid "Last donation on {0}; can donate again from {1}"
+msgstr "آخر تبرع في {0}؛ يمكنه التبرع مجدداً من {1}"
+
+msgid "Donors must be 18 to 65 years old"
+msgstr "يجب أن يكون عمر المتبرع بين 18 و 65 سنة"
+
+msgid "Positive biological indicator: {0} sets recalled."
+msgstr "مؤشر بيولوجي موجب: استُدعي {0} من الأطقم."
+
+msgid "Recalled: {0}"
+msgstr "المستدعاة: {0}"
+
+msgid "Sets already issued or used (notify infection control): {0}"
+msgstr "أطقم صُرفت أو استُخدمت (أبلغ السيطرة على العدوى): {0}"
+
+msgid "Sterilization recall"
+msgstr "استدعاء التعقيم"
+
+msgid "No Ward"
+msgstr "بدون ردهة"
+
+msgid "Cycle"
+msgstr "الدورة"
+
+msgid "Instruments"
+msgstr "الأدوات"
+
+msgid "Use before"
+msgstr "يُستخدم قبل"
