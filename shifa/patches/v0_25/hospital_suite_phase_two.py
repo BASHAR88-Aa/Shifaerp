@@ -19,7 +19,10 @@ def execute():
 	):
 		frappe.reload_doc("shifa", "doctype", doctype)
 	frappe.reload_doc("shifa", "print_format", "shifa_operation_report")
-	for report in ("theatre_list", "medico_legal_register", "emergency_times", "contract_claims", "on_duty_now"):
+	for report in (
+		"theatre_list", "medico_legal_register", "emergency_times", "contract_claims", "on_duty_now",
+		"moh_monthly_statistics", "downtime_census",
+	):
 		frappe.reload_doc("shifa", "report", report)
 	setup_surgery()
 	setup_triage_and_medico_legal()
