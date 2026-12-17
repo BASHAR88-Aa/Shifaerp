@@ -17,6 +17,7 @@ from shifa.setup.emergency import setup_emergency
 from shifa.setup.forms import setup_default_views, setup_form_layout, setup_patient_links
 from shifa.setup.hr import setup_hr
 from shifa.setup.icu import setup_icu
+from shifa.setup.integrations import setup_integrations
 from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.letter_head import setup_letter_head
@@ -75,6 +76,7 @@ def after_install():
 	setup_specialty_clinics()
 	setup_support_services()
 	setup_connections()
+	setup_integrations()
 	use_system_chromium()
 	frappe.db.commit()
 
@@ -108,6 +110,7 @@ def after_setup_wizard(args=None):
 	setup_specialty_clinics()
 	setup_support_services()
 	setup_connections()
+	setup_integrations()
 
 
 def use_arabic():

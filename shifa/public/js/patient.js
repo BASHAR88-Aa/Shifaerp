@@ -31,6 +31,16 @@ frappe.ui.form.on("Patient", {
 				__("Billing")
 			);
 		}
+		if (frappe.model.can_create("Dhamani Eligibility Check")) {
+			frm.add_custom_button(
+				__("Check Dhamani Eligibility"),
+				() =>
+					frappe
+						.call({ method: "shifa.connect.dhamani.new_eligibility_check", args: { patient: frm.doc.name }, freeze: true })
+						.then((r) => frappe.set_route("Form", "Dhamani Eligibility Check", r.message)),
+				__("Billing")
+			);
+		}
 		shifa_duplicate_files(frm);
 		if (!frappe.model.can_write("Patient")) return;
 		const label = frm.doc.user_id ? __("Reset Portal Password") : __("Give Portal Access");

@@ -3,6 +3,7 @@ frappe.ui.form.on("Sales Invoice", {
 	refresh(frm) {
 		add_contract_split_button(frm);
 		add_all_requests_button(frm);
+		add_claim_details_button(frm);
 		if (frm.doc.docstatus !== 1 || !frm.doc.patient || frm.doc.outstanding_amount <= 0 || frm.doc.is_return) return;
 		frm.add_custom_button(__("Receive Payment (IQD / USD)"), () => receive_payment_dialog(frm));
 		if (frappe.model.can_create("Online Payment Transaction")) {
@@ -290,4 +291,16 @@ function payment_link_dialog(frm) {
 		});
 		dialog.show();
 	});
+}
+
+// The insurer's invoice: ICD-10 diagnoses, service date, doctor's licence and eligibility reference
+// from the visit, for the claim file. Only empty fields are filled.
+function add_claim_details_button(frm) {
+	if (frm.is_new() || frm.doc.shifa_contract_role !== "Contract Share" || frm.doc.docstatus === 2) return;
+	if (!frm.has_perm("write")) return;
+	frm.add_custom_button(__("Fill Claim Details"), () =>
+		frappe
+			.call({ method: "shifa.connect.dhamani.refresh_claim_details", args: { sales_invoice: frm.doc.name }, freeze: true })
+			.then(() => frm.reload_doc())
+	);
 }

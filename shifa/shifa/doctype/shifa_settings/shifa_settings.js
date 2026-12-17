@@ -7,9 +7,24 @@ frappe.ui.form.on("Shifa Settings", {
 			frm.add_custom_button(__("Load Starter Lists"), () => shifa_load_starter_pack());
 			frm.add_custom_button(__("Load Demo Hospital"), () => shifa_load_demo());
 			frm.add_custom_button(__("Clear Patients and Transactions"), () => shifa_clear_data());
+			frm.add_custom_button(__("Lab Interface Token"), () => shifa_generate_token("lab"), __("Generate Token"));
+			frm.add_custom_button(__("Radiology API Token"), () => shifa_generate_token("radiology"), __("Generate Token"));
 		}
 	},
 });
+
+// A new token for the lab bridge or the PACS, shown once to copy there; the old one stops working.
+function shifa_generate_token(kind) {
+	frappe.confirm(__("A new token replaces the current one, which stops working. Continue?"), () =>
+		frappe.call({ method: "shifa.connect.api_auth.generate_token", args: { kind }, freeze: true }).then((r) => {
+			frappe.msgprint({
+				title: __("Copy the token now"),
+				message: `<p>${__("It is not shown again.")}</p><pre dir="ltr" style="user-select:all">${frappe.utils.escape_html(r.message)}</pre>`,
+			});
+			cur_frm.reload_doc();
+		})
+	);
+}
 
 // Common lab tests, imaging exams, medicines and operations, with starting prices. Records the
 // hospital already has are left as they are.

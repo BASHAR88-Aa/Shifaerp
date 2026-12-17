@@ -96,7 +96,39 @@
   "video_server_url",
   "video_room_prefix",
   "column_break_video",
-  "video_join_minutes"
+  "video_join_minutes",
+  "dhamani_section",
+  "dhamani_mode",
+  "dhamani_provider_code",
+  "dhamani_api_url",
+  "dhamani_client_id",
+  "dhamani_client_secret",
+  "column_break_dhamani",
+  "dhamani_token_path",
+  "dhamani_eligibility_path",
+  "dhamani_claim_path",
+  "dhamani_claim_status_path",
+  "lab_interface_section",
+  "lab_interface_token",
+  "column_break_lab_interface",
+  "pacs_section",
+  "pacs_viewer_url",
+  "dicomweb_url",
+  "dicomweb_user",
+  "dicomweb_password",
+  "column_break_pacs",
+  "hl7_order_url",
+  "hl7_sending_facility",
+  "dicom_uid_root",
+  "radiology_api_token",
+  "ai_section",
+  "ai_enabled",
+  "anthropic_api_key",
+  "ai_model",
+  "column_break_ai",
+  "ai_anonymize",
+  "ai_effort",
+  "ai_max_tokens"
  ],
  "fields": [
   {
@@ -665,11 +697,203 @@
    "fieldtype": "Int",
    "label": "Patients Join (Minutes Before)",
    "default": "15"
+  },
+  {
+   "fieldname": "dhamani_section",
+   "fieldtype": "Section Break",
+   "label": "Dhamani (Health Insurance Authority)",
+   "description": "Until the Authority publishes its API, eligibility is checked on the Dhamani portal and its reference typed in, and the claim file is uploaded there. With API, the checks and claims go straight to the Authority."
+  },
+  {
+   "fieldname": "dhamani_mode",
+   "fieldtype": "Select",
+   "label": "Dhamani Integration",
+   "options": "Manual\nAPI",
+   "default": "Manual"
+  },
+  {
+   "fieldname": "dhamani_provider_code",
+   "fieldtype": "Data",
+   "label": "HIA Provider Code",
+   "description": "The facility code or contract number the Health Insurance Authority gave the hospital."
+  },
+  {
+   "fieldname": "dhamani_api_url",
+   "fieldtype": "Data",
+   "label": "Dhamani API URL",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_client_id",
+   "fieldtype": "Data",
+   "label": "Dhamani Client ID",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_client_secret",
+   "fieldtype": "Password",
+   "label": "Dhamani Client Secret",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "column_break_dhamani",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dhamani_token_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Token Path",
+   "default": "/oauth/token",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_eligibility_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Eligibility Path",
+   "default": "/api/v1/eligibility",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_claim_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Claim Submission Path",
+   "default": "/api/v1/claims",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_claim_status_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Claim Status Path",
+   "default": "/api/v1/claims/{reference}",
+   "depends_on": "eval:doc.dhamani_mode=='API'",
+   "description": "{reference} is replaced by the claim's Dhamani reference."
+  },
+  {
+   "fieldname": "lab_interface_section",
+   "fieldtype": "Section Break",
+   "label": "Laboratory Analyzers",
+   "description": "The lab bridge program (shifa/tools/lab_bridge.py) on the analyzer's PC sends results with this token. Each analyzer and its test codes are set in Lab Analyzer."
+  },
+  {
+   "fieldname": "lab_interface_token",
+   "fieldtype": "Password",
+   "label": "Lab Interface Token"
+  },
+  {
+   "fieldname": "column_break_lab_interface",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pacs_section",
+   "fieldtype": "Section Break",
+   "label": "Radiology (PACS)",
+   "description": "Every imaging order gets an accession number and a DICOM Study Instance UID. The worklist and report addresses are given to the PACS or interface engine (Orthanc, dcm4chee, Mirth) with the radiology token."
+  },
+  {
+   "fieldname": "pacs_viewer_url",
+   "fieldtype": "Data",
+   "label": "PACS Viewer URL",
+   "description": "The web viewer's link with {study_uid}, {accession} or {patient_id}. OHIF: https://pacs.example.iq/viewer?StudyInstanceUIDs={study_uid}"
+  },
+  {
+   "fieldname": "dicomweb_url",
+   "fieldtype": "Data",
+   "label": "DICOMweb (QIDO-RS) URL",
+   "description": "For example http://orthanc:8042/dicom-web. Asked every ten minutes which ordered studies have images."
+  },
+  {
+   "fieldname": "dicomweb_user",
+   "fieldtype": "Data",
+   "label": "DICOMweb User"
+  },
+  {
+   "fieldname": "dicomweb_password",
+   "fieldtype": "Password",
+   "label": "DICOMweb Password"
+  },
+  {
+   "fieldname": "column_break_pacs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hl7_order_url",
+   "fieldtype": "Data",
+   "label": "HL7 Order Endpoint (HTTP)",
+   "description": "The interface engine's HTTP listener that receives each imaging order as HL7 ORM^O01."
+  },
+  {
+   "fieldname": "hl7_sending_facility",
+   "fieldtype": "Data",
+   "label": "HL7 Sending Facility",
+   "default": "HOSPITAL"
+  },
+  {
+   "fieldname": "dicom_uid_root",
+   "fieldtype": "Data",
+   "label": "DICOM UID Root",
+   "description": "The hospital's registered UID root. Empty: UUID-based UIDs under 2.25, as the Odoo suite makes them."
+  },
+  {
+   "fieldname": "radiology_api_token",
+   "fieldtype": "Password",
+   "label": "Radiology API Token"
+  },
+  {
+   "fieldname": "ai_section",
+   "fieldtype": "Section Break",
+   "label": "AI Assistant (Claude)",
+   "description": "Case summaries, differential diagnoses and discharge summary drafts for the doctor to review. Every suggestion must be checked by the treating clinician."
+  },
+  {
+   "fieldname": "ai_enabled",
+   "fieldtype": "Check",
+   "label": "Enable the AI Assistant"
+  },
+  {
+   "fieldname": "anthropic_api_key",
+   "fieldtype": "Password",
+   "label": "Anthropic API Key",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Select",
+   "label": "AI Model",
+   "options": "claude-opus-5-5\nclaude-sonnet-5-5\nclaude-haiku-5-5\nclaude-fable-5-2",
+   "default": "claude-opus-5-5",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "column_break_ai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_anonymize",
+   "fieldtype": "Check",
+   "label": "Anonymize Patient Data",
+   "default": "1",
+   "depends_on": "ai_enabled",
+   "description": "The patient's name, phone, national ID, address and file number are never sent, also when a note quotes them."
+  },
+  {
+   "fieldname": "ai_effort",
+   "fieldtype": "Select",
+   "label": "AI Reasoning Effort",
+   "options": "low\nmedium\nhigh",
+   "default": "medium",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "ai_max_tokens",
+   "fieldtype": "Int",
+   "label": "Maximum Answer Length (Tokens)",
+   "default": "16000",
+   "depends_on": "ai_enabled"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-19 09:00:00.000000",
+ "modified": "2026-12-20 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

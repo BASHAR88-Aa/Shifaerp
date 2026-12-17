@@ -60,6 +60,11 @@ def split_for_contract(sales_invoice):
 		theirs.reference_dn = None
 
 	claim.set_missing_values()
+	# What the insurer's claim file needs: the visit's ICD-10 diagnoses, its date, the doctor's licence
+	# and the eligibility reference (shifa.connect.dhamani).
+	from shifa.connect.dhamani import fill_claim_details
+
+	fill_claim_details(claim)
 	claim.insert()
 
 	invoice.shifa_payer_contract = contract.name
@@ -74,6 +79,19 @@ def patient_shares(contract, invoice):
 	"""Line idx -> the patient's share % of that line, by the service type's own share when the
 	contract has one. Refuses when a line needs the company's pre-approval and the invoice has no
 	approval number."""
+	shares, needs_approval = contract_lines(contract, invoice)
+	if needs_approval and not (invoice.get("shifa_approval_number") or "").strip():
+		frappe.throw(
+			_("Contract {0} requires a pre-approval number for: {1}. Enter the Approval Number on the invoice first.").format(
+				frappe.bold(contract.name), ", ".join(frappe.bold(n) for n in needs_approval)
+			),
+			title=_("Pre-approval Required"),
+		)
+	return shares
+
+
+def contract_lines(contract, invoice):
+	"""(line idx -> patient share %, names of the lines that need the company's pre-approval)."""
 	from shifa.management import item_service_lines, service_line
 
 	lines = item_service_lines()
@@ -89,14 +107,7 @@ def patient_shares(contract, invoice):
 		shares[item.idx] = share
 		if approval or contract.item_requires_approval(row.item_code, row.item_group):
 			needs_approval.append(item.item_name or item.item_code)
-	if needs_approval and not (invoice.get("shifa_approval_number") or "").strip():
-		frappe.throw(
-			_("Contract {0} requires a pre-approval number for: {1}. Enter the Approval Number on the invoice first.").format(
-				frappe.bold(contract.name), ", ".join(frappe.bold(n) for n in needs_approval)
-			),
-			title=_("Pre-approval Required"),
-		)
-	return shares
+	return shares, needs_approval
 
 
 def active_contract(patient, date):

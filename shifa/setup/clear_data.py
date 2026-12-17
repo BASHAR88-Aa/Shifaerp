@@ -81,10 +81,12 @@ PATIENT_RECORDS = [
 	"Patient Consent",
 	"Medical Certificate",
 	"WhatsApp Message",
+	"Dhamani Eligibility Check",
 	"Patient",
 ]
 
 ACCOUNTS = [
+	"Dhamani Claim",
 	"Online Payment Transaction",
 	"Sales Invoice",
 	"POS Invoice",
