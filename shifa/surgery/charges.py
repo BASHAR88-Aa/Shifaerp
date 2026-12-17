@@ -134,7 +134,8 @@ def get_healthcare_services_to_invoice(
 ) -> list[dict]:
 	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges, the ICU
 	ventilator days, the vaccines given, the dental procedures done, the dialysis sessions, the
-	physiotherapy packages and the patient's surgery packages."""
+	physiotherapy packages, the blood units issued and their crossmatches, the companion meals, the
+	ambulance trips and the patient's surgery packages."""
 	from healthcare.healthcare.utils import get_healthcare_services_to_invoice as healthcare_services
 
 	from shifa.inpatient.icu import unbilled_ventilator_days
@@ -142,6 +143,9 @@ def get_healthcare_services_to_invoice(
 	from shifa.specialty.dialysis import unbilled_dialysis_sessions
 	from shifa.specialty.physiotherapy import unbilled_therapy_packages
 	from shifa.specialty.vaccination import unbilled_vaccinations
+	from shifa.support.ambulance import unbilled_ambulance_trips
+	from shifa.support.blood_bank import unbilled_blood
+	from shifa.support.kitchen import unbilled_companion_meals
 	from shifa.surgery.packages import apply_packages
 
 	return apply_packages(
@@ -152,7 +156,10 @@ def get_healthcare_services_to_invoice(
 		+ unbilled_vaccinations(patient, company)
 		+ unbilled_dental_procedures(patient, company)
 		+ unbilled_dialysis_sessions(patient, company)
-		+ unbilled_therapy_packages(patient, company),
+		+ unbilled_therapy_packages(patient, company)
+		+ unbilled_blood(patient, company)
+		+ unbilled_companion_meals(patient, company)
+		+ unbilled_ambulance_trips(patient, company),
 	)
 
 

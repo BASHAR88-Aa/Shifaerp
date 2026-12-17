@@ -13,6 +13,7 @@ DEPARTMENTS = [
 	("Wards", "bed", "#0d9488", "Inpatient Record"),
 	("Pharmacy", "pill", "#16a34a", "Medication Request"),
 	("Cashier", "receipt", "#d97706", "Sales Invoice"),
+	("Support Services", "hand-helping", "#be123c", "Blood Request"),
 	("Hospital Management", "chart-pie", "#1e3a8a", None),
 ]
 

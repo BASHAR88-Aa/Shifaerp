@@ -25,8 +25,45 @@ frappe.ui.form.on("Inpatient Record", {
 			frm.add_custom_button(__("Surgery Package"), () => open_package(frm), __("Billing"));
 		}
 		add_icu_buttons(frm);
+		add_inpatient_support_buttons(frm);
 	},
 });
+
+// Blood requests, the diet order and its history, and an ambulance for a transfer or the trip home.
+function add_inpatient_support_buttons(frm) {
+	if (!["Admitted", "Discharge Scheduled", "Admission Scheduled"].includes(frm.doc.status)) return;
+	const group = __("Support Services");
+	const record = frm.doc.name;
+	if (frappe.model.can_create("Blood Request")) {
+		frm.add_custom_button(__("Blood Request"), () =>
+			frappe.call("shifa.support.blood_bank.new_request", { inpatient_record: record }).then(({ message }) => frappe.new_doc("Blood Request", message)),
+			group
+		);
+	}
+	if (frappe.model.can_read("Blood Request")) {
+		frm.add_custom_button(__("Blood Requests"), () => frappe.set_route("List", "Blood Request", { inpatient_record: record }), group);
+	}
+	if (frappe.model.can_create("Diet Order")) {
+		frm.add_custom_button(__("Diet Order"), () =>
+			frappe.call("shifa.support.kitchen.new_diet_order", { inpatient_record: record }).then(({ message }) => frappe.new_doc("Diet Order", message)),
+			group
+		);
+	}
+	if (frappe.model.can_read("Diet Order")) {
+		frm.add_custom_button(__("Diet History"), () => frappe.set_route("List", "Diet Order", { inpatient_record: record }), group);
+	}
+	if (frappe.model.can_create("Ambulance Trip")) {
+		frm.add_custom_button(__("Ambulance Trip"), () =>
+			frappe.call("shifa.support.ambulance.new_trip", { inpatient_record: record }).then(({ message }) => frappe.new_doc("Ambulance Trip", message)),
+			group
+		);
+	}
+	if (frm.doc.shifa_diet_type) {
+		frappe.db.get_value("Diet Type", frm.doc.shifa_diet_type, "is_npo").then(({ message }) => {
+			if (message && message.is_npo) frm.dashboard.set_headline_alert(__("Nothing by Mouth (NPO)"), "orange");
+		});
+	}
+}
 
 // The hourly flowsheet and the daily SOFA score of an ICU patient.
 function add_icu_buttons(frm) {

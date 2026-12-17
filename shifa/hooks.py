@@ -48,7 +48,7 @@ doctype_list_js = {
 	"User": "public/js/user_list.js",
 }
 
-# Wristbands and sample labels print a barcode; these build it inside the print formats.
+# Wristbands, sample labels and instrument set labels print a barcode; these build it inside the print formats.
 jinja = {
 	"methods": [
 		"shifa.barcode.shifa_wristband",
@@ -56,6 +56,7 @@ jinja = {
 		"shifa.barcode.shifa_barcode",
 		"shifa.laboratory.flags.result_flag",
 		"shifa.accounts.shifts.shifa_shift_payments",
+		"shifa.support.cssd.shifa_set_label",
 	]
 }
 
@@ -174,6 +175,9 @@ scheduler_events = {
 		"shifa.specialty.vaccination.mark_overdue",
 		"shifa.specialty.obstetrics.post_term_alerts",
 		"shifa.specialty.dialysis.generate_coming_week",
+		"shifa.support.blood_bank.expire_outdated_units",
+		"shifa.support.cssd.expire_sterile_sets",
+		"shifa.support.kitchen.generate_todays_meal_sheets",
 	],
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }

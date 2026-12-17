@@ -5,10 +5,35 @@ frappe.ui.form.on("Emergency Record", {
 		show_triage(frm);
 		shifa.show_clearance(frm, ["Registered", "Triaged", "In Treatment", "Awaiting Disposition"]);
 		render_medicines(frm);
+		add_emergency_support_buttons(frm);
 		if (frm.is_new() || !frm.doc.patient || ["Closed", "Cancelled"].includes(frm.doc.status)) return;
 		frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.patient));
 	},
 });
+
+// The ambulance trip that brought the patient, an ambulance for a transfer, and a blood request.
+function add_emergency_support_buttons(frm) {
+	if (frm.is_new() || !frm.doc.patient) return;
+	const group = __("Support Services");
+	if (frappe.model.can_read("Ambulance Trip")) {
+		frappe.db.get_value("Ambulance Trip", { emergency_record: frm.doc.name }, "name").then(({ message }) => {
+			if (message && message.name) frm.add_custom_button(__("Ambulance Trip"), () => frappe.set_route("Form", "Ambulance Trip", message.name), group);
+		});
+	}
+	if (["Closed", "Cancelled"].includes(frm.doc.status)) return;
+	if (frappe.model.can_create("Ambulance Trip")) {
+		frm.add_custom_button(__("Ambulance Transfer"), () =>
+			frappe.call("shifa.support.ambulance.new_trip", { emergency_record: frm.doc.name }).then(({ message }) => frappe.new_doc("Ambulance Trip", message)),
+			group
+		);
+	}
+	if (frappe.model.can_create("Blood Request")) {
+		frm.add_custom_button(__("Blood Request"), () =>
+			frappe.call("shifa.support.blood_bank.new_request", { emergency_record: frm.doc.name }).then(({ message }) => frappe.new_doc("Blood Request", message)),
+			group
+		);
+	}
+}
 
 // Healthcare's "Identify Patient" (merge the unidentified file into the real one) sits under
 // Actions, where staff did not find it. Show it as a highlighted button while the patient is unknown.
