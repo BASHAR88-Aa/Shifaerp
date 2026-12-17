@@ -58,7 +58,7 @@ class DentalTreatmentPlan(Document):
 		done = any(row.status == "Done" for row in self.items)
 		planned = any(row.status == "Planned" for row in self.items)
 		if done and not planned:
-			self.status = "Completed"
+			self.status = "Finished"
 		elif done:
 			self.status = "In Progress"
 		elif self.status not in ("Proposed", "Accepted"):

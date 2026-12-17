@@ -17,7 +17,7 @@ class DentalChart(Document):
 			self.dentition = default_dentition(self.dob)
 		for row in self.conditions:
 			row.surfaces = clean_surfaces(row.surfaces)
-		if self.dentition == "Permanent" and any(is_primary(row.tooth) for row in self.conditions):
-			self.dentition = "Mixed"
+		if self.dentition == "Permanent Teeth" and any(is_primary(row.tooth) for row in self.conditions):
+			self.dentition = "Mixed Dentition"
 		dates = [getdate(row.date) for row in self.conditions if row.date]
 		self.last_visit = max(dates) if dates else None

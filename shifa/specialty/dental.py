@@ -20,14 +20,14 @@ SURFACE_LETTERS = set("MODBLI")
 CONDITION_COLORS = {
 	"Sound": "#ffffff",
 	"Caries": "#e74c3c",
-	"Filled": "#3498db",
+	"Filling": "#3498db",
 	"Crown": "#f1c40f",
 	"Root Canal Treated": "#9b59b6",
 	"Missing": "#7f8c8d",
 	"Implant": "#1abc9c",
 	"Bridge": "#e67e22",
 	"Fractured": "#c0392b",
-	"Mobile": "#f39c12",
+	"Mobile Tooth": "#f39c12",
 	"Impacted": "#34495e",
 }
 DARK_CONDITIONS = ("Missing", "Impacted", "Root Canal Treated", "Caries", "Fractured")
@@ -66,9 +66,9 @@ def clean_surfaces(surfaces):
 
 def default_dentition(dob):
 	if not dob:
-		return "Permanent"
+		return "Permanent Teeth"
 	years = (getdate(today()) - getdate(dob)).days / 365.25
-	return "Primary" if years < 6 else ("Mixed" if years < 13 else "Permanent")
+	return "Primary Teeth" if years < 6 else ("Mixed Dentition" if years < 13 else "Permanent Teeth")
 
 
 def chart_state(chart):

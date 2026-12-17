@@ -44,7 +44,7 @@
    "fieldname": "result_condition",
    "fieldtype": "Select",
    "label": "Tooth Becomes",
-   "options": "\nSound\nCaries\nFilled\nCrown\nRoot Canal Treated\nMissing\nImplant\nBridge\nFractured\nMobile\nImpacted",
+   "options": "\nSound\nCaries\nFilling\nCrown\nRoot Canal Treated\nMissing\nImplant\nBridge\nFractured\nMobile Tooth\nImpacted",
    "description": "Recorded on the dental chart when the procedure is done"
   },
   {

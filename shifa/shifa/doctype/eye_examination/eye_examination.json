@@ -327,7 +327,7 @@
    "fieldname": "lens_use",
    "fieldtype": "Select",
    "label": "Lens Use",
-   "options": "\nDistance\nNear / Reading\nConstant Wear"
+   "options": "\nDistance Vision\nNear / Reading\nConstant Wear"
   },
   {
    "fieldname": "glasses_prescribed",
@@ -483,7 +483,7 @@
   {
    "fieldname": "plan",
    "fieldtype": "Small Text",
-   "label": "Plan"
+   "label": "Management Plan"
   },
   {
    "fieldname": "section_18",

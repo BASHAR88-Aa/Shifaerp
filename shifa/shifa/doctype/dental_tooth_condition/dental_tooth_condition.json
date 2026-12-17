@@ -34,7 +34,7 @@
    "fieldname": "condition",
    "fieldtype": "Select",
    "label": "Tooth Condition",
-   "options": "Sound\nCaries\nFilled\nCrown\nRoot Canal Treated\nMissing\nImplant\nBridge\nFractured\nMobile\nImpacted",
+   "options": "Sound\nCaries\nFilling\nCrown\nRoot Canal Treated\nMissing\nImplant\nBridge\nFractured\nMobile Tooth\nImpacted",
    "reqd": 1,
    "default": "Caries",
    "in_list_view": 1,

@@ -85,7 +85,7 @@ def get_summary(sessions):
 	return [
 		{"value": len(sessions), "label": _("Sessions"), "datatype": "Int", "indicator": "Blue"},
 		{"value": count("On Dialysis"), "label": _("On Dialysis"), "datatype": "Int", "indicator": "Orange"},
-		{"value": count("Completed"), "label": _("Completed"), "datatype": "Int", "indicator": "Green"},
+		{"value": count("Finished"), "label": _("Finished"), "datatype": "Int", "indicator": "Green"},
 		{"value": count("Missed"), "label": _("Missed"), "datatype": "Int", "indicator": "Red"},
 		{"value": sum(1 for s in sessions if not s.machine), "label": _("Without a machine"), "datatype": "Int", "indicator": "Grey"},
 	]

@@ -27,7 +27,7 @@ class DialysisPatient(Document):
 					)
 		last = frappe.get_all(
 			"Dialysis Session",
-			filters={"patient": self.patient, "status": "Completed", "ktv": (">", 0)},
+			filters={"patient": self.patient, "status": "Finished", "ktv": (">", 0)},
 			fields=["ktv"],
 			order_by="session_date desc, start_time desc",
 			limit=1,

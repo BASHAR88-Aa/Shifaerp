@@ -11245,3 +11245,948 @@ msgstr "الثلث الثالث"
 
 msgid "For children: goes to the growth measurement with the weight and height"
 msgstr "للأطفال: يُنقل إلى قياس النمو مع الوزن والطول"
+
+msgid "Dental Tooth Condition"
+msgstr "حالة السن"
+
+msgid "Tooth (FDI)"
+msgstr "السن (FDI)"
+
+msgid "Tooth Surfaces"
+msgstr "أسطح السن"
+
+msgid "M = Mesial, O = Occlusal / Incisal, D = Distal, B = Buccal / Labial, L = Lingual / Palatal (I for incisal)"
+msgstr "M = إنسي، O = إطباقي / قاطع، D = وحشي، B = دهليزي / شفوي، L = لساني / حنكي (I للحافة القاطعة)"
+
+msgid "Tooth Condition"
+msgstr "حالة السن"
+
+msgid "Sound"
+msgstr "سليم"
+
+msgid "Caries"
+msgstr "تسوس"
+
+msgid "Filling"
+msgstr "حشوة"
+
+msgid "Crown"
+msgstr "تاج"
+
+msgid "Root Canal Treated"
+msgstr "معالج عصبياً"
+
+msgid "Implant"
+msgstr "زرعة"
+
+msgid "Bridge"
+msgstr "جسر"
+
+msgid "Fractured"
+msgstr "مكسور"
+
+msgid "Mobile Tooth"
+msgstr "سن متحرك"
+
+msgid "Impacted"
+msgstr "منطمر"
+
+msgid "Dental Chart"
+msgstr "مخطط الأسنان"
+
+msgid "Dentition"
+msgstr "الإطباق السني"
+
+msgid "Set from the age when the chart is opened (under 6: primary, 6 to 12: mixed). Mixed shows both."
+msgstr "يُحدَّد من العمر عند فتح المخطط (أقل من 6 سنوات: لبنية، من 6 إلى 12: مختلطة). المختلطة تُظهر الاثنين."
+
+msgid "Permanent Teeth"
+msgstr "أسنان دائمة"
+
+msgid "Mixed Dentition"
+msgstr "أسنان مختلطة"
+
+msgid "Primary Teeth"
+msgstr "أسنان لبنية"
+
+msgid "Dentist"
+msgstr "طبيب الأسنان"
+
+msgid "Last Dental Visit"
+msgstr "آخر زيارة أسنان"
+
+msgid "Tooth Conditions"
+msgstr "حالات الأسنان"
+
+msgid "The latest entry of each tooth is what the chart shows. Click a tooth on the chart to add one."
+msgstr "المخطط يُظهر آخر حالة مسجلة لكل سن. اضغط على السن في المخطط لإضافة حالة."
+
+msgid "Dental Treatment Plan Item"
+msgstr "إجراء خطة علاج الأسنان"
+
+msgid "Dental Procedure"
+msgstr "إجراء أسنان"
+
+msgid "Tooth Becomes"
+msgstr "يصبح السن"
+
+msgid "Done On"
+msgstr "نُفِّذ بتاريخ"
+
+msgid "The item billed when the procedure is done. Its price comes from the standard selling price list."
+msgstr "المادة التي تُفوتر عند تنفيذ الإجراء. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Recorded on the dental chart when the procedure is done"
+msgstr "تُسجَّل على مخطط الأسنان عند تنفيذ الإجراء"
+
+msgid "Dental Treatment Plan"
+msgstr "خطة علاج الأسنان"
+
+msgid "Dentist Name"
+msgstr "اسم طبيب الأسنان"
+
+msgid "Plan Date"
+msgstr "تاريخ الخطة"
+
+msgid "Proposed"
+msgstr "مقترحة"
+
+msgid "Total Estimate"
+msgstr "الكلفة التقديرية"
+
+msgid "Done So Far"
+msgstr "المنفَّذ حتى الآن"
+
+msgid "Remaining (Planned)"
+msgstr "المتبقي (المخطط)"
+
+msgid "Eye Examination"
+msgstr "فحص العيون"
+
+msgid "Examination Date"
+msgstr "تاريخ الفحص"
+
+msgid "Ophthalmologist"
+msgstr "طبيب العيون"
+
+msgid "Ophthalmologist Name"
+msgstr "اسم طبيب العيون"
+
+msgid "High IOP"
+msgstr "ارتفاع ضغط العين"
+
+msgid "Visual Acuity (Snellen)"
+msgstr "حدة البصر (سنلن)"
+
+msgid "Unaided VA OD"
+msgstr "حدة البصر بدون نظارة - اليمنى"
+
+msgid "Counting Fingers"
+msgstr "عدّ الأصابع"
+
+msgid "Hand Motion"
+msgstr "حركة اليد"
+
+msgid "Light Perception"
+msgstr "إدراك الضوء"
+
+msgid "No Light Perception"
+msgstr "لا إدراك للضوء"
+
+msgid "VA with Glasses OD"
+msgstr "حدة البصر بالنظارة - اليمنى"
+
+msgid "Pinhole VA OD"
+msgstr "حدة البصر بالثقب - اليمنى"
+
+msgid "Best Corrected VA OD"
+msgstr "أفضل حدة بصر مصححة - اليمنى"
+
+msgid "Unaided VA OS"
+msgstr "حدة البصر بدون نظارة - اليسرى"
+
+msgid "VA with Glasses OS"
+msgstr "حدة البصر بالنظارة - اليسرى"
+
+msgid "Pinhole VA OS"
+msgstr "حدة البصر بالثقب - اليسرى"
+
+msgid "Best Corrected VA OS"
+msgstr "أفضل حدة بصر مصححة - اليسرى"
+
+msgid "Auto Refraction"
+msgstr "قياس الانكسار الآلي"
+
+msgid "Auto Sphere OD"
+msgstr "الكروي الآلي - اليمنى"
+
+msgid "Auto Cylinder OD"
+msgstr "الأسطواني الآلي - اليمنى"
+
+msgid "Auto Axis OD"
+msgstr "المحور الآلي - اليمنى"
+
+msgid "Auto Sphere OS"
+msgstr "الكروي الآلي - اليسرى"
+
+msgid "Auto Cylinder OS"
+msgstr "الأسطواني الآلي - اليسرى"
+
+msgid "Auto Axis OS"
+msgstr "المحور الآلي - اليسرى"
+
+msgid "Subjective Refraction (Prescription)"
+msgstr "الانكسار الشخصي (الوصفة)"
+
+msgid "Sphere OD"
+msgstr "الكروي - اليمنى"
+
+msgid "Cylinder OD"
+msgstr "الأسطواني - اليمنى"
+
+msgid "Axis OD"
+msgstr "المحور - اليمنى"
+
+msgid "Add OD"
+msgstr "الإضافة - اليمنى"
+
+msgid "Sphere OS"
+msgstr "الكروي - اليسرى"
+
+msgid "Cylinder OS"
+msgstr "الأسطواني - اليسرى"
+
+msgid "Axis OS"
+msgstr "المحور - اليسرى"
+
+msgid "Add OS"
+msgstr "الإضافة - اليسرى"
+
+msgid "PD (mm)"
+msgstr "المسافة بين الحدقتين PD (ملم)"
+
+msgid "Lens Type"
+msgstr "نوع العدسة"
+
+msgid "Single Vision"
+msgstr "أحادية البؤرة"
+
+msgid "Bifocal"
+msgstr "ثنائية البؤرة"
+
+msgid "Progressive"
+msgstr "متعددة البؤر (بروغرسف)"
+
+msgid "Contact Lenses"
+msgstr "عدسات لاصقة"
+
+msgid "Lens Use"
+msgstr "استخدام النظارة"
+
+msgid "Distance Vision"
+msgstr "للبعيد"
+
+msgid "Near / Reading"
+msgstr "للقريب / القراءة"
+
+msgid "Constant Wear"
+msgstr "دائمة الاستخدام"
+
+msgid "Glasses Prescribed"
+msgstr "وُصفت نظارة"
+
+msgid "Intraocular Pressure"
+msgstr "ضغط العين"
+
+msgid "IOP OD (mmHg)"
+msgstr "ضغط العين اليمنى (ملم زئبق)"
+
+msgid "IOP OS (mmHg)"
+msgstr "ضغط العين اليسرى (ملم زئبق)"
+
+msgid "IOP Method"
+msgstr "طريقة قياس ضغط العين"
+
+msgid "Goldmann Applanation"
+msgstr "التسطيح (غولدمان)"
+
+msgid "Non-Contact (Air Puff)"
+msgstr "بدون تماس (نفخة هواء)"
+
+msgid "Rebound (iCare)"
+msgstr "الارتداد (iCare)"
+
+msgid "Digital"
+msgstr "باللمس"
+
+msgid "Slit Lamp"
+msgstr "المصباح الشقي"
+
+msgid "Lids / Adnexa OD"
+msgstr "الأجفان والملحقات - اليمنى"
+
+msgid "Conjunctiva OD"
+msgstr "الملتحمة - اليمنى"
+
+msgid "Cornea OD"
+msgstr "القرنية - اليمنى"
+
+msgid "Anterior Chamber OD"
+msgstr "الحجرة الأمامية - اليمنى"
+
+msgid "Iris / Pupil OD"
+msgstr "القزحية / الحدقة - اليمنى"
+
+msgid "Crystalline Lens OD"
+msgstr "العدسة البلورية - اليمنى"
+
+msgid "Lids / Adnexa OS"
+msgstr "الأجفان والملحقات - اليسرى"
+
+msgid "Conjunctiva OS"
+msgstr "الملتحمة - اليسرى"
+
+msgid "Cornea OS"
+msgstr "القرنية - اليسرى"
+
+msgid "Anterior Chamber OS"
+msgstr "الحجرة الأمامية - اليسرى"
+
+msgid "Iris / Pupil OS"
+msgstr "القزحية / الحدقة - اليسرى"
+
+msgid "Crystalline Lens OS"
+msgstr "العدسة البلورية - اليسرى"
+
+msgid "Fundus"
+msgstr "قعر العين"
+
+msgid "Fundus OD"
+msgstr "قعر العين - اليمنى"
+
+msgid "C/D Ratio OD"
+msgstr "نسبة الحفرة إلى القرص - اليمنى"
+
+msgid "Fundus OS"
+msgstr "قعر العين - اليسرى"
+
+msgid "C/D Ratio OS"
+msgstr "نسبة الحفرة إلى القرص - اليسرى"
+
+msgid "Diagnosis and Plan"
+msgstr "التشخيص والخطة"
+
+msgid "Management Plan"
+msgstr "الخطة العلاجية"
+
+msgid "Previous Examinations"
+msgstr "الفحوصات السابقة"
+
+msgid "Physiotherapy Modality"
+msgstr "وسيلة العلاج الطبيعي"
+
+msgid "Modality"
+msgstr "الوسيلة العلاجية"
+
+msgid "Therapy Session Modality"
+msgstr "وسيلة جلسة العلاج"
+
+msgid "Missed Therapy Session"
+msgstr "جلسة علاج فائتة"
+
+msgid "Dialysis Complication"
+msgstr "مضاعفة الغسل"
+
+msgid "Complication"
+msgstr "المضاعفة"
+
+msgid "Dialysis Patient"
+msgstr "مريض غسل الكلى"
+
+msgid "Nephrologist"
+msgstr "طبيب الكلية"
+
+msgid "Dialysis Since"
+msgstr "على الغسل منذ"
+
+msgid "Vascular Access"
+msgstr "الوصلة الوعائية"
+
+msgid "AV Fistula"
+msgstr "ناسور شرياني وريدي (فستيولا)"
+
+msgid "AV Graft"
+msgstr "طُعم شرياني وريدي"
+
+msgid "Tunnelled Catheter"
+msgstr "قسطرة نفقية دائمة"
+
+msgid "Temporary Catheter"
+msgstr "قسطرة مؤقتة"
+
+msgid "Access Created On"
+msgstr "تاريخ عمل الوصلة"
+
+msgid "Access Site"
+msgstr "موضع الوصلة"
+
+msgid "e.g. left radiocephalic fistula"
+msgstr "مثلاً: فستيولا كعبرية رأسية باليد اليسرى"
+
+msgid "Dry Weight (kg)"
+msgstr "الوزن الجاف (كغم)"
+
+msgid "Viral Status"
+msgstr "الحالة الفيروسية"
+
+msgid "HBsAg"
+msgstr "التهاب الكبد B (HBsAg)"
+
+msgid "Positive"
+msgstr "موجب"
+
+msgid "Anti-HCV"
+msgstr "التهاب الكبد C (Anti-HCV)"
+
+msgid "HIV"
+msgstr "فيروس نقص المناعة (HIV)"
+
+msgid "Viral Tests Date"
+msgstr "تاريخ الفحوص الفيروسية"
+
+msgid "HBV Vaccinated"
+msgstr "ملقح ضد التهاب الكبد B"
+
+msgid "Isolation"
+msgstr "العزل"
+
+msgid "From the viral status: the machines this patient may use"
+msgstr "من الحالة الفيروسية: الأجهزة التي يُسمح للمريض بالغسل عليها"
+
+msgid "HBV Positive"
+msgstr "موجب لالتهاب الكبد B"
+
+msgid "HCV Positive"
+msgstr "موجب لالتهاب الكبد C"
+
+msgid "HIV Positive"
+msgstr "موجب لفيروس نقص المناعة"
+
+msgid "Weekly Schedule"
+msgstr "الجدول الأسبوعي"
+
+msgid "Dialysis Prescription"
+msgstr "وصفة الغسل"
+
+msgid "Dialyser"
+msgstr "الفلتر (المرشح)"
+
+msgid "e.g. FX80, F7HPS"
+msgstr "مثلاً FX80 أو F7HPS"
+
+msgid "Dialysate (K / Ca / Na)"
+msgstr "محلول الغسل (K / Ca / Na)"
+
+msgid "Duration (h)"
+msgstr "المدة (ساعة)"
+
+msgid "Blood Flow (ml/min)"
+msgstr "جريان الدم (مل/دقيقة)"
+
+msgid "Dialysate Flow (ml/min)"
+msgstr "جريان المحلول (مل/دقيقة)"
+
+msgid "Heparin Bolus (IU)"
+msgstr "جرعة الهيبارين الأولية (وحدة)"
+
+msgid "Heparin Hourly (IU/h)"
+msgstr "الهيبارين بالساعة (وحدة/ساعة)"
+
+msgid "Last Kt/V"
+msgstr "آخر Kt/V"
+
+msgid "Dialysis Machine"
+msgstr "جهاز الغسل"
+
+msgid "Machine Name"
+msgstr "اسم الجهاز"
+
+msgid "Reserved For"
+msgstr "مخصص لـ"
+
+msgid "Infection status of the patients this machine is reserved for"
+msgstr "الحالة الفيروسية للمرضى المخصص لهم هذا الجهاز"
+
+msgid "Machine Status"
+msgstr "حالة الجهاز"
+
+msgid "Under Maintenance"
+msgstr "تحت الصيانة"
+
+msgid "Machine Model"
+msgstr "طراز الجهاز"
+
+msgid "e.g. Fresenius 4008S, Nipro Surdial X"
+msgstr "مثلاً Fresenius 4008S أو Nipro Surdial X"
+
+msgid "Last Disinfection"
+msgstr "آخر تعقيم"
+
+msgid "Dialysis Observation"
+msgstr "قراءة أثناء الغسل"
+
+msgid "SBP"
+msgstr "الضغط الانقباضي"
+
+msgid "DBP"
+msgstr "الضغط الانبساطي"
+
+msgid "Venous Pressure"
+msgstr "الضغط الوريدي"
+
+msgid "Arterial Pressure"
+msgstr "الضغط الشرياني"
+
+msgid "TMP"
+msgstr "الضغط عبر الغشاء (TMP)"
+
+msgid "Hypotension"
+msgstr "هبوط الضغط"
+
+msgid "Dialysis Session Complication"
+msgstr "مضاعفة جلسة الغسل"
+
+msgid "Dialysis Schedule Slot"
+msgstr "موعد الغسل الأسبوعي"
+
+msgid "Dialysis Day"
+msgstr "يوم الغسل"
+
+msgid "Dialysis Shift"
+msgstr "وجبة الغسل"
+
+msgid "Morning (07:00)"
+msgstr "الصباحية (07:00)"
+
+msgid "Midday (11:30)"
+msgstr "الظهرية (11:30)"
+
+msgid "Afternoon (16:00)"
+msgstr "المسائية (16:00)"
+
+msgid "Dialysis Session"
+msgstr "جلسة غسل الكلى"
+
+msgid "Session Date"
+msgstr "تاريخ الجلسة"
+
+msgid "On Dialysis"
+msgstr "على الجهاز"
+
+msgid "Nurse"
+msgstr "الممرض"
+
+msgid "Weight and Vital Signs"
+msgstr "الوزن والعلامات الحيوية"
+
+msgid "Pre Weight (kg)"
+msgstr "الوزن قبل الغسل (كغم)"
+
+msgid "Post Weight (kg)"
+msgstr "الوزن بعد الغسل (كغم)"
+
+msgid "UF Goal (L)"
+msgstr "هدف سحب السوائل (لتر)"
+
+msgid "Pre weight minus dry weight, unless changed"
+msgstr "الوزن قبل الغسل ناقص الوزن الجاف، ما لم يُعدَّل"
+
+msgid "UF Achieved (L)"
+msgstr "السوائل المسحوبة (لتر)"
+
+msgid "Pre SBP"
+msgstr "الانقباضي قبل الغسل"
+
+msgid "Pre DBP"
+msgstr "الانبساطي قبل الغسل"
+
+msgid "Pre Pulse"
+msgstr "النبض قبل الغسل"
+
+msgid "Post SBP"
+msgstr "الانقباضي بعد الغسل"
+
+msgid "Post DBP"
+msgstr "الانبساطي بعد الغسل"
+
+msgid "Post Pulse"
+msgstr "النبض بعد الغسل"
+
+msgid "EPO / Iron Given"
+msgstr "الإريثروبويتين / الحديد المعطى"
+
+msgid "Adequacy"
+msgstr "كفاءة الغسل"
+
+msgid "Pre Urea (mg/dL)"
+msgstr "اليوريا قبل الغسل (ملغم/دسل)"
+
+msgid "Post Urea (mg/dL)"
+msgstr "اليوريا بعد الغسل (ملغم/دسل)"
+
+msgid "URR (%)"
+msgstr "نسبة خفض اليوريا URR (%)"
+
+msgid "Kt/V"
+msgstr "Kt/V"
+
+msgid "Adequate Dialysis"
+msgstr "غسل كافٍ"
+
+msgid "Kt/V 1.2 or more and URR 65% or more"
+msgstr "Kt/V بقيمة 1.2 فأكثر و URR بنسبة 65% فأكثر"
+
+msgid "Intradialytic Observations"
+msgstr "القراءات أثناء الغسل"
+
+msgid "Dialysis Session Item"
+msgstr "مادة جلسة غسل الكلى"
+
+msgid "Billed once for each completed haemodialysis session. Its price comes from the standard selling price list."
+msgstr "تُفوتر مرة واحدة لكل جلسة غسل كلى منتهية. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Physiotherapy Assessment"
+msgstr "تقييم العلاج الطبيعي"
+
+msgid "Pain Before (0-10)"
+msgstr "الألم قبل الجلسة (0-10)"
+
+msgid "Pain After (0-10)"
+msgstr "الألم بعد الجلسة (0-10)"
+
+msgid "Modalities"
+msgstr "الوسائل العلاجية"
+
+msgid "Range of Motion"
+msgstr "مدى الحركة"
+
+msgid "Therapist Notes"
+msgstr "ملاحظات المعالج"
+
+msgid "Physiotherapy Progress"
+msgstr "تقدم العلاج الطبيعي"
+
+msgid "Remaining Sessions"
+msgstr "الجلسات المتبقية"
+
+msgid "Missed Sessions"
+msgstr "الجلسات الفائتة"
+
+msgid "Pain at First Session"
+msgstr "الألم في أول جلسة"
+
+msgid "Pain at Last Session"
+msgstr "الألم في آخر جلسة"
+
+msgid "Missed Session Log"
+msgstr "سجل الجلسات الفائتة"
+
+msgid "Use only the letters M, O, D, B, L (I for incisal) for the surfaces."
+msgstr "استخدم الأحرف M و O و D و B و L فقط للأسطح (و I للحافة القاطعة)."
+
+msgid "Tooth {0}"
+msgstr "السن {0}"
+
+msgid "Pain scores are between 0 and 10."
+msgstr "درجة الألم بين 0 و 10."
+
+msgid "Infection control: {0} ({1}) cannot be dialysed on {2}, which is reserved for {3} patients."
+msgstr "مكافحة العدوى: لا يمكن غسل {0} ({1}) على الجهاز {2} المخصص لمرضى {3}."
+
+msgid "Wrong Dialysis Machine"
+msgstr "جهاز غسل غير مناسب"
+
+msgid "Row {0}: the discount must be between 0 and 100%."
+msgstr "السطر {0}: الخصم يجب أن يكون بين 0 و 100%."
+
+msgid "{0} on tooth {1} is already billed and cannot be changed."
+msgstr "{0} على السن {1} مفوتر ولا يمكن تغييره."
+
+msgid "Please select the procedures."
+msgstr "يرجى اختيار الإجراءات."
+
+msgid "This treatment plan is cancelled."
+msgstr "خطة العلاج هذه ملغاة."
+
+msgid "An invoiced procedure cannot be cancelled."
+msgstr "لا يمكن إلغاء إجراء مفوتر."
+
+msgid "Some procedures of this plan are already billed."
+msgstr "بعض إجراءات هذه الخطة مفوترة."
+
+msgid "{0} is twice in the weekly schedule."
+msgstr "{0} مكرر في الجدول الأسبوعي."
+
+msgid "{0} is already booked at this time ({1})."
+msgstr "{0} محجوز في هذا الوقت ({1})."
+
+msgid "This session is already billed."
+msgstr "هذه الجلسة مفوترة."
+
+msgid "Only a scheduled session can be started."
+msgstr "لا تبدأ إلا الجلسة المحجوزة."
+
+msgid "Please choose the machine."
+msgstr "يرجى اختيار الجهاز."
+
+msgid "{0} is under maintenance."
+msgstr "{0} تحت الصيانة."
+
+msgid "Please record the pre-dialysis weight."
+msgstr "يرجى تسجيل الوزن قبل الغسل."
+
+msgid "Only a session on dialysis can be completed."
+msgstr "لا تُنهى إلا الجلسة الجارية على الجهاز."
+
+msgid "Please record the post-dialysis weight of {0}."
+msgstr "يرجى تسجيل وزن {0} بعد الغسل."
+
+msgid "Only a scheduled session can be marked missed."
+msgstr "لا تُسجَّل فائتة إلا الجلسة المحجوزة."
+
+msgid "A completed session cannot be cancelled."
+msgstr "لا يمكن إلغاء جلسة منتهية."
+
+msgid "The cylinder axis must be between 0 and 180 degrees."
+msgstr "محور الأسطواني يجب أن يكون بين 0 و 180 درجة."
+
+msgid "The cup/disc ratio must be between 0 and 1."
+msgstr "نسبة الحفرة إلى القرص يجب أن تكون بين 0 و 1."
+
+msgid "The intraocular pressure must be between 0 and 80 mmHg."
+msgstr "ضغط العين يجب أن يكون بين 0 و 80 ملم زئبق."
+
+msgid "The pupillary distance (PD) must be between 40 and 80 mm."
+msgstr "المسافة بين الحدقتين (PD) يجب أن تكون بين 40 و 80 ملم."
+
+msgid "High intraocular pressure: OD {0} / OS {1} mmHg (normal up to {2}). Consider glaucoma work-up."
+msgstr "ارتفاع ضغط العين: اليمنى {0} / اليسرى {1} ملم زئبق (الطبيعي حتى {2}). يُنصح بفحوصات الزرق (الماء الأزرق)."
+
+msgid "No machine"
+msgstr "بدون جهاز"
+
+msgid "Without a machine"
+msgstr "بدون جهاز"
+
+msgid "Upper Right"
+msgstr "العلوي الأيمن"
+
+msgid "Upper Left"
+msgstr "العلوي الأيسر"
+
+msgid "Lower Left"
+msgstr "السفلي الأيسر"
+
+msgid "Lower Right"
+msgstr "السفلي الأيمن"
+
+msgid "Central Incisor"
+msgstr "القاطع المركزي"
+
+msgid "Lateral Incisor"
+msgstr "القاطع الجانبي"
+
+msgid "Canine"
+msgstr "الناب"
+
+msgid "First Premolar"
+msgstr "الضاحك الأول"
+
+msgid "Second Premolar"
+msgstr "الضاحك الثاني"
+
+msgid "First Molar"
+msgstr "الرحى الأولى"
+
+msgid "Second Molar"
+msgstr "الرحى الثانية"
+
+msgid "Third Molar (Wisdom)"
+msgstr "ضرس العقل"
+
+msgid "primary"
+msgstr "لبني"
+
+msgid "Treatment Plans"
+msgstr "خطط العلاج"
+
+msgid "Treatment planned"
+msgstr "علاج مخطط"
+
+msgid "Patient's right"
+msgstr "يمين المريض"
+
+msgid "Patient's left"
+msgstr "يسار المريض"
+
+msgid "Mesial"
+msgstr "إنسي"
+
+msgid "Occlusal / Incisal"
+msgstr "إطباقي / قاطع"
+
+msgid "Distal"
+msgstr "وحشي"
+
+msgid "Buccal / Labial"
+msgstr "دهليزي / شفوي"
+
+msgid "Lingual / Palatal"
+msgstr "لساني / حنكي"
+
+msgid "Plan a Procedure"
+msgstr "تخطيط إجراء"
+
+msgid "Optional: added to the patient's open treatment plan"
+msgstr "اختياري: يُضاف إلى خطة العلاج المفتوحة للمريض"
+
+msgid "Added to {0}"
+msgstr "أُضيف إلى {0}"
+
+msgid "Patient Accepted"
+msgstr "وافق المريض"
+
+msgid "Mark Done"
+msgstr "تم التنفيذ"
+
+msgid "Procedures Done"
+msgstr "الإجراءات المنفذة"
+
+msgid "Cancel Procedures"
+msgstr "إلغاء الإجراءات"
+
+msgid "Back to Planned"
+msgstr "إرجاع إلى مخطط"
+
+msgid "Cancel Plan"
+msgstr "إلغاء الخطة"
+
+msgid "Cancel the procedures still planned?"
+msgstr "إلغاء الإجراءات التي لم تُنفذ بعد؟"
+
+msgid "Dialysis Sessions"
+msgstr "جلسات غسل الكلى"
+
+msgid "New Dialysis Session"
+msgstr "جلسة غسل جديدة"
+
+msgid "Disinfected Now"
+msgstr "تم التعقيم الآن"
+
+msgid "Inadequate dialysis: Kt/V {0}"
+msgstr "غسل غير كافٍ: Kt/V {0}"
+
+msgid "Start Dialysis"
+msgstr "بدء الغسل"
+
+msgid "Complete Session"
+msgstr "إنهاء الجلسة"
+
+msgid "Cancel Session"
+msgstr "إلغاء الجلسة"
+
+msgid "Dialysis Board"
+msgstr "لوحة وحدة الكلية الصناعية"
+
+msgid "Intradialytic hypotension"
+msgstr "هبوط ضغط أثناء الغسل"
+
+msgid "High IOP: consider glaucoma work-up"
+msgstr "ارتفاع ضغط العين: يُنصح بفحوصات الزرق"
+
+msgid "Glasses Prescription"
+msgstr "وصفة النظارة"
+
+msgid "Eye Examinations"
+msgstr "فحوصات العيون"
+
+msgid "No previous examinations"
+msgstr "لا توجد فحوصات سابقة"
+
+msgid "Best Corrected VA"
+msgstr "أفضل حدة بصر مصححة"
+
+msgid "IOP (mmHg)"
+msgstr "ضغط العين (ملم زئبق)"
+
+msgid "C/D Ratio"
+msgstr "نسبة الحفرة إلى القرص"
+
+msgid "Create This Week's Sessions"
+msgstr "إنشاء جلسات هذا الأسبوع"
+
+msgid "{0} dialysis sessions created for the coming week."
+msgstr "أُنشئت {0} جلسة غسل للأسبوع القادم."
+
+msgid "Pain: {0}/10 at the first session, {1}/10 at the last"
+msgstr "الألم: {0}/10 في أول جلسة، {1}/10 في آخر جلسة"
+
+msgid "Missed Session"
+msgstr "جلسة فائتة"
+
+msgid "Dental Treatment Estimate"
+msgstr "كلفة تقديرية لعلاج الأسنان"
+
+msgid "IQD"
+msgstr "د.ع"
+
+msgid "Dentist's signature"
+msgstr "توقيع طبيب الأسنان"
+
+msgid "Patient's signature"
+msgstr "توقيع المريض"
+
+msgid "Sphere"
+msgstr "الكروي"
+
+msgid "Cylinder"
+msgstr "الأسطواني"
+
+msgid "Axis"
+msgstr "المحور"
+
+msgid "Near Add"
+msgstr "إضافة القراءة"
+
+msgid "Right Eye (OD)"
+msgstr "العين اليمنى (OD)"
+
+msgid "Left Eye (OS)"
+msgstr "العين اليسرى (OS)"
+
+msgid "Dental Charts"
+msgstr "مخططات الأسنان"
+
+msgid "Dental Treatment Plans"
+msgstr "خطط علاج الأسنان"
+
+msgid "Physiotherapy Plans"
+msgstr "خطط العلاج الطبيعي"
+
+msgid "Physiotherapy Sessions"
+msgstr "جلسات العلاج الطبيعي"
+
+msgid "New Physiotherapy Plan"
+msgstr "خطة علاج طبيعي جديدة"
+
+msgid "Dialysis Profile"
+msgstr "ملف غسل الكلى"
+
+msgid "Haemodialysis"
+msgstr "الكلية الصناعية"
+
+msgid "Dialysis Patients"
+msgstr "مرضى غسل الكلى"
+
+msgid "Dialysis Machines"
+msgstr "أجهزة الغسل"

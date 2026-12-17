@@ -52,7 +52,7 @@
    "fieldname": "dentition",
    "fieldtype": "Select",
    "label": "Dentition",
-   "options": "Permanent\nMixed\nPrimary",
+   "options": "Permanent Teeth\nMixed Dentition\nPrimary Teeth",
    "description": "Set from the age when the chart is opened (under 6: primary, 6 to 12: mixed). Mixed shows both."
   },
   {

@@ -39,7 +39,7 @@ class DialysisSession(Document):
 				other = machine_busy(self.machine, self.session_date, self.start_time or "00:00:00", self.duration, self.name)
 				if other:
 					frappe.throw(_("{0} is already booked at this time ({1}).").format(self.machine, other))
-		if self.invoiced and self.has_value_changed("status") and self.status != "Completed":
+		if self.invoiced and self.has_value_changed("status") and self.status != "Finished":
 			frappe.throw(_("This session is already billed."))
 
 	def fill_from_profile(self):
@@ -74,7 +74,7 @@ class DialysisSession(Document):
 		)
 
 	def on_update(self):
-		if self.status == "Completed" and frappe.db.exists("Dialysis Patient", self.patient):
+		if self.status == "Finished" and frappe.db.exists("Dialysis Patient", self.patient):
 			frappe.get_doc("Dialysis Patient", self.patient).save(ignore_permissions=True)
 
 	@frappe.whitelist()
@@ -100,7 +100,7 @@ class DialysisSession(Document):
 			frappe.throw(_("Only a session on dialysis can be completed."))
 		if not flt(self.post_weight):
 			frappe.throw(_("Please record the post-dialysis weight of {0}.").format(self.patient_name))
-		self.status = "Completed"
+		self.status = "Finished"
 		self.save()
 
 	@frappe.whitelist()
@@ -114,7 +114,7 @@ class DialysisSession(Document):
 	@frappe.whitelist()
 	def cancel_session(self):
 		self.check_permission("write")
-		if self.status == "Completed":
+		if self.status == "Finished":
 			frappe.throw(_("A completed session cannot be cancelled."))
 		self.status = "Cancelled"
 		self.save()

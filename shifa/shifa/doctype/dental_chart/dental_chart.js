@@ -49,15 +49,15 @@ shifa.dental.render_chart = function (frm) {
 		const half = codes.length / 2;
 		return `<tr>${codes.slice(0, half).map(cell).join("")}<td style="width:10px;border-left:2px solid #2c3e50"></td>${codes.slice(half).map(cell).join("")}</tr>`;
 	};
-	const dentition = frm.doc.dentition || "Permanent";
+	const dentition = frm.doc.dentition || "Permanent Teeth";
 	const rows = [];
 	const gap = `<tr><td colspan="17" style="height:8px"></td></tr>`;
-	if (dentition !== "Permanent") rows.push(line(meta.rows.upper_primary), gap);
-	if (dentition !== "Primary") {
+	if (dentition !== "Permanent Teeth") rows.push(line(meta.rows.upper_primary), gap);
+	if (dentition !== "Primary Teeth") {
 		rows.push(line(meta.rows.upper), `<tr><td colspan="17" style="height:6px;border-bottom:2px solid #2c3e50"></td></tr>`, gap, line(meta.rows.lower));
 	}
-	if (dentition !== "Permanent") rows.push(gap, line(meta.rows.lower_primary));
-	if (dentition === "Primary") rows.splice(2, 0, `<tr><td colspan="17" style="height:6px;border-bottom:2px solid #2c3e50"></td></tr>`);
+	if (dentition !== "Permanent Teeth") rows.push(gap, line(meta.rows.lower_primary));
+	if (dentition === "Primary Teeth") rows.splice(2, 0, `<tr><td colspan="17" style="height:6px;border-bottom:2px solid #2c3e50"></td></tr>`);
 	const swatch = (bg, label, border) =>
 		`<span style="display:inline-block;margin:2px 10px 2px 0"><span style="display:inline-block;width:12px;height:12px;border:${border || "1px solid #95a5a6"};background:${bg};vertical-align:middle"></span> ${esc(label)}</span>`;
 	const legend =

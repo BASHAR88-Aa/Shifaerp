@@ -13,7 +13,7 @@ frappe.ui.form.on("Dental Treatment Plan", {
 			frm.call(method, { rows, ...(args || {}) }).then(() => frm.reload_doc());
 		};
 		if (frm.doc.status === "Proposed") frm.add_custom_button(__("Patient Accepted"), () => frm.call("accept").then(() => frm.reload_doc()));
-		if (frm.doc.status !== "Cancelled" && frm.doc.status !== "Completed") {
+		if (frm.doc.status !== "Cancelled" && frm.doc.status !== "Finished") {
 			frm.add_custom_button(__("Mark Done"), () => {
 				if (!selected().length) return frappe.msgprint(__("Please select the procedures."));
 				frappe.prompt(

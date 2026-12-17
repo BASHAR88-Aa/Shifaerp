@@ -13,7 +13,7 @@
   {
    "fieldname": "weekday",
    "fieldtype": "Select",
-   "label": "Day",
+   "label": "Dialysis Day",
    "options": "Saturday\nSunday\nMonday\nTuesday\nWednesday\nThursday\nFriday",
    "reqd": 1,
    "in_list_view": 1

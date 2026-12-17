@@ -8,7 +8,7 @@ frappe.query_reports["Dialysis Board"] = {
 	formatter(value, row, column, data, default_formatter) {
 		value = default_formatter(value, row, column, data);
 		if (!data) return value;
-		const colors = { "On Dialysis": "var(--orange-600)", Completed: "var(--green-600)", Missed: "var(--red-600)" };
+		const colors = { "On Dialysis": "var(--orange-600)", Finished: "var(--green-600)", Missed: "var(--red-600)" };
 		const status = data[`${column.fieldname}_status`];
 		if (status && colors[status]) return `<span style="color:${colors[status]};font-weight:600">${value}</span>`;
 		if (column.fieldname === "machine_status" && !data.machine) return `<span style="color:var(--red-600)">${value}</span>`;

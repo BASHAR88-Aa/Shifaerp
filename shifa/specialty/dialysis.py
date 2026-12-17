@@ -168,7 +168,7 @@ def unbilled_dialysis_sessions(patient, company):
 	rate = selling_rate(item)
 	sessions = frappe.get_all(
 		"Dialysis Session",
-		filters={"patient": patient, "status": "Completed", "invoiced": 0, "company": company},
+		filters={"patient": patient, "status": "Finished", "invoiced": 0, "company": company},
 		fields=["name", "session_date"],
 		order_by="session_date asc",
 	)

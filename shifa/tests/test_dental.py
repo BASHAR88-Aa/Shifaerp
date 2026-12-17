@@ -61,7 +61,7 @@ class TestDental(IntegrationTestCase):
 		self.assertIn("(", tooth_name("85"))
 		self.assertEqual(frappe.db.count("Dental Procedure"), len(DENTAL_PROCEDURES))
 		composite = frappe.get_doc("Dental Procedure", DENTAL_COMPOSITE)
-		self.assertEqual(composite.result_condition, "Filled")
+		self.assertEqual(composite.result_condition, "Filling")
 		self.assertEqual(
 			frappe.db.get_value("Item Price", {"item_code": composite.item, "selling": 1}, "price_list_rate"), 35000
 		)
@@ -72,12 +72,12 @@ class TestDental(IntegrationTestCase):
 		chart = record_condition(patient.name, 36, "Caries", "om")
 		self.assertEqual(chart_state(chart)["36"].condition, "Caries")
 		self.assertEqual(chart_state(chart)["36"].surfaces, "MO")
-		self.assertEqual(chart.dentition, "Permanent")
+		self.assertEqual(chart.dentition, "Permanent Teeth")
 		self.assertEqual(chart_meta(patient.name)["colors"]["Caries"], "#e74c3c")
 		self.assertRaises(frappe.ValidationError, record_condition, patient.name, 36, "Caries", "XZ")
 		# a primary tooth shows the primary rows too
 		chart = record_condition(patient.name, 85, "Caries")
-		self.assertEqual(chart.dentition, "Mixed")
+		self.assertEqual(chart.dentition, "Mixed Dentition")
 
 	def test_plan_done_and_billed(self):
 		patient = make_patient()
@@ -91,7 +91,7 @@ class TestDental(IntegrationTestCase):
 			}
 		).insert()
 		row = plan.items[0]
-		self.assertEqual((row.rate, row.amount, row.result_condition), (35000, 31500, "Filled"))
+		self.assertEqual((row.rate, row.amount, row.result_condition), (35000, 31500, "Filling"))
 		self.assertEqual((plan.total_estimate, plan.total_remaining, plan.status), (31500, 31500, "Proposed"))
 		self.assertIn("36", chart_meta(patient.name)["planned"])
 		self.assertEqual(open_plan(patient.name)["name"], plan.name)
@@ -103,8 +103,8 @@ class TestDental(IntegrationTestCase):
 		plan.reload()
 		row = plan.items[0]
 		self.assertEqual((row.status, row.encounter, row.practitioner), ("Done", encounter.name, self.practitioner.name))
-		self.assertEqual((plan.status, plan.total_done, plan.total_remaining), ("Completed", 31500, 0))
-		self.assertEqual(chart_state(frappe.get_doc("Dental Chart", patient.name))["36"].condition, "Filled")
+		self.assertEqual((plan.status, plan.total_done, plan.total_remaining), ("Finished", 31500, 0))
+		self.assertEqual(chart_state(frappe.get_doc("Dental Chart", patient.name))["36"].condition, "Filling")
 
 		lines = unbilled_dental_procedures(patient.name, company())
 		self.assertEqual([(l["reference_name"], l["rate"]) for l in lines], [(row.name, 31500)])
