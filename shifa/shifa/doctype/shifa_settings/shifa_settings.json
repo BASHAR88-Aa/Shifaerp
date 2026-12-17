@@ -15,17 +15,120 @@
   "inpatient_section",
   "bed_day_rule",
   "bed_cleaning",
+  "ventilator_item",
+  "dialysis_item",
   "hr_section",
   "employee_social_security_rate",
   "employer_social_security_rate",
   "column_break_hr",
   "on_call_day_rate",
   "on_call_night_rate",
+  "roster_section",
+  "min_rest_hours",
   "emergency_section",
   "emergency_item",
+  "support_section",
+  "blood_whole_item",
+  "blood_prbc_item",
+  "blood_ffp_item",
+  "blood_platelets_item",
+  "blood_cryo_item",
+  "crossmatch_item",
+  "column_break_support",
+  "companion_meal_item",
+  "ambulance_bls_item",
+  "ambulance_als_item",
+  "ambulance_transport_item",
+  "ambulance_km_item",
   "billing_section",
   "outpatient_pay_first",
-  "clearance_before_discharge"
+  "clearance_before_discharge",
+  "require_cashier_shift",
+  "surcharge_section",
+  "night_surcharge_percentage",
+  "night_starts",
+  "night_ends",
+  "column_break_surcharge",
+  "friday_surcharge",
+  "surcharge_consultations",
+  "surcharge_emergency",
+  "connections_tab",
+  "whatsapp_section",
+  "whatsapp_enabled",
+  "whatsapp_test_mode",
+  "whatsapp_provider",
+  "whatsapp_api_url",
+  "column_break_whatsapp",
+  "whatsapp_token",
+  "whatsapp_phone_number_id",
+  "whatsapp_reminder_hours",
+  "vaccination_reminder_days",
+  "online_payment_section",
+  "payment_public_url",
+  "zaincash_section",
+  "zaincash_mode",
+  "zaincash_api_url",
+  "zaincash_client_id",
+  "zaincash_client_secret",
+  "column_break_zaincash",
+  "zaincash_api_key",
+  "zaincash_service_type",
+  "zaincash_language",
+  "zaincash_mode_of_payment",
+  "qicard_section",
+  "qicard_mode",
+  "qicard_api_url",
+  "qicard_username",
+  "qicard_password",
+  "qicard_terminal_id",
+  "column_break_qicard",
+  "qicard_public_key",
+  "qicard_locale",
+  "qicard_mode_of_payment",
+  "booking_section",
+  "public_booking_enabled",
+  "booking_days_ahead",
+  "booking_auto_confirm",
+  "column_break_booking",
+  "booking_max_per_mobile",
+  "booking_cancel_hours",
+  "telemedicine_section",
+  "video_server_url",
+  "video_room_prefix",
+  "column_break_video",
+  "video_join_minutes",
+  "dhamani_section",
+  "dhamani_mode",
+  "dhamani_provider_code",
+  "dhamani_api_url",
+  "dhamani_client_id",
+  "dhamani_client_secret",
+  "column_break_dhamani",
+  "dhamani_token_path",
+  "dhamani_eligibility_path",
+  "dhamani_claim_path",
+  "dhamani_claim_status_path",
+  "lab_interface_section",
+  "lab_interface_token",
+  "column_break_lab_interface",
+  "pacs_section",
+  "pacs_viewer_url",
+  "dicomweb_url",
+  "dicomweb_user",
+  "dicomweb_password",
+  "column_break_pacs",
+  "hl7_order_url",
+  "hl7_sending_facility",
+  "dicom_uid_root",
+  "radiology_api_token",
+  "ai_section",
+  "ai_enabled",
+  "anthropic_api_key",
+  "ai_model",
+  "column_break_ai",
+  "ai_anonymize",
+  "ai_effort",
+  "ai_max_tokens"
  ],
  "fields": [
   {
@@ -99,6 +202,20 @@
    "description": "A bed a patient leaves shows \"Cleaning\" and is not offered for admission until a nurse marks it ready (Bed Occupancy report)."
   },
   {
+   "description": "Billed once for each day an ICU patient is on invasive mechanical ventilation (ICU Flowsheet). Its price comes from the standard selling price list.",
+   "fieldname": "ventilator_item",
+   "fieldtype": "Link",
+   "label": "Ventilator Day Item",
+   "options": "Item"
+  },
+  {
+   "description": "Billed once for each completed haemodialysis session. Its price comes from the standard selling price list.",
+   "fieldname": "dialysis_item",
+   "fieldtype": "Link",
+   "label": "Dialysis Session Item",
+   "options": "Item"
+  },
+  {
    "fieldname": "hr_section",
    "fieldtype": "Section Break",
    "label": "Payroll"
@@ -148,6 +265,87 @@
    "options": "Item"
   },
   {
+   "fieldname": "support_section",
+   "fieldtype": "Section Break",
+   "label": "Support Services",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "blood_whole_item",
+   "fieldtype": "Link",
+   "label": "Whole Blood Unit Item",
+   "options": "Item",
+   "description": "Billed for each issued unit of this component. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "blood_prbc_item",
+   "fieldtype": "Link",
+   "label": "Packed Red Cells Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "blood_ffp_item",
+   "fieldtype": "Link",
+   "label": "Fresh Frozen Plasma Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "blood_platelets_item",
+   "fieldtype": "Link",
+   "label": "Platelets Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "blood_cryo_item",
+   "fieldtype": "Link",
+   "label": "Cryoprecipitate Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "crossmatch_item",
+   "fieldtype": "Link",
+   "label": "Crossmatch Test Item",
+   "options": "Item",
+   "description": "Billed for each crossmatched unit. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "column_break_support",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "companion_meal_item",
+   "fieldtype": "Link",
+   "label": "Companion Meal Item",
+   "options": "Item",
+   "description": "Billed on the admission for each delivered companion meal. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "ambulance_bls_item",
+   "fieldtype": "Link",
+   "label": "BLS Ambulance Trip Item",
+   "options": "Item",
+   "description": "The base fee of a completed trip, by the ambulance's type. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "ambulance_als_item",
+   "fieldtype": "Link",
+   "label": "ALS Ambulance Trip Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "ambulance_transport_item",
+   "fieldtype": "Link",
+   "label": "Patient Transport Trip Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "ambulance_km_item",
+   "fieldtype": "Link",
+   "label": "Ambulance Distance Item (per km)",
+   "options": "Item",
+   "description": "Billed per kilometre driven (odometer at the end less at the start). Its price comes from the standard selling price list."
+  },
+  {
    "fieldname": "billing_section",
    "fieldtype": "Section Break",
    "label": "Billing"
@@ -165,11 +363,537 @@
    "fieldtype": "Check",
    "label": "Clearance Before Discharge",
    "description": "An inpatient is discharged, and an emergency patient sent home, only once their account is settled. A manager can let a patient leave with a balance by ticking \"Leave With Balance\" on the record."
+  },
+  {
+   "default": "0",
+   "fieldname": "require_cashier_shift",
+   "fieldtype": "Check",
+   "label": "Require an Open Cashier Shift",
+   "description": "A patient's cash payment or refund is accepted only from a user who has opened a cashier shift. Every payment is linked to the open shift of the user who makes it, whether or not this is ticked."
+  },
+  {
+   "fieldname": "roster_section",
+   "fieldtype": "Section Break",
+   "label": "Duty Rosters"
+  },
+  {
+   "default": "8",
+   "description": "Hours an employee must rest between two shifts; on-call shift types are exempt. Two shifts may never overlap.",
+   "fieldname": "min_rest_hours",
+   "fieldtype": "Float",
+   "label": "Minimum Rest Between Shifts (Hours)"
+  },
+  {
+   "fieldname": "surcharge_section",
+   "fieldtype": "Section Break",
+   "label": "Night and Friday Surcharge",
+   "collapsible": 1
+  },
+  {
+   "default": "0",
+   "description": "Added to the visit fee of a visit at night or on Friday. 0 turns the surcharge off.",
+   "fieldname": "night_surcharge_percentage",
+   "fieldtype": "Percent",
+   "label": "Surcharge %"
+  },
+  {
+   "default": "22:00:00",
+   "fieldname": "night_starts",
+   "fieldtype": "Time",
+   "label": "Night Starts At"
+  },
+  {
+   "default": "07:00:00",
+   "fieldname": "night_ends",
+   "fieldtype": "Time",
+   "label": "Night Ends At"
+  },
+  {
+   "fieldname": "column_break_surcharge",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "The whole of Friday counts as night.",
+   "fieldname": "friday_surcharge",
+   "fieldtype": "Check",
+   "label": "Surcharge on Fridays"
+  },
+  {
+   "default": "1",
+   "description": "The doctor's fee of a clinic appointment, by its booked time.",
+   "fieldname": "surcharge_consultations",
+   "fieldtype": "Check",
+   "label": "On Clinic Consultations"
+  },
+  {
+   "default": "1",
+   "description": "The emergency visit fee, by the arrival time.",
+   "fieldname": "surcharge_emergency",
+   "fieldtype": "Check",
+   "label": "On Emergency Visits"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "External Connections"
+  },
+  {
+   "fieldname": "whatsapp_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp Messages",
+   "description": "Messages to patients when an appointment is booked, before it, when lab results are ready, on discharge, before a vaccination and with the video visit link. While test mode is on, or before the access token is entered, the messages are kept in the WhatsApp Message list and nothing is sent."
+  },
+  {
+   "fieldname": "whatsapp_enabled",
+   "fieldtype": "Check",
+   "label": "Send WhatsApp Messages"
+  },
+  {
+   "fieldname": "whatsapp_test_mode",
+   "fieldtype": "Check",
+   "label": "WhatsApp Test Mode",
+   "default": "1",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "whatsapp_provider",
+   "fieldtype": "Select",
+   "label": "WhatsApp Provider",
+   "options": "Meta Cloud API\nHTTP Gateway",
+   "default": "Meta Cloud API",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "whatsapp_api_url",
+   "fieldtype": "Data",
+   "label": "WhatsApp API URL",
+   "default": "https://graph.facebook.com/v21.0",
+   "depends_on": "whatsapp_enabled",
+   "description": "Meta: the Graph API address. Gateway: the full address that receives {\"to\": ..., \"body\": ...}."
+  },
+  {
+   "fieldname": "column_break_whatsapp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "whatsapp_token",
+   "fieldtype": "Password",
+   "label": "WhatsApp Access Token",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "whatsapp_phone_number_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Phone Number ID",
+   "depends_on": "eval:doc.whatsapp_enabled && doc.whatsapp_provider == 'Meta Cloud API'"
+  },
+  {
+   "fieldname": "whatsapp_reminder_hours",
+   "fieldtype": "Int",
+   "label": "Appointment Reminder (Hours Before)",
+   "default": "24",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "vaccination_reminder_days",
+   "fieldtype": "Int",
+   "label": "Vaccination Reminder (Days Before)",
+   "default": "3",
+   "depends_on": "whatsapp_enabled"
+  },
+  {
+   "fieldname": "online_payment_section",
+   "fieldtype": "Section Break",
+   "label": "Online Payments",
+   "description": "A Payment Link on a patient's invoice opens a page where the patient pays by ZainCash or Qi Card. Test (UAT) uses the providers' test servers; nothing is taken from a patient until Live is chosen with the hospital's own keys."
+  },
+  {
+   "fieldname": "payment_public_url",
+   "fieldtype": "Data",
+   "label": "Public Hospital Address",
+   "description": "The address patients and the payment providers reach this system on, for example https://his.hospital.iq. Empty: the site's own address."
+  },
+  {
+   "fieldname": "zaincash_section",
+   "fieldtype": "Section Break",
+   "label": "ZainCash"
+  },
+  {
+   "fieldname": "zaincash_mode",
+   "fieldtype": "Select",
+   "label": "ZainCash Mode",
+   "options": "Disabled\nTest (UAT)\nLive",
+   "default": "Test (UAT)"
+  },
+  {
+   "fieldname": "zaincash_api_url",
+   "fieldtype": "Data",
+   "label": "ZainCash API URL",
+   "description": "Empty in test mode uses ZainCash's UAT server. The production address comes from ZainCash with the merchant account."
+  },
+  {
+   "fieldname": "zaincash_client_id",
+   "fieldtype": "Data",
+   "label": "ZainCash Client ID"
+  },
+  {
+   "fieldname": "zaincash_client_secret",
+   "fieldtype": "Password",
+   "label": "ZainCash Client Secret"
+  },
+  {
+   "fieldname": "column_break_zaincash",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zaincash_api_key",
+   "fieldtype": "Password",
+   "label": "ZainCash API Key (JWT Secret)"
+  },
+  {
+   "fieldname": "zaincash_service_type",
+   "fieldtype": "Data",
+   "label": "ZainCash Service Type",
+   "default": "Hospital Services"
+  },
+  {
+   "fieldname": "zaincash_language",
+   "fieldtype": "Select",
+   "label": "ZainCash Checkout Language",
+   "options": "ar\nen\nku",
+   "default": "ar"
+  },
+  {
+   "fieldname": "zaincash_mode_of_payment",
+   "fieldtype": "Link",
+   "label": "ZainCash Mode of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "fieldname": "qicard_section",
+   "fieldtype": "Section Break",
+   "label": "Qi Card"
+  },
+  {
+   "fieldname": "qicard_mode",
+   "fieldtype": "Select",
+   "label": "Qi Card Mode",
+   "options": "Disabled\nTest (UAT)\nLive",
+   "default": "Test (UAT)"
+  },
+  {
+   "fieldname": "qicard_api_url",
+   "fieldtype": "Data",
+   "label": "Qi Card API URL",
+   "description": "Empty in test mode uses Qi Card's UAT 3DS server."
+  },
+  {
+   "fieldname": "qicard_username",
+   "fieldtype": "Data",
+   "label": "Qi Card Username"
+  },
+  {
+   "fieldname": "qicard_password",
+   "fieldtype": "Password",
+   "label": "Qi Card Password"
+  },
+  {
+   "fieldname": "qicard_terminal_id",
+   "fieldtype": "Data",
+   "label": "Qi Card Terminal ID"
+  },
+  {
+   "fieldname": "column_break_qicard",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qicard_public_key",
+   "fieldtype": "Small Text",
+   "label": "Qi Card Webhook Public Key (PEM)",
+   "description": "Qi Card's key that signs its payment notices. Without it a notice is never trusted: the payment is checked with Qi Card instead."
+  },
+  {
+   "fieldname": "qicard_locale",
+   "fieldtype": "Select",
+   "label": "Qi Card Checkout Language",
+   "options": "ar_IQ\nen_US",
+   "default": "ar_IQ"
+  },
+  {
+   "fieldname": "qicard_mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Qi Card Mode of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "fieldname": "booking_section",
+   "fieldtype": "Section Break",
+   "label": "Online Booking",
+   "description": "The /book page: anyone books with their name and mobile, without an account."
+  },
+  {
+   "fieldname": "public_booking_enabled",
+   "fieldtype": "Check",
+   "label": "Public Booking Page"
+  },
+  {
+   "fieldname": "booking_days_ahead",
+   "fieldtype": "Int",
+   "label": "Days Open for Booking",
+   "default": "14",
+   "depends_on": "public_booking_enabled"
+  },
+  {
+   "fieldname": "booking_auto_confirm",
+   "fieldtype": "Check",
+   "label": "Confirm Online Bookings at Once",
+   "default": "1",
+   "depends_on": "public_booking_enabled"
+  },
+  {
+   "fieldname": "column_break_booking",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "booking_max_per_mobile",
+   "fieldtype": "Int",
+   "label": "Upcoming Bookings per Mobile",
+   "default": "2",
+   "depends_on": "public_booking_enabled",
+   "description": "More online bookings from the same mobile are refused; 0 for no limit."
+  },
+  {
+   "fieldname": "booking_cancel_hours",
+   "fieldtype": "Int",
+   "label": "Patients Cancel up to (Hours Before)",
+   "default": "2",
+   "description": "On My Health, a patient can cancel an appointment until this many hours before it."
+  },
+  {
+   "fieldname": "telemedicine_section",
+   "fieldtype": "Section Break",
+   "label": "Video Visits",
+   "description": "Each confirmed video visit gets its own private room. meet.jit.si works at once; a Jitsi server of the hospital's own keeps the calls on its servers and is recommended."
+  },
+  {
+   "fieldname": "video_server_url",
+   "fieldtype": "Data",
+   "label": "Video Server URL",
+   "default": "https://meet.jit.si"
+  },
+  {
+   "fieldname": "video_room_prefix",
+   "fieldtype": "Data",
+   "label": "Video Room Prefix",
+   "default": "shifa"
+  },
+  {
+   "fieldname": "column_break_video",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "video_join_minutes",
+   "fieldtype": "Int",
+   "label": "Patients Join (Minutes Before)",
+   "default": "15"
+  },
+  {
+   "fieldname": "dhamani_section",
+   "fieldtype": "Section Break",
+   "label": "Dhamani (Health Insurance Authority)",
+   "description": "Until the Authority publishes its API, eligibility is checked on the Dhamani portal and its reference typed in, and the claim file is uploaded there. With API, the checks and claims go straight to the Authority."
+  },
+  {
+   "fieldname": "dhamani_mode",
+   "fieldtype": "Select",
+   "label": "Dhamani Integration",
+   "options": "Manual\nAPI",
+   "default": "Manual"
+  },
+  {
+   "fieldname": "dhamani_provider_code",
+   "fieldtype": "Data",
+   "label": "HIA Provider Code",
+   "description": "The facility code or contract number the Health Insurance Authority gave the hospital."
+  },
+  {
+   "fieldname": "dhamani_api_url",
+   "fieldtype": "Data",
+   "label": "Dhamani API URL",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_client_id",
+   "fieldtype": "Data",
+   "label": "Dhamani Client ID",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_client_secret",
+   "fieldtype": "Password",
+   "label": "Dhamani Client Secret",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "column_break_dhamani",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dhamani_token_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Token Path",
+   "default": "/oauth/token",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_eligibility_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Eligibility Path",
+   "default": "/api/v1/eligibility",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_claim_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Claim Submission Path",
+   "default": "/api/v1/claims",
+   "depends_on": "eval:doc.dhamani_mode=='API'"
+  },
+  {
+   "fieldname": "dhamani_claim_status_path",
+   "fieldtype": "Data",
+   "label": "Dhamani Claim Status Path",
+   "default": "/api/v1/claims/{reference}",
+   "depends_on": "eval:doc.dhamani_mode=='API'",
+   "description": "{reference} is replaced by the claim's Dhamani reference."
+  },
+  {
+   "fieldname": "lab_interface_section",
+   "fieldtype": "Section Break",
+   "label": "Laboratory Analyzers",
+   "description": "The lab bridge program (shifa/tools/lab_bridge.py) on the analyzer's PC sends results with this token. Each analyzer and its test codes are set in Lab Analyzer."
+  },
+  {
+   "fieldname": "lab_interface_token",
+   "fieldtype": "Password",
+   "label": "Lab Interface Token"
+  },
+  {
+   "fieldname": "column_break_lab_interface",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pacs_section",
+   "fieldtype": "Section Break",
+   "label": "Radiology (PACS)",
+   "description": "Every imaging order gets an accession number and a DICOM Study Instance UID. The worklist and report addresses are given to the PACS or interface engine (Orthanc, dcm4chee, Mirth) with the radiology token."
+  },
+  {
+   "fieldname": "pacs_viewer_url",
+   "fieldtype": "Data",
+   "label": "PACS Viewer URL",
+   "description": "The web viewer's link with {study_uid}, {accession} or {patient_id}. OHIF: https://pacs.example.iq/viewer?StudyInstanceUIDs={study_uid}"
+  },
+  {
+   "fieldname": "dicomweb_url",
+   "fieldtype": "Data",
+   "label": "DICOMweb (QIDO-RS) URL",
+   "description": "For example http://orthanc:8042/dicom-web. Asked every ten minutes which ordered studies have images."
+  },
+  {
+   "fieldname": "dicomweb_user",
+   "fieldtype": "Data",
+   "label": "DICOMweb User"
+  },
+  {
+   "fieldname": "dicomweb_password",
+   "fieldtype": "Password",
+   "label": "DICOMweb Password"
+  },
+  {
+   "fieldname": "column_break_pacs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hl7_order_url",
+   "fieldtype": "Data",
+   "label": "HL7 Order Endpoint (HTTP)",
+   "description": "The interface engine's HTTP listener that receives each imaging order as HL7 ORM^O01."
+  },
+  {
+   "fieldname": "hl7_sending_facility",
+   "fieldtype": "Data",
+   "label": "HL7 Sending Facility",
+   "default": "HOSPITAL"
+  },
+  {
+   "fieldname": "dicom_uid_root",
+   "fieldtype": "Data",
+   "label": "DICOM UID Root",
+   "description": "The hospital's registered UID root. Empty: UUID-based UIDs under 2.25, as the Odoo suite makes them."
+  },
+  {
+   "fieldname": "radiology_api_token",
+   "fieldtype": "Password",
+   "label": "Radiology API Token"
+  },
+  {
+   "fieldname": "ai_section",
+   "fieldtype": "Section Break",
+   "label": "AI Assistant (Claude)",
+   "description": "Case summaries, differential diagnoses and discharge summary drafts for the doctor to review. Every suggestion must be checked by the treating clinician."
+  },
+  {
+   "fieldname": "ai_enabled",
+   "fieldtype": "Check",
+   "label": "Enable the AI Assistant"
+  },
+  {
+   "fieldname": "anthropic_api_key",
+   "fieldtype": "Password",
+   "label": "Anthropic API Key",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Select",
+   "label": "AI Model",
+   "options": "claude-opus-5-5\nclaude-sonnet-5-5\nclaude-haiku-5-5\nclaude-fable-5-2",
+   "default": "claude-opus-5-5",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "column_break_ai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_anonymize",
+   "fieldtype": "Check",
+   "label": "Anonymize Patient Data",
+   "default": "1",
+   "depends_on": "ai_enabled",
+   "description": "The patient's name, phone, national ID, address and file number are never sent, also when a note quotes them."
+  },
+  {
+   "fieldname": "ai_effort",
+   "fieldtype": "Select",
+   "label": "AI Reasoning Effort",
+   "options": "low\nmedium\nhigh",
+   "default": "medium",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "ai_max_tokens",
+   "fieldtype": "Int",
+   "label": "Maximum Answer Length (Tokens)",
+   "default": "16000",
+   "depends_on": "ai_enabled"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-15 18:00:00.000000",
+ "modified": "2026-12-20 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

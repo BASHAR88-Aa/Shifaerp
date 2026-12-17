@@ -43,3 +43,11 @@ shifa.patches.v0_20.surgery
 shifa.patches.v0_20.medication_order_permissions
 shifa.patches.v0_21.review_fixes
 shifa.patches.v0_22.collected_lab_samples
+shifa.patches.v0_23.drug_safety_consents_certificates
+shifa.patches.v0_24.cashier_shifts_and_icu
+shifa.patches.v0_25.hospital_suite_phase_two
+shifa.patches.v0_26.specialty_clinics
+shifa.patches.v0_27.specialty_clinics_phase_b
+shifa.patches.v0_28.support_services
+shifa.patches.v0_29.external_connections
+shifa.patches.v0_30.integrations

@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-04 16:00:00.000000",
+ "modified": "2026-12-17 00:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -94,6 +94,22 @@
    "show_arrow": 0
   },
   {
+   "type": "Link",
+   "label": "Drug Interaction",
+   "link_type": "DocType",
+   "link_to": "Drug Interaction",
+   "icon": "shield-alert",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 1,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
+  },
+  {
    "type": "Section Break",
    "label": "Reports",
    "link_type": "DocType",
@@ -146,6 +162,22 @@
    "link_type": "Report",
    "link_to": "Department Consumption",
    "icon": "chart-bar",
+   "child": 1,
+   "indent": 0,
+   "collapsible": 1,
+   "added": 0,
+   "hidden": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
+  },
+  {
+   "type": "Link",
+   "label": "Controlled Drugs Register",
+   "link_type": "Report",
+   "link_to": "Controlled Drugs Register",
+   "icon": "book-lock",
    "child": 1,
    "indent": 0,
    "collapsible": 1,

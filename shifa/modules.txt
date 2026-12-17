@@ -7,3 +7,4 @@ Emergency Room
 Wards
 Pharmacy
 Cashier
+Support Services

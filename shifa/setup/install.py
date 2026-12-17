@@ -2,15 +2,22 @@
 
 import frappe
 
+from shifa.accounts.doctor_bills import setup_doctor_bills
 from shifa.laboratory.orders import setup_lab_orders
 from shifa.overrides.patient_encounter import setup_encounter_fields
 from shifa.portal import setup_portal
 from shifa.setup.arabic import setup_arabic_lists
+from shifa.setup.cashier import setup_cashier
 from shifa.setup.clearance import setup_bed_cleaning, setup_clearance
+from shifa.setup.clinical_documents import setup_clinical_documents
 from shifa.setup.clinical_lists import setup_clinical_lists
+from shifa.setup.connect import setup_connections
+from shifa.setup.drug_safety import setup_drug_safety
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.forms import setup_default_views, setup_form_layout, setup_patient_links
 from shifa.setup.hr import setup_hr
+from shifa.setup.icu import setup_icu
+from shifa.setup.integrations import setup_integrations
 from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.letter_head import setup_letter_head
@@ -19,8 +26,11 @@ from shifa.setup.patient_fields import setup_patient_fields
 from shifa.setup.pdf import use_system_chromium
 from shifa.setup.pharmacy import setup_pharmacy
 from shifa.setup.radiology import setup_radiology
+from shifa.setup.specialty import setup_specialty_clinics
+from shifa.setup.roster import setup_roster
 from shifa.setup.staff import setup_staff_profiles
 from shifa.setup.stores import setup_hospital_stores
+from shifa.setup.support import setup_support_services
 from shifa.setup.surgery import setup_surgery
 from shifa.setup.usd_cash import setup_usd_cash
 
@@ -43,6 +53,7 @@ def after_install():
 	setup_usd_cash()
 	setup_hospital_stores()
 	setup_hr()
+	setup_roster()
 	setup_emergency()
 	setup_radiology()
 	setup_portal()
@@ -57,6 +68,15 @@ def after_install():
 	setup_surgery()
 	setup_clearance()
 	setup_bed_cleaning()
+	setup_drug_safety()
+	setup_clinical_documents()
+	setup_cashier()
+	setup_icu()
+	setup_doctor_bills()
+	setup_specialty_clinics()
+	setup_support_services()
+	setup_connections()
+	setup_integrations()
 	use_system_chromium()
 	frappe.db.commit()
 
@@ -77,6 +97,7 @@ def after_setup_wizard(args=None):
 	setup_usd_cash()
 	setup_hospital_stores()
 	setup_hr()
+	setup_roster()
 	setup_emergency()
 	setup_radiology()
 	setup_arabic_lists()
@@ -84,6 +105,12 @@ def after_setup_wizard(args=None):
 	setup_surgery()
 	setup_clearance()
 	setup_bed_cleaning()
+	setup_icu()
+	setup_doctor_bills()
+	setup_specialty_clinics()
+	setup_support_services()
+	setup_connections()
+	setup_integrations()
 
 
 def use_arabic():

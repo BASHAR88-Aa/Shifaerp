@@ -1,0 +1,496 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "trip_type",
+  "priority",
+  "call_received",
+  "caller_name",
+  "caller_phone",
+  "column_break_1",
+  "status",
+  "ambulance",
+  "ambulance_type",
+  "driver",
+  "company",
+  "section_break_2",
+  "pickup_address",
+  "landmark",
+  "map_link",
+  "column_break_3",
+  "destination_type",
+  "destination",
+  "section_break_4",
+  "complaint",
+  "patient",
+  "patient_name",
+  "column_break_5",
+  "patient_description",
+  "gender",
+  "inpatient_record",
+  "emergency_record",
+  "section_break_6",
+  "crew",
+  "section_break_7",
+  "dispatched_on",
+  "on_scene_on",
+  "transporting_on",
+  "arrived_on",
+  "completed_on",
+  "column_break_8",
+  "dispatch_delay",
+  "response_time",
+  "scene_time",
+  "transport_time",
+  "section_break_9",
+  "gcs",
+  "systolic_bp",
+  "diastolic_bp",
+  "pulse",
+  "column_break_10",
+  "respiratory_rate",
+  "spo2",
+  "blood_sugar",
+  "section_break_11",
+  "care_given",
+  "section_break_12",
+  "odometer_start",
+  "odometer_end",
+  "distance",
+  "column_break_13",
+  "billable",
+  "cancel_reason",
+  "section_break_14",
+  "charges"
+ ],
+ "fields": [
+  {
+   "fieldname": "trip_type",
+   "fieldtype": "Select",
+   "label": "Trip Type",
+   "options": "Emergency Call\nTransfer to Another Facility\nTransfer from Another Facility\nDischarge Home\nEvent Standby",
+   "default": "Emergency Call",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Call Priority",
+   "options": "Critical\nUrgent\nRoutine",
+   "default": "Urgent",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "call_received",
+   "fieldtype": "Datetime",
+   "label": "Call Received",
+   "default": "now",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caller_name",
+   "fieldtype": "Data",
+   "label": "Caller Name"
+  },
+  {
+   "fieldname": "caller_phone",
+   "fieldtype": "Data",
+   "label": "Caller Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Trip Status",
+   "options": "Call Received\nDispatched\nOn Scene\nTransporting\nArrived\nCompleted\nCancelled",
+   "default": "Call Received",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "ambulance",
+   "fieldtype": "Link",
+   "label": "Ambulance",
+   "options": "Ambulance",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ambulance_type",
+   "fieldtype": "Select",
+   "label": "Ambulance Type",
+   "options": "Basic Life Support (BLS)\nAdvanced Life Support (ALS)\nPatient Transport",
+   "fetch_from": "ambulance.ambulance_type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "pickup_address",
+   "fieldtype": "Data",
+   "label": "Pickup Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "landmark",
+   "fieldtype": "Data",
+   "label": "Nearest Landmark",
+   "description": "Iraqi addresses are often given by landmark"
+  },
+  {
+   "fieldname": "map_link",
+   "fieldtype": "Data",
+   "label": "Map",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination_type",
+   "fieldtype": "Select",
+   "label": "Destination Type",
+   "options": "This Hospital\nOther Facility\nHome\nNo Transport",
+   "default": "This Hospital",
+   "reqd": 1
+  },
+  {
+   "fieldname": "destination",
+   "fieldtype": "Data",
+   "label": "Destination Address / Facility",
+   "depends_on": "eval:doc.destination_type!='This Hospital'"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Patient"
+  },
+  {
+   "fieldname": "complaint",
+   "fieldtype": "Small Text",
+   "label": "Reason for Call",
+   "reqd": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Patient",
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "fetch_from": "patient.patient_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "patient_description",
+   "fieldtype": "Data",
+   "label": "Patient (if unknown)",
+   "depends_on": "eval:!doc.patient",
+   "description": "Approximate age, gender, description"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Link",
+   "label": "Gender",
+   "options": "Gender",
+   "depends_on": "eval:!doc.patient"
+  },
+  {
+   "fieldname": "inpatient_record",
+   "fieldtype": "Link",
+   "label": "Related Admission",
+   "options": "Inpatient Record",
+   "description": "For transfers and discharges of an inpatient"
+  },
+  {
+   "fieldname": "emergency_record",
+   "fieldtype": "Link",
+   "label": "Emergency Record",
+   "options": "Emergency Record",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Crew"
+  },
+  {
+   "fieldname": "crew",
+   "fieldtype": "Table",
+   "label": "Crew",
+   "options": "Ambulance Crew"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Timeline"
+  },
+  {
+   "fieldname": "dispatched_on",
+   "fieldtype": "Datetime",
+   "label": "Dispatched",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "on_scene_on",
+   "fieldtype": "Datetime",
+   "label": "Arrived on Scene",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "transporting_on",
+   "fieldtype": "Datetime",
+   "label": "Left Scene",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "arrived_on",
+   "fieldtype": "Datetime",
+   "label": "Arrived at Destination",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Back in Service",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dispatch_delay",
+   "fieldtype": "Int",
+   "label": "Call-to-Dispatch (min)",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "response_time",
+   "fieldtype": "Int",
+   "label": "Response Time (min)",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "From the call to the arrival on scene"
+  },
+  {
+   "fieldname": "scene_time",
+   "fieldtype": "Int",
+   "label": "On-Scene Time (min)",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "transport_time",
+   "fieldtype": "Int",
+   "label": "Transport Time (min)",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Patient Care Record"
+  },
+  {
+   "fieldname": "gcs",
+   "fieldtype": "Int",
+   "label": "GCS (3-15)"
+  },
+  {
+   "fieldname": "systolic_bp",
+   "fieldtype": "Int",
+   "label": "Systolic BP"
+  },
+  {
+   "fieldname": "diastolic_bp",
+   "fieldtype": "Int",
+   "label": "Diastolic BP"
+  },
+  {
+   "fieldname": "pulse",
+   "fieldtype": "Int",
+   "label": "Pulse (bpm)"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "respiratory_rate",
+   "fieldtype": "Int",
+   "label": "Respiratory Rate"
+  },
+  {
+   "fieldname": "spo2",
+   "fieldtype": "Int",
+   "label": "SpO2 (%)"
+  },
+  {
+   "fieldname": "blood_sugar",
+   "fieldtype": "Float",
+   "label": "Blood Sugar (mg/dL)"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "care_given",
+   "fieldtype": "Text Editor",
+   "label": "Care Given on the Way"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Distance and Billing"
+  },
+  {
+   "fieldname": "odometer_start",
+   "fieldtype": "Int",
+   "label": "Odometer Start"
+  },
+  {
+   "fieldname": "odometer_end",
+   "fieldtype": "Int",
+   "label": "Odometer End"
+  },
+  {
+   "fieldname": "distance",
+   "fieldtype": "Float",
+   "label": "Distance (km)"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billable",
+   "fieldtype": "Check",
+   "label": "Billable",
+   "default": "1"
+  },
+  {
+   "fieldname": "cancel_reason",
+   "fieldtype": "Data",
+   "label": "Cancel Reason",
+   "depends_on": "eval:doc.status=='Cancelled'"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "charges",
+   "fieldtype": "Table",
+   "label": "Trip Charges",
+   "options": "Ambulance Trip Charge",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Ambulance Trip",
+ "owner": "Administrator",
+ "sort_field": "call_received",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Physician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:AMB-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "patient_name",
+ "search_fields": "patient_name,pickup_address"
+}

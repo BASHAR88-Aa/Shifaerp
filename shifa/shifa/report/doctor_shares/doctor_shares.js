@@ -13,6 +13,34 @@ frappe.query_reports["Doctor Shares"] = {
 		{ fieldname: "group_by_practitioner", label: __("Totals per Doctor"), fieldtype: "Check", default: 1 },
 	],
 	onload(report) {
+		if (frappe.model.can_create("Purchase Invoice")) {
+			// visiting doctors (not employees) are paid as suppliers
+			report.page.add_inner_button(__("Purchase Invoices for Visiting Doctors"), () => {
+				const f = report.get_values();
+				if (!f || !f.company) {
+					frappe.msgprint(__("Choose a company first"));
+					return;
+				}
+				frappe.confirm(__("Make a draft purchase invoice for the share of each doctor who is not an employee and has a supplier?"), () => {
+					frappe
+						.call({
+							method: "shifa.accounts.doctor_bills.make_doctor_purchase_invoices",
+							args: { company: f.company, from_date: f.from_date, to_date: f.to_date },
+							freeze: true,
+						})
+						.then((r) => {
+							const lines = [__("Draft purchase invoices: {0}", [r.message.created.length])];
+							(r.message.created || []).forEach((name) =>
+								lines.push(`<a href="/desk/purchase-invoice/${encodeURIComponent(name)}">${frappe.utils.escape_html(name)}</a>`)
+							);
+							(r.message.skipped || []).forEach((s) =>
+								lines.push(`${frappe.utils.escape_html(s.name)}: ${frappe.utils.escape_html(s.reason)}`)
+							);
+							frappe.msgprint(lines.join("<br>"), __("Purchase Invoices"));
+						});
+				});
+			});
+		}
 		if (!frappe.model.can_create("Additional Salary")) return;
 		report.page.add_inner_button(__("Post to Payroll"), () => {
 			const f = report.get_values();

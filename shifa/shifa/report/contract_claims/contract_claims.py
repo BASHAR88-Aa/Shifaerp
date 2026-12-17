@@ -21,6 +21,7 @@ def get_columns():
 		{"fieldname": "contract", "label": _("Payer Contract"), "fieldtype": "Link", "options": "Payer Contract", "width": 150},
 		{"fieldname": "patient_name", "label": _("Patient Name"), "fieldtype": "Data", "width": 170},
 		{"fieldname": "member_id", "label": _("Member ID"), "fieldtype": "Data", "width": 110},
+		{"fieldname": "approval_number", "label": _("Approval Number"), "fieldtype": "Data", "width": 110},
 		{"fieldname": "invoice", "label": _("Invoice"), "fieldtype": "Link", "options": "Sales Invoice", "width": 150},
 		{"fieldname": "patient_invoice", "label": _("Patient Invoice"), "fieldtype": "Link", "options": "Sales Invoice", "width": 150},
 		{"fieldname": "patient_paid", "label": _("Patient Share"), "fieldtype": "Currency", "width": 120},
@@ -44,7 +45,7 @@ def get_data(filters):
 		filters=conditions,
 		fields=[
 			"name", "posting_date", "shifa_payer_contract", "patient", "patient_name",
-			"shifa_contract_pair", "grand_total", "outstanding_amount",
+			"shifa_contract_pair", "grand_total", "outstanding_amount", "shifa_approval_number",
 		],
 		order_by="shifa_payer_contract asc, posting_date asc",
 	)
@@ -70,6 +71,7 @@ def get_data(filters):
 			contract=inv.shifa_payer_contract,
 			patient_name=inv.patient_name,
 			member_id=members.get(inv.patient),
+			approval_number=inv.shifa_approval_number,
 			invoice=inv.name,
 			patient_invoice=inv.shifa_contract_pair,
 			patient_paid=flt(pair_totals.get(inv.shifa_contract_pair)),

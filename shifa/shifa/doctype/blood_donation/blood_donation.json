@@ -1,0 +1,304 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "donor",
+  "donor_name",
+  "blood_group",
+  "donation_date",
+  "column_break_1",
+  "status",
+  "bag_type",
+  "volume",
+  "blood_request",
+  "company",
+  "section_break_2",
+  "weight",
+  "haemoglobin",
+  "column_break_3",
+  "systolic_bp",
+  "diastolic_bp",
+  "section_break_4",
+  "hiv_result",
+  "hbv_result",
+  "hcv_result",
+  "column_break_5",
+  "syphilis_result",
+  "malaria_result",
+  "section_break_6",
+  "produce_prbc",
+  "produce_ffp",
+  "column_break_7",
+  "produce_platelets",
+  "produce_cryo",
+  "discard_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "donor",
+   "fieldtype": "Link",
+   "label": "Donor",
+   "options": "Blood Donor",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "donor_name",
+   "fieldtype": "Data",
+   "label": "Donor Name",
+   "fetch_from": "donor.donor_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Select",
+   "label": "Blood Group",
+   "options": "\nA Positive\nA Negative\nAB Positive\nAB Negative\nB Positive\nB Negative\nO Positive\nO Negative",
+   "fetch_from": "donor.blood_group",
+   "fetch_if_empty": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "donation_date",
+   "fieldtype": "Date",
+   "label": "Donation Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Donation Status",
+   "options": "Collected\nReleased for Use\nDiscarded\nCancelled",
+   "default": "Collected",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "bag_type",
+   "fieldtype": "Select",
+   "label": "Bag Type",
+   "options": "Single Bag\nDouble Bag\nTriple Bag\nQuadruple Bag",
+   "default": "Triple Bag",
+   "description": "A single bag gives whole blood; double to quadruple bags are separated into components"
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Int",
+   "label": "Volume (ml)",
+   "default": "450"
+  },
+  {
+   "fieldname": "blood_request",
+   "fieldtype": "Link",
+   "label": "Replacement For",
+   "options": "Blood Request",
+   "description": "The blood request this family donation replaces"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Pre-donation Checks"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "description": "At least 50 kg"
+  },
+  {
+   "fieldname": "haemoglobin",
+   "fieldtype": "Float",
+   "label": "Haemoglobin (g/dL)",
+   "precision": "1",
+   "description": "At least 12.5 g/dL"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "systolic_bp",
+   "fieldtype": "Int",
+   "label": "Systolic BP"
+  },
+  {
+   "fieldname": "diastolic_bp",
+   "fieldtype": "Int",
+   "label": "Diastolic BP"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Screening",
+   "description": "Every unit stays in quarantine until all five tests are non-reactive. A reactive test discards the units and defers the donor permanently."
+  },
+  {
+   "fieldname": "hiv_result",
+   "fieldtype": "Select",
+   "label": "HIV 1/2",
+   "options": "Pending\nNon-reactive\nReactive",
+   "default": "Pending"
+  },
+  {
+   "fieldname": "hbv_result",
+   "fieldtype": "Select",
+   "label": "HBsAg",
+   "options": "Pending\nNon-reactive\nReactive",
+   "default": "Pending"
+  },
+  {
+   "fieldname": "hcv_result",
+   "fieldtype": "Select",
+   "label": "Anti-HCV",
+   "options": "Pending\nNon-reactive\nReactive",
+   "default": "Pending"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "syphilis_result",
+   "fieldtype": "Select",
+   "label": "Syphilis",
+   "options": "Pending\nNon-reactive\nReactive",
+   "default": "Pending"
+  },
+  {
+   "fieldname": "malaria_result",
+   "fieldtype": "Select",
+   "label": "Malaria",
+   "options": "Pending\nNon-reactive\nReactive",
+   "default": "Pending"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Components to Prepare"
+  },
+  {
+   "fieldname": "produce_prbc",
+   "fieldtype": "Check",
+   "label": "Packed Red Cells",
+   "default": "1"
+  },
+  {
+   "fieldname": "produce_ffp",
+   "fieldtype": "Check",
+   "label": "Fresh Frozen Plasma",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "produce_platelets",
+   "fieldtype": "Check",
+   "label": "Platelets",
+   "default": "1"
+  },
+  {
+   "fieldname": "produce_cryo",
+   "fieldtype": "Check",
+   "label": "Cryoprecipitate",
+   "default": "0"
+  },
+  {
+   "fieldname": "discard_reason",
+   "fieldtype": "Data",
+   "label": "Discard Reason",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:doc.status=='Discarded'"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Blood Unit",
+   "link_fieldname": "blood_donation",
+   "group": "Units"
+  }
+ ],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Blood Donation",
+ "owner": "Administrator",
+ "sort_field": "donation_date",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Laboratory User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:DON-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "donor_name",
+ "search_fields": "donor_name",
+ "show_title_field_in_link": 1
+}

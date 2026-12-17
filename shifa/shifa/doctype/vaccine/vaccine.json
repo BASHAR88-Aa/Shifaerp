@@ -1,0 +1,133 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vaccine_name",
+  "code",
+  "diseases",
+  "sequence",
+  "column_break_a",
+  "route",
+  "default_site",
+  "is_supplement",
+  "item",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "vaccine_name",
+   "fieldtype": "Data",
+   "label": "Vaccine",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "diseases",
+   "fieldtype": "Data",
+   "label": "Protects Against"
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence"
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Select",
+   "label": "Route of Administration",
+   "options": "Oral\nIntramuscular\nSubcutaneous\nIntradermal\nIntranasal",
+   "default": "Intramuscular"
+  },
+  {
+   "fieldname": "default_site",
+   "fieldtype": "Select",
+   "label": "Default Site",
+   "options": "\nLeft Arm\nRight Arm\nLeft Thigh\nRight Thigh\nMouth\nOther"
+  },
+  {
+   "fieldname": "is_supplement",
+   "fieldtype": "Check",
+   "label": "Supplement (not a vaccine)",
+   "description": "e.g. Vitamin A drops given with the schedule."
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Billing Item",
+   "options": "Item",
+   "description": "Leave empty when the vaccine is given free of charge."
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "default": "0"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Vaccine",
+ "owner": "Administrator",
+ "sort_field": "sequence",
+ "sort_order": "ASC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:vaccine_name",
+ "naming_rule": "By fieldname"
+}

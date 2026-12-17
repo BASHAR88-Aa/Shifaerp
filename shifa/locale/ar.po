@@ -8911,3 +8911,5747 @@ msgstr "هل تريد رفض هذه النتيجة؟"
 
 msgid "Sample {0} not marked collected"
 msgstr "لم تُسجَّل العينة {0} كمسحوبة"
+
+msgid "Drug Interaction"
+msgstr "تداخل دوائي"
+
+msgid "Drug Interactions"
+msgstr "التداخلات الدوائية"
+
+msgid "Ingredient A"
+msgstr "المادة الفعالة أ"
+
+msgid "Ingredient B"
+msgstr "المادة الفعالة ب"
+
+msgid "Minor"
+msgstr "طفيف"
+
+msgid "Major"
+msgstr "شديد"
+
+msgid "Effect"
+msgstr "التأثير"
+
+msgid "Active ingredient (generic name) as written on the medicine, e.g. Warfarin."
+msgstr "المادة الفعالة (الاسم العلمي) كما هي مكتوبة على الدواء، مثلاً Warfarin."
+
+msgid "Major and Contraindicated stop the prescription unless the doctor overrides with a reason; Moderate and Minor only warn."
+msgstr "الشديد وممنوع الجمع يوقفان الوصفة إلا إذا تجاوزها الطبيب مع ذكر السبب، والمتوسط والطفيف تنبيه فقط."
+
+msgid "An interaction needs two different ingredients"
+msgstr "التداخل يحتاج مادتين فعالتين مختلفتين"
+
+msgid "This interaction is already recorded: {0}"
+msgstr "هذا التداخل مسجل مسبقاً: {0}"
+
+msgid "Controlled Drug"
+msgstr "دواء خاضع للرقابة"
+
+msgid "Narcotic / psychotropic drug recorded in the controlled drugs register."
+msgstr "دواء مخدر / مؤثر عقلي يُسجل في سجل الأدوية الخاضعة للرقابة."
+
+msgid "Controlled Drugs Register"
+msgstr "سجل الأدوية الخاضعة للرقابة"
+
+msgid "Related Ingredients"
+msgstr "المواد الفعالة المرتبطة"
+
+msgid "Comma separated active ingredients that trigger this allergy, and the names staff type for it, e.g. \"amoxicillin, ampicillin, بنسلين\"."
+msgstr "المواد الفعالة المسببة لهذه الحساسية مفصولة بفواصل، والأسماء التي يكتبها الكادر لها، مثلاً \"amoxicillin, ampicillin, بنسلين\"."
+
+msgid "Drug Safety Alerts"
+msgstr "تنبيهات سلامة الأدوية"
+
+msgid "Override Drug Safety Alerts"
+msgstr "تجاوز تنبيهات سلامة الأدوية"
+
+msgid "Prescribe despite an allergy or a major interaction. Write the reason below."
+msgstr "الوصف رغم الحساسية أو التداخل الشديد. اكتب السبب في الأسفل."
+
+msgid "Override Reason"
+msgstr "سبب التجاوز"
+
+msgid "Overridden By"
+msgstr "تجاوزها"
+
+msgid "Drug Safety"
+msgstr "سلامة الأدوية"
+
+msgid "Allergy: the patient is allergic to {0} and {1} contains {2}"
+msgstr "حساسية: المريض لديه حساسية من {0} والدواء {1} يحتوي على {2}"
+
+msgid "Interaction ({0}): {1} with {2}"
+msgstr "تداخل ({0}): {1} مع {2}"
+
+msgid "Advice: {0}"
+msgstr "النصيحة: {0}"
+
+msgid "Duplicate: {0} and {1} have the same active ingredient ({2})"
+msgstr "تكرار: {0} و {1} لهما نفس المادة الفعالة ({2})"
+
+msgid "Tick \"Override Drug Safety Alerts\" and write the reason to prescribe anyway."
+msgstr "لكتابة الوصفة رغم ذلك، أشّر على \"تجاوز تنبيهات سلامة الأدوية\" واكتب السبب."
+
+msgid "Prescribed By"
+msgstr "وصفه الطبيب"
+
+msgid "Balance After"
+msgstr "الرصيد بعد الصرف"
+
+msgid "Dispensed By"
+msgstr "صرفه"
+
+msgid "Consent Template"
+msgstr "قالب الموافقة"
+
+msgid "Consent Type"
+msgstr "نوع الموافقة"
+
+msgid "General Treatment"
+msgstr "علاج عام"
+
+msgid "Surgery / Procedure"
+msgstr "عملية / إجراء"
+
+msgid "Blood Transfusion"
+msgstr "نقل الدم"
+
+msgid "Contrast Media"
+msgstr "المادة الظليلة"
+
+msgid "Discharge Against Medical Advice"
+msgstr "خروج على مسؤولية المريض"
+
+msgid "Photography / Recording"
+msgstr "تصوير / تسجيل"
+
+msgid "Research / Clinical Trial"
+msgstr "بحث / تجربة سريرية"
+
+msgid "Requires Witness"
+msgstr "تتطلب شاهداً"
+
+msgid "Requires Doctor Signature"
+msgstr "تتطلب توقيع الطبيب"
+
+msgid "Consent Text"
+msgstr "نص الموافقة"
+
+msgid "Placeholders filled for each patient: {patient}, {age}, {national_id}, {file_number}, {doctor}, {procedure}, {date}, {hospital}"
+msgstr "المتغيرات التي تُملأ لكل مريض: {patient} اسم المريض، {age} العمر، {national_id} رقم البطاقة الوطنية، {file_number} رقم الملف، {doctor} الطبيب، {procedure} العملية، {date} التاريخ، {hospital} المستشفى"
+
+msgid "Patient Consent"
+msgstr "موافقة المريض"
+
+msgid "To Sign"
+msgstr "بانتظار التوقيع"
+
+msgid "Signed"
+msgstr "موقّعة"
+
+msgid "Revoked"
+msgstr "مسحوبة"
+
+msgid "Explaining Doctor"
+msgstr "الطبيب الشارح"
+
+msgid "Doctor Name"
+msgstr "اسم الطبيب"
+
+msgid "Procedure / Treatment"
+msgstr "العملية / العلاج"
+
+msgid "Related To"
+msgstr "مرتبطة بـ"
+
+msgid "Filled from the template with the patient's details. It is frozen once the consent is signed."
+msgstr "يُملأ من القالب ببيانات المريض، ويُثبَّت عند توقيع الموافقة."
+
+msgid "Additional Notes"
+msgstr "ملاحظات إضافية"
+
+msgid "Signed By"
+msgstr "الموقّع"
+
+msgid "Signer"
+msgstr "الموقّع"
+
+msgid "Guardian / Relative"
+msgstr "ولي الأمر / قريب"
+
+msgid "Signer Name"
+msgstr "اسم الموقّع"
+
+msgid "Relation to Patient"
+msgstr "صلة القرابة بالمريض"
+
+msgid "Signer ID No."
+msgstr "رقم هوية الموقّع"
+
+msgid "Reason the Patient Cannot Sign"
+msgstr "سبب عدم توقيع المريض"
+
+msgid "Minor, unconscious, lacks capacity..."
+msgstr "قاصر، فاقد الوعي، غير أهل للتوقيع..."
+
+msgid "Witness"
+msgstr "الشاهد"
+
+msgid "Witness Name"
+msgstr "اسم الشاهد"
+
+msgid "Witness Signature"
+msgstr "توقيع الشاهد"
+
+msgid "Doctor Signature"
+msgstr "توقيع الطبيب"
+
+msgid "Signed On"
+msgstr "وقت التوقيع"
+
+msgid "Refusal / Revocation"
+msgstr "الرفض / السحب"
+
+msgid "Refusal Reason"
+msgstr "سبب الرفض"
+
+msgid "Revocation Reason"
+msgstr "سبب السحب"
+
+msgid "Revoked On"
+msgstr "وقت السحب"
+
+msgid "Consent template {0} is disabled"
+msgstr "قالب الموافقة {0} معطّل"
+
+msgid "Please write the reason of the refusal."
+msgstr "يرجى كتابة سبب الرفض."
+
+msgid "Please write the reason of the revocation."
+msgstr "يرجى كتابة سبب السحب."
+
+msgid "The signer name and signature are required."
+msgstr "اسم الموقّع وتوقيعه مطلوبان."
+
+msgid "Enter the relation of the guardian and why the patient cannot sign."
+msgstr "أدخل صلة قرابة ولي الأمر وسبب عدم توقيع المريض."
+
+msgid "This consent requires a witness name and signature."
+msgstr "هذه الموافقة تتطلب اسم الشاهد وتوقيعه."
+
+msgid "This consent requires the doctor signature."
+msgstr "هذه الموافقة تتطلب توقيع الطبيب."
+
+msgid "Only a consent waiting for a signature can be refused."
+msgstr "فقط الموافقة التي بانتظار التوقيع يمكن رفضها."
+
+msgid "Only a signed consent can be revoked."
+msgstr "فقط الموافقة الموقّعة يمكن سحبها."
+
+msgid "Consent revoked: {0}"
+msgstr "سُحبت الموافقة: {0}"
+
+msgid "{0} {1} belongs to another patient"
+msgstr "{0} {1} يعود لمريض آخر"
+
+msgid "Sign"
+msgstr "توقيع"
+
+msgid "Patient Refused"
+msgstr "المريض رفض"
+
+msgid "Revoke Consent"
+msgstr "سحب الموافقة"
+
+msgid "Reason of the refusal"
+msgstr "سبب الرفض"
+
+msgid "Reason of the revocation"
+msgstr "سبب السحب"
+
+msgid "Draft: not signed yet"
+msgstr "مسودة: لم تُوقَّع بعد"
+
+msgid "The patient refused"
+msgstr "رفض المريض"
+
+msgid "Consent revoked"
+msgstr "الموافقة مسحوبة"
+
+msgid "Medical Certificate"
+msgstr "شهادة طبية"
+
+msgid "Medical Certificates"
+msgstr "الشهادات الطبية"
+
+msgid "Document Type"
+msgstr "نوع المستند"
+
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+msgid "Addressed To"
+msgstr "موجه إلى"
+
+msgid "e.g. the employer, the court, the ministry..."
+msgstr "مثلاً: جهة العمل، المحكمة، الوزارة..."
+
+msgid "Report Details"
+msgstr "التقرير"
+
+msgid "Clinical findings, history, investigations..."
+msgstr "الموجودات السريرية، القصة المرضية، الفحوصات..."
+
+msgid "Findings / Report"
+msgstr "الموجودات / التقرير"
+
+msgid "Recommendations"
+msgstr "التوصيات"
+
+msgid "Sick Leave"
+msgstr "إجازة مرضية"
+
+msgid "Leave From"
+msgstr "الإجازة من"
+
+msgid "Leave To"
+msgstr "الإجازة إلى"
+
+msgid "Leave Days"
+msgstr "أيام الإجازة"
+
+msgid "Referred To"
+msgstr "محال إلى"
+
+msgid "The hospital or doctor the patient is referred to."
+msgstr "المستشفى أو الطبيب المحال إليه المريض."
+
+msgid "Department / Specialty"
+msgstr "القسم / الاختصاص"
+
+msgid "Urgency"
+msgstr "درجة الاستعجال"
+
+msgid "Transport"
+msgstr "النقل"
+
+msgid "Own Transport"
+msgstr "نقل خاص"
+
+msgid "Reason for Referral"
+msgstr "سبب الإحالة"
+
+msgid "Birth"
+msgstr "الولادة"
+
+msgid "Time of Birth"
+msgstr "وقت الولادة"
+
+msgid "Baby Gender"
+msgstr "جنس المولود"
+
+msgid "Birth Weight (g)"
+msgstr "وزن الولادة (غم)"
+
+msgid "Delivery Type"
+msgstr "نوع الولادة"
+
+msgid "Normal Vaginal"
+msgstr "طبيعية"
+
+msgid "Assisted"
+msgstr "ولادة مساعدة"
+
+msgid "Caesarean"
+msgstr "قيصرية"
+
+msgid "Birth Outcome"
+msgstr "نتيجة الولادة"
+
+msgid "Live Birth"
+msgstr "ولادة حية"
+
+msgid "Stillbirth"
+msgstr "ولادة ميتة"
+
+msgid "Death"
+msgstr "الوفاة"
+
+msgid "Time of Death"
+msgstr "وقت الوفاة"
+
+msgid "Manner of Death"
+msgstr "طريقة الوفاة"
+
+msgid "Natural"
+msgstr "طبيعية"
+
+msgid "Accident"
+msgstr "حادث"
+
+msgid "Violence"
+msgstr "عنف"
+
+msgid "Undetermined / Under investigation"
+msgstr "غير محدد / قيد التحقيق"
+
+msgid "Immediate Cause"
+msgstr "السبب المباشر"
+
+msgid "Underlying Cause"
+msgstr "السبب الأساسي"
+
+msgid "Issuing"
+msgstr "الإصدار"
+
+msgid "Verification Code"
+msgstr "رمز التحقق"
+
+msgid "Issued By"
+msgstr "أصدره"
+
+msgid "Medical Report"
+msgstr "تقرير طبي"
+
+msgid "Fitness Certificate"
+msgstr "شهادة لياقة صحية"
+
+msgid "Birth Notification"
+msgstr "إشعار ولادة"
+
+msgid "Death Notification"
+msgstr "إشعار وفاة"
+
+msgid "The sick leave must end after it starts."
+msgstr "يجب أن تنتهي الإجازة المرضية بعد بدايتها."
+
+msgid "Please fill in: {0}"
+msgstr "يرجى ملء: {0}"
+
+msgid "Draft: not issued yet"
+msgstr "مسودة: لم تصدر بعد"
+
+msgid "No."
+msgstr "رقم"
+
+msgid "To:"
+msgstr "إلى:"
+
+msgid "Hospital stamp"
+msgstr "ختم المستشفى"
+
+msgid "Verification code:"
+msgstr "رمز التحقق:"
+
+msgid "The above patient was examined and needs a sick leave of {0} day(s), from {1} to {2}."
+msgstr "فُحص المريض المذكور أعلاه ويحتاج إجازة مرضية مدتها {0} يوم، من {1} إلى {2}."
+
+msgid "The above patient was examined and found medically fit, subject to the remarks below."
+msgstr "فُحص المريض المذكور أعلاه ووُجد لائقاً صحياً، مع مراعاة الملاحظات أدناه."
+
+msgid "This document is issued at the request of the patient for official use."
+msgstr "صدر هذا المستند بطلب من المريض لتقديمه إلى الجهات الرسمية."
+
+msgid "Documents"
+msgstr "المستندات"
+
+msgid "Consent Form"
+msgstr "استمارة موافقة"
+
+msgid "Consents"
+msgstr "الموافقات"
+
+msgid "Consent Forms"
+msgstr "استمارات الموافقة"
+
+msgid "Cashier Shift"
+msgstr "وردية الصندوق"
+
+msgid "Cashier Name"
+msgstr "اسم أمين الصندوق"
+
+msgid "Opened At"
+msgstr "وقت الفتح"
+
+msgid "Closed At"
+msgstr "وقت الإغلاق"
+
+msgid "Dinar Cash"
+msgstr "النقد بالدينار"
+
+msgid "Opening Cash (IQD)"
+msgstr "النقد الافتتاحي (دينار)"
+
+msgid "The dinars in the drawer when the shift starts."
+msgstr "الدنانير الموجودة في الصندوق عند بدء الوردية."
+
+msgid "Cash Received (IQD)"
+msgstr "النقد المستلم (دينار)"
+
+msgid "Cash Paid Out (IQD)"
+msgstr "النقد المدفوع (دينار)"
+
+msgid "Expected Cash (IQD)"
+msgstr "النقد المتوقع (دينار)"
+
+msgid "Opening cash + cash received - cash paid out."
+msgstr "النقد الافتتاحي + النقد المستلم - النقد المدفوع."
+
+msgid "Counted Cash (IQD)"
+msgstr "النقد المعدود (دينار)"
+
+msgid "Difference (IQD)"
+msgstr "الفرق (دينار)"
+
+msgid "Counted - expected: below zero is a shortage, above zero a surplus."
+msgstr "المعدود - المتوقع: بالسالب عجز، وبالموجب زيادة."
+
+msgid "Dollar Cash"
+msgstr "النقد بالدولار"
+
+msgid "Opening Cash (USD)"
+msgstr "النقد الافتتاحي (دولار)"
+
+msgid "The dollars in the drawer when the shift starts."
+msgstr "الدولارات الموجودة في الصندوق عند بدء الوردية."
+
+msgid "Cash Received (USD)"
+msgstr "النقد المستلم (دولار)"
+
+msgid "Cash Paid Out (USD)"
+msgstr "النقد المدفوع (دولار)"
+
+msgid "Expected Cash (USD)"
+msgstr "النقد المتوقع (دولار)"
+
+msgid "Counted Cash (USD)"
+msgstr "النقد المعدود (دولار)"
+
+msgid "Difference (USD)"
+msgstr "الفرق (دولار)"
+
+msgid "Totals by Mode of Payment"
+msgstr "المجاميع حسب طريقة الدفع"
+
+msgid "Totals"
+msgstr "المجاميع"
+
+msgid "Payments"
+msgstr "المدفوعات"
+
+msgid "Cashier Shift Total"
+msgstr "مجموع وردية الصندوق"
+
+msgid "Currency"
+msgstr "العملة"
+
+msgid "Cash"
+msgstr "نقد"
+
+msgid "Paid Out"
+msgstr "المدفوع"
+
+msgid "Net"
+msgstr "الصافي"
+
+msgid "ICU Flowsheet"
+msgstr "جدول متابعة العناية المركزة"
+
+msgid "Critical"
+msgstr "حرجة"
+
+msgid "Critical Values"
+msgstr "القيم الحرجة"
+
+msgid "Haemodynamics"
+msgstr "الدورة الدموية"
+
+msgid "MAP"
+msgstr "MAP"
+
+msgid "(systolic + 2 × diastolic) / 3"
+msgstr "(الانقباضي + 2 × الانبساطي) / 3"
+
+msgid "HR"
+msgstr "النبض"
+
+msgid "Rhythm"
+msgstr "النظم"
+
+msgid "Sinus"
+msgstr "جيبي"
+
+msgid "Atrial Fibrillation"
+msgstr "رجفان أذيني"
+
+msgid "SVT"
+msgstr "تسرع فوق بطيني"
+
+msgid "VT"
+msgstr "تسرع بطيني"
+
+msgid "Bradycardia"
+msgstr "بطء القلب"
+
+msgid "Paced"
+msgstr "منظم ضربات"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "CVP (cmH2O)"
+msgstr "الضغط الوريدي المركزي (سم ماء)"
+
+msgid "Temp (°C)"
+msgstr "الحرارة (°م)"
+
+msgid "Respiration"
+msgstr "التنفس"
+
+msgid "RR"
+msgstr "معدل التنفس"
+
+msgid "SpO2 (%)"
+msgstr "تشبع الأوكسجين (%)"
+
+msgid "Oxygen / Ventilation"
+msgstr "الأوكسجين / التنفس"
+
+msgid "Room Air"
+msgstr "هواء الغرفة"
+
+msgid "Nasal Cannula"
+msgstr "قنية أنفية"
+
+msgid "Face Mask"
+msgstr "قناع وجه"
+
+msgid "High-Flow Nasal Cannula"
+msgstr "قنية أنفية عالية التدفق"
+
+msgid "Non-Invasive (CPAP/BiPAP)"
+msgstr "غير غازي (CPAP/BiPAP)"
+
+msgid "Invasive Mechanical Ventilation"
+msgstr "تنفس اصطناعي غازي"
+
+msgid "Vent Mode"
+msgstr "نمط التنفس"
+
+msgid "A/C Volume"
+msgstr "A/C حجم"
+
+msgid "A/C Pressure"
+msgstr "A/C ضغط"
+
+msgid "SIMV"
+msgstr "SIMV"
+
+msgid "Pressure Support"
+msgstr "دعم بالضغط"
+
+msgid "CPAP"
+msgstr "CPAP"
+
+msgid "BiPAP"
+msgstr "BiPAP"
+
+msgid "PRVC"
+msgstr "PRVC"
+
+msgid "FiO2 (%)"
+msgstr "FiO2 (%)"
+
+msgid "O2 Flow (L/min)"
+msgstr "تدفق الأوكسجين (لتر/دقيقة)"
+
+msgid "PEEP"
+msgstr "PEEP"
+
+msgid "Vt (ml)"
+msgstr "الحجم المدّي (مل)"
+
+msgid "Set Rate"
+msgstr "المعدل المضبوط"
+
+msgid "GCS E"
+msgstr "GCS العين"
+
+msgid "GCS V"
+msgstr "GCS الكلام"
+
+msgid "Use 1 (T) for intubated patients."
+msgstr "استخدم 1 (T) للمرضى المنبَّبين."
+
+msgid "GCS M"
+msgstr "GCS الحركة"
+
+msgid "GCS"
+msgstr "GCS"
+
+msgid "RASS"
+msgstr "RASS"
+
+msgid "Pupils"
+msgstr "الحدقات"
+
+msgid "e.g. 3 mm equal, reactive"
+msgstr "مثلاً 3 ملم متساوية ومتفاعلة"
+
+msgid "Fluids and Infusions"
+msgstr "السوائل والمغذيات"
+
+msgid "Glucose (mg/dL)"
+msgstr "السكر (ملغم/دسل)"
+
+msgid "Intake (ml)"
+msgstr "السوائل الداخلة (مل)"
+
+msgid "Urine (ml)"
+msgstr "الإدرار (مل)"
+
+msgid "Drains (ml)"
+msgstr "المصارف (مل)"
+
+msgid "Infusions"
+msgstr "المغذيات المستمرة"
+
+msgid "Running infusions and rates, e.g. Noradrenaline 0.1 mcg/kg/min"
+msgstr "المغذيات الجارية ومعدلاتها، مثلاً نورأدرينالين 0.1 مكغم/كغم/دقيقة"
+
+msgid "Note"
+msgstr "الملاحظات"
+
+msgid "SOFA Score"
+msgstr "درجة SOFA"
+
+msgid "Assessed By"
+msgstr "قيّمه"
+
+msgid "SOFA"
+msgstr "SOFA"
+
+msgid "PaO2 (mmHg)"
+msgstr "PaO2 (ملم زئبق)"
+
+msgid "On Mechanical Ventilation"
+msgstr "على جهاز التنفس"
+
+msgid "PaO2/FiO2"
+msgstr "PaO2/FiO2"
+
+msgid "Cardiovascular"
+msgstr "القلب والأوعية"
+
+msgid "MAP (mmHg)"
+msgstr "MAP (ملم زئبق)"
+
+msgid "Vasopressors"
+msgstr "رافعات الضغط"
+
+msgid "No vasopressors"
+msgstr "بدون رافعات ضغط"
+
+msgid "Dopamine ≤ 5 or any Dobutamine"
+msgstr "دوبامين ≤ 5 أو أي جرعة دوبيوتامين"
+
+msgid "Dopamine > 5 or Adrenaline/Noradrenaline ≤ 0.1"
+msgstr "دوبامين > 5 أو أدرينالين/نورأدرينالين ≤ 0.1"
+
+msgid "Dopamine > 15 or Adrenaline/Noradrenaline > 0.1"
+msgstr "دوبامين > 15 أو أدرينالين/نورأدرينالين > 0.1"
+
+msgid "Coagulation / Liver"
+msgstr "التخثر / الكبد"
+
+msgid "Platelets (×10³/µL)"
+msgstr "الصفيحات (×10³/مكل)"
+
+msgid "Coagulation"
+msgstr "التخثر"
+
+msgid "Bilirubin (mg/dL)"
+msgstr "البيليروبين (ملغم/دسل)"
+
+msgid "Liver"
+msgstr "الكبد"
+
+msgid "CNS / Renal"
+msgstr "العصبي / الكلوي"
+
+msgid "CNS"
+msgstr "الجهاز العصبي"
+
+msgid "Creatinine (mg/dL)"
+msgstr "الكرياتينين (ملغم/دسل)"
+
+msgid "Urine Output 24h (ml)"
+msgstr "الإدرار خلال 24 ساعة (مل)"
+
+msgid "Renal"
+msgstr "الكلى"
+
+msgid "ICU Ventilator Day"
+msgstr "يوم تنفس اصطناعي"
+
+msgid "One row per calendar day a patient is on invasive mechanical ventilation, made from the ICU Flowsheet; billed once each."
+msgstr "سطر لكل يوم يكون فيه المريض على جهاز التنفس الاصطناعي الغازي، يُنشأ من جدول متابعة العناية المركزة ويُحاسَب مرة واحدة."
+
+msgid "Ventilator Day Item"
+msgstr "بند يوم جهاز التنفس"
+
+msgid "Billed once for each day an ICU patient is on invasive mechanical ventilation (ICU Flowsheet). Its price comes from the standard selling price list."
+msgstr "يُحاسَب مرة عن كل يوم يكون فيه مريض العناية على جهاز التنفس الاصطناعي الغازي (حسب جدول متابعة العناية المركزة). سعره من قائمة أسعار البيع القياسية."
+
+msgid "Require an Open Cashier Shift"
+msgstr "اشتراط فتح وردية صندوق"
+
+msgid "A patient's cash payment or refund is accepted only from a user who has opened a cashier shift. Every payment is linked to the open shift of the user who makes it, whether or not this is ticked."
+msgstr "لا تُقبل دفعة أو إرجاع نقدي لمريض إلا من مستخدم فتح وردية صندوق. كل دفعة تُربط بالوردية المفتوحة للمستخدم الذي سجّلها، سواء أُشِّر هذا الخيار أم لا."
+
+msgid "ICU Board"
+msgstr "لوحة العناية المركزة"
+
+msgid "Cashier Shifts"
+msgstr "ورديات الصندوق"
+
+msgid "Intensive Care"
+msgstr "العناية المركزة"
+
+msgid "Beds of this type are on the ICU Board and keep an ICU flowsheet (ICU, CCU, NICU...)"
+msgstr "أسرّة هذا النوع تظهر في لوحة العناية المركزة ويُسجَّل لها جدول متابعة العناية (عناية مركزة، عناية قلبية، خدج...)"
+
+msgid "The open shift of the user who made this payment"
+msgstr "الوردية المفتوحة للمستخدم الذي سجّل هذه الدفعة"
+
+msgid "Open your cashier shift before receiving or refunding cash (Cashier > Cashier Shift)."
+msgstr "افتح وردية الصندوق قبل استلام أو إرجاع النقد (الصندوق > وردية الصندوق)."
+
+msgid "No Open Cashier Shift"
+msgstr "لا توجد وردية صندوق مفتوحة"
+
+msgid "This payment belongs to the closed cashier shift {0}. Only an accounts manager can cancel it."
+msgstr "هذه الدفعة تابعة لوردية الصندوق المغلقة {0}. لا يلغيها إلا مدير الحسابات."
+
+msgid "Shift Closed"
+msgstr "الوردية مغلقة"
+
+msgid "The patient has only {0} paid in advance"
+msgstr "المريض دفع مقدماً {0} فقط"
+
+msgid "Refund to {0}"
+msgstr "إرجاع مبلغ إلى {0}"
+
+msgid "ICU critical values for {0}: {1}"
+msgstr "قيم حرجة في العناية المركزة للمريض {0}: {1}"
+
+msgid "Patient {0} not found"
+msgstr "المريض {0} غير موجود"
+
+msgid "Deposit for {0}"
+msgstr "سلفة من {0}"
+
+msgid "Opening cash cannot be negative"
+msgstr "النقد الافتتاحي لا يكون بالسالب"
+
+msgid "{0} already has an open cashier shift: {1}"
+msgstr "لدى {0} وردية صندوق مفتوحة بالفعل: {1}"
+
+msgid "Shift Already Open"
+msgstr "الوردية مفتوحة بالفعل"
+
+msgid "This cashier shift is closed: only its notes can be changed."
+msgstr "وردية الصندوق هذه مغلقة: تُعدَّل ملاحظاتها فقط."
+
+msgid "Cashier shift {0} is already closed."
+msgstr "وردية الصندوق {0} مغلقة بالفعل."
+
+msgid "Only the cashier of this shift or an accounts manager can close it."
+msgstr "لا يغلق هذه الوردية إلا أمين صندوقها أو مدير الحسابات."
+
+msgid "Counted cash cannot be negative"
+msgstr "النقد المعدود لا يكون بالسالب"
+
+msgid "Shift closed with a cash difference of {0} / {1}."
+msgstr "أُغلقت الوردية بفرق نقدي قدره {0} / {1}."
+
+msgid "Close Shift"
+msgstr "إغلاق الوردية"
+
+msgid "Print Closing Report"
+msgstr "طباعة تقرير الإغلاق"
+
+msgid "Count the cash in the drawer. Expected now: {0} and {1}."
+msgstr "اعدّ النقد الموجود في الصندوق. المتوقع الآن: {0} و {1}."
+
+msgid "Close this cashier shift? Its payments are then counted and can no longer be cancelled by the cashier."
+msgstr "إغلاق وردية الصندوق؟ بعدها تُحتسب دفعاتها ولا يستطيع أمين الصندوق إلغاءها."
+
+msgid "My Shift"
+msgstr "ورديتي"
+
+msgid "ICU readings are recorded only for an admitted patient ({0} is {1})"
+msgstr "قراءات العناية المركزة تُسجَّل لمريض راقد فقط ({0} حالته {1})"
+
+msgid "The diastolic pressure must be lower than the systolic"
+msgstr "يجب أن يكون الضغط الانبساطي أقل من الانقباضي"
+
+msgid "FiO2 must be between 21 and 100 %"
+msgstr "يجب أن تكون FiO2 بين 21 و 100 %"
+
+msgid "SpO2 cannot be above 100 %"
+msgstr "تشبع الأوكسجين لا يتجاوز 100 %"
+
+msgid "Critical values: {0}"
+msgstr "قيم حرجة: {0}"
+
+msgid "{0} is already counted as a ventilator day ({1})"
+msgstr "يوم {0} محسوب بالفعل كيوم تنفس اصطناعي ({1})"
+
+msgid "An invoiced ventilator day cannot be deleted"
+msgstr "لا يُحذف يوم تنفس اصطناعي تمت فوترته"
+
+msgid "Last Reading"
+msgstr "آخر قراءة"
+
+msgid "BP"
+msgstr "الضغط"
+
+msgid "Ventilator Days"
+msgstr "أيام التنفس الاصطناعي"
+
+msgid "Last SOFA"
+msgstr "آخر SOFA"
+
+msgid "On Ventilator"
+msgstr "على السونار"
+
+msgid "ICU Patients"
+msgstr "مرضى العناية المركزة"
+
+msgid "New Flowsheet Reading"
+msgstr "قراءة جديدة"
+
+msgid "Reference Type"
+msgstr "نوع المرجع"
+
+msgid "Ventilator"
+msgstr "جهاز التنفس"
+
+msgid "Ventilator Days Not Invoiced"
+msgstr "أيام تنفس اصطناعي غير مفوترة"
+
+msgid "{0} ventilator day(s) are not billed yet"
+msgstr "{0} يوم تنفس اصطناعي لم تُحاسَب بعد"
+
+msgid "Refund to Patient"
+msgstr "إرجاع مبلغ للمريض"
+
+msgid "Actions"
+msgstr "إجراءات"
+
+msgid "New {0}"
+msgstr "{0} جديد"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Pay"
+msgstr "دفع"
+
+msgid "Shift still open: figures are not final"
+msgstr "الوردية ما زالت مفتوحة: الأرقام غير نهائية"
+
+msgid "Cashier Shift Closing Report"
+msgstr "تقرير إغلاق وردية الصندوق"
+
+msgid "Cash in the Drawer"
+msgstr "النقد في الصندوق"
+
+msgid "Opening Cash"
+msgstr "النقد الافتتاحي"
+
+msgid "Cash Paid Out"
+msgstr "النقد المدفوع"
+
+msgid "Expected Cash"
+msgstr "النقد المتوقع"
+
+msgid "Counted Cash"
+msgstr "النقد المعدود"
+
+msgid "Difference"
+msgstr "الفرق"
+
+msgid "No payments in this shift"
+msgstr "لا توجد دفعات في هذه الوردية"
+
+msgid "Received From / Paid To"
+msgstr "المستلم منه / المدفوع له"
+
+msgid "Receipt"
+msgstr "قبض"
+
+msgid "Refund"
+msgstr "إرجاع"
+
+msgid "Received by (accounts)"
+msgstr "المستلم (الحسابات)"
+
+msgid "Contract {0} requires a pre-approval number for: {1}. Enter the Approval Number on the invoice first."
+msgstr "العقد {0} يتطلب رقم موافقة مسبقة لـ: {1}. اكتب رقم الموافقة على الفاتورة أولاً."
+
+msgid "Pre-approval Required"
+msgstr "مطلوب موافقة مسبقة"
+
+msgid "Not linked to a supplier"
+msgstr "غير مربوط بمورّد"
+
+msgid "Already billed for this period"
+msgstr "سبق تسجيل فاتورته لهذه الفترة"
+
+msgid "Doctor share of {0} from {1} to {2}: {3} services"
+msgstr "حصة الطبيب {0} من {1} إلى {2}: {3} خدمة"
+
+msgid "Doctor share {0} - {1}"
+msgstr "حصة الطبيب {0} - {1}"
+
+msgid "Doctor Share Of"
+msgstr "حصة الطبيب"
+
+msgid "Share From"
+msgstr "الحصة من"
+
+msgid "Share To"
+msgstr "الحصة إلى"
+
+msgid "Medico-Legal Register"
+msgstr "سجل حالات الطب العدلي"
+
+msgid "Please enter the facility the patient is transferred to."
+msgstr "يرجى إدخال الجهة التي نُقل إليها المريض."
+
+msgid "Critical triage level {0}: {1}"
+msgstr "مستوى فرز حرج {0}: {1}"
+
+msgid "Critical ER patient"
+msgstr "مريض طوارئ حرج"
+
+msgid "Shift Type {0} not found"
+msgstr "نوع الدوام {0} غير موجود"
+
+msgid "The rotation pattern is empty."
+msgstr "نمط التدوير فارغ."
+
+msgid "Unknown shift code: {0}"
+msgstr "رمز دوام غير معروف: {0}"
+
+msgid "The end date must be after the start date."
+msgstr "يجب أن يكون تاريخ النهاية بعد تاريخ البداية."
+
+msgid "{0} already has a shift on {1}."
+msgstr "{0} لديه دوام مسبقاً بتاريخ {1}."
+
+msgid "Overlapping Shifts"
+msgstr "تداخل الدوامات"
+
+msgid "{0} needs at least {1} hours of rest between the shifts of {2} and {3}."
+msgstr "{0} يحتاج {1} ساعات راحة على الأقل بين دوامي {2} و {3}."
+
+msgid "Minimum Rest Between Shifts"
+msgstr "أقل راحة بين الدوامات"
+
+msgid "Shift"
+msgstr "الدوام"
+
+msgid "On-Call"
+msgstr "خفارة"
+
+msgid "{0} means a day off in rotation patterns; choose another code."
+msgstr "{0} يعني يوم استراحة في نمط التدوير؛ اختر رمزاً آخر."
+
+msgid "The shift code {0} is already used by {1}."
+msgstr "رمز الدوام {0} مستخدم مسبقاً لـ {1}."
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Police Report No."
+msgstr "رقم الإخبار"
+
+msgid "No police report number yet"
+msgstr "لا يوجد رقم إخبار بعد"
+
+msgid "Medico-Legal Case"
+msgstr "حالة طب عدلي"
+
+msgid "Use Suggested ESI Level"
+msgstr "استخدم مستوى الفرز المقترح"
+
+msgid "This patient may have another file ({0})."
+msgstr "قد يكون لهذا المريض ملف آخر ({0})."
+
+msgid "Show"
+msgstr "عرض"
+
+msgid "Possible Duplicates"
+msgstr "ملفات مكررة محتملة"
+
+msgid "Merge Into This File"
+msgstr "دمج في هذا الملف"
+
+msgid "Move every visit, invoice, test and admission of {0} to this file and delete {0}? This cannot be undone."
+msgstr "نقل كل زيارات وفواتير وتحاليل ورقود {0} إلى هذا الملف وحذف {0}؟ لا يمكن التراجع عن ذلك."
+
+msgid "Merging Patient Files..."
+msgstr "جاري دمج ملفات المرضى..."
+
+msgid "Patient files merged"
+msgstr "تم دمج ملفات المرضى"
+
+msgid "This patient may already have a file: {0}. Check before using the new file; a Healthcare Administrator can merge the files."
+msgstr "قد يكون لهذا المريض ملف مسبقاً: {0}. تأكد قبل استخدام الملف الجديد؛ مدير الرعاية الصحية يستطيع دمج الملفات."
+
+msgid "Possible Duplicate Patient"
+msgstr "مريض مكرر محتمل"
+
+msgid "Only a Healthcare Administrator can merge patient files"
+msgstr "دمج ملفات المرضى لمدير الرعاية الصحية فقط"
+
+msgid "Select a different patient file to merge"
+msgstr "اختر ملف مريض آخر للدمج"
+
+msgid "Both files have an open admission. Discharge one first."
+msgstr "الملفان عليهما رقود مفتوح. أخرِج أحدهما أولاً."
+
+msgid "Merged patient file {0} into this file"
+msgstr "دُمج ملف المريض {0} في هذا الملف"
+
+msgid "On Duty Now"
+msgstr "المناوبون الآن"
+
+msgid "Triage Vital Signs"
+msgstr "العلامات الحيوية للفرز"
+
+msgid "Systolic BP"
+msgstr "الضغط الانقباضي"
+
+msgid "Diastolic BP"
+msgstr "الضغط الانبساطي"
+
+msgid "Pulse (bpm)"
+msgstr "النبض (نبضة/دقيقة)"
+
+msgid "Temperature (°C)"
+msgstr "درجة الحرارة (°م)"
+
+msgid "GCS (3-15)"
+msgstr "GCS (3-15)"
+
+msgid "Pain (0-10)"
+msgstr "الألم (0-10)"
+
+msgid "Suggested ESI Level"
+msgstr "مستوى الفرز المقترح (ESI)"
+
+msgid "From the vital signs and GCS"
+msgstr "من العلامات الحيوية وGCS"
+
+msgid "ESI Level"
+msgstr "مستوى الفرز (ESI)"
+
+msgid "The level decided by the triage staff; starts as the suggestion"
+msgstr "المستوى الذي يقرره كادر الفرز؛ يبدأ بالمقترح"
+
+msgid "1 - Resuscitation"
+msgstr "1 - إنعاش"
+
+msgid "2 - Emergent"
+msgstr "2 - طارئ"
+
+msgid "3 - Urgent"
+msgstr "3 - عاجل"
+
+msgid "4 - Less Urgent"
+msgstr "4 - أقل عجلة"
+
+msgid "5 - Non-Urgent"
+msgstr "5 - غير عاجل"
+
+msgid "Case Type and Medico-Legal"
+msgstr "نوع الحالة والطب العدلي"
+
+msgid "Case Type"
+msgstr "نوع الحالة"
+
+msgid "Medical"
+msgstr "مرضية"
+
+msgid "Trauma"
+msgstr "إصابة"
+
+msgid "Road Traffic Accident"
+msgstr "حادث سير"
+
+msgid "Assault"
+msgstr "اعتداء"
+
+msgid "Fall"
+msgstr "سقوط"
+
+msgid "Burn"
+msgstr "حرق"
+
+msgid "Poisoning"
+msgstr "تسمم"
+
+msgid "Gunshot / Blast Injury"
+msgstr "طلق ناري / انفجار"
+
+msgid "Obstetric"
+msgstr "نسائية وتوليد"
+
+msgid "Pediatric"
+msgstr "أطفال"
+
+msgid "Psychiatric"
+msgstr "نفسية"
+
+msgid "Brought By / Companion"
+msgstr "الجالب / المرافق"
+
+msgid "Companion Phone"
+msgstr "هاتف المرافق"
+
+msgid "Police Station"
+msgstr "مركز الشرطة"
+
+msgid "Police Notified At"
+msgstr "وقت إبلاغ الشرطة"
+
+msgid "Seen by Doctor"
+msgstr "فحصه الطبيب"
+
+msgid "Set when the attending doctor is named; correct it if the doctor saw the patient earlier"
+msgstr "يُسجَّل عند تحديد الطبيب المعالج؛ صحّحه إذا فحص الطبيب المريض قبل ذلك"
+
+msgid "Transferred To"
+msgstr "نُقل إلى"
+
+msgid "Referred to Clinic"
+msgstr "محال للعيادة الخارجية"
+
+msgid "Left Against Medical Advice"
+msgstr "خرج على مسؤوليته"
+
+msgid "Name Key"
+msgstr "مفتاح الاسم"
+
+msgid "Mother Name Key"
+msgstr "مفتاح اسم الأم"
+
+msgid "Approval Number"
+msgstr "رقم الموافقة"
+
+msgid "The contracted company's pre-approval number, for services that need it"
+msgstr "رقم الموافقة المسبقة من الشركة المتعاقدة، للخدمات التي تحتاجها"
+
+msgid "Night / Friday Surcharge %"
+msgstr "نسبة أجور الليل / الجمعة %"
+
+msgid "Added to the visit fee because the visit was at night or on a Friday (Shifa Settings)"
+msgstr "أضيفت لأجور الزيارة لأنها كانت ليلاً أو يوم جمعة (إعدادات شفاء)"
+
+msgid "Code"
+msgstr "الرمز"
+
+msgid "Short code used in duty roster rotation patterns, e.g. M, E, N"
+msgstr "رمز قصير يُستخدم في نمط تدوير جدول المناوبات، مثل M و E و N"
+
+msgid "On-call shifts are exempt from the minimum rest between shifts"
+msgstr "دوامات الخفارة مستثناة من أقل راحة بين الدوامات"
+
+msgid "Duty Roster"
+msgstr "جدول المناوبات"
+
+msgid "Duty Rosters"
+msgstr "جداول المناوبات"
+
+msgid "Duty Roster Employee"
+msgstr "موظف جدول المناوبات"
+
+msgid "ASA Class"
+msgstr "تصنيف ASA"
+
+msgid "Elective"
+msgstr "مخطط لها"
+
+msgid "Laterality"
+msgstr "الجهة"
+
+msgid "Not Applicable"
+msgstr "لا ينطبق"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Bilateral"
+msgstr "الجهتين"
+
+msgid "Regional Block"
+msgstr "تخدير ناحي"
+
+msgid "Surgical Safety Checklist"
+msgstr "قائمة التحقق لسلامة الجراحة"
+
+msgid "Sign In (before anaesthesia)"
+msgstr "قبل التخدير (Sign In)"
+
+msgid "Time Out (before the incision)"
+msgstr "وقفة التأكد قبل الشق (Time Out)"
+
+msgid "Sign Out (before leaving the theatre)"
+msgstr "قبل مغادرة الصالة (Sign Out)"
+
+msgid "Checklist (%)"
+msgstr "قائمة التحقق (%)"
+
+msgid "WHO checklist - {0} incomplete:"
+msgstr "قائمة منظمة الصحة العالمية - {0} غير مكتملة:"
+
+msgid "Patient identity, site and procedure confirmed"
+msgstr "تم تأكيد هوية المريض والموضع والعملية"
+
+msgid "Surgical site marked"
+msgstr "تم تأشير موضع العملية"
+
+msgid "Consent signed"
+msgstr "تم توقيع الموافقة"
+
+msgid "Anaesthesia machine and medication check complete"
+msgstr "اكتمل فحص جهاز وأدوية التخدير"
+
+msgid "Known allergies reviewed"
+msgstr "تمت مراجعة الحساسية المعروفة"
+
+msgid "All team members introduced by name and role"
+msgstr "تم تعريف كل أعضاء الفريق بالاسم والدور"
+
+msgid "Antibiotic prophylaxis given within the last 60 minutes"
+msgstr "أُعطي المضاد الحيوي الوقائي خلال آخر 60 دقيقة"
+
+msgid "Essential imaging displayed"
+msgstr "الصور الأساسية معروضة"
+
+msgid "Name of the procedure recorded"
+msgstr "تم تسجيل اسم العملية"
+
+msgid "Instrument, sponge and needle counts correct"
+msgstr "عدّ الآلات والشاش والإبر صحيح"
+
+msgid "Specimen labelled"
+msgstr "تم تأشير العينة"
+
+msgid "Equipment problems addressed"
+msgstr "تمت معالجة مشاكل الأجهزة"
+
+msgid "Pre-operative Diagnosis"
+msgstr "التشخيص قبل العملية"
+
+msgid "Post-operative Diagnosis"
+msgstr "التشخيص بعد العملية"
+
+msgid "Complications"
+msgstr "المضاعفات"
+
+msgid "Estimated Blood Loss (ml)"
+msgstr "النزف التقديري (مل)"
+
+msgid "Blood Units Transfused"
+msgstr "وحدات الدم المنقولة"
+
+msgid "Specimen Sent to Histopathology"
+msgstr "أُرسلت عينة للنسيج"
+
+msgid "Operation Category"
+msgstr "صنف العملية"
+
+msgid "Minor Operation"
+msgstr "عملية صغرى"
+
+msgid "Intermediate Operation"
+msgstr "عملية متوسطة"
+
+msgid "Major Operation"
+msgstr "عملية كبرى"
+
+msgid "Super Major Operation"
+msgstr "عملية فوق الكبرى"
+
+msgid "Minor, intermediate, major or super major: how operations are counted in the Ministry of Health statistics."
+msgstr "صغرى أو متوسطة أو كبرى أو فوق الكبرى: كيف تُحسب العمليات في إحصائية وزارة الصحة."
+
+msgid "Generate Again"
+msgstr "إعادة التوليد"
+
+msgid "Generate Shift Assignments"
+msgstr "توليد تعيينات الدوام"
+
+msgid "{0} shifts assigned"
+msgstr "تم تعيين {0} دوام"
+
+msgid "The shifts made by this roster are cancelled and made again. Continue?"
+msgstr "الدوامات التي عملها هذا الجدول تُلغى وتُعمل من جديد. متابعة؟"
+
+msgid "Shift Assignments"
+msgstr "تعيينات الدوام"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Generated"
+msgstr "تم التوليد"
+
+msgid "Rotation"
+msgstr "التدوير"
+
+msgid "Rotation Pattern"
+msgstr "نمط التدوير"
+
+msgid "Shift codes separated by commas (the Code on each Shift Type); O is a day off. The pattern repeats over the period."
+msgstr "رموز الدوامات مفصولة بفوارز (الرمز في كل نوع دوام)؛ O يعني استراحة. يتكرر النمط على طول الفترة."
+
+msgid "Stagger Start"
+msgstr "بداية متدرجة"
+
+msgid "Each employee starts further along the pattern, so every shift is covered every day"
+msgstr "كل موظف يبدأ من نقطة أبعد في النمط، فيُغطّى كل دوام كل يوم"
+
+msgid "Shifts"
+msgstr "الدوامات"
+
+msgid "Row {0}: {1} is listed twice"
+msgstr "السطر {0}: {1} مكرر"
+
+msgid "Designation"
+msgstr "المسمى الوظيفي"
+
+msgid "Patient Share by Service Type"
+msgstr "نسبة تحمّل المريض حسب نوع الخدمة"
+
+msgid "A different patient share for some service types (medicines 25%, bed days 10%...). Services of other types keep the share above."
+msgstr "نسبة تحمّل مختلفة لبعض أنواع الخدمات (الأدوية 25%، أيام الرقود 10%...). بقية الخدمات تبقى على النسبة أعلاه."
+
+msgid "Pre-approval"
+msgstr "الموافقة المسبقة"
+
+msgid "Services the company must approve first: the invoice is not split without the approval number."
+msgstr "خدمات يجب أن توافق عليها الشركة أولاً: لا تُقسَم الفاتورة بدون رقم الموافقة."
+
+msgid "Items Requiring Pre-approval"
+msgstr "مواد تحتاج موافقة مسبقة"
+
+msgid "Row {0}: Patient Share % must be between 0 and 100"
+msgstr "السطر {0}: نسبة تحمّل المريض يجب أن تكون بين 0 و 100"
+
+msgid "Payer Contract Approval Item"
+msgstr "مادة تحتاج موافقة الجهة المتعاقدة"
+
+msgid "Payer Contract Service Share"
+msgstr "نسبة التحمّل حسب الخدمة"
+
+msgid "Part of these services the patient pays; the contract-wide share applies to the other services."
+msgstr "الجزء الذي يدفعه المريض من هذه الخدمات؛ نسبة العقد العامة تُطبق على بقية الخدمات."
+
+msgid "Requires Pre-approval"
+msgstr "يتطلب موافقة مسبقة"
+
+msgid "Minimum Rest Between Shifts (Hours)"
+msgstr "أقل راحة بين الدوامات (ساعة)"
+
+msgid "Hours an employee must rest between two shifts; on-call shift types are exempt. Two shifts may never overlap."
+msgstr "الساعات التي يجب أن يرتاحها الموظف بين دوامين؛ دوامات الخفارة مستثناة. لا يجوز تداخل دوامين أبداً."
+
+msgid "Night and Friday Surcharge"
+msgstr "أجور الليل والجمعة"
+
+msgid "Surcharge %"
+msgstr "نسبة الزيادة %"
+
+msgid "Added to the visit fee of a visit at night or on Friday. 0 turns the surcharge off."
+msgstr "تضاف لأجور الزيارة ليلاً أو يوم الجمعة. 0 يوقف الزيادة."
+
+msgid "Night Starts At"
+msgstr "يبدأ الليل الساعة"
+
+msgid "Night Ends At"
+msgstr "ينتهي الليل الساعة"
+
+msgid "Surcharge on Fridays"
+msgstr "زيادة يوم الجمعة"
+
+msgid "The whole of Friday counts as night."
+msgstr "يوم الجمعة كله يُحسب ليلاً."
+
+msgid "On Clinic Consultations"
+msgstr "على كشفيات العيادات"
+
+msgid "The doctor's fee of a clinic appointment, by its booked time."
+msgstr "أجور الطبيب لموعد العيادة، حسب وقت الحجز."
+
+msgid "On Emergency Visits"
+msgstr "على مراجعات الطوارئ"
+
+msgid "The emergency visit fee, by the arrival time."
+msgstr "أجور مراجعة الطوارئ، حسب وقت الوصول."
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Theatre List"
+msgstr "قائمة عمليات اليوم"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "None"
+msgstr "لا يوجد"
+
+msgid "Purchase Invoices for Visiting Doctors"
+msgstr "فواتير شراء للأطباء الزائرين"
+
+msgid "Make a draft purchase invoice for the share of each doctor who is not an employee and has a supplier?"
+msgstr "عمل فاتورة شراء (مسودة) لحصة كل طبيب غير موظف ومربوط بمورّد؟"
+
+msgid "Draft purchase invoices: {0}"
+msgstr "فواتير شراء مسودة: {0}"
+
+msgid "Purchase Invoices"
+msgstr "فواتير الشراء"
+
+msgid "Downtime Census"
+msgstr "كشف المرضى عند انقطاع النظام"
+
+msgid "Keep this copy on the ward. If the system is unavailable, tick the doses given on it and enter them in the system when it is back."
+msgstr "احتفظ بهذه النسخة في الردهة. إذا توقف النظام، أشّر الجرعات المعطاة عليها وأدخلها في النظام عند رجوعه."
+
+msgid "Doses to Give"
+msgstr "الجرعات المطلوبة"
+
+msgid "No admitted patients."
+msgstr "لا يوجد مرضى راقدون."
+
+msgid "Age / Gender"
+msgstr "العمر / الجنس"
+
+msgid "Active Medication Orders"
+msgstr "أوامر الأدوية الجارية"
+
+msgid "{0} Years"
+msgstr "{0} سنة"
+
+msgid "{0} Months"
+msgstr "{0} شهر"
+
+msgid "Minutes to Doctor"
+msgstr "دقائق حتى الطبيب"
+
+msgid "Average Minutes to Doctor"
+msgstr "متوسط الدقائق حتى الطبيب"
+
+msgid "Missing"
+msgstr "غير موجود"
+
+msgid "Medico-Legal Cases"
+msgstr "حالات الطب العدلي"
+
+msgid "Without Police Report No."
+msgstr "بدون رقم إخبار"
+
+msgid "MoH Monthly Statistics"
+msgstr "الإحصائية الشهرية لوزارة الصحة"
+
+msgid "Section"
+msgstr "القسم"
+
+msgid "Indicator"
+msgstr "المؤشر"
+
+msgid "Total"
+msgstr "المجموع"
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "New"
+msgstr "جديد"
+
+msgid "Follow-up"
+msgstr "مراجعة"
+
+msgid "Under 1"
+msgstr "أقل من سنة"
+
+msgid "Total Outpatient Visits"
+msgstr "مجموع مراجعات العيادات"
+
+msgid "Admitted from Emergency"
+msgstr "رقود من الطوارئ"
+
+msgid "Deaths"
+msgstr "الوفيات"
+
+msgid "Occupied Bed-Days"
+msgstr "أيام الأسرّة المشغولة"
+
+msgid "Bed Occupancy Rate (%)"
+msgstr "نسبة إشغال الأسرّة (%)"
+
+msgid "Average Length of Stay (Days)"
+msgstr "معدل مدة الرقود (أيام)"
+
+msgid "Operations Performed"
+msgstr "العمليات المنجزة"
+
+msgid "Category Not Set"
+msgstr "الصنف غير محدد"
+
+msgid "Deliveries"
+msgstr "الولادات"
+
+msgid "Caesarean Sections"
+msgstr "العمليات القيصرية"
+
+msgid "Live Births"
+msgstr "ولادات حية"
+
+msgid "Stillbirths"
+msgstr "ولادات ميتة"
+
+msgid "At"
+msgstr "في"
+
+msgid "Leave empty for now"
+msgstr "اتركه فارغاً للوقت الحالي"
+
+msgid "From"
+msgstr "من"
+
+msgid "To"
+msgstr "إلى"
+
+msgid "On Duty"
+msgstr "على الدوام"
+
+msgid "Shift Type"
+msgstr "نوع الدوام"
+
+msgid "Pregnancy Risk Factor"
+msgstr "عامل خطورة الحمل"
+
+msgid "Risk Factor"
+msgstr "عامل الخطورة"
+
+msgid "Pregnancy Risk Factor Item"
+msgstr "عامل خطورة الحمل (بند)"
+
+msgid "Antenatal Visit"
+msgstr "زيارة متابعة حمل"
+
+msgid "GA (w+d)"
+msgstr "عمر الحمل (أسبوع+يوم)"
+
+msgid "GA (weeks)"
+msgstr "عمر الحمل (أسابيع)"
+
+msgid "Fundal Height (cm)"
+msgstr "ارتفاع قاع الرحم (سم)"
+
+msgid "Fetal Heart Rate (bpm)"
+msgstr "نبض قلب الجنين (نبضة/د)"
+
+msgid "Fetal Movements Felt"
+msgstr "الشعور بحركة الجنين"
+
+msgid "Presentation"
+msgstr "المجيء"
+
+msgid "Not Determined"
+msgstr "غير محدد"
+
+msgid "Cephalic"
+msgstr "رأسي"
+
+msgid "Breech"
+msgstr "مقعدي"
+
+msgid "Transverse"
+msgstr "مستعرض"
+
+msgid "Urine Protein"
+msgstr "بروتين البول"
+
+msgid "Negative"
+msgstr "سالب"
+
+msgid "Trace"
+msgstr "أثر"
+
+msgid "+"
+msgstr "+"
+
+msgid "++"
+msgstr "++"
+
+msgid "+++"
+msgstr "+++"
+
+msgid "Oedema"
+msgstr "الوذمة"
+
+msgid "Hb (g/dL)"
+msgstr "الهيموغلوبين (غم/دل)"
+
+msgid "Ultrasound"
+msgstr "السونار"
+
+msgid "Pregnancy"
+msgstr "الحمل"
+
+msgid "Rh Negative"
+msgstr "Rh سالب"
+
+msgid "Obstetrician"
+msgstr "طبيب التوليد"
+
+msgid "Obstetrician Name"
+msgstr "اسم طبيب التوليد"
+
+msgid "Ongoing"
+msgstr "جارٍ"
+
+msgid "Gave Birth"
+msgstr "ولدت"
+
+msgid "Miscarriage"
+msgstr "إجهاض"
+
+msgid "Risk Level"
+msgstr "مستوى الخطورة"
+
+msgid "Low Risk"
+msgstr "منخفض الخطورة"
+
+msgid "High Risk"
+msgstr "عالي الخطورة"
+
+msgid "Last Menstrual Period"
+msgstr "آخر دورة شهرية"
+
+msgid "Expected Date of Delivery (EDD)"
+msgstr "موعد الولادة المتوقع"
+
+msgid "Naegele rule (LMP + 280 days). Can be corrected after the dating scan."
+msgstr "قاعدة نيجيل (آخر دورة + 280 يوماً). يمكن تصحيحها بعد سونار التأريخ."
+
+msgid "Gestational Age (w+d)"
+msgstr "عمر الحمل (أسبوع+يوم)"
+
+msgid "Trimester"
+msgstr "الثلث"
+
+msgid "Obstetric History"
+msgstr "السوابق التوليدية"
+
+msgid "Gravida"
+msgstr "عدد مرات الحمل (G)"
+
+msgid "Para"
+msgstr "عدد الولادات (P)"
+
+msgid "Abortions"
+msgstr "الإجهاضات (A)"
+
+msgid "Living Children"
+msgstr "الأطفال الأحياء (L)"
+
+msgid "Previous Caesareans"
+msgstr "القيصريات السابقة"
+
+msgid "Multiple Pregnancy"
+msgstr "تعدد الأجنة"
+
+msgid "Singleton"
+msgstr "مفرد"
+
+msgid "Twins"
+msgstr "توأم"
+
+msgid "Triplets or more"
+msgstr "ثلاثة توائم أو أكثر"
+
+msgid "Antenatal Visits"
+msgstr "زيارات متابعة الحمل"
+
+msgid "Delivery Newborn"
+msgstr "مولود الولادة"
+
+msgid "Baby Name"
+msgstr "اسم الطفل"
+
+msgid "Head Circumference (cm)"
+msgstr "محيط الرأس (سم)"
+
+msgid "APGAR 1 min"
+msgstr "أبغار دقيقة 1"
+
+msgid "APGAR 5 min"
+msgstr "أبغار دقيقة 5"
+
+msgid "Outcome"
+msgstr "النتيجة"
+
+msgid "Admitted to NICU"
+msgstr "أُدخل الخدج"
+
+msgid "Low Birth Weight"
+msgstr "وزن ولادة منخفض"
+
+msgid "Low APGAR"
+msgstr "أبغار منخفض"
+
+msgid "Baby File"
+msgstr "ملف الطفل"
+
+msgid "Delivery Record"
+msgstr "سجل الولادة"
+
+msgid "Delivery Time"
+msgstr "وقت الولادة"
+
+msgid "GA at Delivery"
+msgstr "عمر الحمل عند الولادة"
+
+msgid "Midwife"
+msgstr "القابلة"
+
+msgid "Labour and Delivery"
+msgstr "المخاض والولادة"
+
+msgid "Mode of Delivery"
+msgstr "طريقة الولادة"
+
+msgid "Normal Vaginal Delivery"
+msgstr "ولادة طبيعية"
+
+msgid "Vacuum Assisted"
+msgstr "بالشفط (الفاكيوم)"
+
+msgid "Forceps"
+msgstr "بالملقط"
+
+msgid "Elective Caesarean"
+msgstr "قيصرية مخططة"
+
+msgid "Emergency Caesarean"
+msgstr "قيصرية طارئة"
+
+msgid "Vaginal Breech"
+msgstr "مقعدي مهبلي"
+
+msgid "Caesarean Indication"
+msgstr "سبب العملية القيصرية"
+
+msgid "Epidural"
+msgstr "فوق الجافية"
+
+msgid "Spinal"
+msgstr "شوكي"
+
+msgid "Labour Onset"
+msgstr "بدء المخاض"
+
+msgid "Spontaneous"
+msgstr "عفوي"
+
+msgid "Induced"
+msgstr "محرَّض"
+
+msgid "No Labour"
+msgstr "بدون مخاض"
+
+msgid "Perineum"
+msgstr "العجان"
+
+msgid "Intact"
+msgstr "سليم"
+
+msgid "1st Degree Tear"
+msgstr "تمزق من الدرجة الأولى"
+
+msgid "2nd Degree Tear"
+msgstr "تمزق من الدرجة الثانية"
+
+msgid "3rd Degree Tear"
+msgstr "تمزق من الدرجة الثالثة"
+
+msgid "4th Degree Tear"
+msgstr "تمزق من الدرجة الرابعة"
+
+msgid "Episiotomy"
+msgstr "بضع العجان"
+
+msgid "Placenta"
+msgstr "المشيمة"
+
+msgid "Complete and Intact"
+msgstr "كاملة وسليمة"
+
+msgid "Incomplete"
+msgstr "غير كاملة"
+
+msgid "Manual Removal"
+msgstr "إزالة يدوية"
+
+msgid "Blood Loss (ml)"
+msgstr "فقدان الدم (مل)"
+
+msgid "Postpartum Haemorrhage"
+msgstr "نزف ما بعد الولادة"
+
+msgid "Newborns"
+msgstr "المواليد"
+
+msgid "Growth Measurement"
+msgstr "قياس النمو"
+
+msgid "Age (months)"
+msgstr "العمر (أشهر)"
+
+msgid "Measurements"
+msgstr "القياسات"
+
+msgid "Length / Height (cm)"
+msgstr "الطول (سم)"
+
+msgid "WHO Z-scores"
+msgstr "مؤشرات Z لمنظمة الصحة العالمية"
+
+msgid "Weight-for-Age Z"
+msgstr "مؤشر Z للوزن حسب العمر"
+
+msgid "Height-for-Age Z"
+msgstr "مؤشر Z للطول حسب العمر"
+
+msgid "Head Circumference Z"
+msgstr "مؤشر Z لمحيط الرأس"
+
+msgid "Has Z-scores"
+msgstr "يحتوي مؤشرات Z"
+
+msgid "Growth Problem"
+msgstr "مشكلة نمو"
+
+msgid "Growth Chart"
+msgstr "مخطط النمو"
+
+msgid "Developmental Milestone"
+msgstr "مرحلة تطور"
+
+msgid "Development Domain"
+msgstr "مجال التطور"
+
+msgid "Gross Motor"
+msgstr "الحركة الكبرى"
+
+msgid "Fine Motor"
+msgstr "الحركة الدقيقة"
+
+msgid "Social / Emotional"
+msgstr "الاجتماعي / العاطفي"
+
+msgid "Usual Age (months)"
+msgstr "العمر المعتاد (أشهر)"
+
+msgid "Refer If Not Achieved By (months)"
+msgstr "يُحال إن لم يتحقق قبل (أشهر)"
+
+msgid "Milestone Checklist Item"
+msgstr "مرحلة تطور الطفل"
+
+msgid "Achieved"
+msgstr "تحقق"
+
+msgid "Achieved at (months)"
+msgstr "تحقق عند (أشهر)"
+
+msgid "Not Yet Due"
+msgstr "لم يحن وقته"
+
+msgid "Achieved Late"
+msgstr "تحقق متأخراً"
+
+msgid "Delayed - Refer"
+msgstr "متأخر - يُحال"
+
+msgid "Milestone Checklist"
+msgstr "مراحل تطور الطفل"
+
+msgid "Delayed Milestones"
+msgstr "المراحل المتأخرة"
+
+msgid "Developmental Milestones"
+msgstr "مراحل التطور"
+
+msgid "Vaccine"
+msgstr "اللقاح"
+
+msgid "Protects Against"
+msgstr "يحمي من"
+
+msgid "Route of Administration"
+msgstr "طريقة الإعطاء"
+
+msgid "Intramuscular"
+msgstr "عضلي"
+
+msgid "Subcutaneous"
+msgstr "تحت الجلد"
+
+msgid "Intradermal"
+msgstr "داخل الجلد"
+
+msgid "Intranasal"
+msgstr "عن طريق الأنف"
+
+msgid "Default Site"
+msgstr "موضع الإعطاء الافتراضي"
+
+msgid "Left Arm"
+msgstr "الذراع الأيسر"
+
+msgid "Right Arm"
+msgstr "الذراع الأيمن"
+
+msgid "Left Thigh"
+msgstr "الفخذ الأيسر"
+
+msgid "Right Thigh"
+msgstr "الفخذ الأيمن"
+
+msgid "Mouth"
+msgstr "الفم"
+
+msgid "Supplement (not a vaccine)"
+msgstr "مكمل (ليس لقاحاً)"
+
+msgid "e.g. Vitamin A drops given with the schedule."
+msgstr "مثال: قطرات فيتامين A التي تُعطى مع الجدول."
+
+msgid "Leave empty when the vaccine is given free of charge."
+msgstr "اتركه فارغاً عندما يُعطى اللقاح مجاناً."
+
+msgid "Immunization Schedule Dose"
+msgstr "جرعة جدول التمنيع"
+
+msgid "e.g. 1st dose, Booster"
+msgstr "مثال: الجرعة الأولى، معززة"
+
+msgid "Age Unit"
+msgstr "وحدة العمر"
+
+msgid "Age (days)"
+msgstr "العمر (أيام)"
+
+msgid "Immunization Schedule"
+msgstr "جدول التمنيع"
+
+msgid "Default for Children"
+msgstr "الافتراضي للأطفال"
+
+msgid "Doses"
+msgstr "الجرعات"
+
+msgid "Vaccination"
+msgstr "التلقيح"
+
+msgid "Dose Due Date"
+msgstr "موعد الجرعة"
+
+msgid "Not Given"
+msgstr "لم تُعطَ"
+
+msgid "Schedule Dose"
+msgstr "جرعة الجدول"
+
+msgid "Given On"
+msgstr "أُعطيت في"
+
+msgid "Batch / Lot No."
+msgstr "رقم الوجبة / التشغيلة"
+
+msgid "Vaccine Expiry"
+msgstr "انتهاء صلاحية اللقاح"
+
+msgid "Given Elsewhere"
+msgstr "أُعطيت في مكان آخر"
+
+msgid "Dose given in a primary health care centre or another facility."
+msgstr "جرعة أُعطيت في مركز رعاية صحية أولية أو مؤسسة أخرى."
+
+msgid "Injection Site"
+msgstr "موضع الحقن"
+
+msgid "Adverse Event Following Immunization"
+msgstr "الأحداث الضارة التالية للتمنيع"
+
+msgid "Adverse Event (AEFI)"
+msgstr "حدث ضار بعد التلقيح (AEFI)"
+
+msgid "AEFI Details"
+msgstr "تفاصيل الحدث الضار"
+
+msgid "Severely underweight"
+msgstr "نقص وزن شديد"
+
+msgid "Possible overweight"
+msgstr "احتمال زيادة الوزن"
+
+msgid "Severely stunted"
+msgstr "تقزم شديد"
+
+msgid "Stunted"
+msgstr "تقزم"
+
+msgid "Microcephaly"
+msgstr "صغر الرأس"
+
+msgid "Macrocephaly"
+msgstr "كبر الرأس"
+
+msgid "Normal growth"
+msgstr "نمو طبيعي"
+
+msgid "The growth chart needs the child's gender and date of birth"
+msgstr "مخطط النمو يحتاج جنس الطفل وتاريخ ميلاده"
+
+msgid "Suspected pre-eclampsia"
+msgstr "اشتباه تسمم الحمل"
+
+msgid "Hypertension"
+msgstr "ارتفاع ضغط الدم"
+
+msgid "Abnormal fetal heart rate"
+msgstr "نبض جنين غير طبيعي"
+
+msgid "Anaemia"
+msgstr "فقر الدم"
+
+msgid "Severe oedema"
+msgstr "وذمة شديدة"
+
+msgid "Baby of {0}"
+msgstr "مولود {0}"
+
+msgid "Submit the delivery first"
+msgstr "أرسل (اعتمد) سجل الولادة أولاً"
+
+msgid "Post-term pregnancy (41+ weeks): {0}"
+msgstr "حمل متأخر (41 أسبوعاً فأكثر): {0}"
+
+msgid "At birth"
+msgstr "عند الولادة"
+
+msgid "Please define a default immunization schedule."
+msgstr "يرجى تحديد جدول تمنيع افتراضي."
+
+msgid "Please set the date of birth of {0}."
+msgstr "يرجى تحديد تاريخ ميلاد {0}."
+
+msgid "{0} past doses recorded as given elsewhere."
+msgstr "تم تسجيل {0} جرعات سابقة كمعطاة في مكان آخر."
+
+msgid "A pregnancy file is opened for a female patient"
+msgstr "ملف الحمل يُفتح لمريضة أنثى فقط"
+
+msgid "The last menstrual period cannot be in the future."
+msgstr "لا يمكن أن تكون آخر دورة شهرية في المستقبل."
+
+msgid "The expected delivery date must be after the LMP."
+msgstr "يجب أن يكون موعد الولادة المتوقع بعد آخر دورة شهرية."
+
+msgid "{0} already has an ongoing pregnancy ({1})."
+msgstr "لدى {0} حمل جارٍ بالفعل ({1})."
+
+msgid "Row {0}: the diastolic pressure must be lower than the systolic"
+msgstr "السطر {0}: الضغط الانبساطي يجب أن يكون أقل من الانقباضي"
+
+msgid "Antenatal visit alert ({0} weeks): {1}"
+msgstr "تنبيه زيارة متابعة الحمل ({0} أسبوع): {1}"
+
+msgid "Invalid status"
+msgstr "حالة غير صحيحة"
+
+msgid "The inpatient record is of another patient"
+msgstr "سجل الرقود يعود لمريض آخر"
+
+msgid "APGAR scores are between 0 and 10."
+msgstr "درجات أبغار بين 0 و 10."
+
+msgid "Please record the newborn(s) first."
+msgstr "يرجى تسجيل المولود (المواليد) أولاً."
+
+msgid "The pregnancy {0} is not ongoing"
+msgstr "الحمل {0} ليس جارياً"
+
+msgid "The measurement date cannot be in the future"
+msgstr "لا يمكن أن يكون تاريخ القياس في المستقبل"
+
+msgid "The measurement date is before the date of birth"
+msgstr "تاريخ القياس قبل تاريخ الميلاد"
+
+msgid "Please check the measurement values."
+msgstr "يرجى التحقق من قيم القياس."
+
+msgid "A disabled schedule cannot be the default"
+msgstr "الجدول المعطل لا يكون افتراضياً"
+
+msgid "The vaccine batch was expired on the date it was given."
+msgstr "كانت وجبة اللقاح منتهية الصلاحية في تاريخ إعطائها."
+
+msgid "This dose is already billed"
+msgstr "هذه الجرعة محاسَب عليها بالفعل"
+
+msgid "This dose is already given"
+msgstr "هذه الجرعة معطاة بالفعل"
+
+msgid "Please enter the batch / lot number of {0} before giving it."
+msgstr "يرجى إدخال رقم الوجبة / التشغيلة لـ {0} قبل إعطائه."
+
+msgid "Print Antenatal Card"
+msgstr "طباعة بطاقة متابعة الحمل"
+
+msgid "Record Delivery"
+msgstr "تسجيل الولادة"
+
+msgid "Close this pregnancy as a miscarriage?"
+msgstr "إغلاق هذا الحمل كإجهاض؟"
+
+msgid "Post-term pregnancy (41+ weeks)"
+msgstr "حمل متأخر (41 أسبوعاً فأكثر)"
+
+msgid "Last visit"
+msgstr "آخر زيارة"
+
+msgid "Give"
+msgstr "إعطاء"
+
+msgid "Print Vaccination Card"
+msgstr "طباعة بطاقة التلقيح"
+
+msgid "Give {0}"
+msgstr "إعطاء {0}"
+
+msgid "{0} delayed milestone(s): refer for assessment"
+msgstr "{0} مرحلة تطور متأخرة: يُحال للتقييم"
+
+msgid "Load Milestones"
+msgstr "تحميل مراحل التطور"
+
+msgid "Register Newborns as Patients"
+msgstr "فتح ملفات للمواليد"
+
+msgid "Specialty Clinics"
+msgstr "العيادات التخصصية"
+
+msgid "Pregnancies"
+msgstr "حالات الحمل"
+
+msgid "Growth Measurements"
+msgstr "قياسات النمو"
+
+msgid "Vaccinations"
+msgstr "التلقيحات"
+
+msgid "Generate Vaccination Plan"
+msgstr "إنشاء خطة التلقيح"
+
+msgid "{0} doses planned"
+msgstr "تمت جدولة {0} جرعة"
+
+msgid "Past Doses Given Elsewhere"
+msgstr "جرعات سابقة أُعطيت في مكان آخر"
+
+msgid "Record all overdue doses as already given in another health centre?"
+msgstr "تسجيل كل الجرعات المتأخرة على أنها أُعطيت في مركز صحي آخر؟"
+
+msgid "Last assessment:"
+msgstr "آخر تقييم:"
+
+msgid "No growth measurements yet"
+msgstr "لا توجد قياسات نمو بعد"
+
+msgid "Antenatal Card"
+msgstr "بطاقة متابعة الحمل"
+
+msgid "G/P/A/L"
+msgstr "حمل/ولادة/إجهاض/أحياء (G/P/A/L)"
+
+msgid "GA"
+msgstr "عمر الحمل"
+
+msgid "FHR"
+msgstr "نبض الجنين"
+
+msgid "Please bring this card on every visit."
+msgstr "يرجى إحضار هذه البطاقة في كل زيارة."
+
+msgid "Vaccination Card"
+msgstr "بطاقة التلقيح"
+
+msgid "AEFI"
+msgstr "حدث ضار"
+
+msgid "Weeks"
+msgstr "أسابيع"
+
+msgid "Weight-for-age (kg)"
+msgstr "الوزن حسب العمر (كغم)"
+
+msgid "Length/height-for-age (cm)"
+msgstr "الطول حسب العمر (سم)"
+
+msgid "Head circumference-for-age (cm)"
+msgstr "محيط الرأس حسب العمر (سم)"
+
+msgid "First Trimester"
+msgstr "الثلث الأول"
+
+msgid "Second Trimester"
+msgstr "الثلث الثاني"
+
+msgid "Third Trimester"
+msgstr "الثلث الثالث"
+
+msgid "For children: goes to the growth measurement with the weight and height"
+msgstr "للأطفال: يُنقل إلى قياس النمو مع الوزن والطول"
+
+msgid "Dental Tooth Condition"
+msgstr "حالة السن"
+
+msgid "Tooth (FDI)"
+msgstr "السن (FDI)"
+
+msgid "Tooth Surfaces"
+msgstr "أسطح السن"
+
+msgid "M = Mesial, O = Occlusal / Incisal, D = Distal, B = Buccal / Labial, L = Lingual / Palatal (I for incisal)"
+msgstr "M = إنسي، O = إطباقي / قاطع، D = وحشي، B = دهليزي / شفوي، L = لساني / حنكي (I للحافة القاطعة)"
+
+msgid "Tooth Condition"
+msgstr "حالة السن"
+
+msgid "Sound"
+msgstr "سليم"
+
+msgid "Caries"
+msgstr "تسوس"
+
+msgid "Filling"
+msgstr "حشوة"
+
+msgid "Crown"
+msgstr "تاج"
+
+msgid "Root Canal Treated"
+msgstr "معالج عصبياً"
+
+msgid "Implant"
+msgstr "زرعة"
+
+msgid "Bridge"
+msgstr "جسر"
+
+msgid "Fractured"
+msgstr "مكسور"
+
+msgid "Mobile Tooth"
+msgstr "سن متحرك"
+
+msgid "Impacted"
+msgstr "منطمر"
+
+msgid "Dental Chart"
+msgstr "مخطط الأسنان"
+
+msgid "Dentition"
+msgstr "الإطباق السني"
+
+msgid "Set from the age when the chart is opened (under 6: primary, 6 to 12: mixed). Mixed shows both."
+msgstr "يُحدَّد من العمر عند فتح المخطط (أقل من 6 سنوات: لبنية، من 6 إلى 12: مختلطة). المختلطة تُظهر الاثنين."
+
+msgid "Permanent Teeth"
+msgstr "أسنان دائمة"
+
+msgid "Mixed Dentition"
+msgstr "أسنان مختلطة"
+
+msgid "Primary Teeth"
+msgstr "أسنان لبنية"
+
+msgid "Dentist"
+msgstr "طبيب الأسنان"
+
+msgid "Last Dental Visit"
+msgstr "آخر زيارة أسنان"
+
+msgid "Tooth Conditions"
+msgstr "حالات الأسنان"
+
+msgid "The latest entry of each tooth is what the chart shows. Click a tooth on the chart to add one."
+msgstr "المخطط يُظهر آخر حالة مسجلة لكل سن. اضغط على السن في المخطط لإضافة حالة."
+
+msgid "Dental Treatment Plan Item"
+msgstr "إجراء خطة علاج الأسنان"
+
+msgid "Dental Procedure"
+msgstr "إجراء أسنان"
+
+msgid "Tooth Becomes"
+msgstr "يصبح السن"
+
+msgid "Done On"
+msgstr "نُفِّذ بتاريخ"
+
+msgid "The item billed when the procedure is done. Its price comes from the standard selling price list."
+msgstr "المادة التي تُفوتر عند تنفيذ الإجراء. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Recorded on the dental chart when the procedure is done"
+msgstr "تُسجَّل على مخطط الأسنان عند تنفيذ الإجراء"
+
+msgid "Dental Treatment Plan"
+msgstr "خطة علاج الأسنان"
+
+msgid "Dentist Name"
+msgstr "اسم طبيب الأسنان"
+
+msgid "Plan Date"
+msgstr "تاريخ الخطة"
+
+msgid "Proposed"
+msgstr "مقترحة"
+
+msgid "Total Estimate"
+msgstr "الكلفة التقديرية"
+
+msgid "Done So Far"
+msgstr "المنفَّذ حتى الآن"
+
+msgid "Remaining (Planned)"
+msgstr "المتبقي (المخطط)"
+
+msgid "Eye Examination"
+msgstr "فحص العيون"
+
+msgid "Examination Date"
+msgstr "تاريخ الفحص"
+
+msgid "Ophthalmologist"
+msgstr "طبيب العيون"
+
+msgid "Ophthalmologist Name"
+msgstr "اسم طبيب العيون"
+
+msgid "High IOP"
+msgstr "ارتفاع ضغط العين"
+
+msgid "Visual Acuity (Snellen)"
+msgstr "حدة البصر (سنلن)"
+
+msgid "Unaided VA OD"
+msgstr "حدة البصر بدون نظارة - اليمنى"
+
+msgid "Counting Fingers"
+msgstr "عدّ الأصابع"
+
+msgid "Hand Motion"
+msgstr "حركة اليد"
+
+msgid "Light Perception"
+msgstr "إدراك الضوء"
+
+msgid "No Light Perception"
+msgstr "لا إدراك للضوء"
+
+msgid "VA with Glasses OD"
+msgstr "حدة البصر بالنظارة - اليمنى"
+
+msgid "Pinhole VA OD"
+msgstr "حدة البصر بالثقب - اليمنى"
+
+msgid "Best Corrected VA OD"
+msgstr "أفضل حدة بصر مصححة - اليمنى"
+
+msgid "Unaided VA OS"
+msgstr "حدة البصر بدون نظارة - اليسرى"
+
+msgid "VA with Glasses OS"
+msgstr "حدة البصر بالنظارة - اليسرى"
+
+msgid "Pinhole VA OS"
+msgstr "حدة البصر بالثقب - اليسرى"
+
+msgid "Best Corrected VA OS"
+msgstr "أفضل حدة بصر مصححة - اليسرى"
+
+msgid "Auto Refraction"
+msgstr "قياس الانكسار الآلي"
+
+msgid "Auto Sphere OD"
+msgstr "الكروي الآلي - اليمنى"
+
+msgid "Auto Cylinder OD"
+msgstr "الأسطواني الآلي - اليمنى"
+
+msgid "Auto Axis OD"
+msgstr "المحور الآلي - اليمنى"
+
+msgid "Auto Sphere OS"
+msgstr "الكروي الآلي - اليسرى"
+
+msgid "Auto Cylinder OS"
+msgstr "الأسطواني الآلي - اليسرى"
+
+msgid "Auto Axis OS"
+msgstr "المحور الآلي - اليسرى"
+
+msgid "Subjective Refraction (Prescription)"
+msgstr "الانكسار الشخصي (الوصفة)"
+
+msgid "Sphere OD"
+msgstr "الكروي - اليمنى"
+
+msgid "Cylinder OD"
+msgstr "الأسطواني - اليمنى"
+
+msgid "Axis OD"
+msgstr "المحور - اليمنى"
+
+msgid "Add OD"
+msgstr "الإضافة - اليمنى"
+
+msgid "Sphere OS"
+msgstr "الكروي - اليسرى"
+
+msgid "Cylinder OS"
+msgstr "الأسطواني - اليسرى"
+
+msgid "Axis OS"
+msgstr "المحور - اليسرى"
+
+msgid "Add OS"
+msgstr "الإضافة - اليسرى"
+
+msgid "PD (mm)"
+msgstr "المسافة بين الحدقتين PD (ملم)"
+
+msgid "Lens Type"
+msgstr "نوع العدسة"
+
+msgid "Single Vision"
+msgstr "أحادية البؤرة"
+
+msgid "Bifocal"
+msgstr "ثنائية البؤرة"
+
+msgid "Progressive"
+msgstr "متعددة البؤر (بروغرسف)"
+
+msgid "Contact Lenses"
+msgstr "عدسات لاصقة"
+
+msgid "Lens Use"
+msgstr "استخدام النظارة"
+
+msgid "Distance Vision"
+msgstr "للبعيد"
+
+msgid "Near / Reading"
+msgstr "للقريب / القراءة"
+
+msgid "Constant Wear"
+msgstr "دائمة الاستخدام"
+
+msgid "Glasses Prescribed"
+msgstr "وُصفت نظارة"
+
+msgid "Intraocular Pressure"
+msgstr "ضغط العين"
+
+msgid "IOP OD (mmHg)"
+msgstr "ضغط العين اليمنى (ملم زئبق)"
+
+msgid "IOP OS (mmHg)"
+msgstr "ضغط العين اليسرى (ملم زئبق)"
+
+msgid "IOP Method"
+msgstr "طريقة قياس ضغط العين"
+
+msgid "Goldmann Applanation"
+msgstr "التسطيح (غولدمان)"
+
+msgid "Non-Contact (Air Puff)"
+msgstr "بدون تماس (نفخة هواء)"
+
+msgid "Rebound (iCare)"
+msgstr "الارتداد (iCare)"
+
+msgid "Digital"
+msgstr "باللمس"
+
+msgid "Slit Lamp"
+msgstr "المصباح الشقي"
+
+msgid "Lids / Adnexa OD"
+msgstr "الأجفان والملحقات - اليمنى"
+
+msgid "Conjunctiva OD"
+msgstr "الملتحمة - اليمنى"
+
+msgid "Cornea OD"
+msgstr "القرنية - اليمنى"
+
+msgid "Anterior Chamber OD"
+msgstr "الحجرة الأمامية - اليمنى"
+
+msgid "Iris / Pupil OD"
+msgstr "القزحية / الحدقة - اليمنى"
+
+msgid "Crystalline Lens OD"
+msgstr "العدسة البلورية - اليمنى"
+
+msgid "Lids / Adnexa OS"
+msgstr "الأجفان والملحقات - اليسرى"
+
+msgid "Conjunctiva OS"
+msgstr "الملتحمة - اليسرى"
+
+msgid "Cornea OS"
+msgstr "القرنية - اليسرى"
+
+msgid "Anterior Chamber OS"
+msgstr "الحجرة الأمامية - اليسرى"
+
+msgid "Iris / Pupil OS"
+msgstr "القزحية / الحدقة - اليسرى"
+
+msgid "Crystalline Lens OS"
+msgstr "العدسة البلورية - اليسرى"
+
+msgid "Fundus"
+msgstr "قعر العين"
+
+msgid "Fundus OD"
+msgstr "قعر العين - اليمنى"
+
+msgid "C/D Ratio OD"
+msgstr "نسبة الحفرة إلى القرص - اليمنى"
+
+msgid "Fundus OS"
+msgstr "قعر العين - اليسرى"
+
+msgid "C/D Ratio OS"
+msgstr "نسبة الحفرة إلى القرص - اليسرى"
+
+msgid "Diagnosis and Plan"
+msgstr "التشخيص والخطة"
+
+msgid "Management Plan"
+msgstr "الخطة العلاجية"
+
+msgid "Previous Examinations"
+msgstr "الفحوصات السابقة"
+
+msgid "Physiotherapy Modality"
+msgstr "وسيلة العلاج الطبيعي"
+
+msgid "Modality"
+msgstr "الوسيلة العلاجية"
+
+msgid "Therapy Session Modality"
+msgstr "وسيلة جلسة العلاج"
+
+msgid "Missed Therapy Session"
+msgstr "جلسة علاج فائتة"
+
+msgid "Dialysis Complication"
+msgstr "مضاعفة الغسل"
+
+msgid "Complication"
+msgstr "المضاعفة"
+
+msgid "Dialysis Patient"
+msgstr "مريض غسل الكلى"
+
+msgid "Nephrologist"
+msgstr "طبيب الكلية"
+
+msgid "Dialysis Since"
+msgstr "على الغسل منذ"
+
+msgid "Vascular Access"
+msgstr "الوصلة الوعائية"
+
+msgid "AV Fistula"
+msgstr "ناسور شرياني وريدي (فستيولا)"
+
+msgid "AV Graft"
+msgstr "طُعم شرياني وريدي"
+
+msgid "Tunnelled Catheter"
+msgstr "قسطرة نفقية دائمة"
+
+msgid "Temporary Catheter"
+msgstr "قسطرة مؤقتة"
+
+msgid "Access Created On"
+msgstr "تاريخ عمل الوصلة"
+
+msgid "Access Site"
+msgstr "موضع الوصلة"
+
+msgid "e.g. left radiocephalic fistula"
+msgstr "مثلاً: فستيولا كعبرية رأسية باليد اليسرى"
+
+msgid "Dry Weight (kg)"
+msgstr "الوزن الجاف (كغم)"
+
+msgid "Viral Status"
+msgstr "الحالة الفيروسية"
+
+msgid "HBsAg"
+msgstr "التهاب الكبد B (HBsAg)"
+
+msgid "Positive"
+msgstr "موجب"
+
+msgid "Anti-HCV"
+msgstr "التهاب الكبد C (Anti-HCV)"
+
+msgid "HIV"
+msgstr "فيروس نقص المناعة (HIV)"
+
+msgid "Viral Tests Date"
+msgstr "تاريخ الفحوص الفيروسية"
+
+msgid "HBV Vaccinated"
+msgstr "ملقح ضد التهاب الكبد B"
+
+msgid "Isolation"
+msgstr "العزل"
+
+msgid "From the viral status: the machines this patient may use"
+msgstr "من الحالة الفيروسية: الأجهزة التي يُسمح للمريض بالغسل عليها"
+
+msgid "HBV Positive"
+msgstr "موجب لالتهاب الكبد B"
+
+msgid "HCV Positive"
+msgstr "موجب لالتهاب الكبد C"
+
+msgid "HIV Positive"
+msgstr "موجب لفيروس نقص المناعة"
+
+msgid "Weekly Schedule"
+msgstr "الجدول الأسبوعي"
+
+msgid "Dialysis Prescription"
+msgstr "وصفة الغسل"
+
+msgid "Dialyser"
+msgstr "الفلتر (المرشح)"
+
+msgid "e.g. FX80, F7HPS"
+msgstr "مثلاً FX80 أو F7HPS"
+
+msgid "Dialysate (K / Ca / Na)"
+msgstr "محلول الغسل (K / Ca / Na)"
+
+msgid "Duration (h)"
+msgstr "المدة (ساعة)"
+
+msgid "Blood Flow (ml/min)"
+msgstr "جريان الدم (مل/دقيقة)"
+
+msgid "Dialysate Flow (ml/min)"
+msgstr "جريان المحلول (مل/دقيقة)"
+
+msgid "Heparin Bolus (IU)"
+msgstr "جرعة الهيبارين الأولية (وحدة)"
+
+msgid "Heparin Hourly (IU/h)"
+msgstr "الهيبارين بالساعة (وحدة/ساعة)"
+
+msgid "Last Kt/V"
+msgstr "آخر Kt/V"
+
+msgid "Dialysis Machine"
+msgstr "جهاز الغسل"
+
+msgid "Machine Name"
+msgstr "اسم الجهاز"
+
+msgid "Reserved For"
+msgstr "مخصص لـ"
+
+msgid "Infection status of the patients this machine is reserved for"
+msgstr "الحالة الفيروسية للمرضى المخصص لهم هذا الجهاز"
+
+msgid "Machine Status"
+msgstr "حالة الجهاز"
+
+msgid "Under Maintenance"
+msgstr "تحت الصيانة"
+
+msgid "Machine Model"
+msgstr "طراز الجهاز"
+
+msgid "e.g. Fresenius 4008S, Nipro Surdial X"
+msgstr "مثلاً Fresenius 4008S أو Nipro Surdial X"
+
+msgid "Last Disinfection"
+msgstr "آخر تعقيم"
+
+msgid "Dialysis Observation"
+msgstr "قراءة أثناء الغسل"
+
+msgid "SBP"
+msgstr "الضغط الانقباضي"
+
+msgid "DBP"
+msgstr "الضغط الانبساطي"
+
+msgid "Venous Pressure"
+msgstr "الضغط الوريدي"
+
+msgid "Arterial Pressure"
+msgstr "الضغط الشرياني"
+
+msgid "TMP"
+msgstr "الضغط عبر الغشاء (TMP)"
+
+msgid "Hypotension"
+msgstr "هبوط الضغط"
+
+msgid "Dialysis Session Complication"
+msgstr "مضاعفة جلسة الغسل"
+
+msgid "Dialysis Schedule Slot"
+msgstr "موعد الغسل الأسبوعي"
+
+msgid "Dialysis Day"
+msgstr "يوم الغسل"
+
+msgid "Dialysis Shift"
+msgstr "وجبة الغسل"
+
+msgid "Morning (07:00)"
+msgstr "الصباحية (07:00)"
+
+msgid "Midday (11:30)"
+msgstr "الظهرية (11:30)"
+
+msgid "Afternoon (16:00)"
+msgstr "المسائية (16:00)"
+
+msgid "Dialysis Session"
+msgstr "جلسة غسل الكلى"
+
+msgid "Session Date"
+msgstr "تاريخ الجلسة"
+
+msgid "On Dialysis"
+msgstr "على الجهاز"
+
+msgid "Nurse"
+msgstr "الممرض"
+
+msgid "Weight and Vital Signs"
+msgstr "الوزن والعلامات الحيوية"
+
+msgid "Pre Weight (kg)"
+msgstr "الوزن قبل الغسل (كغم)"
+
+msgid "Post Weight (kg)"
+msgstr "الوزن بعد الغسل (كغم)"
+
+msgid "UF Goal (L)"
+msgstr "هدف سحب السوائل (لتر)"
+
+msgid "Pre weight minus dry weight, unless changed"
+msgstr "الوزن قبل الغسل ناقص الوزن الجاف، ما لم يُعدَّل"
+
+msgid "UF Achieved (L)"
+msgstr "السوائل المسحوبة (لتر)"
+
+msgid "Pre SBP"
+msgstr "الانقباضي قبل الغسل"
+
+msgid "Pre DBP"
+msgstr "الانبساطي قبل الغسل"
+
+msgid "Pre Pulse"
+msgstr "النبض قبل الغسل"
+
+msgid "Post SBP"
+msgstr "الانقباضي بعد الغسل"
+
+msgid "Post DBP"
+msgstr "الانبساطي بعد الغسل"
+
+msgid "Post Pulse"
+msgstr "النبض بعد الغسل"
+
+msgid "EPO / Iron Given"
+msgstr "الإريثروبويتين / الحديد المعطى"
+
+msgid "Adequacy"
+msgstr "كفاءة الغسل"
+
+msgid "Pre Urea (mg/dL)"
+msgstr "اليوريا قبل الغسل (ملغم/دسل)"
+
+msgid "Post Urea (mg/dL)"
+msgstr "اليوريا بعد الغسل (ملغم/دسل)"
+
+msgid "URR (%)"
+msgstr "نسبة خفض اليوريا URR (%)"
+
+msgid "Kt/V"
+msgstr "Kt/V"
+
+msgid "Adequate Dialysis"
+msgstr "غسل كافٍ"
+
+msgid "Kt/V 1.2 or more and URR 65% or more"
+msgstr "Kt/V بقيمة 1.2 فأكثر و URR بنسبة 65% فأكثر"
+
+msgid "Intradialytic Observations"
+msgstr "القراءات أثناء الغسل"
+
+msgid "Dialysis Session Item"
+msgstr "مادة جلسة غسل الكلى"
+
+msgid "Billed once for each completed haemodialysis session. Its price comes from the standard selling price list."
+msgstr "تُفوتر مرة واحدة لكل جلسة غسل كلى منتهية. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Physiotherapy Assessment"
+msgstr "تقييم العلاج الطبيعي"
+
+msgid "Pain Before (0-10)"
+msgstr "الألم قبل الجلسة (0-10)"
+
+msgid "Pain After (0-10)"
+msgstr "الألم بعد الجلسة (0-10)"
+
+msgid "Modalities"
+msgstr "الوسائل العلاجية"
+
+msgid "Range of Motion"
+msgstr "مدى الحركة"
+
+msgid "Therapist Notes"
+msgstr "ملاحظات المعالج"
+
+msgid "Physiotherapy Progress"
+msgstr "تقدم العلاج الطبيعي"
+
+msgid "Remaining Sessions"
+msgstr "الجلسات المتبقية"
+
+msgid "Missed Sessions"
+msgstr "الجلسات الفائتة"
+
+msgid "Pain at First Session"
+msgstr "الألم في أول جلسة"
+
+msgid "Pain at Last Session"
+msgstr "الألم في آخر جلسة"
+
+msgid "Missed Session Log"
+msgstr "سجل الجلسات الفائتة"
+
+msgid "Use only the letters M, O, D, B, L (I for incisal) for the surfaces."
+msgstr "استخدم الأحرف M و O و D و B و L فقط للأسطح (و I للحافة القاطعة)."
+
+msgid "Tooth {0}"
+msgstr "السن {0}"
+
+msgid "Pain scores are between 0 and 10."
+msgstr "درجة الألم بين 0 و 10."
+
+msgid "Infection control: {0} ({1}) cannot be dialysed on {2}, which is reserved for {3} patients."
+msgstr "مكافحة العدوى: لا يمكن غسل {0} ({1}) على الجهاز {2} المخصص لمرضى {3}."
+
+msgid "Wrong Dialysis Machine"
+msgstr "جهاز غسل غير مناسب"
+
+msgid "Row {0}: the discount must be between 0 and 100%."
+msgstr "السطر {0}: الخصم يجب أن يكون بين 0 و 100%."
+
+msgid "{0} on tooth {1} is already billed and cannot be changed."
+msgstr "{0} على السن {1} مفوتر ولا يمكن تغييره."
+
+msgid "Please select the procedures."
+msgstr "يرجى اختيار الإجراءات."
+
+msgid "This treatment plan is cancelled."
+msgstr "خطة العلاج هذه ملغاة."
+
+msgid "An invoiced procedure cannot be cancelled."
+msgstr "لا يمكن إلغاء إجراء مفوتر."
+
+msgid "Some procedures of this plan are already billed."
+msgstr "بعض إجراءات هذه الخطة مفوترة."
+
+msgid "{0} is twice in the weekly schedule."
+msgstr "{0} مكرر في الجدول الأسبوعي."
+
+msgid "{0} is already booked at this time ({1})."
+msgstr "{0} محجوز في هذا الوقت ({1})."
+
+msgid "This session is already billed."
+msgstr "هذه الجلسة مفوترة."
+
+msgid "Only a scheduled session can be started."
+msgstr "لا تبدأ إلا الجلسة المحجوزة."
+
+msgid "Please choose the machine."
+msgstr "يرجى اختيار الجهاز."
+
+msgid "{0} is under maintenance."
+msgstr "{0} تحت الصيانة."
+
+msgid "Please record the pre-dialysis weight."
+msgstr "يرجى تسجيل الوزن قبل الغسل."
+
+msgid "Only a session on dialysis can be completed."
+msgstr "لا تُنهى إلا الجلسة الجارية على الجهاز."
+
+msgid "Please record the post-dialysis weight of {0}."
+msgstr "يرجى تسجيل وزن {0} بعد الغسل."
+
+msgid "Only a scheduled session can be marked missed."
+msgstr "لا تُسجَّل فائتة إلا الجلسة المحجوزة."
+
+msgid "A completed session cannot be cancelled."
+msgstr "لا يمكن إلغاء جلسة منتهية."
+
+msgid "The cylinder axis must be between 0 and 180 degrees."
+msgstr "محور الأسطواني يجب أن يكون بين 0 و 180 درجة."
+
+msgid "The cup/disc ratio must be between 0 and 1."
+msgstr "نسبة الحفرة إلى القرص يجب أن تكون بين 0 و 1."
+
+msgid "The intraocular pressure must be between 0 and 80 mmHg."
+msgstr "ضغط العين يجب أن يكون بين 0 و 80 ملم زئبق."
+
+msgid "The pupillary distance (PD) must be between 40 and 80 mm."
+msgstr "المسافة بين الحدقتين (PD) يجب أن تكون بين 40 و 80 ملم."
+
+msgid "High intraocular pressure: OD {0} / OS {1} mmHg (normal up to {2}). Consider glaucoma work-up."
+msgstr "ارتفاع ضغط العين: اليمنى {0} / اليسرى {1} ملم زئبق (الطبيعي حتى {2}). يُنصح بفحوصات الزرق (الماء الأزرق)."
+
+msgid "No machine"
+msgstr "بدون جهاز"
+
+msgid "Without a machine"
+msgstr "بدون جهاز"
+
+msgid "Upper Right"
+msgstr "العلوي الأيمن"
+
+msgid "Upper Left"
+msgstr "العلوي الأيسر"
+
+msgid "Lower Left"
+msgstr "السفلي الأيسر"
+
+msgid "Lower Right"
+msgstr "السفلي الأيمن"
+
+msgid "Central Incisor"
+msgstr "القاطع المركزي"
+
+msgid "Lateral Incisor"
+msgstr "القاطع الجانبي"
+
+msgid "Canine"
+msgstr "الناب"
+
+msgid "First Premolar"
+msgstr "الضاحك الأول"
+
+msgid "Second Premolar"
+msgstr "الضاحك الثاني"
+
+msgid "First Molar"
+msgstr "الرحى الأولى"
+
+msgid "Second Molar"
+msgstr "الرحى الثانية"
+
+msgid "Third Molar (Wisdom)"
+msgstr "ضرس العقل"
+
+msgid "primary"
+msgstr "لبني"
+
+msgid "Treatment Plans"
+msgstr "خطط العلاج"
+
+msgid "Treatment planned"
+msgstr "علاج مخطط"
+
+msgid "Patient's right"
+msgstr "يمين المريض"
+
+msgid "Patient's left"
+msgstr "يسار المريض"
+
+msgid "Mesial"
+msgstr "إنسي"
+
+msgid "Occlusal / Incisal"
+msgstr "إطباقي / قاطع"
+
+msgid "Distal"
+msgstr "وحشي"
+
+msgid "Buccal / Labial"
+msgstr "دهليزي / شفوي"
+
+msgid "Lingual / Palatal"
+msgstr "لساني / حنكي"
+
+msgid "Plan a Procedure"
+msgstr "تخطيط إجراء"
+
+msgid "Optional: added to the patient's open treatment plan"
+msgstr "اختياري: يُضاف إلى خطة العلاج المفتوحة للمريض"
+
+msgid "Added to {0}"
+msgstr "أُضيف إلى {0}"
+
+msgid "Patient Accepted"
+msgstr "وافق المريض"
+
+msgid "Mark Done"
+msgstr "تم التنفيذ"
+
+msgid "Procedures Done"
+msgstr "الإجراءات المنفذة"
+
+msgid "Cancel Procedures"
+msgstr "إلغاء الإجراءات"
+
+msgid "Back to Planned"
+msgstr "إرجاع إلى مخطط"
+
+msgid "Cancel Plan"
+msgstr "إلغاء الخطة"
+
+msgid "Cancel the procedures still planned?"
+msgstr "إلغاء الإجراءات التي لم تُنفذ بعد؟"
+
+msgid "Dialysis Sessions"
+msgstr "جلسات غسل الكلى"
+
+msgid "New Dialysis Session"
+msgstr "جلسة غسل جديدة"
+
+msgid "Disinfected Now"
+msgstr "تم التعقيم الآن"
+
+msgid "Inadequate dialysis: Kt/V {0}"
+msgstr "غسل غير كافٍ: Kt/V {0}"
+
+msgid "Start Dialysis"
+msgstr "بدء الغسل"
+
+msgid "Complete Session"
+msgstr "إنهاء الجلسة"
+
+msgid "Cancel Session"
+msgstr "إلغاء الجلسة"
+
+msgid "Dialysis Board"
+msgstr "لوحة وحدة الكلية الصناعية"
+
+msgid "Intradialytic hypotension"
+msgstr "هبوط ضغط أثناء الغسل"
+
+msgid "High IOP: consider glaucoma work-up"
+msgstr "ارتفاع ضغط العين: يُنصح بفحوصات الزرق"
+
+msgid "Glasses Prescription"
+msgstr "وصفة النظارة"
+
+msgid "Eye Examinations"
+msgstr "فحوصات العيون"
+
+msgid "No previous examinations"
+msgstr "لا توجد فحوصات سابقة"
+
+msgid "Best Corrected VA"
+msgstr "أفضل حدة بصر مصححة"
+
+msgid "IOP (mmHg)"
+msgstr "ضغط العين (ملم زئبق)"
+
+msgid "C/D Ratio"
+msgstr "نسبة الحفرة إلى القرص"
+
+msgid "Create This Week's Sessions"
+msgstr "إنشاء جلسات هذا الأسبوع"
+
+msgid "{0} dialysis sessions created for the coming week."
+msgstr "أُنشئت {0} جلسة غسل للأسبوع القادم."
+
+msgid "Pain: {0}/10 at the first session, {1}/10 at the last"
+msgstr "الألم: {0}/10 في أول جلسة، {1}/10 في آخر جلسة"
+
+msgid "Missed Session"
+msgstr "جلسة فائتة"
+
+msgid "Dental Treatment Estimate"
+msgstr "كلفة تقديرية لعلاج الأسنان"
+
+msgid "IQD"
+msgstr "د.ع"
+
+msgid "Dentist's signature"
+msgstr "توقيع طبيب الأسنان"
+
+msgid "Patient's signature"
+msgstr "توقيع المريض"
+
+msgid "Sphere"
+msgstr "الكروي"
+
+msgid "Cylinder"
+msgstr "الأسطواني"
+
+msgid "Axis"
+msgstr "المحور"
+
+msgid "Near Add"
+msgstr "إضافة القراءة"
+
+msgid "Right Eye (OD)"
+msgstr "العين اليمنى (OD)"
+
+msgid "Left Eye (OS)"
+msgstr "العين اليسرى (OS)"
+
+msgid "Dental Charts"
+msgstr "مخططات الأسنان"
+
+msgid "Dental Treatment Plans"
+msgstr "خطط علاج الأسنان"
+
+msgid "Physiotherapy Plans"
+msgstr "خطط العلاج الطبيعي"
+
+msgid "Physiotherapy Sessions"
+msgstr "جلسات العلاج الطبيعي"
+
+msgid "New Physiotherapy Plan"
+msgstr "خطة علاج طبيعي جديدة"
+
+msgid "Dialysis Profile"
+msgstr "ملف غسل الكلى"
+
+msgid "Haemodialysis"
+msgstr "الكلية الصناعية"
+
+msgid "Dialysis Patients"
+msgstr "مرضى غسل الكلى"
+
+msgid "Dialysis Machines"
+msgstr "أجهزة الغسل"
+
+msgid "Blood Donor Deferral"
+msgstr "تأجيل متبرع بالدم"
+
+msgid "Deferral Date"
+msgstr "تاريخ التأجيل"
+
+msgid "Deferral Reason"
+msgstr "سبب التأجيل"
+
+msgid "Deferred Until"
+msgstr "مؤجل حتى"
+
+msgid "Leave empty with Permanent ticked for a permanent deferral"
+msgstr "اتركه فارغاً مع تأشير «تأجيل دائم» للتأجيل الدائم"
+
+msgid "Permanent Deferral"
+msgstr "تأجيل دائم"
+
+msgid "Blood Donation"
+msgstr "تبرع بالدم"
+
+msgid "Blood Donor"
+msgstr "متبرع بالدم"
+
+msgid "Donor Name"
+msgstr "اسم المتبرع"
+
+msgid "Donor Type"
+msgstr "نوع المتبرع"
+
+msgid "Voluntary"
+msgstr "طوعي"
+
+msgid "Family / Replacement"
+msgstr "عائلي / تعويضي"
+
+msgid "Autologous"
+msgstr "ذاتي"
+
+msgid "If the donor has a file at the hospital"
+msgstr "إذا كان للمتبرع ملف في المستشفى"
+
+msgid "Can Donate Now"
+msgstr "يمكنه التبرع الآن"
+
+msgid "Why Not Eligible"
+msgstr "سبب عدم الأهلية"
+
+msgid "Donation Count"
+msgstr "عدد التبرعات"
+
+msgid "Last Donation Date"
+msgstr "تاريخ آخر تبرع"
+
+msgid "Next Eligible Date"
+msgstr "تاريخ الأهلية القادم"
+
+msgid "3 months after the last donation for men, 4 months for women"
+msgstr "3 أشهر بعد آخر تبرع للرجال، و4 أشهر للنساء"
+
+msgid "Permanently Deferred"
+msgstr "مؤجل نهائياً"
+
+msgid "Deferrals"
+msgstr "التأجيلات"
+
+msgid "Donations"
+msgstr "التبرعات"
+
+msgid "Donor"
+msgstr "المتبرع"
+
+msgid "Donation Date"
+msgstr "تاريخ التبرع"
+
+msgid "Donation Status"
+msgstr "حالة التبرع"
+
+msgid "Released for Use"
+msgstr "مطلق للاستخدام"
+
+msgid "Bag Type"
+msgstr "نوع الكيس"
+
+msgid "A single bag gives whole blood; double to quadruple bags are separated into components"
+msgstr "الكيس المفرد يعطي دماً كاملاً؛ الأكياس المزدوجة إلى الرباعية تُفصل إلى مكونات"
+
+msgid "Single Bag"
+msgstr "كيس مفرد"
+
+msgid "Double Bag"
+msgstr "كيس مزدوج"
+
+msgid "Triple Bag"
+msgstr "كيس ثلاثي"
+
+msgid "Quadruple Bag"
+msgstr "كيس رباعي"
+
+msgid "Volume (ml)"
+msgstr "الحجم (مل)"
+
+msgid "Replacement For"
+msgstr "تعويض عن"
+
+msgid "The blood request this family donation replaces"
+msgstr "طلب الدم الذي يعوّضه هذا التبرع العائلي"
+
+msgid "Pre-donation Checks"
+msgstr "فحوصات ما قبل التبرع"
+
+msgid "At least 50 kg"
+msgstr "50 كغم على الأقل"
+
+msgid "Haemoglobin (g/dL)"
+msgstr "الهيموغلوبين (غم/دل)"
+
+msgid "At least 12.5 g/dL"
+msgstr "12.5 غم/دل على الأقل"
+
+msgid "Screening"
+msgstr "الفحوصات"
+
+msgid "Every unit stays in quarantine until all five tests are non-reactive. A reactive test discards the units and defers the donor permanently."
+msgstr "كل وحدة تبقى في الحجر حتى تظهر الفحوصات الخمسة غير تفاعلية. الفحص التفاعلي يتلف الوحدات ويؤجل المتبرع نهائياً."
+
+msgid "HIV 1/2"
+msgstr "HIV 1/2"
+
+msgid "Non-reactive"
+msgstr "غير تفاعلي"
+
+msgid "Reactive"
+msgstr "تفاعلي"
+
+msgid "Syphilis"
+msgstr "الزهري"
+
+msgid "Malaria"
+msgstr "الملاريا"
+
+msgid "Components to Prepare"
+msgstr "المكونات المطلوب تحضيرها"
+
+msgid "Packed Red Cells"
+msgstr "كريات حمراء مركزة"
+
+msgid "Fresh Frozen Plasma"
+msgstr "بلازما طازجة مجمدة"
+
+msgid "Platelets"
+msgstr "الصفائح الدموية"
+
+msgid "Cryoprecipitate"
+msgstr "الراسب البردي"
+
+msgid "Discard Reason"
+msgstr "سبب الإتلاف"
+
+msgid "Units"
+msgstr "الوحدات"
+
+msgid "Blood Unit"
+msgstr "وحدة دم"
+
+msgid "Whole Blood"
+msgstr "دم كامل"
+
+msgid "Hospital Donation"
+msgstr "تبرع في المستشفى"
+
+msgid "National Blood Transfusion Centre"
+msgstr "المركز الوطني لنقل الدم"
+
+msgid "Centre Unit No."
+msgstr "رقم وحدة المركز"
+
+msgid "The bag number of the National Blood Transfusion Centre"
+msgstr "رقم الكيس في المركز الوطني لنقل الدم"
+
+msgid "Unit Status"
+msgstr "حالة الوحدة"
+
+msgid "Quarantine"
+msgstr "حجر"
+
+msgid "Issued Out"
+msgstr "مصروف"
+
+msgid "Transfused"
+msgstr "تم نقلها"
+
+msgid "Collection Date"
+msgstr "تاريخ الجمع"
+
+msgid "From the collection date and the component's shelf life: whole blood 35 days, packed red cells 42, platelets 5, plasma and cryoprecipitate 365"
+msgstr "من تاريخ الجمع ومدة صلاحية المكوّن: الدم الكامل 35 يوماً، الكريات الحمراء المركزة 42، الصفائح 5، البلازما والراسب البردي 365"
+
+msgid "Days To Expiry"
+msgstr "الأيام حتى الانتهاء"
+
+msgid "Transfusion"
+msgstr "نقل الدم"
+
+msgid "Issued On"
+msgstr "تاريخ الصرف"
+
+msgid "Transfusion Start"
+msgstr "بداية نقل الدم"
+
+msgid "Transfusion End"
+msgstr "نهاية نقل الدم"
+
+msgid "Transfusion Reaction"
+msgstr "تفاعل نقل الدم"
+
+msgid "No Reaction"
+msgstr "لا يوجد تفاعل"
+
+msgid "Febrile"
+msgstr "حُموي"
+
+msgid "Allergic"
+msgstr "تحسسي"
+
+msgid "Haemolytic"
+msgstr "انحلالي"
+
+msgid "TRALI / Respiratory"
+msgstr "TRALI / تنفسي"
+
+msgid "Reaction Notes"
+msgstr "ملاحظات التفاعل"
+
+msgid "Blood Crossmatch"
+msgstr "فحص توافق الدم"
+
+msgid "Crossmatch Method"
+msgstr "طريقة فحص التوافق"
+
+msgid "Gel Card"
+msgstr "بطاقة الجل"
+
+msgid "Immediate Spin"
+msgstr "الدوران الفوري"
+
+msgid "AHG / Coombs"
+msgstr "AHG / كومبس"
+
+msgid "Electronic"
+msgstr "إلكتروني"
+
+msgid "Crossmatch Result"
+msgstr "نتيجة فحص التوافق"
+
+msgid "Compatible"
+msgstr "متوافق"
+
+msgid "Incompatible"
+msgstr "غير متوافق"
+
+msgid "Tested By"
+msgstr "فحصه"
+
+msgid "Tested On"
+msgstr "تاريخ الفحص"
+
+msgid "Blood Request"
+msgstr "طلب دم"
+
+msgid "Patient Blood Group"
+msgstr "فصيلة دم المريض"
+
+msgid "Requesting Doctor"
+msgstr "الطبيب الطالب"
+
+msgid "Crossmatched"
+msgstr "تم فحص التوافق"
+
+msgid "Requested On"
+msgstr "تاريخ الطلب"
+
+msgid "Emergency (uncrossmatched)"
+msgstr "طارئ (بدون فحص توافق)"
+
+msgid "Transfusion Consent"
+msgstr "موافقة نقل الدم"
+
+msgid "The patient's signed blood transfusion consent; the latest one is picked when the units are issued"
+msgstr "موافقة المريض الموقّعة على نقل الدم؛ تُختار آخر موافقة عند صرف الوحدات"
+
+msgid "Blood Needed"
+msgstr "الدم المطلوب"
+
+msgid "Units Requested"
+msgstr "الوحدات المطلوبة"
+
+msgid "Units Issued"
+msgstr "الوحدات المصروفة"
+
+msgid "Indication"
+msgstr "سبب الطلب"
+
+msgid "Current Hb (g/dL)"
+msgstr "الهيموغلوبين الحالي (غم/دل)"
+
+msgid "Crossmatch"
+msgstr "فحص التوافق"
+
+msgid "Select Units reserves compatible available units, the patient's own group first, then the earliest expiry."
+msgstr "«اختيار الوحدات» يحجز الوحدات المتوافقة المتوفرة: فصيلة المريض نفسها أولاً، ثم الأقرب انتهاءً."
+
+msgid "Instrument Set Item"
+msgstr "محتوى طقم الأدوات"
+
+msgid "Instrument"
+msgstr "الأداة"
+
+msgid "Instrument Set Issue"
+msgstr "صرف طقم أدوات"
+
+msgid "Sterilization Cycle"
+msgstr "دورة تعقيم"
+
+msgid "Issued To"
+msgstr "مصروف إلى"
+
+msgid "Issue Reference"
+msgstr "مرجع الصرف"
+
+msgid "Operation, patient or room"
+msgstr "العملية أو المريض أو الغرفة"
+
+msgid "Returned On"
+msgstr "تاريخ الإرجاع"
+
+msgid "Returned Complete"
+msgstr "أُعيد كاملاً"
+
+msgid "Instrument Set"
+msgstr "طقم أدوات"
+
+msgid "Set Name"
+msgstr "اسم الطقم"
+
+msgid "e.g. Major Laparotomy Set"
+msgstr "مثال: طقم فتح البطن الكبير"
+
+msgid "Owner Department"
+msgstr "القسم المالك"
+
+msgid "Sterilization Method"
+msgstr "طريقة التعقيم"
+
+msgid "Steam Autoclave"
+msgstr "أوتوكلاف بخاري"
+
+msgid "Ethylene Oxide (ETO)"
+msgstr "أكسيد الإيثيلين (ETO)"
+
+msgid "Hydrogen Peroxide Plasma"
+msgstr "بلازما بيروكسيد الهيدروجين"
+
+msgid "Dry Heat"
+msgstr "الحرارة الجافة"
+
+msgid "Sterile Shelf Life (days)"
+msgstr "مدة صلاحية التعقيم (أيام)"
+
+msgid "Instrument Count"
+msgstr "عدد الأدوات"
+
+msgid "Set Status"
+msgstr "حالة الطقم"
+
+msgid "Received Dirty"
+msgstr "مستلم ملوث"
+
+msgid "Washed and Packed"
+msgstr "مغسول ومغلّف"
+
+msgid "Sterile"
+msgstr "معقم"
+
+msgid "Sterility Expired"
+msgstr "انتهت صلاحية التعقيم"
+
+msgid "Recalled"
+msgstr "مستدعى"
+
+msgid "Sterile Until"
+msgstr "معقم حتى"
+
+msgid "Last Cycle"
+msgstr "آخر دورة"
+
+msgid "Sterilized On"
+msgstr "تاريخ التعقيم"
+
+msgid "Use Count"
+msgstr "عدد مرات الاستخدام"
+
+msgid "Contents"
+msgstr "المحتويات"
+
+msgid "Set Traceability"
+msgstr "تتبع الطقم"
+
+msgid "Issue History"
+msgstr "سجل الصرف"
+
+msgid "Sterilizer"
+msgstr "جهاز التعقيم"
+
+msgid "Sterilizer Name"
+msgstr "اسم جهاز التعقيم"
+
+msgid "Sterilizer Status"
+msgstr "حالة جهاز التعقيم"
+
+msgid "Last Bowie-Dick Test"
+msgstr "آخر اختبار بوي-ديك"
+
+msgid "A steam sterilizer runs a passed Bowie-Dick test every day before its first load"
+msgstr "جهاز التعقيم البخاري يجتاز اختبار بوي-ديك كل يوم قبل أول تحميل"
+
+msgid "Sterilization Cycle Set"
+msgstr "طقم في دورة التعقيم"
+
+msgid "Program"
+msgstr "البرنامج"
+
+msgid "134 °C - 4 min (wrapped)"
+msgstr "134 °م - 4 دقائق (مغلّف)"
+
+msgid "121 °C - 20 min (textiles / rubber)"
+msgstr "121 °م - 20 دقيقة (منسوجات / مطاط)"
+
+msgid "Bowie-Dick Test"
+msgstr "اختبار بوي-ديك"
+
+msgid "Cycle Date"
+msgstr "تاريخ الدورة"
+
+msgid "Cycle Status"
+msgstr "حالة الدورة"
+
+msgid "Being Loaded"
+msgstr "قيد التحميل"
+
+msgid "Pressure (bar)"
+msgstr "الضغط (بار)"
+
+msgid "Exposure (min)"
+msgstr "زمن التعرض (دقيقة)"
+
+msgid "Indicators"
+msgstr "المؤشرات"
+
+msgid "Bowie-Dick Result"
+msgstr "نتيجة بوي-ديك"
+
+msgid "Chemical Indicator"
+msgstr "المؤشر الكيميائي"
+
+msgid "Biological Indicator"
+msgstr "المؤشر البيولوجي"
+
+msgid "A positive biological indicator recalls every set of this cycle"
+msgstr "المؤشر البيولوجي الموجب يستدعي كل أطقم هذه الدورة"
+
+msgid "Not Used"
+msgstr "غير مستخدم"
+
+msgid "Incubating"
+msgstr "قيد الحضن"
+
+msgid "Negative (Pass)"
+msgstr "سالب (ناجح)"
+
+msgid "Positive (Fail)"
+msgstr "موجب (فشل)"
+
+msgid "Sets Loaded"
+msgstr "الأطقم المحمّلة"
+
+msgid "Sets"
+msgstr "الأطقم"
+
+msgid "Recall"
+msgstr "الاستدعاء"
+
+msgid "Recall Report"
+msgstr "تقرير الاستدعاء"
+
+msgid "Diet Type"
+msgstr "نوع الحمية"
+
+msgid "Diet Name"
+msgstr "اسم الحمية"
+
+msgid "Diet Code"
+msgstr "رمز الحمية"
+
+msgid "Nothing by Mouth (NPO)"
+msgstr "لا شيء عن طريق الفم (صائم)"
+
+msgid "Diet Order"
+msgstr "أمر الحمية"
+
+msgid "Diet Instructions"
+msgstr "تعليمات الحمية"
+
+msgid "Companion Meals per Meal"
+msgstr "وجبات المرافقين لكل وجبة"
+
+msgid "Meals for the patient's companions, billed on the admission"
+msgstr "وجبات مرافقي المريض، تُفوتر على الرقود"
+
+msgid "Ordered On"
+msgstr "تاريخ الأمر"
+
+msgid "Ordering Doctor"
+msgstr "الطبيب الآمر"
+
+msgid "Entered By"
+msgstr "أدخله"
+
+msgid "Meal Sheet Patient"
+msgstr "مريض في قائمة الوجبات"
+
+msgid "NPO"
+msgstr "صائم"
+
+msgid "Food Allergies"
+msgstr "حساسية الطعام"
+
+msgid "Companions"
+msgstr "المرافقون"
+
+msgid "Meal Sheet"
+msgstr "قائمة الوجبات"
+
+msgid "Meal Date"
+msgstr "تاريخ الوجبة"
+
+msgid "Meal"
+msgstr "الوجبة"
+
+msgid "Breakfast"
+msgstr "الفطور"
+
+msgid "Lunch"
+msgstr "الغداء"
+
+msgid "Dinner"
+msgstr "العشاء"
+
+msgid "Snack"
+msgstr "وجبة خفيفة"
+
+msgid "Sheet Status"
+msgstr "حالة القائمة"
+
+msgid "To Prepare"
+msgstr "للتحضير"
+
+msgid "Prepared"
+msgstr "محضّرة"
+
+msgid "Meal Count"
+msgstr "عدد الوجبات"
+
+msgid "Companion Meals"
+msgstr "وجبات المرافقين"
+
+msgid "Production Summary"
+msgstr "ملخص الإنتاج"
+
+msgid "Meals to cook for each diet"
+msgstr "الوجبات المطلوب طبخها لكل حمية"
+
+msgid "Ambulance Crew"
+msgstr "طاقم الإسعاف"
+
+msgid "Crew Role"
+msgstr "الدور في الطاقم"
+
+msgid "Paramedic"
+msgstr "مسعف"
+
+msgid "Call Sign"
+msgstr "رمز النداء"
+
+msgid "e.g. AMB-01"
+msgstr "مثال: AMB-01"
+
+msgid "Ambulance Type"
+msgstr "نوع الإسعاف"
+
+msgid "Basic Life Support (BLS)"
+msgstr "دعم الحياة الأساسي (BLS)"
+
+msgid "Advanced Life Support (ALS)"
+msgstr "دعم الحياة المتقدم (ALS)"
+
+msgid "Patient Transport"
+msgstr "نقل مرضى"
+
+msgid "Radio / Phone"
+msgstr "اللاسلكي / الهاتف"
+
+msgid "Ambulance Status"
+msgstr "حالة الإسعاف"
+
+msgid "On Mission"
+msgstr "في مهمة"
+
+msgid "Out of Service"
+msgstr "خارج الخدمة"
+
+msgid "Odometer (km)"
+msgstr "عداد المسافة (كم)"
+
+msgid "Crew"
+msgstr "الطاقم"
+
+msgid "Equipment"
+msgstr "المعدات"
+
+msgid "Oxygen, defibrillator, ventilator, suction..."
+msgstr "أوكسجين، جهاز صدمات، جهاز تنفس، شفط..."
+
+msgid "Trips"
+msgstr "الرحلات"
+
+msgid "Ambulance Trip Charge"
+msgstr "أجور رحلة الإسعاف"
+
+msgid "Base Fee"
+msgstr "الأجر الأساسي"
+
+msgid "Distance Fee"
+msgstr "أجر المسافة"
+
+msgid "Ambulance Trip"
+msgstr "رحلة إسعاف"
+
+msgid "Trip Type"
+msgstr "نوع الرحلة"
+
+msgid "Emergency Call"
+msgstr "بلاغ طارئ"
+
+msgid "Transfer to Another Facility"
+msgstr "تحويل إلى مؤسسة أخرى"
+
+msgid "Transfer from Another Facility"
+msgstr "تحويل من مؤسسة أخرى"
+
+msgid "Discharge Home"
+msgstr "خروج إلى المنزل"
+
+msgid "Event Standby"
+msgstr "تغطية فعالية"
+
+msgid "Call Priority"
+msgstr "أولوية البلاغ"
+
+msgid "Call Received"
+msgstr "تم استلام البلاغ"
+
+msgid "Caller Name"
+msgstr "اسم المتصل"
+
+msgid "Caller Phone"
+msgstr "هاتف المتصل"
+
+msgid "Trip Status"
+msgstr "حالة الرحلة"
+
+msgid "Dispatched"
+msgstr "مُرسل"
+
+msgid "On Scene"
+msgstr "في الموقع"
+
+msgid "Transporting"
+msgstr "جارٍ النقل"
+
+msgid "Pickup Address"
+msgstr "عنوان الاستلام"
+
+msgid "Nearest Landmark"
+msgstr "أقرب دلالة"
+
+msgid "Iraqi addresses are often given by landmark"
+msgstr "العناوين في العراق غالباً تُعطى بالدلالة"
+
+msgid "Destination Type"
+msgstr "نوع الوجهة"
+
+msgid "This Hospital"
+msgstr "هذا المستشفى"
+
+msgid "Other Facility"
+msgstr "مؤسسة أخرى"
+
+msgid "No Transport"
+msgstr "بدون نقل"
+
+msgid "Destination Address / Facility"
+msgstr "عنوان / مؤسسة الوجهة"
+
+msgid "Reason for Call"
+msgstr "سبب الاتصال"
+
+msgid "Patient (if unknown)"
+msgstr "المريض (إن كان مجهولاً)"
+
+msgid "Approximate age, gender, description"
+msgstr "العمر التقريبي، الجنس، الوصف"
+
+msgid "Related Admission"
+msgstr "الرقود المرتبط"
+
+msgid "For transfers and discharges of an inpatient"
+msgstr "لتحويل الراقد أو خروجه"
+
+msgid "Arrived on Scene"
+msgstr "الوصول للموقع"
+
+msgid "Left Scene"
+msgstr "غادر الموقع"
+
+msgid "Arrived at Destination"
+msgstr "الوصول للوجهة"
+
+msgid "Back in Service"
+msgstr "العودة للخدمة"
+
+msgid "Call-to-Dispatch (min)"
+msgstr "من الاتصال للإرسال (دقيقة)"
+
+msgid "Response Time (min)"
+msgstr "زمن الاستجابة (دقيقة)"
+
+msgid "From the call to the arrival on scene"
+msgstr "من الاتصال حتى الوصول للموقع"
+
+msgid "On-Scene Time (min)"
+msgstr "زمن البقاء في الموقع (دقيقة)"
+
+msgid "Transport Time (min)"
+msgstr "زمن النقل (دقيقة)"
+
+msgid "Patient Care Record"
+msgstr "سجل رعاية المريض"
+
+msgid "Blood Sugar (mg/dL)"
+msgstr "سكر الدم (ملغ/دسل)"
+
+msgid "Care Given on the Way"
+msgstr "الرعاية المقدمة في الطريق"
+
+msgid "Distance and Billing"
+msgstr "المسافة والفوترة"
+
+msgid "Odometer Start"
+msgstr "العداد عند البداية"
+
+msgid "Odometer End"
+msgstr "العداد عند النهاية"
+
+msgid "Distance (km)"
+msgstr "المسافة (كم)"
+
+msgid "Billable"
+msgstr "قابل للفوترة"
+
+msgid "Cancel Reason"
+msgstr "سبب الإلغاء"
+
+msgid "Trip Charges"
+msgstr "أجور الرحلة"
+
+msgid "Support Services"
+msgstr "الخدمات المساندة"
+
+msgid "Whole Blood Unit Item"
+msgstr "مادة وحدة الدم الكامل"
+
+msgid "Billed for each issued unit of this component. Its price comes from the standard selling price list."
+msgstr "تُفوتر لكل وحدة مصروفة من هذا المكوّن. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Packed Red Cells Unit Item"
+msgstr "مادة وحدة الكريات الحمراء المركزة"
+
+msgid "Fresh Frozen Plasma Unit Item"
+msgstr "مادة وحدة البلازما الطازجة المجمدة"
+
+msgid "Platelets Unit Item"
+msgstr "مادة وحدة الصفائح الدموية"
+
+msgid "Cryoprecipitate Unit Item"
+msgstr "مادة وحدة الراسب البردي"
+
+msgid "Crossmatch Test Item"
+msgstr "مادة فحص التوافق"
+
+msgid "Billed for each crossmatched unit. Its price comes from the standard selling price list."
+msgstr "تُفوتر لكل وحدة أُجري لها فحص التوافق. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Companion Meal Item"
+msgstr "مادة وجبة المرافق"
+
+msgid "Billed on the admission for each delivered companion meal. Its price comes from the standard selling price list."
+msgstr "تُفوتر على الرقود لكل وجبة مرافق موصلة. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "BLS Ambulance Trip Item"
+msgstr "مادة رحلة إسعاف BLS"
+
+msgid "The base fee of a completed trip, by the ambulance's type. Its price comes from the standard selling price list."
+msgstr "الأجر الأساسي للرحلة المكتملة حسب نوع الإسعاف. سعرها من قائمة أسعار البيع القياسية."
+
+msgid "ALS Ambulance Trip Item"
+msgstr "مادة رحلة إسعاف ALS"
+
+msgid "Patient Transport Trip Item"
+msgstr "مادة رحلة نقل مريض"
+
+msgid "Ambulance Distance Item (per km)"
+msgstr "مادة مسافة الإسعاف (لكل كم)"
+
+msgid "Billed per kilometre driven (odometer at the end less at the start). Its price comes from the standard selling price list."
+msgstr "تُفوتر لكل كيلومتر مقطوع (العداد عند النهاية ناقص البداية). سعرها من قائمة أسعار البيع القياسية."
+
+msgid "Blood Bank"
+msgstr "مصرف الدم"
+
+msgid "Blood Stock"
+msgstr "مخزون الدم"
+
+msgid "CSSD"
+msgstr "التعقيم المركزي"
+
+msgid "Kitchen"
+msgstr "المطبخ"
+
+msgid "Kitchen Production"
+msgstr "إنتاج المطبخ"
+
+msgid "Ambulance Board"
+msgstr "لوحة الإسعاف"
+
+msgid "Blood Requests"
+msgstr "طلبات الدم"
+
+msgid "Blood Donors"
+msgstr "المتبرعون بالدم"
+
+msgid "Instrument Sets"
+msgstr "أطقم الأدوات"
+
+msgid "Sterilization Cycles"
+msgstr "دورات التعقيم"
+
+msgid "Meal Sheets"
+msgstr "قوائم الوجبات"
+
+msgid "Ambulance Trips"
+msgstr "رحلات الإسعاف"
+
+msgid "Open Blood Requests"
+msgstr "طلبات الدم المفتوحة"
+
+msgid "Ambulance Calls"
+msgstr "بلاغات الإسعاف"
+
+msgid "Blood and Diet"
+msgstr "الدم والحمية"
+
+msgid "Diet Orders"
+msgstr "أوامر الحمية"
+
+msgid "Ambulance Transfer"
+msgstr "تحويل بالإسعاف"
+
+msgid "Diet History"
+msgstr "سجل الحمية"
+
+msgid "New Trip"
+msgstr "رحلة جديدة"
+
+msgid "The ambulance is still on a trip ({0})."
+msgstr "سيارة الإسعاف ما زالت في رحلة ({0})."
+
+msgid "Ambulance Busy"
+msgstr "الإسعاف مشغول"
+
+msgid "Open in Maps"
+msgstr "فتح في الخرائط"
+
+msgid "Complete Trip"
+msgstr "إنهاء الرحلة"
+
+msgid "Cancel Trip"
+msgstr "إلغاء الرحلة"
+
+msgid "GCS must be between 3 and 15."
+msgstr "يجب أن يكون مقياس غلاسكو بين 3 و 15."
+
+msgid "The odometer at the end must not be lower than at the start."
+msgstr "يجب ألا يكون العداد عند النهاية أقل منه عند البداية."
+
+msgid "{0} is already on another trip ({1})."
+msgstr "{0} في رحلة أخرى حالياً ({1})."
+
+msgid "This action is not possible on {0} in its current status."
+msgstr "هذا الإجراء غير ممكن على {0} بحالته الحالية."
+
+msgid "Please select an ambulance to dispatch."
+msgstr "يرجى اختيار سيارة إسعاف للإرسال."
+
+msgid "{0} is not available."
+msgstr "{0} غير متاح."
+
+msgid "This trip is already billed."
+msgstr "هذه الرحلة مفوترة مسبقاً."
+
+msgid "Reactive screening test"
+msgstr "فحص تفاعلي (إيجابي)"
+
+msgid "Release Units"
+msgstr "إطلاق الوحدات"
+
+msgid "Cancel Donation"
+msgstr "إلغاء التبرع"
+
+msgid "Cancel this donation and discard its bag?"
+msgstr "إلغاء هذا التبرع وإتلاف كيسه؟"
+
+msgid "The donor must weigh at least {0} kg."
+msgstr "يجب ألا يقل وزن المتبرع عن {0} كغم."
+
+msgid "Not Fit to Donate"
+msgstr "غير لائق للتبرع"
+
+msgid "The donor haemoglobin must be at least {0} g/dL."
+msgstr "يجب ألا يقل هيموغلوبين المتبرع عن {0} غم/دل."
+
+msgid "{0} is not eligible to donate now. {1}"
+msgstr "{0} غير مؤهل للتبرع حالياً. {1}"
+
+msgid "Not Eligible"
+msgstr "غير مؤهل"
+
+msgid "Donation {0} is already {1}."
+msgstr "التبرع {0} حالته {1} مسبقاً."
+
+msgid "Please enter the blood group of donation {0}."
+msgstr "يرجى إدخال فصيلة دم التبرع {0}."
+
+msgid "All screening tests of {0} must be completed first."
+msgstr "يجب إكمال كل فحوصات {0} أولاً."
+
+msgid "Screening Not Complete"
+msgstr "الفحوصات غير مكتملة"
+
+msgid "Separated into components"
+msgstr "فُصل إلى مكونات"
+
+msgid "Only a donation still in quarantine can be cancelled."
+msgstr "لا يُلغى إلا تبرع ما زال في الحجر."
+
+msgid "Donation cancelled"
+msgstr "أُلغي التبرع"
+
+msgid "New Donation"
+msgstr "تبرع جديد"
+
+msgid "Send to Blood Bank"
+msgstr "إرسال لمصرف الدم"
+
+msgid "Select Units"
+msgstr "اختيار الوحدات"
+
+msgid "Issue Units"
+msgstr "صرف الوحدات"
+
+msgid "Cancel Request"
+msgstr "إلغاء الطلب"
+
+msgid "Cancel this blood request and free its reserved units?"
+msgstr "إلغاء طلب الدم هذا وتحرير وحداته المحجوزة؟"
+
+msgid "Request at least one unit."
+msgstr "اطلب وحدة واحدة على الأقل."
+
+msgid "Please enter the blood group of {0}."
+msgstr "يرجى إدخال فصيلة دم {0}."
+
+msgid "Blood request {0} is already {1}."
+msgstr "طلب الدم {0} حالته {1} مسبقاً."
+
+msgid "No compatible {0} unit is available for {1}."
+msgstr "لا توجد وحدة {0} متوافقة متاحة لفصيلة {1}."
+
+msgid "No Compatible Blood"
+msgstr "لا يوجد دم متوافق"
+
+msgid "Only {0} of {1} units are available."
+msgstr "المتوفر {0} فقط من {1} وحدات."
+
+msgid "Complete the crossmatch before issuing the units."
+msgstr "أكمل فحص التوافق قبل صرف الوحدات."
+
+msgid "Crossmatch Pending"
+msgstr "فحص التوافق لم يكتمل"
+
+msgid "There is no unit ready to issue for {0}."
+msgstr "لا توجد وحدة جاهزة للصرف لـ {0}."
+
+msgid "Unit {0} is not ABO/Rh compatible with the patient."
+msgstr "الوحدة {0} غير متوافقة مع المريض في فصيلة ABO/Rh."
+
+msgid "Incompatible Blood"
+msgstr "دم غير متوافق"
+
+msgid "{0} has no signed blood transfusion consent."
+msgstr "لا توجد موافقة موقّعة على نقل الدم لـ {0}."
+
+msgid "Units were already issued; return them to stock first."
+msgstr "صُرفت وحدات مسبقاً؛ أرجعها للمخزون أولاً."
+
+msgid "Expires in {0} days"
+msgstr "تنتهي خلال {0} أيام"
+
+msgid "Transfusion Completed"
+msgstr "اكتمل نقل الدم"
+
+msgid "Return to Stock"
+msgstr "إرجاع للمخزون"
+
+msgid "Discard Unit"
+msgstr "إتلاف الوحدة"
+
+msgid "Unit {0} is already billed."
+msgstr "الوحدة {0} مفوترة مسبقاً."
+
+msgid "Unit {0} has not been issued."
+msgstr "الوحدة {0} لم تُصرف."
+
+msgid "Transfusion reaction on unit {0}: {1}. {2}"
+msgstr "تفاعل نقل دم على الوحدة {0}: {1}. {2}"
+
+msgid "Only a reserved or issued unit can be returned."
+msgstr "لا تُرجع إلا وحدة محجوزة أو مصروفة."
+
+msgid "An issued unit cannot be discarded; return it first."
+msgstr "لا تُتلف وحدة مصروفة؛ أرجعها أولاً."
+
+msgid "Replaced by a later diet order"
+msgstr "استُبدل بأمر حمية أحدث"
+
+msgid "{0} is not in hospital."
+msgstr "{0} ليس راقداً في المستشفى."
+
+msgid "Companion meals cannot be negative."
+msgstr "لا يمكن أن تكون وجبات المرافقين سالبة."
+
+msgid "Issue Set"
+msgstr "صرف الطقم"
+
+msgid "Issue Instrument Set"
+msgstr "صرف طقم الأدوات"
+
+msgid "Return Set"
+msgstr "إرجاع الطقم"
+
+msgid "Print Label"
+msgstr "طباعة الملصق"
+
+msgid "{0} is not waiting for washing."
+msgstr "{0} ليس بانتظار الغسل."
+
+msgid "{0} is not sterile and cannot be issued."
+msgstr "{0} غير معقم ولا يمكن صرفه."
+
+msgid "Not Sterile"
+msgstr "غير معقم"
+
+msgid "The sterility of {0} has expired. Send it back for re-processing."
+msgstr "انتهت صلاحية تعقيم {0}. أعده لإعادة المعالجة."
+
+msgid "{0} is not issued."
+msgstr "{0} غير مصروف."
+
+msgid "Set returned incomplete: {0}"
+msgstr "أُعيد الطقم ناقصاً: {0}"
+
+msgid "NPO: {0}"
+msgstr "صائم: {0}"
+
+msgid "Load Admitted Patients"
+msgstr "تحميل المرضى الراقدين"
+
+msgid "Confirm Delivery"
+msgstr "تأكيد التوصيل"
+
+msgid "Leave empty for every ward"
+msgstr "اتركه فارغاً لكل الردهات"
+
+msgid "This meal sheet already exists: {0}"
+msgstr "قائمة الوجبات هذه موجودة مسبقاً: {0}"
+
+msgid "The companion meals of {0} are already billed."
+msgstr "وجبات مرافقي {0} مفوترة مسبقاً."
+
+msgid "Billed companion meals cannot be removed from the sheet."
+msgstr "لا يمكن حذف وجبات مرافقين مفوترة من القائمة."
+
+msgid "The sheet {0} is already prepared."
+msgstr "القائمة {0} محضّرة مسبقاً."
+
+msgid "Mark the meals prepared first."
+msgstr "أشّر الوجبات محضّرة أولاً."
+
+msgid "Release Cycle"
+msgstr "إطلاق الدورة"
+
+msgid "These sets need another sterilization method: {0}"
+msgstr "هذه الأطقم تحتاج طريقة تعقيم أخرى: {0}"
+
+msgid "Wrong Sterilizer"
+msgstr "جهاز تعقيم غير مناسب"
+
+msgid "{0} is loaded twice."
+msgstr "{0} محمّل مرتين."
+
+msgid "Cycle {0} is already {1}."
+msgstr "الدورة {0} حالتها {1} مسبقاً."
+
+msgid "Please record the Bowie-Dick result."
+msgstr "يرجى تسجيل نتيجة بوي-ديك."
+
+msgid "Run and pass today's Bowie-Dick test on {0} first."
+msgstr "أجرِ اختبار بوي-ديك لليوم على {0} واجتزه أولاً."
+
+msgid "Add the sets loaded in the cycle."
+msgstr "أضف الأطقم المحمّلة في الدورة."
+
+msgid "These sets are not washed and packed: {0}"
+msgstr "هذه الأطقم لم تُغسل وتُغلف: {0}"
+
+msgid "Please record the chemical indicator result."
+msgstr "يرجى تسجيل نتيجة المؤشر الكيميائي."
+
+msgid "No passed Bowie-Dick test today"
+msgstr "لا يوجد اختبار بوي-ديك ناجح اليوم"
+
+msgid "New Cycle"
+msgstr "دورة جديدة"
+
+msgid "New Ambulance Trip"
+msgstr "رحلة إسعاف جديدة"
+
+msgid "Calls Waiting"
+msgstr "بلاغات بانتظار الإسعاف"
+
+msgid "Minutes Out"
+msgstr "دقائق خارج المستشفى"
+
+msgid "Blood Units"
+msgstr "وحدات الدم"
+
+msgid "Expiring in 3 Days"
+msgstr "تنتهي خلال 3 أيام"
+
+msgid "Unidentified - {0}"
+msgstr "مجهول الهوية - {0}"
+
+msgid "Patient handed over by the ambulance crew, trip {0} ({1})."
+msgstr "سلّم طاقم الإسعاف المريض، الرحلة {0} ({1})."
+
+msgid "Permanently deferred: {0}"
+msgstr "مؤجل نهائياً: {0}"
+
+msgid "Deferred until {0}: {1}"
+msgstr "مؤجل حتى {0}: {1}"
+
+msgid "Last donation on {0}; can donate again from {1}"
+msgstr "آخر تبرع في {0}؛ يمكنه التبرع مجدداً من {1}"
+
+msgid "Donors must be 18 to 65 years old"
+msgstr "يجب أن يكون عمر المتبرع بين 18 و 65 سنة"
+
+msgid "Positive biological indicator: {0} sets recalled."
+msgstr "مؤشر بيولوجي موجب: استُدعي {0} من الأطقم."
+
+msgid "Recalled: {0}"
+msgstr "المستدعاة: {0}"
+
+msgid "Sets already issued or used (notify infection control): {0}"
+msgstr "أطقم صُرفت أو استُخدمت (أبلغ السيطرة على العدوى): {0}"
+
+msgid "Sterilization recall"
+msgstr "استدعاء التعقيم"
+
+msgid "No Ward"
+msgstr "بدون ردهة"
+
+msgid "Cycle"
+msgstr "الدورة"
+
+msgid "Instruments"
+msgstr "الأدوات"
+
+msgid "Use before"
+msgstr "يُستخدم قبل"
+
+# External connections: WhatsApp, online payment (ZainCash, Qi Card), public booking and video visits.
+
+msgid "WhatsApp Template"
+msgstr "قالب واتساب"
+
+msgid "Occasion"
+msgstr "المناسبة"
+
+msgid "Lab Results Ready"
+msgstr "نتائج التحاليل جاهزة"
+
+msgid "Vaccination Due"
+msgstr "موعد التلقيح"
+
+msgid "Video Visit Link"
+msgstr "رابط الزيارة المرئية"
+
+msgid "Meta Template Name"
+msgstr "اسم القالب في Meta"
+
+msgid "The template's name as approved in Meta Business Manager. Its body parameters are sent in this order: patient, doctor, date, reference. Leave empty to send the text below."
+msgstr "اسم القالب كما وافقت عليه Meta في Business Manager. تُرسل متغيراته بهذا الترتيب: المريض، الطبيب، التاريخ، المرجع. اتركه فارغاً لإرسال النص أدناه."
+
+msgid "Meta Template Language"
+msgstr "لغة القالب في Meta"
+
+msgid "Message Text"
+msgstr "نص الرسالة"
+
+msgid "Placeholders: {patient} {doctor} {date} {reference} {hospital}"
+msgstr "المتغيرات: {patient} {doctor} {date} {reference} {hospital}"
+
+msgid "WhatsApp Message"
+msgstr "رسالة واتساب"
+
+msgid "WhatsApp Number"
+msgstr "رقم الواتساب"
+
+msgid "Message Status"
+msgstr "حالة الرسالة"
+
+msgid "Waiting to Send"
+msgstr "بانتظار الإرسال"
+
+msgid "Not Sent (Test Mode)"
+msgstr "لم تُرسل (وضع الاختبار)"
+
+msgid "Attempts"
+msgstr "المحاولات"
+
+msgid "Sent At"
+msgstr "وقت الإرسال"
+
+msgid "Provider Message ID"
+msgstr "رقم الرسالة لدى المزوّد"
+
+msgid "Template Parameters"
+msgstr "متغيرات القالب"
+
+msgid "Online Payment Transaction"
+msgstr "عملية دفع إلكتروني"
+
+msgid "Payment Status"
+msgstr "حالة الدفع"
+
+msgid "Link Created"
+msgstr "تم إنشاء الرابط"
+
+msgid "Payment Provider"
+msgstr "مزوّد الدفع"
+
+msgid "ZainCash"
+msgstr "زين كاش"
+
+msgid "Qi Card"
+msgstr "كي كارد"
+
+msgid "Paid On"
+msgstr "تاريخ الدفع"
+
+msgid "Provider References"
+msgstr "مراجع المزوّد"
+
+msgid "Provider Transaction ID"
+msgstr "رقم العملية لدى المزوّد"
+
+msgid "Our Reference to the Provider"
+msgstr "مرجعنا لدى المزوّد"
+
+msgid "Payment Link"
+msgstr "رابط الدفع"
+
+msgid "Checkout Page"
+msgstr "صفحة الدفع"
+
+msgid "Last Message"
+msgstr "آخر رسالة"
+
+msgid "Event Log"
+msgstr "سجل الأحداث"
+
+msgid "WhatsApp Reminder Sent"
+msgstr "أُرسل تذكير واتساب"
+
+msgid "External Connections"
+msgstr "الربط الخارجي"
+
+msgid "WhatsApp Messages"
+msgstr "رسائل واتساب"
+
+msgid "Messages to patients when an appointment is booked, before it, when lab results are ready, on discharge, before a vaccination and with the video visit link. While test mode is on, or before the access token is entered, the messages are kept in the WhatsApp Message list and nothing is sent."
+msgstr "رسائل للمرضى عند حجز الموعد وقبله، وعند جاهزية نتائج التحاليل، وعند الخروج، وقبل التلقيح، ومع رابط الزيارة المرئية. ما دام وضع الاختبار مفعّلاً، أو قبل إدخال رمز الوصول، تُحفظ الرسائل في قائمة رسائل واتساب ولا يُرسل شيء."
+
+msgid "Send WhatsApp Messages"
+msgstr "إرسال رسائل واتساب"
+
+msgid "WhatsApp Test Mode"
+msgstr "وضع اختبار واتساب"
+
+msgid "WhatsApp Provider"
+msgstr "مزوّد واتساب"
+
+msgid "Meta Cloud API"
+msgstr "Meta Cloud API"
+
+msgid "HTTP Gateway"
+msgstr "بوابة HTTP"
+
+msgid "WhatsApp API URL"
+msgstr "عنوان واجهة واتساب (API)"
+
+msgid "Meta: the Graph API address. Gateway: the full address that receives {\"to\": ..., \"body\": ...}."
+msgstr "Meta: عنوان Graph API. البوابة: العنوان الكامل الذي يستقبل {\"to\": ..., \"body\": ...}."
+
+msgid "WhatsApp Access Token"
+msgstr "رمز وصول واتساب"
+
+msgid "WhatsApp Phone Number ID"
+msgstr "معرّف رقم هاتف واتساب"
+
+msgid "Appointment Reminder (Hours Before)"
+msgstr "تذكير الموعد (ساعات قبله)"
+
+msgid "Vaccination Reminder (Days Before)"
+msgstr "تذكير التلقيح (أيام قبله)"
+
+msgid "Online Payments"
+msgstr "الدفع الإلكتروني"
+
+msgid "A Payment Link on a patient's invoice opens a page where the patient pays by ZainCash or Qi Card. Test (UAT) uses the providers' test servers; nothing is taken from a patient until Live is chosen with the hospital's own keys."
+msgstr "«رابط الدفع» على فاتورة المريض يفتح صفحة يدفع منها المريض بزين كاش أو كي كارد. وضع الاختبار (UAT) يستخدم خوادم الاختبار لدى المزوّدين؛ لا يُؤخذ أي مبلغ من مريض حتى يُختار «تشغيل فعلي» مع مفاتيح المستشفى."
+
+msgid "Public Hospital Address"
+msgstr "العنوان العام للمستشفى"
+
+msgid "The address patients and the payment providers reach this system on, for example https://his.hospital.iq. Empty: the site's own address."
+msgstr "العنوان الذي يصل منه المرضى ومزوّدو الدفع إلى النظام، مثلاً https://his.hospital.iq. إذا تُرك فارغاً يُستخدم عنوان الموقع نفسه."
+
+msgid "ZainCash Mode"
+msgstr "وضع زين كاش"
+
+msgid "Test (UAT)"
+msgstr "اختبار (UAT)"
+
+msgid "Live"
+msgstr "تشغيل فعلي"
+
+msgid "ZainCash API URL"
+msgstr "عنوان واجهة زين كاش (API)"
+
+msgid "Empty in test mode uses ZainCash's UAT server. The production address comes from ZainCash with the merchant account."
+msgstr "فارغ في وضع الاختبار يعني خادم UAT لدى زين كاش. عنوان التشغيل الفعلي تعطيه زين كاش مع حساب التاجر."
+
+msgid "ZainCash Client ID"
+msgstr "معرّف العميل (Client ID) لزين كاش"
+
+msgid "ZainCash Client Secret"
+msgstr "سر العميل (Client Secret) لزين كاش"
+
+msgid "ZainCash API Key (JWT Secret)"
+msgstr "مفتاح API لزين كاش (سر JWT)"
+
+msgid "ZainCash Service Type"
+msgstr "نوع الخدمة لدى زين كاش"
+
+msgid "ZainCash Checkout Language"
+msgstr "لغة صفحة دفع زين كاش"
+
+msgid "ar"
+msgstr "العربية"
+
+msgid "en"
+msgstr "الإنكليزية"
+
+msgid "ku"
+msgstr "الكردية"
+
+msgid "ZainCash Mode of Payment"
+msgstr "طريقة الدفع لزين كاش"
+
+msgid "Qi Card Mode"
+msgstr "وضع كي كارد"
+
+msgid "Qi Card API URL"
+msgstr "عنوان واجهة كي كارد (API)"
+
+msgid "Empty in test mode uses Qi Card's UAT 3DS server."
+msgstr "فارغ في وضع الاختبار يعني خادم UAT 3DS لدى كي كارد."
+
+msgid "Qi Card Username"
+msgstr "اسم المستخدم لكي كارد"
+
+msgid "Qi Card Password"
+msgstr "كلمة مرور كي كارد"
+
+msgid "Qi Card Terminal ID"
+msgstr "رقم الجهاز (Terminal ID) لكي كارد"
+
+msgid "Qi Card Webhook Public Key (PEM)"
+msgstr "المفتاح العام لإشعارات كي كارد (PEM)"
+
+msgid "Qi Card's key that signs its payment notices. Without it a notice is never trusted: the payment is checked with Qi Card instead."
+msgstr "مفتاح كي كارد الذي توقّع به إشعارات الدفع. بدونه لا يُوثق بأي إشعار: يُسأل كي كارد عن الدفعة بدلاً منه."
+
+msgid "Qi Card Checkout Language"
+msgstr "لغة صفحة دفع كي كارد"
+
+msgid "ar_IQ"
+msgstr "العربية"
+
+msgid "en_US"
+msgstr "الإنكليزية"
+
+msgid "Qi Card Mode of Payment"
+msgstr "طريقة الدفع لكي كارد"
+
+msgid "Online Booking"
+msgstr "الحجز الإلكتروني"
+
+msgid "The /book page: anyone books with their name and mobile, without an account."
+msgstr "صفحة ‎/book: أي شخص يحجز باسمه ورقم موبايله، بدون حساب."
+
+msgid "Public Booking Page"
+msgstr "صفحة الحجز العامة"
+
+msgid "Days Open for Booking"
+msgstr "أيام الحجز المفتوحة"
+
+msgid "Confirm Online Bookings at Once"
+msgstr "تأكيد الحجوزات الإلكترونية مباشرة"
+
+msgid "Upcoming Bookings per Mobile"
+msgstr "الحجوزات القادمة لكل موبايل"
+
+msgid "More online bookings from the same mobile are refused; 0 for no limit."
+msgstr "تُرفض الحجوزات الإلكترونية الزائدة من نفس الموبايل؛ 0 بدون حد."
+
+msgid "Patients Cancel up to (Hours Before)"
+msgstr "المريض يلغي حتى (ساعات قبل الموعد)"
+
+msgid "On My Health, a patient can cancel an appointment until this many hours before it."
+msgstr "من «ملفي الصحي» يستطيع المريض إلغاء موعده حتى هذا العدد من الساعات قبله."
+
+msgid "Video Visits"
+msgstr "الزيارات المرئية"
+
+msgid "Each confirmed video visit gets its own private room. meet.jit.si works at once; a Jitsi server of the hospital's own keeps the calls on its servers and is recommended."
+msgstr "كل زيارة مرئية مؤكدة تأخذ غرفة خاصة بها. meet.jit.si يعمل مباشرة؛ ويُنصح بخادم Jitsi خاص بالمستشفى حتى تبقى المكالمات على خوادمه."
+
+msgid "Video Server URL"
+msgstr "عنوان خادم الفيديو"
+
+msgid "Video Room Prefix"
+msgstr "بادئة غرفة الفيديو"
+
+msgid "Patients Join (Minutes Before)"
+msgstr "دخول المريض (دقائق قبل الموعد)"
+
+msgid "Video Visit"
+msgstr "زيارة مرئية"
+
+msgid "The patient sees the doctor by video from home; a private room link is made when the visit is confirmed."
+msgstr "يرى المريض الطبيب بالفيديو من البيت؛ يُنشأ رابط غرفة خاصة عند تأكيد الزيارة."
+
+msgid "Video Room Link"
+msgstr "رابط غرفة الفيديو"
+
+msgid "Call Started"
+msgstr "بدأت المكالمة"
+
+msgid "Booked Online"
+msgstr "محجوز إلكترونياً"
+
+msgid "Booking Token"
+msgstr "رمز الحجز"
+
+msgid "Offers Video Visits"
+msgstr "يقدّم زيارات مرئية"
+
+msgid "Patients can book a video visit with this doctor, also from the public booking page."
+msgstr "يستطيع المرضى حجز زيارة مرئية مع هذا الطبيب، ومن صفحة الحجز العامة أيضاً."
+
+msgid "{0} does not offer video visits."
+msgstr "{0} لا يقدّم زيارات مرئية."
+
+msgid "This appointment is not a video visit."
+msgstr "هذا الموعد ليس زيارة مرئية."
+
+msgid "This appointment is {0}."
+msgstr "هذا الموعد {0}."
+
+msgid "The video call has not started."
+msgstr "مكالمة الفيديو لم تبدأ."
+
+msgid "Unknown payment provider"
+msgstr "مزوّد دفع غير معروف"
+
+msgid "Enter the production API URL of {0} in Shifa Settings."
+msgstr "أدخل عنوان واجهة التشغيل الفعلي لـ {0} في إعدادات شفاء."
+
+msgid "Could not reach {0}: {1}"
+msgstr "تعذّر الاتصال بـ {0}: {1}"
+
+msgid "{0} error {1}: {2}"
+msgstr "خطأ من {0} ‏{1}: {2}"
+
+msgid "ZainCash authentication failed."
+msgstr "فشل التحقق من الهوية لدى زين كاش."
+
+msgid "{0} is not set up yet. Please pay at the hospital cashier."
+msgstr "{0} غير مُعدّ بعد. يرجى الدفع في صندوق المستشفى."
+
+msgid "Only a submitted invoice can be paid online."
+msgstr "الفاتورة المعتمدة فقط تُدفع إلكترونياً."
+
+msgid "Online payment links are for patient invoices."
+msgstr "روابط الدفع الإلكتروني لفواتير المرضى فقط."
+
+msgid "This invoice is already paid."
+msgstr "هذه الفاتورة مدفوعة."
+
+msgid "ZainCash and Qi Card take dinars only: the invoice must be in IQD."
+msgstr "زين كاش وكي كارد يقبلان الدينار فقط: يجب أن تكون الفاتورة بالدينار العراقي."
+
+msgid "This payment method is not available."
+msgstr "طريقة الدفع هذه غير متاحة."
+
+msgid "This payment is already completed."
+msgstr "هذه الدفعة مكتملة."
+
+msgid "This payment link is no longer valid."
+msgstr "رابط الدفع هذا لم يعد صالحاً."
+
+msgid "The payment provider did not return a checkout page."
+msgstr "مزوّد الدفع لم يُرجع صفحة الدفع."
+
+msgid "Checkout opened at {0} for {1}"
+msgstr "فُتحت صفحة الدفع لدى {0} بمبلغ {1}"
+
+msgid "Refused: {0} reported {1} for a payment of {2}"
+msgstr "مرفوض: {0} أبلغ عن {1} لدفعة قدرها {2}"
+
+msgid "The amount reported by the provider does not match."
+msgstr "المبلغ الذي أبلغ عنه المزوّد غير مطابق."
+
+msgid "Choose the {0} mode of payment in Shifa Settings."
+msgstr "اختر طريقة الدفع لـ {0} في إعدادات شفاء."
+
+msgid "Paid online by {0}, reference {1} ({2})"
+msgstr "دُفع إلكترونياً عبر {0}، المرجع {1} ({2})"
+
+msgid "Cancelled by {0}"
+msgstr "ألغاه {0}"
+
+msgid "Test mode: the message was not sent."
+msgstr "وضع الاختبار: لم تُرسل الرسالة."
+
+msgid "Online booking is not open."
+msgstr "الحجز الإلكتروني غير متاح."
+
+msgid "This doctor cannot be booked online."
+msgstr "لا يمكن حجز هذا الطبيب إلكترونياً."
+
+msgid "This doctor does not offer video visits."
+msgstr "هذا الطبيب لا يقدّم زيارات مرئية."
+
+msgid "Please write the patient's full name (at least two names)."
+msgstr "يرجى كتابة اسم المريض الكامل (اسمان على الأقل)."
+
+msgid "Please write a valid mobile number, for example 07701234567."
+msgstr "يرجى كتابة رقم موبايل صحيح، مثلاً 07701234567."
+
+msgid "Please choose the gender."
+msgstr "يرجى اختيار الجنس."
+
+msgid "This day is not open for booking."
+msgstr "هذا اليوم غير مفتوح للحجز."
+
+msgid "This time is no longer available. Please choose another one."
+msgstr "هذا الوقت لم يعد متاحاً. يرجى اختيار وقت آخر."
+
+msgid "This mobile number already has {0} upcoming bookings. Please call the hospital to book more."
+msgstr "رقم الموبايل هذا عنده {0} حجوزات قادمة. يرجى الاتصال بالمستشفى لحجز المزيد."
+
+msgid "This appointment can no longer be cancelled online. Please call the hospital."
+msgstr "لم يعد بالإمكان إلغاء هذا الموعد إلكترونياً. يرجى الاتصال بالمستشفى."
+
+msgid "Cancelled by the patient from My Health."
+msgstr "ألغاه المريض من «ملفي الصحي»."
+
+msgid "Online Payment"
+msgstr "الدفع الإلكتروني"
+
+msgid "Payment received. Thank you."
+msgstr "تم استلام الدفعة. شكراً لك."
+
+msgid "The previous attempt was not completed. You can try again."
+msgstr "المحاولة السابقة لم تكتمل. يمكنك المحاولة مرة أخرى."
+
+msgid "If you have already paid, the payment will show here in a few minutes."
+msgstr "إذا كنت قد دفعت، ستظهر الدفعة هنا خلال دقائق."
+
+msgid "The payment could not be started. Please try again later or pay at the hospital cashier."
+msgstr "تعذّر بدء الدفع. يرجى المحاولة لاحقاً أو الدفع في صندوق المستشفى."
+
+msgid "Pay with {0}"
+msgstr "ادفع عبر {0}"
+
+msgid "Online payment is not available yet. Please pay at the hospital cashier."
+msgstr "الدفع الإلكتروني غير متاح بعد. يرجى الدفع في صندوق المستشفى."
+
+msgid "Book an Appointment"
+msgstr "احجز موعداً"
+
+msgid "Your appointment is booked"
+msgstr "تم حجز موعدك"
+
+msgid "Booking reference"
+msgstr "رقم الحجز"
+
+msgid "The video call link is sent to your WhatsApp and shown on My Health."
+msgstr "رابط مكالمة الفيديو يُرسل إلى واتسابك ويظهر في «ملفي الصحي»."
+
+msgid "Please arrive 15 minutes early and bring your ID."
+msgstr "يرجى الحضور قبل الموعد بـ 15 دقيقة وإحضار هويتك."
+
+msgid "Video visit from home"
+msgstr "زيارة مرئية من البيت"
+
+msgid "Choose a doctor"
+msgstr "اختر الطبيب"
+
+msgid "No free times in the coming days. Please call the hospital."
+msgstr "لا توجد أوقات متاحة في الأيام القادمة. يرجى الاتصال بالمستشفى."
+
+msgid "Patient Full Name"
+msgstr "اسم المريض الكامل"
+
+msgid "Reason for the visit (optional)"
+msgstr "سبب الزيارة (اختياري)"
+
+msgid "Something went wrong. Please try again or call the hospital."
+msgstr "حدث خطأ. يرجى المحاولة مرة أخرى أو الاتصال بالمستشفى."
+
+msgid "First, father and grandfather names"
+msgstr "الاسم واسم الأب واسم الجد"
+
+msgid "Join Video Call"
+msgstr "دخول مكالمة الفيديو"
+
+msgid "Cancel Appointment"
+msgstr "إلغاء الموعد"
+
+msgid "Cancel this appointment?"
+msgstr "إلغاء هذا الموعد؟"
+
+msgid "The appointment could not be cancelled. Please call the hospital."
+msgstr "تعذّر إلغاء الموعد. يرجى الاتصال بالمستشفى."
+
+msgid "The video call opens a few minutes before the appointment time."
+msgstr "تُفتح مكالمة الفيديو قبل وقت الموعد ببضع دقائق."
+
+msgid "None enabled yet (Shifa Settings > External Connections)"
+msgstr "لا شيء مفعّل بعد (إعدادات شفاء ← الربط الخارجي)"
+
+msgid "Pay by"
+msgstr "الدفع عبر"
+
+msgid "Start Video Call"
+msgstr "بدء مكالمة الفيديو"
+
+msgid "End Video Call"
+msgstr "إنهاء مكالمة الفيديو"
+
+msgid "Cancel Message"
+msgstr "إلغاء الرسالة"
+
+msgid "Check Payment Status"
+msgstr "التحقق من حالة الدفع"
+
+msgid "Cancel Link"
+msgstr "إلغاء الرابط"
+
+msgid "The message text has a broken placeholder. Use {patient} {doctor} {date} {reference} {hospital}."
+msgstr "نص الرسالة فيه متغير غير صحيح. استخدم {patient} {doctor} {date} {reference} {hospital}."
+
+msgid "Online"
+msgstr "إلكتروني"
+
+msgid "Online Booking Page"
+msgstr "صفحة الحجز الإلكتروني"
+
+msgid "Dhamani Claim"
+msgstr "مطالبة الضمان الصحي"
+
+msgid "Dhamani Eligibility Check"
+msgstr "التحقق من أهلية الضمان الصحي"
+
+msgid "The AI assistant is not enabled. Enable it in Shifa Settings > External Connections."
+msgstr "المساعد الذكي غير مفعّل. فعّله من إعدادات شفاء > الربط الخارجي."
+
+msgid "Only doctors may use the AI assistant."
+msgstr "المساعد الذكي للأطباء فقط."
+
+msgid "The AI service declined this request."
+msgstr "رفضت خدمة الذكاء الاصطناعي هذا الطلب."
+
+msgid "The AI answer was too long and was cut. Raise the maximum answer length in Shifa Settings."
+msgstr "جواب المساعد الذكي كان طويلاً وانقطع. ارفع الحد الأقصى لطول الجواب في إعدادات شفاء."
+
+msgid "Generated by the AI assistant on {0}. Review before use; it does not replace clinical judgement."
+msgstr "أعدّه المساعد الذكي في {0}. يُراجَع قبل الاستخدام، ولا يغني عن التقدير السريري للطبيب."
+
+msgid "Record the complaints or the doctor's notes first."
+msgstr "سجّل الشكوى أو ملاحظات الطبيب أولاً."
+
+msgid "Diagnoses can be added to a draft encounter only."
+msgstr "تُضاف التشخيصات إلى كشف غير مُرحَّل فقط."
+
+msgid "Select at least one diagnosis."
+msgstr "اختر تشخيصاً واحداً على الأقل."
+
+msgid "None of the selected diagnoses could be added."
+msgstr "لم يُضَف أي من التشخيصات المختارة."
+
+msgid "The discharge note is not empty. Clear it first, or choose to replace it."
+msgstr "ملاحظة الخروج ليست فارغة. امسحها أولاً أو اختر استبدالها."
+
+msgid "The Python package \"anthropic\" is not installed on the server."
+msgstr "حزمة بايثون \"anthropic\" غير منصّبة على الخادم."
+
+msgid "The Anthropic API key is invalid. Check it in Shifa Settings."
+msgstr "مفتاح Anthropic غير صحيح. راجعه في إعدادات شفاء."
+
+msgid "The AI service is busy (rate limit). Try again in a minute."
+msgstr "خدمة الذكاء الاصطناعي مشغولة (تجاوز حد الطلبات). أعد المحاولة بعد دقيقة."
+
+msgid "The AI service cannot be reached. Check the server's internet connection."
+msgstr "تعذّر الوصول إلى خدمة الذكاء الاصطناعي. تأكد من اتصال الخادم بالإنترنت."
+
+msgid "Missing information"
+msgstr "معلومات ناقصة"
+
+msgid "Diagnoses added from AI suggestions, reviewed by {0}: {1}"
+msgstr "أُضيفت تشخيصات من اقتراحات المساعد الذكي بعد مراجعة {0}: {1}"
+
+msgid "Suggested next steps"
+msgstr "الخطوات المقترحة"
+
+msgid "The Anthropic API key may not use the model {0}."
+msgstr "مفتاح Anthropic لا يسمح باستخدام النموذج {0}."
+
+msgid "The AI service answered with an error ({0}): {1}"
+msgstr "ردّت خدمة الذكاء الاصطناعي بخطأ ({0}): {1}"
+
+msgid "The AI assistant failed: {0}"
+msgstr "فشل المساعد الذكي: {0}"
+
+msgid "Red flags"
+msgstr "علامات خطر"
+
+msgid "Key findings"
+msgstr "أهم الموجودات"
+
+msgid "Unknown token"
+msgstr "رمز الدخول غير معروف"
+
+msgid "The Dhamani API is not set up. Work through the Dhamani portal, or set Dhamani Integration to API in Shifa Settings."
+msgstr "ربط الضمان الصحي بالـ API غير مهيأ. اشتغل من بوابة الضمان، أو اختر API في ربط الضمان الصحي بإعدادات شفاء."
+
+msgid "Enter the Dhamani beneficiary number or the national ID of the patient first."
+msgstr "أدخل رقم مستفيد الضمان الصحي أو رقم البطاقة الوطنية للمريض أولاً."
+
+msgid "The HIA provider code is missing in Shifa Settings."
+msgstr "رمز مقدم الخدمة لدى هيئة الضمان الصحي غير مُدخل في إعدادات شفاء."
+
+msgid "The claim has no Dhamani reference yet."
+msgstr "المطالبة ليس لها مرجع من الضمان الصحي بعد."
+
+msgid "Dhamani error {0}: {1}"
+msgstr "خطأ من الضمان الصحي {0}: {1}"
+
+msgid "The claim {0} has no invoices."
+msgstr "المطالبة {0} ليس فيها فواتير."
+
+msgid "Fix these problems before submitting:"
+msgstr "صحّح هذه المشاكل قبل الإرسال:"
+
+msgid "Dhamani is not reachable: {0}"
+msgstr "تعذّر الوصول إلى الضمان الصحي: {0}"
+
+msgid "{0}: no beneficiary number or national ID"
+msgstr "{0}: لا يوجد رقم مستفيد ولا رقم بطاقة وطنية"
+
+msgid "{0}: no ICD-10 diagnosis"
+msgstr "{0}: لا يوجد تشخيص بترميز ICD-10"
+
+msgid "{0}: no HIA code for {1}"
+msgstr "{0}: لا يوجد رمز هيئة الضمان لـ {1}"
+
+msgid "{0}: no approval number for {1}"
+msgstr "{0}: لا يوجد رقم موافقة لـ {1}"
+
+msgid "Sample {0}: not found"
+msgstr "العينة {0}: غير موجودة"
+
+msgid "Sample {0}: no test waiting for these results"
+msgstr "العينة {0}: لا يوجد تحليل بانتظار هذه النتائج"
+
+msgid "Sample {0}: codes not mapped or not ordered: {1}"
+msgstr "العينة {0}: رموز غير مربوطة أو غير مطلوبة: {1}"
+
+msgid "Enter the HL7 Order Endpoint in Shifa Settings first."
+msgstr "أدخل عنوان استلام طلبات HL7 في إعدادات شفاء أولاً."
+
+msgid "Critical finding"
+msgstr "نتيجة حرجة"
+
+msgid "Enter the PACS Viewer URL in Shifa Settings first."
+msgstr "أدخل رابط عارض PACS في إعدادات شفاء أولاً."
+
+msgid "This order has no DICOM study."
+msgstr "هذا الطلب ليس له دراسة DICOM."
+
+msgid "The Observation of imaging order {0} could not be made."
+msgstr "تعذّر إنشاء فحص طلب الأشعة {0}."
+
+msgid "Reported by {0} (from the PACS)"
+msgstr "كتب التقرير {0} (من نظام PACS)"
+
+msgid "Critical imaging finding: {0} for {1}"
+msgstr "نتيجة أشعة حرجة: {0} للمريض {1}"
+
+msgid "Analyzer Messages"
+msgstr "رسائل الأجهزة المختبرية"
+
+msgid "Lab Analyzer"
+msgstr "جهاز التحليل المختبري"
+
+msgid "Draft Discharge Summary"
+msgstr "مسودة ملخص الخروج"
+
+msgid "AI Assistant"
+msgstr "المساعد الذكي"
+
+msgid "Asking the AI assistant..."
+msgstr "جارٍ سؤال المساعد الذكي..."
+
+msgid "The draft was written into the Discharge Note. AI suggestions must be reviewed by the treating clinician before use."
+msgstr "كُتبت المسودة في ملاحظة الخروج. اقتراحات المساعد الذكي لازم يراجعها الطبيب المعالج قبل الاستخدام."
+
+msgid "Replace the current discharge note with an AI draft?"
+msgstr "استبدال ملاحظة الخروج الحالية بمسودة من المساعد الذكي؟"
+
+msgid "Open in PACS Viewer"
+msgstr "فتح في عارض PACS"
+
+msgid "Check Dhamani Eligibility"
+msgstr "التحقق من أهلية الضمان الصحي"
+
+msgid "Case Summary"
+msgstr "ملخص الحالة"
+
+msgid "Suggest Diagnoses"
+msgstr "اقتراح تشخيصات"
+
+msgid "AI suggestions must be reviewed by the treating clinician before use."
+msgstr "اقتراحات المساعد الذكي لازم يراجعها الطبيب المعالج قبل الاستخدام."
+
+msgid "AI Case Summary"
+msgstr "ملخص الحالة من المساعد الذكي"
+
+msgid "AI Differential Diagnosis"
+msgstr "التشخيص التفريقي من المساعد الذكي"
+
+msgid "Add Selected Diagnoses"
+msgstr "إضافة التشخيصات المختارة"
+
+msgid "{0} diagnoses added"
+msgstr "أُضيف {0} تشخيص"
+
+msgid "Likelihood"
+msgstr "الاحتمال"
+
+msgid "Reasoning"
+msgstr "التعليل"
+
+msgid "No suggestions."
+msgstr "لا توجد اقتراحات."
+
+msgid "Fill Claim Details"
+msgstr "تعبئة بيانات المطالبة"
+
+msgid "Send HL7 Order Again"
+msgstr "إعادة إرسال طلب HL7"
+
+msgid "Imaging Modality"
+msgstr "جهاز التصوير"
+
+msgid "Dhamani Beneficiary No."
+msgstr "رقم مستفيد الضمان الصحي"
+
+msgid "The beneficiary number of the Health Insurance Authority (Dhamani)."
+msgstr "رقم المستفيد لدى هيئة الضمان الصحي."
+
+msgid "Health Insurance Card No."
+msgstr "رقم بطاقة الضمان الصحي"
+
+msgid "Beneficiary Category"
+msgstr "فئة المستفيد"
+
+msgid "Diagnoses (ICD-10)"
+msgstr "التشخيصات (ICD-10)"
+
+msgid "ICD-10 codes of the visit, separated by commas, as the insurer's claim needs them."
+msgstr "رموز ICD-10 للزيارة مفصولة بفواصل، كما تحتاجها مطالبة جهة التأمين."
+
+msgid "Service Date"
+msgstr "تاريخ الخدمة"
+
+msgid "Doctor Licence No."
+msgstr "رقم إجازة الطبيب"
+
+msgid "Eligibility Reference"
+msgstr "مرجع الأهلية"
+
+msgid "HIA Service Code"
+msgstr "رمز الخدمة لدى هيئة الضمان"
+
+msgid "The service or medicine code in the Health Insurance Authority's list."
+msgstr "رمز الخدمة أو الدواء في قائمة هيئة الضمان الصحي."
+
+msgid "HIA Tariff"
+msgstr "تسعيرة هيئة الضمان"
+
+msgid "The Authority's official price. 0: the hospital's price is claimed."
+msgstr "السعر الرسمي للهيئة. صفر: يُطالَب بسعر المستشفى."
+
+msgid "Medical Licence No."
+msgstr "رقم إجازة ممارسة المهنة"
+
+msgid "The doctor's licence number (Iraqi Medical Association), printed on insurance claims."
+msgstr "رقم إجازة الطبيب (نقابة الأطباء العراقية)، يُطبع على مطالبات التأمين."
+
+msgid "The device type and AE title the exam's orders go to on the worklist."
+msgstr "نوع الجهاز وعنوان AE الذي تذهب إليه طلبات هذا الفحص في قائمة العمل."
+
+msgid "Accession Number"
+msgstr "رقم الدخول (Accession)"
+
+msgid "Study Instance UID"
+msgstr "معرّف الدراسة (Study UID)"
+
+msgid "Imaging Status"
+msgstr "حالة التصوير"
+
+msgid "HL7 Order"
+msgstr "طلب HL7"
+
+msgid "Send Failed"
+msgstr "فشل الإرسال"
+
+msgid "HL7 Error"
+msgstr "خطأ HL7"
+
+msgid "Suggestions of the AI assistant. They must be reviewed by the treating clinician."
+msgstr "اقتراحات المساعد الذكي. لازم يراجعها الطبيب المعالج."
+
+msgid "AI Usage Log"
+msgstr "سجل استخدام المساعد الذكي"
+
+msgid "AI Action"
+msgstr "عملية المساعد الذكي"
+
+msgid "Differential Diagnosis"
+msgstr "التشخيص التفريقي"
+
+msgid "AI Model"
+msgstr "نموذج الذكاء الاصطناعي"
+
+msgid "Input Tokens"
+msgstr "رموز الإدخال"
+
+msgid "Output Tokens"
+msgstr "رموز الإخراج"
+
+msgid "Read Invoices Again"
+msgstr "إعادة قراءة الفواتير"
+
+msgid "Make Claim File"
+msgstr "إنشاء ملف المطالبة"
+
+msgid "Dhamani"
+msgstr "الضمان الصحي"
+
+msgid "Send to Dhamani"
+msgstr "إرسال إلى الضمان الصحي"
+
+msgid "Fetch Claim Status"
+msgstr "جلب حالة المطالبة"
+
+msgid "Fix the problems listed under Before Sending, then make the claim file."
+msgstr "صحّح المشاكل المذكورة في قسم قبل الإرسال، ثم أنشئ ملف المطالبة."
+
+msgid "The Health Insurance Authority's contract (marked Dhamani)."
+msgstr "عقد هيئة الضمان الصحي (المؤشَّر عليه ضمان صحي)."
+
+msgid "Being Prepared"
+msgstr "قيد الإعداد"
+
+msgid "File Ready"
+msgstr "الملف جاهز"
+
+msgid "Sent to Dhamani"
+msgstr "أُرسلت إلى الضمان"
+
+msgid "Answered"
+msgstr "وصل الرد"
+
+msgid "Dhamani Submission Ref."
+msgstr "مرجع الإرسال في الضمان"
+
+msgid "The Authority's reference once the claim is sent, by the API or through the portal."
+msgstr "مرجع الهيئة بعد إرسال المطالبة، عن طريق الـ API أو البوابة."
+
+msgid "Claimed Invoices"
+msgstr "الفواتير المُطالَب بها"
+
+msgid "Total Claimed"
+msgstr "مجموع المُطالَب به"
+
+msgid "Total Approved"
+msgstr "مجموع الموافق عليه"
+
+msgid "Before Sending"
+msgstr "قبل الإرسال"
+
+msgid "Problems to Fix"
+msgstr "مشاكل يجب تصحيحها"
+
+msgid "Missing beneficiary numbers, diagnoses, HIA codes and approvals. The claim is sent only when this is empty."
+msgstr "أرقام المستفيدين والتشخيصات ورموز الهيئة والموافقات الناقصة. لا تُرسل المطالبة إلا إذا كان هذا الحقل فارغاً."
+
+msgid "Claim File (JSON)"
+msgstr "ملف المطالبة (JSON)"
+
+msgid "Claim File (Excel)"
+msgstr "ملف المطالبة (Excel)"
+
+msgid "Payer Contract {0} is not marked as Dhamani (Health Insurance Authority)."
+msgstr "الشركة المتعاقدة {0} غير مؤشَّر عليها كضمان صحي (هيئة الضمان الصحي)."
+
+msgid "Row {0}: invoice {1} is listed twice"
+msgstr "السطر {0}: الفاتورة {1} مكررة"
+
+msgid "Dhamani Claim Invoice"
+msgstr "فاتورة مطالبة الضمان الصحي"
+
+msgid "Authority's Decision"
+msgstr "قرار الهيئة"
+
+msgid "Partly Approved"
+msgstr "موافقة جزئية"
+
+msgid "Rejection Reason"
+msgstr "سبب الرفض"
+
+msgid "Check with Dhamani"
+msgstr "التحقق من الضمان الصحي"
+
+msgid "Checked At"
+msgstr "وقت التحقق"
+
+msgid "Checked By"
+msgstr "تحقق بواسطة"
+
+msgid "Checked Through"
+msgstr "طريقة التحقق"
+
+msgid "Manual: the reference shown by the Dhamani portal. API: asked from the Authority's service."
+msgstr "يدوي: المرجع الذي تظهره بوابة الضمان. API: يُسأل نظام الهيئة مباشرة."
+
+msgid "Eligible"
+msgstr "مؤهل"
+
+msgid "The Authority's Answer"
+msgstr "جواب الهيئة"
+
+msgid "Verification Reference"
+msgstr "مرجع التحقق"
+
+msgid "The reference shown by the Dhamani portal or returned by the API. It goes on the patient's claim invoices."
+msgstr "المرجع الذي تظهره بوابة الضمان أو يرجع من الـ API. يُكتب على فواتير مطالبة المريض."
+
+msgid "Plan Code"
+msgstr "رمز الخطة"
+
+msgid "Valid Until"
+msgstr "صالح لغاية"
+
+msgid "API Response"
+msgstr "رد الـ API"
+
+msgid "Enter the verification reference shown by the Dhamani portal."
+msgstr "أدخل مرجع التحقق الذي تظهره بوابة الضمان."
+
+msgid "Modality Name"
+msgstr "اسم الجهاز"
+
+msgid "DICOM Modality"
+msgstr "نوع الجهاز (DICOM Modality)"
+
+msgid "CR computed radiography, DX digital X-ray, CT, MR, US ultrasound, MG mammography, RF fluoroscopy, XA angiography, NM nuclear medicine, PT PET, OT other."
+msgstr "CR أشعة محوسبة، DX أشعة رقمية، CT مفراس، MR رنين، US سونار، MG ماموغرام، RF تنظير شعاعي، XA قسطرة، NM طب نووي، PT PET، OT أخرى."
+
+msgid "AE Title"
+msgstr "عنوان AE"
+
+msgid "The device's DICOM Application Entity title, 16 characters at most."
+msgstr "عنوان DICOM Application Entity للجهاز، 16 حرفاً كحد أقصى."
+
+msgid "Station Name"
+msgstr "اسم المحطة"
+
+msgid "Room / Location"
+msgstr "الغرفة / الموقع"
+
+msgid "The AE title may have up to 16 characters, without a backslash."
+msgstr "عنوان AE لا يتجاوز 16 حرفاً وبدون شرطة مائلة عكسية."
+
+msgid "Analyzer Name"
+msgstr "اسم الجهاز"
+
+msgid "Analyzer Code"
+msgstr "رمز الجهاز"
+
+msgid "Short code the bridge uses in its address, e.g. SYSMEX1. Letters, digits, - and _ only."
+msgstr "رمز قصير يستخدمه برنامج الربط في العنوان، مثل SYSMEX1. حروف وأرقام و - و _ فقط."
+
+msgid "Lab Section"
+msgstr "قسم المختبر"
+
+msgid "Immunology / Hormones"
+msgstr "المناعة / الهرمونات"
+
+msgid "Urinalysis"
+msgstr "تحليل الإدرار"
+
+msgid "Blood Gas"
+msgstr "غازات الدم"
+
+msgid "Model"
+msgstr "الطراز"
+
+msgid "Protocol"
+msgstr "البروتوكول"
+
+msgid "ASTM E1381/E1394, HL7 v2 (ORU^R01) or JSON."
+msgstr "ASTM E1381/E1394 أو HL7 v2 (ORU^R01) أو JSON."
+
+msgid "Serial RS-232"
+msgstr "منفذ تسلسلي RS-232"
+
+msgid "Shared Folder"
+msgstr "مجلد مشترك"
+
+msgid "Bidirectional (Host Query)"
+msgstr "ثنائي الاتجاه (استعلام عن الطلبات)"
+
+msgid "The analyzer asks which tests to run for each barcode."
+msgstr "الجهاز يسأل عن التحاليل المطلوبة لكل باركود."
+
+msgid "Connection Notes"
+msgstr "ملاحظات الربط"
+
+msgid "IP address and port, serial port and baud rate, the PC running the bridge."
+msgstr "عنوان IP والمنفذ، المنفذ التسلسلي وسرعته، والحاسبة التي يشتغل عليها برنامج الربط."
+
+msgid "Test Code Mapping"
+msgstr "ربط رموز التحاليل"
+
+msgid "The analyzer code may have only letters, digits, - and _."
+msgstr "رمز الجهاز يتكون من حروف وأرقام و - و _ فقط."
+
+msgid "Row {0}: analyzer code {1} is mapped twice"
+msgstr "السطر {0}: رمز الجهاز {1} مربوط مرتين"
+
+msgid "Row {0}: choose a Lab Test Template or an Observation Template"
+msgstr "السطر {0}: اختر قالب تحليل أو قالب فحص"
+
+msgid "Lab Analyzer Mapping"
+msgstr "ربط رموز جهاز التحليل"
+
+msgid "The test code the analyzer sends, e.g. WBC, GLU, ALT."
+msgstr "رمز التحليل الذي يرسله الجهاز، مثل WBC و GLU و ALT."
+
+msgid "Result Line"
+msgstr "سطر النتيجة"
+
+msgid "The result's name in a compound test (WBC in CBC). Empty for a single test."
+msgstr "اسم النتيجة داخل التحليل المركب (WBC في CBC). يُترك فارغاً للتحليل المفرد."
+
+msgid "Instead of a lab test template, for tests ordered as Observations."
+msgstr "بدل قالب التحليل، للتحاليل المطلوبة كفحوصات."
+
+msgid "Unit Conversion Factor"
+msgstr "معامل تحويل الوحدة"
+
+msgid "The analyzer's value is multiplied by this (g/L to g/dL: 0.1)."
+msgstr "تُضرب قيمة الجهاز بهذا المعامل (من g/L إلى g/dL: 0.1)."
+
+msgid "Round to Decimals"
+msgstr "التقريب إلى مراتب عشرية"
+
+msgid "-1 keeps the value as the analyzer sent it."
+msgstr "القيمة -1 تُبقي النتيجة كما أرسلها الجهاز."
+
+msgid "Process Again"
+msgstr "إعادة المعالجة"
+
+msgid "Open Lab Test"
+msgstr "فتح التحليل"
+
+msgid "Lab Analyzer Message"
+msgstr "رسالة جهاز التحليل"
+
+msgid "Received At"
+msgstr "وقت الاستلام"
+
+msgid "Host Query"
+msgstr "استعلام عن الطلبات"
+
+msgid "Processed"
+msgstr "تمت المعالجة"
+
+msgid "Partly Matched"
+msgstr "مطابقة جزئية"
+
+msgid "Sample Not Found"
+msgstr "العينة غير موجودة"
+
+msgid "Results Imported"
+msgstr "النتائج المستوردة"
+
+msgid "Filled Tests"
+msgstr "التحاليل المعبأة"
+
+msgid "Raw Message"
+msgstr "الرسالة الأصلية"
+
+msgid "As the analyzer sent it. A wrong sample number can be corrected here, then Process Again."
+msgstr "كما أرسلها الجهاز. يمكن تصحيح رقم العينة الخطأ هنا ثم الضغط على إعادة المعالجة."
+
+msgid "Processing Log"
+msgstr "سجل المعالجة"
+
+msgid "Health Insurance Authority (Dhamani)"
+msgstr "هيئة الضمان الصحي"
+
+msgid "The government health insurance of Law 22/2020. Its claims are sent as a Dhamani Claim with the electronic claim file."
+msgstr "الضمان الصحي الحكومي بموجب القانون 22 لسنة 2020. تُرسل مطالباته كمطالبة ضمان صحي مع ملف المطالبة الإلكتروني."
+
+msgid "Lab Interface Token"
+msgstr "رمز ربط المختبر"
+
+msgid "Generate Token"
+msgstr "توليد رمز"
+
+msgid "Radiology API Token"
+msgstr "رمز ربط الأشعة"
+
+msgid "A new token replaces the current one, which stops working. Continue?"
+msgstr "الرمز الجديد يحل محل الحالي ويتوقف الحالي عن العمل. هل تستمر؟"
+
+msgid "Copy the token now"
+msgstr "انسخ الرمز الآن"
+
+msgid "It is not shown again."
+msgstr "لن يظهر مرة أخرى."
+
+msgid "Dhamani (Health Insurance Authority)"
+msgstr "الضمان الصحي (هيئة الضمان الصحي)"
+
+msgid "Until the Authority publishes its API, eligibility is checked on the Dhamani portal and its reference typed in, and the claim file is uploaded there. With API, the checks and claims go straight to the Authority."
+msgstr "لحين ما تنشر الهيئة الـ API، يُتحقق من الأهلية على بوابة الضمان ويُكتب مرجعها، ويُرفع ملف المطالبة هناك. مع API تروح طلبات التحقق والمطالبات للهيئة مباشرة."
+
+msgid "Dhamani Integration"
+msgstr "ربط الضمان الصحي"
+
+msgid "HIA Provider Code"
+msgstr "رمز مقدم الخدمة لدى الهيئة"
+
+msgid "The facility code or contract number the Health Insurance Authority gave the hospital."
+msgstr "رمز المؤسسة أو رقم العقد الذي أعطته هيئة الضمان الصحي للمستشفى."
+
+msgid "Dhamani API URL"
+msgstr "عنوان API الضمان الصحي"
+
+msgid "Dhamani Client ID"
+msgstr "معرّف عميل الضمان الصحي"
+
+msgid "Dhamani Client Secret"
+msgstr "سر عميل الضمان الصحي"
+
+msgid "Dhamani Token Path"
+msgstr "مسار رمز الدخول للضمان"
+
+msgid "Dhamani Eligibility Path"
+msgstr "مسار التحقق من الأهلية"
+
+msgid "Dhamani Claim Submission Path"
+msgstr "مسار إرسال المطالبة"
+
+msgid "Dhamani Claim Status Path"
+msgstr "مسار حالة المطالبة"
+
+msgid "{reference} is replaced by the claim's Dhamani reference."
+msgstr "يُستبدل {reference} بمرجع المطالبة في الضمان."
+
+msgid "Laboratory Analyzers"
+msgstr "أجهزة المختبر"
+
+msgid "The lab bridge program (shifa/tools/lab_bridge.py) on the analyzer's PC sends results with this token. Each analyzer and its test codes are set in Lab Analyzer."
+msgstr "برنامج ربط المختبر (shifa/tools/lab_bridge.py) على حاسبة الجهاز يرسل النتائج بهذا الرمز. كل جهاز ورموز تحاليله تُضبط في جهاز التحليل المختبري."
+
+msgid "Radiology (PACS)"
+msgstr "الأشعة (PACS)"
+
+msgid "Every imaging order gets an accession number and a DICOM Study Instance UID. The worklist and report addresses are given to the PACS or interface engine (Orthanc, dcm4chee, Mirth) with the radiology token."
+msgstr "كل طلب أشعة يأخذ رقم دخول (Accession) ومعرّف دراسة DICOM. عناوين قائمة العمل والتقارير تُعطى لنظام PACS أو محرك الربط (Orthanc أو dcm4chee أو Mirth) مع رمز ربط الأشعة."
+
+msgid "PACS Viewer URL"
+msgstr "رابط عارض PACS"
+
+msgid "The web viewer's link with {study_uid}, {accession} or {patient_id}. OHIF: https://pacs.example.iq/viewer?StudyInstanceUIDs={study_uid}"
+msgstr "رابط العارض مع {study_uid} أو {accession} أو {patient_id}. مثال OHIF: https://pacs.example.iq/viewer?StudyInstanceUIDs={study_uid}"
+
+msgid "DICOMweb (QIDO-RS) URL"
+msgstr "عنوان DICOMweb (QIDO-RS)"
+
+msgid "For example http://orthanc:8042/dicom-web. Asked every ten minutes which ordered studies have images."
+msgstr "مثلاً http://orthanc:8042/dicom-web. يُسأل كل عشر دقائق عن الدراسات المطلوبة التي وصلت صورها."
+
+msgid "DICOMweb User"
+msgstr "مستخدم DICOMweb"
+
+msgid "DICOMweb Password"
+msgstr "كلمة مرور DICOMweb"
+
+msgid "HL7 Order Endpoint (HTTP)"
+msgstr "عنوان استلام طلبات HL7 (HTTP)"
+
+msgid "The interface engine's HTTP listener that receives each imaging order as HL7 ORM^O01."
+msgstr "عنوان HTTP في محرك الربط الذي يستلم كل طلب أشعة كرسالة HL7 ORM^O01."
+
+msgid "HL7 Sending Facility"
+msgstr "المؤسسة المرسِلة في HL7"
+
+msgid "DICOM UID Root"
+msgstr "جذر معرّفات DICOM"
+
+msgid "The hospital's registered UID root. Empty: UUID-based UIDs under 2.25, as the Odoo suite makes them."
+msgstr "جذر UID المسجل للمستشفى. فارغ: معرّفات مبنية على UUID تحت 2.25."
+
+msgid "AI Assistant (Claude)"
+msgstr "المساعد الذكي (Claude)"
+
+msgid "Case summaries, differential diagnoses and discharge summary drafts for the doctor to review. Every suggestion must be checked by the treating clinician."
+msgstr "ملخصات الحالات والتشخيص التفريقي ومسودات ملخص الخروج ليراجعها الطبيب. كل اقتراح لازم يدققه الطبيب المعالج."
+
+msgid "Enable the AI Assistant"
+msgstr "تفعيل المساعد الذكي"
+
+msgid "Anthropic API Key"
+msgstr "مفتاح Anthropic API"
+
+msgid "Anonymize Patient Data"
+msgstr "إخفاء هوية المريض"
+
+msgid "The patient's name, phone, national ID, address and file number are never sent, also when a note quotes them."
+msgstr "اسم المريض وهاتفه ورقم بطاقته الوطنية وعنوانه ورقم ملفه لا تُرسل أبداً، حتى لو ذُكرت داخل الملاحظات."
+
+msgid "AI Reasoning Effort"
+msgstr "مستوى تفكير المساعد"
+
+msgid "low"
+msgstr "منخفض"
+
+msgid "medium"
+msgstr "متوسط"
+
+msgid "high"
+msgstr "عالٍ"
+
+msgid "Maximum Answer Length (Tokens)"
+msgstr "الحد الأقصى لطول الجواب (رموز)"
+
+msgid "The DICOM UID root must be numbers separated by dots (no leading zeros), 40 characters at most."
+msgstr "جذر UID يجب أن يكون أرقاماً تفصلها نقاط (بدون أصفار بادئة)، 40 حرفاً كحد أقصى."
+
+msgid "Images Acquired"
+msgstr "تم التصوير"
+
+msgid "Preliminary Report"
+msgstr "تقرير أولي"
+
+msgid "Public Sector Employee"
+msgstr "موظف قطاع عام"
+
+msgid "Retired"
+msgstr "متقاعد"
+
+msgid "Private Sector Employee"
+msgstr "موظف قطاع خاص"
+
+msgid "Family Member"
+msgstr "فرد من العائلة"
+
+msgid "Student"
+msgstr "طالب"
+
+msgid "Social Protection / Low Income"
+msgstr "رعاية اجتماعية / دخل محدود"

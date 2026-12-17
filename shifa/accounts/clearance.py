@@ -12,7 +12,7 @@ from frappe.utils import flt, fmt_money
 MANAGER_ROLES = {"System Manager", "Accounts Manager", "Healthcare Administrator"}
 # an emergency patient admitted to a ward settles at discharge from the ward; one who left
 # without being seen or died is not held at the door
-LEAVING = ("Discharged", "Transferred")
+LEAVING = ("Discharged", "Transferred", "Referred to Clinic", "Left Against Medical Advice")
 
 
 def is_required():

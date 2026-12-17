@@ -38,6 +38,9 @@ doctype_js = {
 	"Lab Test": "public/js/lab_test.js",
 	"Patient Encounter": "public/js/patient_encounter.js",
 	"Medication Request": "public/js/medication_request.js",
+	"Therapy Plan": "public/js/therapy_plan.js",
+	"Service Request": "public/js/service_request.js",
+	"Observation": "public/js/observation.js",
 }
 
 page_js = {"setup-wizard": "public/js/setup_wizard.js"}
@@ -47,13 +50,15 @@ doctype_list_js = {
 	"User": "public/js/user_list.js",
 }
 
-# Wristbands and sample labels print a barcode; these build it inside the print formats.
+# Wristbands, sample labels and instrument set labels print a barcode; these build it inside the print formats.
 jinja = {
 	"methods": [
 		"shifa.barcode.shifa_wristband",
 		"shifa.barcode.shifa_sample_label",
 		"shifa.barcode.shifa_barcode",
 		"shifa.laboratory.flags.result_flag",
+		"shifa.accounts.shifts.shifa_shift_payments",
+		"shifa.support.cssd.shifa_set_label",
 	]
 }
 
@@ -71,10 +76,17 @@ doc_events = {
 			"shifa.reception.queue.number_in_queue",
 			"shifa.surgery.booking.bill_operation_not_consultation",
 		],
+		"validate": "shifa.connect.telemedicine.validate",
+		"after_insert": "shifa.connect.whatsapp.appointment_booked",
+		"on_update": "shifa.connect.telemedicine.send_video_link",
 	},
 	"Patient": {
 		"before_insert": "shifa.overrides.patient.before_insert",
-		"validate": "shifa.overrides.patient.validate",
+		"validate": [
+			"shifa.overrides.patient.validate",
+			"shifa.reception.duplicates.set_match_keys",
+			"shifa.reception.duplicates.warn_duplicates",
+		],
 		"after_rename": "shifa.overrides.emergency_record.patient_renamed",
 	},
 	"Sales Invoice": {
@@ -95,15 +107,46 @@ doc_events = {
 	},
 	"Patient Encounter": {
 		"before_validate": "shifa.overrides.patient_encounter.before_validate",
-		"validate": "shifa.overrides.patient_encounter.validate",
+		"validate": [
+			"shifa.overrides.patient_encounter.validate",
+			"shifa.pharmacy.safety.check_encounter",
+		],
 		"on_submit": "shifa.overrides.patient_encounter.on_submit",
+	},
+	"Vital Signs": {
+		"on_submit": "shifa.specialty.pediatrics.growth_from_vital_signs",
+	},
+	"Therapy Plan": {
+		"validate": "shifa.specialty.physiotherapy.plan_progress",
+	},
+	"Therapy Session": {
+		"validate": "shifa.specialty.physiotherapy.validate_session",
+	},
+	"Inpatient Medication Order": {
+		"validate": "shifa.pharmacy.safety.check_medication_order",
+	},
+	"Payment Entry": {
+		"validate": "shifa.accounts.shifts.link_to_shift",
+		"before_cancel": "shifa.accounts.shifts.refuse_cancel_in_closed_shift",
+	},
+	"Shift Assignment": {
+		"validate": "shifa.hr.roster.check_rest",
+	},
+	"Shift Type": {
+		"validate": "shifa.hr.roster.unique_code",
 	},
 	"Lab Test Template": {
 		"before_validate": "shifa.laboratory.orders.default_template_sample",
 	},
 	"Lab Test": {
 		"before_insert": "shifa.laboratory.orders.refuse_unpaid",
-		"on_submit": "shifa.laboratory.samples.collect_lab_test_sample",
+		"on_submit": [
+			"shifa.laboratory.samples.collect_lab_test_sample",
+			"shifa.connect.whatsapp.lab_test_released",
+		],
+	},
+	"Diagnostic Report": {
+		"on_update": "shifa.connect.whatsapp.diagnostic_report_approved",
 	},
 	"Sample Collection": {
 		"validate": "shifa.laboratory.samples.collection_status",
@@ -112,26 +155,60 @@ doc_events = {
 		"before_insert": "shifa.laboratory.orders.refuse_unpaid",
 	},
 	"Service Request": {
-		"on_submit": "shifa.laboratory.orders.make_lab_test_for_order",
+		"before_insert": "shifa.connect.pacs.assign_study_ids",
+		"on_submit": [
+			"shifa.laboratory.orders.make_lab_test_for_order",
+			"shifa.connect.pacs.order_submitted",
+		],
+		"on_cancel": "shifa.connect.pacs.order_cancelled",
 	},
 	"Inpatient Record": {
 		"validate": [
 			"shifa.surgery.charges.refuse_discharge_with_unbilled_charges",
 			"shifa.accounts.clearance.inpatient_record",
 		],
-		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
+		"on_update": [
+			"shifa.inpatient.cleaning.mark_left_beds",
+			"shifa.connect.whatsapp.inpatient_discharged",
+		],
 	},
 	"Emergency Record": {
-		"before_validate": "shifa.overrides.emergency_record.before_validate",
+		"before_validate": [
+			"shifa.overrides.emergency_record.before_validate",
+			"shifa.emergency_room.triage.before_validate",
+		],
 		"validate": [
 			"shifa.overrides.emergency_record.validate",
+			"shifa.emergency_room.triage.validate",
 			"shifa.accounts.clearance.emergency_record",
 		],
-		"on_update": "shifa.inpatient.cleaning.mark_left_beds",
+		"on_update": [
+			"shifa.inpatient.cleaning.mark_left_beds",
+			"shifa.emergency_room.triage.on_update",
+		],
 	},
 }
 
 scheduler_events = {
+	"daily": [
+		"shifa.specialty.vaccination.mark_overdue",
+		"shifa.specialty.obstetrics.post_term_alerts",
+		"shifa.specialty.dialysis.generate_coming_week",
+		"shifa.support.blood_bank.expire_outdated_units",
+		"shifa.support.cssd.expire_sterile_sets",
+		"shifa.support.kitchen.generate_todays_meal_sheets",
+		"shifa.connect.whatsapp.send_vaccination_reminders",
+	],
+	"hourly": ["shifa.connect.whatsapp.send_appointment_reminders"],
+	# WhatsApp queue every five minutes; pending online payments asked from the provider every ten.
+	"cron": {
+		"*/5 * * * *": ["shifa.connect.whatsapp.send_queue"],
+		"*/10 * * * *": [
+			"shifa.connect.payments.check_pending",
+			"shifa.connect.pacs.sync_from_pacs",
+			"shifa.connect.pacs.resend_failed_orders",
+		],
+	},
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }
 

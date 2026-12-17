@@ -1,0 +1,145 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tooth",
+  "surfaces",
+  "procedure",
+  "item",
+  "result_condition",
+  "column_break_5",
+  "rate",
+  "discount_percentage",
+  "amount",
+  "status",
+  "done_date",
+  "encounter",
+  "practitioner",
+  "invoiced",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "tooth",
+   "fieldtype": "Select",
+   "label": "Tooth (FDI)",
+   "options": "\n11\n12\n13\n14\n15\n16\n17\n18\n21\n22\n23\n24\n25\n26\n27\n28\n31\n32\n33\n34\n35\n36\n37\n38\n41\n42\n43\n44\n45\n46\n47\n48\n51\n52\n53\n54\n55\n61\n62\n63\n64\n65\n71\n72\n73\n74\n75\n81\n82\n83\n84\n85",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "surfaces",
+   "fieldtype": "Data",
+   "label": "Tooth Surfaces",
+   "description": "M = Mesial, O = Occlusal / Incisal, D = Distal, B = Buccal / Labial, L = Lingual / Palatal (I for incisal)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Link",
+   "label": "Dental Procedure",
+   "options": "Dental Procedure",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Billing Item",
+   "options": "Item",
+   "fetch_from": "procedure.item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "result_condition",
+   "fieldtype": "Select",
+   "label": "Tooth Becomes",
+   "options": "\nSound\nCaries\nFilling\nCrown\nRoot Canal Treated\nMissing\nImplant\nBridge\nFractured\nMobile Tooth\nImpacted",
+   "fetch_from": "procedure.result_condition",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Price",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "discount_percentage",
+   "fieldtype": "Percent",
+   "label": "Discount (%)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Net Amount",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nDone\nCancelled",
+   "default": "Planned",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "done_date",
+   "fieldtype": "Date",
+   "label": "Done On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "encounter",
+   "fieldtype": "Link",
+   "label": "Patient Encounter",
+   "options": "Patient Encounter"
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "label": "Dentist",
+   "options": "Healthcare Practitioner"
+  },
+  {
+   "fieldname": "invoiced",
+   "fieldtype": "Check",
+   "label": "Invoiced",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Dental Treatment Plan Item",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

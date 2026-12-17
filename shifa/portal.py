@@ -11,6 +11,9 @@ from frappe import _
 from frappe.utils import getdate, nowdate
 from frappe.utils.password import update_password
 
+from shifa.connect.booking import can_cancel
+from shifa.connect.telemedicine import can_join
+
 PATIENT_ROLE = "Patient"
 # Placeholder email for patients without one. Frappe refuses the reserved ".invalid" domain for
 # new users, so a ".local" one (never routed on the internet) is used.
@@ -94,12 +97,21 @@ def get_portal_data(user=None):
 	appointments = frappe.get_all(
 		"Patient Appointment",
 		filters={"patient": ("in", names), "status": ("not in", ("Cancelled",))},
-		fields=["name", "patient_name", "appointment_date", "appointment_time", "practitioner_name", "department", "status"],
+		fields=[
+			"name", "patient_name", "appointment_date", "appointment_time", "practitioner_name", "department", "status",
+			"invoiced", "duration", "appointment_datetime", "shifa_video_visit", "shifa_video_url", "shifa_call_ended",
+		],
 		order_by="appointment_date desc, appointment_time desc",
 		limit=30,
 	)
 	upcoming = [a for a in appointments if getdate(a.appointment_date) >= today and a.status != "Closed"]
 	upcoming.reverse()
+	for a in upcoming:
+		a.can_cancel = can_cancel(a)
+		a.can_join = can_join(a)
+	for a in appointments:
+		if a not in upcoming:
+			a.shifa_video_url = None  # a past room is not shown again
 	past = [a for a in appointments if a not in upcoming][:10]
 
 	results = []

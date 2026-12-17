@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pregnancy",
+  "patient",
+  "patient_name",
+  "inpatient_record",
+  "company",
+  "column_break_a",
+  "delivery_datetime",
+  "gestational_age",
+  "practitioner",
+  "midwife",
+  "section_delivery",
+  "mode",
+  "cs_indication",
+  "anaesthesia",
+  "labour_onset",
+  "column_break_d",
+  "perineum",
+  "placenta",
+  "blood_loss_ml",
+  "pph",
+  "complications",
+  "section_newborns",
+  "newborns",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "pregnancy",
+   "fieldtype": "Link",
+   "label": "Pregnancy",
+   "options": "Pregnancy",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Mother",
+   "options": "Patient",
+   "fetch_from": "pregnancy.patient",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Mother's Name",
+   "fetch_from": "pregnancy.patient_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inpatient_record",
+   "fieldtype": "Link",
+   "label": "Inpatient Record",
+   "options": "Inpatient Record"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_datetime",
+   "fieldtype": "Datetime",
+   "label": "Delivery Time",
+   "reqd": 1,
+   "default": "now",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gestational_age",
+   "fieldtype": "Data",
+   "label": "GA at Delivery",
+   "read_only": 1
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "label": "Obstetrician",
+   "options": "Healthcare Practitioner"
+  },
+  {
+   "fieldname": "midwife",
+   "fieldtype": "Data",
+   "label": "Midwife"
+  },
+  {
+   "fieldname": "section_delivery",
+   "fieldtype": "Section Break",
+   "label": "Labour and Delivery"
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode of Delivery",
+   "options": "Normal Vaginal Delivery\nVacuum Assisted\nForceps\nElective Caesarean\nEmergency Caesarean\nVaginal Breech",
+   "default": "Normal Vaginal Delivery",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cs_indication",
+   "fieldtype": "Data",
+   "label": "Caesarean Indication",
+   "depends_on": "eval:(doc.mode||'').includes('Caesarean')"
+  },
+  {
+   "fieldname": "anaesthesia",
+   "fieldtype": "Select",
+   "label": "Anaesthesia",
+   "options": "None\nLocal Anaesthesia\nEpidural\nSpinal\nGeneral Anaesthesia",
+   "default": "None"
+  },
+  {
+   "fieldname": "labour_onset",
+   "fieldtype": "Select",
+   "label": "Labour Onset",
+   "options": "Spontaneous\nInduced\nNo Labour",
+   "default": "Spontaneous"
+  },
+  {
+   "fieldname": "column_break_d",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "perineum",
+   "fieldtype": "Select",
+   "label": "Perineum",
+   "options": "Intact\n1st Degree Tear\n2nd Degree Tear\n3rd Degree Tear\n4th Degree Tear\nEpisiotomy\nNot Applicable",
+   "default": "Intact"
+  },
+  {
+   "fieldname": "placenta",
+   "fieldtype": "Select",
+   "label": "Placenta",
+   "options": "Complete and Intact\nIncomplete\nManual Removal",
+   "default": "Complete and Intact"
+  },
+  {
+   "fieldname": "blood_loss_ml",
+   "fieldtype": "Int",
+   "label": "Blood Loss (ml)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "pph",
+   "fieldtype": "Check",
+   "label": "Postpartum Haemorrhage",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "complications",
+   "fieldtype": "Small Text",
+   "label": "Complications"
+  },
+  {
+   "fieldname": "section_newborns",
+   "fieldtype": "Section Break",
+   "label": "Newborns"
+  },
+  {
+   "fieldname": "newborns",
+   "fieldtype": "Table",
+   "label": "Newborns",
+   "options": "Delivery Newborn"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Delivery Record",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Delivery Record",
+ "owner": "Administrator",
+ "sort_field": "delivery_datetime",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "track_changes": 1,
+ "is_submittable": 1,
+ "autoname": "format:DEL-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "patient_name",
+ "search_fields": "patient_name"
+}

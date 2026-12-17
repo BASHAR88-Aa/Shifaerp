@@ -6,7 +6,9 @@ requires-python = ">=3.14,<3.15"
 readme = "README.md"
 license = { text = "GPL-3.0-or-later" }
 dynamic = ["version"]
-dependencies = []
+dependencies = [
+	"anthropic>=2.20",
+]
 
 [build-system]
 requires = ["flit_core >=3.4,<4"]

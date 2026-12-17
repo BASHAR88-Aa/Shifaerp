@@ -24,6 +24,10 @@ class ShifaTheatreBoard {
 			change: () => this.refresh(),
 		});
 		this.page.set_secondary_action(__("Refresh"), () => this.refresh(), "refresh");
+		// the printable list of the day's operations
+		this.page.add_inner_button(__("Theatre List"), () =>
+			frappe.set_route("query-report", "Theatre List", { date: this.date.get_value() })
+		);
 		if (frappe.model.can_create("Clinical Procedure")) {
 			this.page.set_primary_action(__("New Operation"), () => frappe.new_doc("Clinical Procedure"), "add");
 		}

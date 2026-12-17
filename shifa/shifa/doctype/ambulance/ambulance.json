@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "call_sign",
+  "license_plate",
+  "ambulance_type",
+  "phone",
+  "column_break_1",
+  "status",
+  "odometer",
+  "driver",
+  "driver_name",
+  "disabled",
+  "section_break_2",
+  "crew",
+  "section_break_3",
+  "equipment"
+ ],
+ "fields": [
+  {
+   "fieldname": "call_sign",
+   "fieldtype": "Data",
+   "label": "Call Sign",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "e.g. AMB-01"
+  },
+  {
+   "fieldname": "license_plate",
+   "fieldtype": "Data",
+   "label": "License Plate",
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ambulance_type",
+   "fieldtype": "Select",
+   "label": "Ambulance Type",
+   "options": "Basic Life Support (BLS)\nAdvanced Life Support (ALS)\nPatient Transport",
+   "default": "Basic Life Support (BLS)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Radio / Phone"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Ambulance Status",
+   "options": "Available\nOn Mission\nMaintenance\nOut of Service",
+   "default": "Available",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "odometer",
+   "fieldtype": "Int",
+   "label": "Odometer (km)"
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name",
+   "fetch_from": "driver.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Crew"
+  },
+  {
+   "fieldname": "crew",
+   "fieldtype": "Table",
+   "label": "Crew",
+   "options": "Ambulance Crew"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Small Text",
+   "label": "Equipment",
+   "description": "Oxygen, defibrillator, ventilator, suction..."
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Ambulance Trip",
+   "link_fieldname": "ambulance",
+   "group": "Trips"
+  }
+ ],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Ambulance",
+ "owner": "Administrator",
+ "sort_field": "call_sign",
+ "sort_order": "ASC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:call_sign",
+ "naming_rule": "By fieldname"
+}

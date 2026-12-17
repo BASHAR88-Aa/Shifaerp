@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sterilizer",
+  "sterilization_method",
+  "program",
+  "cycle_datetime",
+  "operator",
+  "column_break_1",
+  "status",
+  "temperature",
+  "pressure",
+  "exposure_minutes",
+  "section_break_2",
+  "bowie_dick_result",
+  "chemical_indicator",
+  "column_break_3",
+  "biological_indicator",
+  "section_break_4",
+  "sets",
+  "section_break_5",
+  "recall_report",
+  "section_break_6",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "sterilizer",
+   "fieldtype": "Link",
+   "label": "Sterilizer",
+   "options": "Sterilizer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sterilization_method",
+   "fieldtype": "Select",
+   "label": "Sterilization Method",
+   "options": "Steam Autoclave\nEthylene Oxide (ETO)\nHydrogen Peroxide Plasma\nDry Heat",
+   "fetch_from": "sterilizer.sterilization_method",
+   "read_only": 1
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Select",
+   "label": "Program",
+   "options": "134 °C - 4 min (wrapped)\n121 °C - 20 min (textiles / rubber)\nBowie-Dick Test\nOther",
+   "default": "134 °C - 4 min (wrapped)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cycle_datetime",
+   "fieldtype": "Datetime",
+   "label": "Cycle Date",
+   "default": "now",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operator",
+   "fieldtype": "Link",
+   "label": "Operator",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Cycle Status",
+   "options": "Being Loaded\nReleased for Use\nFailed\nRecalled",
+   "default": "Being Loaded",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "Temperature (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "pressure",
+   "fieldtype": "Float",
+   "label": "Pressure (bar)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "exposure_minutes",
+   "fieldtype": "Int",
+   "label": "Exposure (min)"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Indicators"
+  },
+  {
+   "fieldname": "bowie_dick_result",
+   "fieldtype": "Select",
+   "label": "Bowie-Dick Result",
+   "options": "\nPassed\nFailed",
+   "depends_on": "eval:doc.program=='Bowie-Dick Test'"
+  },
+  {
+   "fieldname": "chemical_indicator",
+   "fieldtype": "Select",
+   "label": "Chemical Indicator",
+   "options": "\nPassed\nFailed",
+   "depends_on": "eval:doc.program!='Bowie-Dick Test'"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "biological_indicator",
+   "fieldtype": "Select",
+   "label": "Biological Indicator",
+   "options": "Not Used\nIncubating\nNegative (Pass)\nPositive (Fail)",
+   "default": "Not Used",
+   "depends_on": "eval:doc.program!='Bowie-Dick Test'",
+   "description": "A positive biological indicator recalls every set of this cycle"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Sets Loaded",
+   "depends_on": "eval:doc.program!='Bowie-Dick Test'"
+  },
+  {
+   "fieldname": "sets",
+   "fieldtype": "Table",
+   "label": "Sets",
+   "options": "Sterilization Cycle Set"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Recall",
+   "depends_on": "eval:doc.recall_report"
+  },
+  {
+   "fieldname": "recall_report",
+   "fieldtype": "Text",
+   "label": "Recall Report",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Sterilization Cycle",
+ "owner": "Administrator",
+ "sort_field": "cycle_datetime",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:CYC-{YYYY}-{#####}",
+ "naming_rule": "Expression"
+}

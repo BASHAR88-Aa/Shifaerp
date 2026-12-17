@@ -38,7 +38,11 @@ def setup_radiology():
 
 
 def make_exam(exam, abbr):
-	"""A billable imaging exam; its price starts at 0 and the hospital sets its own."""
+	"""A billable imaging exam; its price starts at 0 and the hospital sets its own. Its imaging
+	modality (for the PACS worklist) comes from the abbreviation."""
+	from shifa.setup.integrations import modality_for_abbr
+
+	modality = modality_for_abbr(abbr) if frappe.get_meta("Observation Template").has_field("shifa_imaging_modality") else None
 	return frappe.get_doc(
 		{
 			"doctype": "Observation Template",
@@ -51,6 +55,7 @@ def make_exam(exam, abbr):
 			"item_code": exam,
 			"item_group": ITEM_GROUP,
 			"rate": 0,
+			"shifa_imaging_modality": modality,
 		}
 	).insert(ignore_permissions=True)
 

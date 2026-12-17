@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "observation_time",
+  "systolic",
+  "diastolic",
+  "pulse",
+  "blood_flow",
+  "venous_pressure",
+  "arterial_pressure",
+  "tmp",
+  "hypotension",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "observation_time",
+   "fieldtype": "Time",
+   "label": "Time",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "systolic",
+   "fieldtype": "Int",
+   "label": "SBP",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "diastolic",
+   "fieldtype": "Int",
+   "label": "DBP",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "pulse",
+   "fieldtype": "Int",
+   "label": "Pulse",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "blood_flow",
+   "fieldtype": "Int",
+   "label": "Blood Flow (ml/min)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "venous_pressure",
+   "fieldtype": "Int",
+   "label": "Venous Pressure",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "arterial_pressure",
+   "fieldtype": "Int",
+   "label": "Arterial Pressure",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "tmp",
+   "fieldtype": "Int",
+   "label": "TMP",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "hypotension",
+   "fieldtype": "Check",
+   "label": "Hypotension",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Dialysis Observation",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

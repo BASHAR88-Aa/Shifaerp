@@ -1,0 +1,285 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "patient_name",
+  "mobile",
+  "vaccine",
+  "is_supplement",
+  "dose_label",
+  "column_break_a",
+  "due_date",
+  "status",
+  "schedule",
+  "schedule_dose",
+  "age_label",
+  "company",
+  "section_given",
+  "given_date",
+  "batch_no",
+  "expiry_date",
+  "given_elsewhere",
+  "column_break_g",
+  "route",
+  "site",
+  "given_by",
+  "encounter",
+  "invoiced",
+  "whatsapp_reminded",
+  "section_aefi",
+  "has_aefi",
+  "aefi_description",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "fetch_from": "patient.patient_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "fetch_from": "patient.mobile",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vaccine",
+   "fieldtype": "Link",
+   "label": "Vaccine",
+   "options": "Vaccine",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "is_supplement",
+   "fieldtype": "Check",
+   "label": "Supplement (not a vaccine)",
+   "fetch_from": "vaccine.is_supplement",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "dose_label",
+   "fieldtype": "Data",
+   "label": "Dose",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Dose Due Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Scheduled\nOverdue\nGiven\nNot Given",
+   "default": "Scheduled",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Link",
+   "label": "Immunization Schedule",
+   "options": "Immunization Schedule",
+   "read_only": 1
+  },
+  {
+   "fieldname": "schedule_dose",
+   "fieldtype": "Data",
+   "label": "Schedule Dose",
+   "read_only": 1,
+   "hidden": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "age_label",
+   "fieldtype": "Data",
+   "label": "Age",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "hidden": 1
+  },
+  {
+   "fieldname": "section_given",
+   "fieldtype": "Section Break",
+   "label": "Administration"
+  },
+  {
+   "fieldname": "given_date",
+   "fieldtype": "Date",
+   "label": "Given On"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Data",
+   "label": "Batch / Lot No."
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Vaccine Expiry"
+  },
+  {
+   "fieldname": "given_elsewhere",
+   "fieldtype": "Check",
+   "label": "Given Elsewhere",
+   "description": "Dose given in a primary health care centre or another facility."
+  },
+  {
+   "fieldname": "column_break_g",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Select",
+   "label": "Route of Administration",
+   "options": "\nOral\nIntramuscular\nSubcutaneous\nIntradermal\nIntranasal"
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Select",
+   "label": "Injection Site",
+   "options": "\nLeft Arm\nRight Arm\nLeft Thigh\nRight Thigh\nMouth\nOther"
+  },
+  {
+   "fieldname": "given_by",
+   "fieldtype": "Link",
+   "label": "Given By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "encounter",
+   "fieldtype": "Link",
+   "label": "Patient Encounter",
+   "options": "Patient Encounter"
+  },
+  {
+   "fieldname": "invoiced",
+   "fieldtype": "Check",
+   "label": "Invoiced",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "whatsapp_reminded",
+   "fieldtype": "Check",
+   "label": "WhatsApp Reminder Sent",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_aefi",
+   "fieldtype": "Section Break",
+   "label": "Adverse Event Following Immunization",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "has_aefi",
+   "fieldtype": "Check",
+   "label": "Adverse Event (AEFI)",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "aefi_description",
+   "fieldtype": "Small Text",
+   "label": "AEFI Details",
+   "depends_on": "has_aefi"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-19 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Vaccination",
+ "owner": "Administrator",
+ "sort_field": "due_date",
+ "sort_order": "ASC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:VAC-{YYYY}-{######}",
+ "naming_rule": "Expression",
+ "title_field": "patient_name",
+ "search_fields": "patient_name,vaccine"
+}

@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "analyzer_name",
+  "analyzer_code",
+  "section",
+  "manufacturer",
+  "model",
+  "column_break_1",
+  "protocol",
+  "connection",
+  "host_query",
+  "enabled",
+  "connection_notes",
+  "section_mapping",
+  "mappings"
+ ],
+ "fields": [
+  {
+   "fieldname": "analyzer_name",
+   "fieldtype": "Data",
+   "label": "Analyzer Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "analyzer_code",
+   "fieldtype": "Data",
+   "label": "Analyzer Code",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Short code the bridge uses in its address, e.g. SYSMEX1. Letters, digits, - and _ only."
+  },
+  {
+   "fieldname": "section",
+   "fieldtype": "Select",
+   "label": "Lab Section",
+   "options": "Haematology\nBiochemistry\nImmunology / Hormones\nCoagulation\nUrinalysis\nBlood Gas\nOther",
+   "default": "Biochemistry",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "manufacturer",
+   "fieldtype": "Data",
+   "label": "Manufacturer"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "protocol",
+   "fieldtype": "Select",
+   "label": "Protocol",
+   "options": "ASTM\nHL7\nJSON",
+   "default": "ASTM",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "ASTM E1381/E1394, HL7 v2 (ORU^R01) or JSON."
+  },
+  {
+   "fieldname": "connection",
+   "fieldtype": "Select",
+   "label": "Connection",
+   "options": "TCP/IP\nSerial RS-232\nShared Folder",
+   "default": "TCP/IP"
+  },
+  {
+   "fieldname": "host_query",
+   "fieldtype": "Check",
+   "label": "Bidirectional (Host Query)",
+   "description": "The analyzer asks which tests to run for each barcode."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "connection_notes",
+   "fieldtype": "Small Text",
+   "label": "Connection Notes",
+   "description": "IP address and port, serial port and baud rate, the PC running the bridge."
+  },
+  {
+   "fieldname": "section_mapping",
+   "fieldtype": "Section Break",
+   "label": "Test Code Mapping"
+  },
+  {
+   "fieldname": "mappings",
+   "fieldtype": "Table",
+   "label": "Test Code Mapping",
+   "options": "Lab Analyzer Mapping"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Lab Analyzer Message",
+   "link_fieldname": "analyzer",
+   "group": "Messages"
+  }
+ ],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Lab Analyzer",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "LabTest Approver"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Laboratory User"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:analyzer_code",
+ "naming_rule": "By fieldname",
+ "title_field": "analyzer_name",
+ "show_title_field_in_link": 1
+}

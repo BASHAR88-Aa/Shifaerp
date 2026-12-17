@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vaccine",
+  "dose_label",
+  "age_value",
+  "age_unit",
+  "age_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "vaccine",
+   "fieldtype": "Link",
+   "label": "Vaccine",
+   "options": "Vaccine",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "dose_label",
+   "fieldtype": "Data",
+   "label": "Dose",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "e.g. 1st dose, Booster"
+  },
+  {
+   "fieldname": "age_value",
+   "fieldtype": "Int",
+   "label": "Age",
+   "reqd": 1,
+   "default": "0",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "age_unit",
+   "fieldtype": "Select",
+   "label": "Age Unit",
+   "options": "Day\nWeek\nMonth\nYear",
+   "default": "Month",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "age_days",
+   "fieldtype": "Int",
+   "label": "Age (days)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Immunization Schedule Dose",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

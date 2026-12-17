@@ -94,6 +94,59 @@ def receive_payment(
 
 
 @frappe.whitelist()
+def refund_payment(patient, amount, company, mode_of_payment="Cash", reference_no=None, remarks=None):
+	"""Pay back what the patient paid in advance (a deposit left over after the final bill), from
+	the cash box of the mode of payment: `amount` is in that box's currency. More than the
+	patient's advance is refused."""
+	frappe.has_permission("Payment Entry", "create", throw=True)
+	from shifa.accounts.clearance import patient_balance
+
+	amount = flt(amount)
+	if amount <= 0:
+		frappe.throw(_("Amount must be greater than zero"))
+	customer = ensure_customer(patient)
+	company_currency = frappe.get_cached_value("Company", company, "default_currency")
+	receivable = get_party_account("Customer", customer, company)
+	cash_account = cash_account_for(mode_of_payment, company)
+	cash_currency = frappe.get_cached_value("Account", cash_account, "account_currency") or company_currency
+	rate = 1.0 if cash_currency == company_currency else daily_rate(cash_currency, company_currency)
+
+	pe = frappe.new_doc("Payment Entry")
+	pe.payment_type = "Pay"
+	pe.company = company
+	pe.posting_date = nowdate()
+	pe.mode_of_payment = mode_of_payment
+	pe.party_type = "Customer"
+	pe.party = customer
+	pe.paid_from = cash_account
+	pe.paid_to = receivable
+	pe.paid_from_account_currency = cash_currency
+	pe.paid_to_account_currency = company_currency
+	pe.paid_amount = amount  # what left the cash box
+	pe.received_amount = flt(amount * rate, pe.precision("received_amount"))  # what goes back on the patient's balance
+	pe.source_exchange_rate = rate
+	pe.target_exchange_rate = 1
+	advance = -patient_balance(patient, company)
+	tolerance = rate * 0.01 if rate != 1 else 0
+	if pe.received_amount > advance + tolerance:
+		frappe.throw(
+			_("The patient has only {0} paid in advance").format(
+				frappe.format_value(max(advance, 0), {"fieldtype": "Currency", "options": company_currency})
+			),
+			title=_("Amount Too High"),
+		)
+	pe.reference_no = reference_no or patient
+	pe.reference_date = nowdate()
+	pe.remarks = remarks or _("Refund to {0}").format(frappe.db.get_value("Patient", patient, "patient_name"))
+	pe.setup_party_account_field()
+	pe.set_missing_values()
+	pe.set_amounts()
+	pe.insert()
+	pe.submit()
+	return pe.name
+
+
+@frappe.whitelist()
 def payment_currency(mode_of_payment, company):
 	"""The cash box currency of a mode of payment and today's rate to dinars, for the payment dialog."""
 	frappe.has_permission("Payment Entry", "create", throw=True)

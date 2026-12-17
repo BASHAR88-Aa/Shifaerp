@@ -4,7 +4,8 @@ After a hospital has tried Shifa with test patients (or the demo hospital), it w
 work on the same site without redoing the setup. This deletes patients and what happened to them
 (appointments, visits, lab tests, admissions, invoices, payments, journal entries, stock movements,
 payroll runs, ...) and keeps everything the hospital set up: the company and its accounts, doctors,
-staff and their logins, wards and beds, items, medicines, prices, contracts and settings.
+staff and their logins, wards and beds, ambulances and instrument sets, items, medicines, prices,
+contracts and settings.
 
 A database backup is taken first, and numbering starts again from 1 (invoices, patients, file numbers).
 Documents are removed straight from the database, the way ERPNext's own "Delete Transactions" does,
@@ -43,6 +44,27 @@ PATIENT_RECORDS = [
 	"Medication Alert Log",
 	"Inpatient Medication Order",
 	"Inpatient Medication Entry",
+	"ICU Flowsheet",
+	"SOFA Score",
+	"ICU Ventilator Day",
+	"Pregnancy",
+	"Delivery Record",
+	"Growth Measurement",
+	"Milestone Checklist",
+	"Vaccination",
+	"Dental Treatment Plan",
+	"Dental Chart",
+	"Eye Examination",
+	"Dialysis Session",
+	"Dialysis Patient",
+	"Blood Request",
+	"Blood Unit",
+	"Blood Donation",
+	"Blood Donor",
+	"Diet Order",
+	"Meal Sheet",
+	"Ambulance Trip",
+	"Sterilization Cycle",
 	"Inpatient Record",
 	"Discharge Summary",
 	"Emergency Record",
@@ -56,10 +78,18 @@ PATIENT_RECORDS = [
 	"Healthcare Payment Record",
 	"ABDM Request",
 	"Patient Package",
+	"Patient Consent",
+	"Medical Certificate",
+	"WhatsApp Message",
+	"Dhamani Eligibility Check",
+	"Lab Analyzer Message",
+	"AI Usage Log",
 	"Patient",
 ]
 
 ACCOUNTS = [
+	"Dhamani Claim",
+	"Online Payment Transaction",
 	"Sales Invoice",
 	"POS Invoice",
 	"Purchase Invoice",
@@ -70,6 +100,7 @@ ACCOUNTS = [
 	"Dunning",
 	"Bank Transaction",
 	"Cashier Closing",
+	"Cashier Shift",
 	"POS Opening Entry",
 	"POS Closing Entry",
 	"POS Invoice Merge Log",
@@ -194,6 +225,7 @@ def clear_patients_and_transactions(backup=True, commit=True):
 	frappe.db.set_value(
 		"Healthcare Service Unit", {"occupancy_status": ("in", ("Occupied", "Cleaning"))}, "occupancy_status", "Vacant"
 	)
+	reset_support_services()
 	reset_series(PATIENT_FILE_SERIES)
 	delete_contacts_of({"Patient"} | ({"Customer"} if customers else set()), customers)
 	deleted_customers = delete_patient_customers(customers)
@@ -205,6 +237,17 @@ def clear_patients_and_transactions(backup=True, commit=True):
 		frappe.db.commit()
 	frappe.clear_cache()
 	return {"backup": backup_file, "deleted": deleted}
+
+
+def reset_support_services():
+	"""Ambulances back in service, and instrument sets without the cycles and issues just deleted."""
+	if frappe.db.table_exists("Ambulance"):
+		frappe.db.set_value("Ambulance", {"status": "On Mission"}, "status", "Available")
+	if frappe.db.table_exists("Instrument Set"):
+		frappe.db.delete("Instrument Set Issue", {"parenttype": "Instrument Set"})
+		frappe.db.set_value(
+			"Instrument Set", {"last_cycle": ("is", "set")}, {"last_cycle": None, "issued_to": None, "issue_reference": None}
+		)
 
 
 def take_backup():

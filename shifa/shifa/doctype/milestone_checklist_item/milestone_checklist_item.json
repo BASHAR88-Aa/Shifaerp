@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "milestone",
+  "domain",
+  "expected_month",
+  "alert_month",
+  "achieved",
+  "achieved_age_months",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "milestone",
+   "fieldtype": "Link",
+   "label": "Developmental Milestone",
+   "options": "Developmental Milestone",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "domain",
+   "fieldtype": "Data",
+   "label": "Development Domain",
+   "fetch_from": "milestone.domain",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "expected_month",
+   "fieldtype": "Int",
+   "label": "Usual Age (months)",
+   "fetch_from": "milestone.expected_month",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "alert_month",
+   "fieldtype": "Int",
+   "label": "Refer If Not Achieved By (months)",
+   "fetch_from": "milestone.alert_month",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "achieved",
+   "fieldtype": "Check",
+   "label": "Achieved",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "achieved_age_months",
+   "fieldtype": "Int",
+   "label": "Achieved at (months)",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not Yet Due\nDue\nAchieved\nAchieved Late\nDelayed - Refer",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Milestone Checklist Item",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

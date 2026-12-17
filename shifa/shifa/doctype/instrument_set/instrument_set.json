@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "set_name",
+  "department",
+  "sterilization_method",
+  "shelf_life_days",
+  "instrument_count",
+  "disabled",
+  "column_break_1",
+  "status",
+  "sterile_until",
+  "last_cycle",
+  "sterilized_on",
+  "issued_to",
+  "issue_reference",
+  "use_count",
+  "section_break_2",
+  "items",
+  "section_break_3",
+  "issues"
+ ],
+ "fields": [
+  {
+   "fieldname": "set_name",
+   "fieldtype": "Data",
+   "label": "Set Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "e.g. Major Laparotomy Set"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Owner Department",
+   "options": "Medical Department",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sterilization_method",
+   "fieldtype": "Select",
+   "label": "Sterilization Method",
+   "options": "Steam Autoclave\nEthylene Oxide (ETO)\nHydrogen Peroxide Plasma\nDry Heat",
+   "default": "Steam Autoclave",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shelf_life_days",
+   "fieldtype": "Int",
+   "label": "Sterile Shelf Life (days)",
+   "default": "30",
+   "reqd": 1
+  },
+  {
+   "fieldname": "instrument_count",
+   "fieldtype": "Int",
+   "label": "Instrument Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Set Status",
+   "options": "Received Dirty\nWashed and Packed\nSterile\nIssued Out\nSterility Expired\nRecalled",
+   "default": "Received Dirty",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sterile_until",
+   "fieldtype": "Date",
+   "label": "Sterile Until",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_cycle",
+   "fieldtype": "Link",
+   "label": "Last Cycle",
+   "options": "Sterilization Cycle",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sterilized_on",
+   "fieldtype": "Datetime",
+   "label": "Sterilized On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "issued_to",
+   "fieldtype": "Link",
+   "label": "Issued To",
+   "options": "Healthcare Service Unit",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "issue_reference",
+   "fieldtype": "Data",
+   "label": "Issue Reference",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "use_count",
+   "fieldtype": "Int",
+   "label": "Use Count",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Contents"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Contents",
+   "options": "Instrument Set Item"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Set Traceability",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "issues",
+   "fieldtype": "Table",
+   "label": "Issue History",
+   "options": "Instrument Set Issue",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Instrument Set",
+ "owner": "Administrator",
+ "sort_field": "set_name",
+ "sort_order": "ASC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:SET{#####}",
+ "naming_rule": "Expression",
+ "title_field": "set_name",
+ "search_fields": "set_name,status",
+ "show_title_field_in_link": 1
+}

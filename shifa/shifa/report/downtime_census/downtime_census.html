@@ -1,0 +1,45 @@
+<style>
+	.shifa-census { direction: rtl; font-size: 11px; }
+	.shifa-census h2 { text-align: center; margin: 4px 0 4px; }
+	.shifa-census .note { text-align: center; color: #444; margin-bottom: 8px; }
+	.shifa-census .patient { border: 1px solid #888; padding: 5px 7px; margin-bottom: 8px; page-break-inside: avoid; }
+	.shifa-census .head { font-weight: bold; font-size: 12px; }
+	.shifa-census .allergy { color: #b00; font-weight: bold; }
+	.shifa-census table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+	.shifa-census th, .shifa-census td { border: 1px solid #aaa; padding: 2px 4px; vertical-align: top; }
+	.shifa-census th { background: #f0f0f0; }
+	.shifa-census .dose { white-space: nowrap; display: inline-block; margin-inline-end: 8px; direction: ltr; }
+</style>
+<div class="shifa-census">
+	<h2>{%= __("Downtime Census") %}</h2>
+	<div class="note">
+		{%= __("Printed") %} {%= frappe.datetime.str_to_user(frappe.datetime.now_datetime()) %} ·
+		{%= __("Keep this copy on the ward. If the system is unavailable, tick the doses given on it and enter them in the system when it is back.") %}
+	</div>
+	{% for (var i = 0; i < data.length; i++) { var row = data[i]; if (!row.inpatient_record) continue; %}
+	<div class="patient">
+		<div class="head">
+			{%= row.ward || "" %} · {%= row.bed || "" %} · {%= row.patient_name || "" %} ({%= row.file_number || "" %})
+			· {%= row.age_sex || "" %}{% if (row.blood_group) { %} · {%= row.blood_group %}{% } %}
+		</div>
+		<div>{%= __("Practitioner") %}: {%= row.practitioner || "" %} · {%= __("Admitted On") %}: {%= row.admitted ? frappe.datetime.str_to_user(row.admitted) : "" %}</div>
+		{% if (row.diagnosis) { %}<div>{%= __("Diagnosis") %}: {%= row.diagnosis %}</div>{% } %}
+		<div class="allergy">{%= __("Allergies") %}: {%= row.allergies || __("None recorded") %}</div>
+		{% if ((row.medicine_list || []).length) { %}
+		<table>
+			<thead><tr><th>{%= __("Medicine") %}</th><th>{%= __("Dosage") %}</th><th>{%= __("Doses to Give") %}</th></tr></thead>
+			<tbody>
+			{% for (var j = 0; j < row.medicine_list.length; j++) { var med = row.medicine_list[j]; %}
+				<tr>
+					<td>{%= med.drug %}{% if (med.instructions) { %}<br><small>{%= med.instructions %}</small>{% } %}</td>
+					<td>{%= med.dose %}</td>
+					<td>{% for (var k = 0; k < med.times.length; k++) { %}<span class="dose">&#9744; {%= med.times[k] %}</span>{% } %}</td>
+				</tr>
+			{% } %}
+			</tbody>
+		</table>
+		{% } %}
+	</div>
+	{% } %}
+	{% if (!data.length) { %}<p>{%= __("No admitted patients.") %}</p>{% } %}
+</div>

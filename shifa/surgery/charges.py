@@ -132,13 +132,35 @@ def unbilled_charges_of_admission(inpatient_record):
 def get_healthcare_services_to_invoice(
 	patient: str, customer: str, company: str, link_customer: bool | int | float | str = False
 ) -> list[dict]:
-	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges and the
-	patient's surgery packages."""
+	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges, the ICU
+	ventilator days, the vaccines given, the dental procedures done, the dialysis sessions, the
+	physiotherapy packages, the blood units issued and their crossmatches, the companion meals, the
+	ambulance trips and the patient's surgery packages."""
 	from healthcare.healthcare.utils import get_healthcare_services_to_invoice as healthcare_services
 
+	from shifa.inpatient.icu import unbilled_ventilator_days
+	from shifa.specialty.dental import unbilled_dental_procedures
+	from shifa.specialty.dialysis import unbilled_dialysis_sessions
+	from shifa.specialty.physiotherapy import unbilled_therapy_packages
+	from shifa.specialty.vaccination import unbilled_vaccinations
+	from shifa.support.ambulance import unbilled_ambulance_trips
+	from shifa.support.blood_bank import unbilled_blood
+	from shifa.support.kitchen import unbilled_companion_meals
 	from shifa.surgery.packages import apply_packages
 
-	return apply_packages(patient, healthcare_services(patient, customer, company, link_customer) + unbilled_charges(patient, company))
+	return apply_packages(
+		patient,
+		healthcare_services(patient, customer, company, link_customer)
+		+ unbilled_charges(patient, company)
+		+ unbilled_ventilator_days(patient, company)
+		+ unbilled_vaccinations(patient, company)
+		+ unbilled_dental_procedures(patient, company)
+		+ unbilled_dialysis_sessions(patient, company)
+		+ unbilled_therapy_packages(patient, company)
+		+ unbilled_blood(patient, company)
+		+ unbilled_companion_meals(patient, company)
+		+ unbilled_ambulance_trips(patient, company),
+	)
 
 
 def refuse_discharge_with_unbilled_charges(doc, method=None):
@@ -157,5 +179,13 @@ def refuse_discharge_with_unbilled_charges(doc, method=None):
 	if unbilled:
 		frappe.throw(
 			_("The operation charges are not billed yet: {0}").format(", ".join(sorted({row.item_code for row in unbilled}))),
+			title=_("Unbilled Services"),
+		)
+	from shifa.inpatient.icu import unbilled_ventilator_days_of_admission
+
+	vent_days = unbilled_ventilator_days_of_admission(doc.name)
+	if vent_days:
+		frappe.throw(
+			_("{0} ventilator day(s) are not billed yet").format(len(vent_days)),
 			title=_("Unbilled Services"),
 		)

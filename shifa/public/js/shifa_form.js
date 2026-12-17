@@ -263,3 +263,207 @@ shifa.show_clearance = function (frm, open_statuses) {
 			}
 		});
 };
+
+// "Documents" buttons on the patient, encounter and admission: a consent form or a medical
+// certificate for this patient, filled with the visit it is made from.
+shifa.add_document_buttons = function (frm, values) {
+	if (frm.is_new() || !values.patient) return;
+	const group = __("Documents");
+	if (frappe.model.can_create("Patient Consent")) {
+		frm.add_custom_button(__("Consent Form"), () => frappe.new_doc("Patient Consent", values), group);
+	}
+	if (frappe.model.can_create("Medical Certificate")) {
+		frm.add_custom_button(__("Medical Certificate"), () => frappe.new_doc("Medical Certificate", values), group);
+	}
+	const lists = [
+		["Patient Consent", __("Consents")],
+		["Medical Certificate", __("Medical Certificates")],
+	];
+	for (const [doctype, label] of lists) {
+		if (frappe.model.can_read(doctype)) {
+			frm.add_custom_button(label, () => frappe.set_route("List", doctype, { patient: values.patient }), group);
+		}
+	}
+};
+
+// A deposit (سلفة) in dinars or dollars: on an admission, or for a clinic patient without one. The
+// same dialog pays an advance back (title "Refund to Patient").
+shifa.collect_deposit = function (method, args, on_done, title) {
+	const dialog = new frappe.ui.Dialog({
+		title: title || __("Collect Deposit"),
+		fields: [
+			{
+				fieldname: "mode_of_payment",
+				fieldtype: "Link",
+				options: "Mode of Payment",
+				label: __("Mode of Payment"),
+				default: "Cash",
+				reqd: 1,
+				description: __("Choose the dollar cash box to take dollars; they are converted at today's rate."),
+			},
+			{ fieldname: "amount", fieldtype: "Float", label: __("Amount (in the cash box currency)"), reqd: 1 },
+			{ fieldname: "reference_no", fieldtype: "Data", label: __("Receipt No.") },
+		],
+		primary_action_label: title ? __("Pay") : __("Collect"),
+		primary_action(values) {
+			frappe.call(method, { ...args, ...values }).then((r) => {
+				dialog.hide();
+				const done = title ? __("Payment {0} recorded", [r.message]) : __("Deposit {0} recorded", [r.message]);
+				frappe.show_alert({ message: done, indicator: "green" });
+				if (on_done) on_done(r.message);
+			});
+		},
+	});
+	dialog.show();
+};
+
+// "Specialty Clinics" buttons on the patient and the encounter: the pregnancy file for a woman, the
+// growth chart, milestones and vaccinations for a child (under 18).
+shifa.add_specialty_buttons = function (frm, values) {
+	if (frm.is_new() || !values.patient) return;
+	const group = __("Specialty Clinics");
+	const years = values.dob ? frappe.datetime.get_diff(frappe.datetime.get_today(), values.dob) / 365.25 : null;
+	if (values.sex === "Female" && (years === null || years >= 10) && frappe.model.can_read("Pregnancy")) {
+		if (values.encounter && frappe.model.can_write("Pregnancy")) {
+			frm.add_custom_button(__("Antenatal Visit"), () =>
+				frappe.call("shifa.specialty.obstetrics.antenatal_visit", { encounter: values.encounter }).then(({ message }) => {
+					if (message.new) frappe.new_doc("Pregnancy", { patient: message.patient, practitioner: message.practitioner });
+					else frappe.set_route("Form", "Pregnancy", message.pregnancy);
+				}),
+				group
+			);
+		}
+		frm.add_custom_button(__("Pregnancies"), () => frappe.set_route("List", "Pregnancy", { patient: values.patient }), group);
+	}
+	shifa.add_clinic_buttons(frm, values, group);
+	if (years === null || years >= 18) return;
+	if (frappe.model.can_read("Growth Measurement")) {
+		frm.add_custom_button(__("Growth Chart"), () => shifa.show_growth_charts(values.patient), group);
+		if (values.encounter && frappe.model.can_create("Growth Measurement")) {
+			frm.add_custom_button(__("Growth Measurement"), () =>
+				frappe.call("shifa.specialty.pediatrics.growth_from_encounter", { encounter: values.encounter }).then(({ message }) => {
+					if (message.name) frappe.set_route("Form", "Growth Measurement", message.name);
+					else frappe.new_doc("Growth Measurement", message.new);
+				}),
+				group
+			);
+		} else {
+			frm.add_custom_button(__("Growth Measurements"), () => frappe.set_route("List", "Growth Measurement", { patient: values.patient }), group);
+		}
+	}
+	if (frappe.model.can_write("Milestone Checklist")) {
+		frm.add_custom_button(__("Developmental Milestones"), () =>
+			frappe.call("shifa.specialty.pediatrics.milestone_checklist", { patient: values.patient }).then(({ message }) =>
+				frappe.set_route("Form", "Milestone Checklist", message)
+			),
+			group
+		);
+	}
+	if (frappe.model.can_read("Vaccination")) {
+		frm.add_custom_button(__("Vaccinations"), () => frappe.set_route("List", "Vaccination", { patient: values.patient }), group);
+		if (frappe.model.can_create("Vaccination")) {
+			frm.add_custom_button(__("Generate Vaccination Plan"), () =>
+				frappe.call("shifa.specialty.vaccination.generate_plan", { patient: values.patient }).then(({ message }) => {
+					frappe.show_alert({ message: __("{0} doses planned", [(message || []).length]), indicator: "green" });
+					frappe.set_route("List", "Vaccination", { patient: values.patient });
+				}),
+				group
+			);
+			frm.add_custom_button(__("Past Doses Given Elsewhere"), () =>
+				frappe.confirm(__("Record all overdue doses as already given in another health centre?"), () =>
+					frappe.call("shifa.specialty.vaccination.mark_past_doses_given", { patient: values.patient }).then(({ message }) =>
+						frappe.show_alert({ message: __("{0} past doses recorded as given elsewhere.", [message]), indicator: "green" })
+					)
+				),
+				group
+			);
+		}
+		frm.add_custom_button(__("Print Vaccination Card"), () => shifa.print_vaccination_card(values.patient), group);
+	}
+};
+
+// Dental, eye, physiotherapy and dialysis buttons, for any age.
+shifa.add_clinic_buttons = function (frm, values, group) {
+	const { patient, encounter } = values;
+	if (frappe.model.can_read("Dental Chart")) {
+		frm.add_custom_button(__("Dental Chart"), () =>
+			frappe.call("shifa.specialty.dental.open_chart", { patient, encounter }).then(({ message }) => frappe.set_route("Form", "Dental Chart", message)),
+			group
+		);
+	}
+	if (frappe.model.can_read("Dental Treatment Plan")) {
+		frm.add_custom_button(__("Dental Treatment Plan"), () => shifa.dental_plan(patient, encounter), group);
+	}
+	if (frappe.model.can_read("Eye Examination")) {
+		if (encounter && frappe.model.can_create("Eye Examination")) {
+			frm.add_custom_button(__("Eye Examination"), () =>
+				frappe.call("shifa.specialty.ophthalmology.open_exam", { encounter }).then(({ message }) => {
+					if (message.name) frappe.set_route("Form", "Eye Examination", message.name);
+					else frappe.new_doc("Eye Examination", message.new);
+				}),
+				group
+			);
+		}
+		frm.add_custom_button(__("Eye Examinations"), () => frappe.set_route("List", "Eye Examination", { patient }), group);
+	}
+	if (frappe.model.can_read("Therapy Plan")) {
+		frm.add_custom_button(__("Physiotherapy Plans"), () => frappe.set_route("List", "Therapy Plan", { patient }), group);
+		if (encounter && frappe.model.can_create("Therapy Plan")) {
+			frm.add_custom_button(__("New Physiotherapy Plan"), () =>
+				frappe.new_doc("Therapy Plan", { patient, practitioner: frm.doc.practitioner, company: frm.doc.company, start_date: frappe.datetime.get_today() }),
+				group
+			);
+		}
+	}
+	if (frappe.model.can_read("Dialysis Patient")) {
+		frm.add_custom_button(__("Dialysis Profile"), () =>
+			frappe.call("shifa.specialty.dialysis.open_profile", { patient }).then(({ message }) => {
+				if (message.name) frappe.set_route("Form", "Dialysis Patient", message.name);
+				else frappe.new_doc("Dialysis Patient", message.new);
+			}),
+			group
+		);
+	}
+	if (frappe.model.can_read("Dialysis Session")) {
+		frm.add_custom_button(__("Dialysis Sessions"), () => frappe.set_route("List", "Dialysis Session", { patient }), group);
+	}
+};
+
+shifa.dental_plan = function (patient, encounter) {
+	frappe.call("shifa.specialty.dental.open_plan", { patient, encounter }).then(({ message }) => {
+		if (message.name) frappe.set_route("Form", "Dental Treatment Plan", message.name);
+		else frappe.new_doc("Dental Treatment Plan", message.new);
+	});
+};
+
+shifa.print_vaccination_card = function (patient) {
+	const params = new URLSearchParams({ doctype: "Patient", name: patient, format: "Shifa Vaccination Card", no_letterhead: 0 });
+	window.open(`/printview?${params}`, "_blank");
+};
+
+// The WHO charts (weight, length/height and head circumference for age) as drawn by the server.
+shifa.growth_chart_html = function (charts) {
+	return `<div class="d-flex flex-wrap" style="gap: 12px">${["wfa", "lhfa", "hcfa"]
+		.map((key) => `<div style="flex: 1 1 360px">${charts[key] || ""}</div>`)
+		.join("")}</div>`;
+};
+
+shifa.show_growth_charts = function (patient) {
+	frappe.call("shifa.specialty.pediatrics.growth_charts", { patient }).then(({ message }) => {
+		const esc = frappe.utils.escape_html;
+		const head = message.count
+			? `<p class="${message.is_abnormal ? "text-danger" : "text-success"}"><b>${__("Last assessment:")}</b> ${esc(message.assessment || "")}</p>`
+			: `<p class="text-muted">${__("No growth measurements yet")}</p>`;
+		const d = new frappe.ui.Dialog({
+			title: __("Growth Chart"),
+			size: "extra-large",
+			fields: [{ fieldtype: "HTML", options: head + shifa.growth_chart_html(message.charts) }],
+			primary_action_label: __("Growth Measurements"),
+			primary_action() {
+				d.hide();
+				frappe.set_route("List", "Growth Measurement", { patient });
+			},
+		});
+		d.show();
+	});
+};

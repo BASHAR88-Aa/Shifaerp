@@ -20,6 +20,8 @@ JOB_SHELLS = {
 
 
 def boot_session(bootinfo):
+	# the AI assistant's buttons show only when it is switched on (shifa.connect.ai)
+	bootinfo.shifa_ai_enabled = frappe.utils.cint(frappe.db.get_single_value("Shifa Settings", "ai_enabled"))
 	job = frappe.db.get_value("User", frappe.session.user, "role_profile_name")
 	if not job:
 		return

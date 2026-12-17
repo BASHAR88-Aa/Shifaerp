@@ -95,6 +95,27 @@ PATIENT_FIELDS = {
 			"depends_on": "shifa_payer_contract",
 			"insert_after": "shifa_payer_contract",
 		},
+		# Arabic-normalised names for the duplicate check (shifa.reception.duplicates)
+		{
+			"fieldname": "shifa_name_key",
+			"fieldtype": "Data",
+			"label": "Name Key",
+			"insert_after": "shifa_member_id",
+			"hidden": 1,
+			"read_only": 1,
+			"no_copy": 1,
+			"search_index": 1,
+		},
+		{
+			"fieldname": "shifa_mother_key",
+			"fieldtype": "Data",
+			"label": "Mother Name Key",
+			"insert_after": "shifa_name_key",
+			"hidden": 1,
+			"read_only": 1,
+			"no_copy": 1,
+			"search_index": 1,
+		},
 	],
 	"Sales Invoice": [
 		{
@@ -124,6 +145,26 @@ PATIENT_FIELDS = {
 			"read_only": 1,
 			"depends_on": "shifa_payer_contract",
 			"no_copy": 1,
+		},
+		{
+			"fieldname": "shifa_approval_number",
+			"fieldtype": "Data",
+			"label": "Approval Number",
+			"insert_after": "shifa_contract_pair",
+			"depends_on": "patient",
+			"allow_on_submit": 1,
+			"description": "The contracted company's pre-approval number, for services that need it",
+		},
+	],
+	"Sales Invoice Item": [
+		{
+			"fieldname": "shifa_surcharge_percentage",
+			"fieldtype": "Percent",
+			"label": "Night / Friday Surcharge %",
+			"insert_after": "rate",
+			"read_only": 1,
+			"description": "Added to the visit fee because the visit was at night or on a Friday (Shifa Settings)",
+			"depends_on": "shifa_surcharge_percentage",
 		},
 	],
 	"Payment Entry": [
