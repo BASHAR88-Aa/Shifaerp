@@ -1,0 +1,558 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "patient_name",
+  "patient_age",
+  "encounter",
+  "column_break_1",
+  "exam_date",
+  "practitioner",
+  "practitioner_name",
+  "company",
+  "high_iop",
+  "section_2",
+  "va_unaided_od",
+  "va_glasses_od",
+  "va_pinhole_od",
+  "va_best_od",
+  "column_break_3",
+  "va_unaided_os",
+  "va_glasses_os",
+  "va_pinhole_os",
+  "va_best_os",
+  "section_4",
+  "auto_sph_od",
+  "auto_cyl_od",
+  "auto_axis_od",
+  "column_break_5",
+  "auto_sph_os",
+  "auto_cyl_os",
+  "auto_axis_os",
+  "section_6",
+  "sph_od",
+  "cyl_od",
+  "axis_od",
+  "add_od",
+  "column_break_7",
+  "sph_os",
+  "cyl_os",
+  "axis_os",
+  "add_os",
+  "column_break_8",
+  "pd",
+  "lens_type",
+  "lens_use",
+  "glasses_prescribed",
+  "section_9",
+  "iop_od",
+  "column_break_10",
+  "iop_os",
+  "column_break_11",
+  "iop_method",
+  "section_12",
+  "lids_od",
+  "conjunctiva_od",
+  "cornea_od",
+  "anterior_chamber_od",
+  "iris_od",
+  "lens_od",
+  "column_break_13",
+  "lids_os",
+  "conjunctiva_os",
+  "cornea_os",
+  "anterior_chamber_os",
+  "iris_os",
+  "lens_os",
+  "section_14",
+  "fundus_od",
+  "cup_disc_od",
+  "column_break_15",
+  "fundus_os",
+  "cup_disc_os",
+  "section_16",
+  "diagnosis",
+  "column_break_17",
+  "plan",
+  "section_18",
+  "history_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "fetch_from": "patient.patient_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "patient_age",
+   "fieldtype": "Data",
+   "label": "Age",
+   "read_only": 1
+  },
+  {
+   "fieldname": "encounter",
+   "fieldtype": "Link",
+   "label": "Patient Encounter",
+   "options": "Patient Encounter",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exam_date",
+   "fieldtype": "Date",
+   "label": "Examination Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "label": "Ophthalmologist",
+   "options": "Healthcare Practitioner"
+  },
+  {
+   "fieldname": "practitioner_name",
+   "fieldtype": "Data",
+   "label": "Ophthalmologist Name",
+   "fetch_from": "practitioner.practitioner_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "high_iop",
+   "fieldtype": "Check",
+   "label": "High IOP",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Visual Acuity (Snellen)"
+  },
+  {
+   "fieldname": "va_unaided_od",
+   "fieldtype": "Select",
+   "label": "Unaided VA OD",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "va_glasses_od",
+   "fieldtype": "Select",
+   "label": "VA with Glasses OD",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "va_pinhole_od",
+   "fieldtype": "Select",
+   "label": "Pinhole VA OD",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "va_best_od",
+   "fieldtype": "Select",
+   "label": "Best Corrected VA OD",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "va_unaided_os",
+   "fieldtype": "Select",
+   "label": "Unaided VA OS",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "va_glasses_os",
+   "fieldtype": "Select",
+   "label": "VA with Glasses OS",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "va_pinhole_os",
+   "fieldtype": "Select",
+   "label": "Pinhole VA OS",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "va_best_os",
+   "fieldtype": "Select",
+   "label": "Best Corrected VA OS",
+   "options": "\n6/3\n6/4.5\n6/6\n6/9\n6/12\n6/18\n6/24\n6/36\n6/60\n5/60\n4/60\n3/60\n2/60\n1/60\nCounting Fingers\nHand Motion\nLight Perception\nNo Light Perception"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Auto Refraction",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "auto_sph_od",
+   "fieldtype": "Float",
+   "label": "Auto Sphere OD",
+   "precision": "2"
+  },
+  {
+   "fieldname": "auto_cyl_od",
+   "fieldtype": "Float",
+   "label": "Auto Cylinder OD",
+   "precision": "2"
+  },
+  {
+   "fieldname": "auto_axis_od",
+   "fieldtype": "Int",
+   "label": "Auto Axis OD"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_sph_os",
+   "fieldtype": "Float",
+   "label": "Auto Sphere OS",
+   "precision": "2"
+  },
+  {
+   "fieldname": "auto_cyl_os",
+   "fieldtype": "Float",
+   "label": "Auto Cylinder OS",
+   "precision": "2"
+  },
+  {
+   "fieldname": "auto_axis_os",
+   "fieldtype": "Int",
+   "label": "Auto Axis OS"
+  },
+  {
+   "fieldname": "section_6",
+   "fieldtype": "Section Break",
+   "label": "Subjective Refraction (Prescription)"
+  },
+  {
+   "fieldname": "sph_od",
+   "fieldtype": "Float",
+   "label": "Sphere OD",
+   "precision": "2"
+  },
+  {
+   "fieldname": "cyl_od",
+   "fieldtype": "Float",
+   "label": "Cylinder OD",
+   "precision": "2"
+  },
+  {
+   "fieldname": "axis_od",
+   "fieldtype": "Int",
+   "label": "Axis OD"
+  },
+  {
+   "fieldname": "add_od",
+   "fieldtype": "Float",
+   "label": "Add OD",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sph_os",
+   "fieldtype": "Float",
+   "label": "Sphere OS",
+   "precision": "2"
+  },
+  {
+   "fieldname": "cyl_os",
+   "fieldtype": "Float",
+   "label": "Cylinder OS",
+   "precision": "2"
+  },
+  {
+   "fieldname": "axis_os",
+   "fieldtype": "Int",
+   "label": "Axis OS"
+  },
+  {
+   "fieldname": "add_os",
+   "fieldtype": "Float",
+   "label": "Add OS",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pd",
+   "fieldtype": "Float",
+   "label": "PD (mm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "lens_type",
+   "fieldtype": "Select",
+   "label": "Lens Type",
+   "options": "\nSingle Vision\nBifocal\nProgressive\nContact Lenses"
+  },
+  {
+   "fieldname": "lens_use",
+   "fieldtype": "Select",
+   "label": "Lens Use",
+   "options": "\nDistance\nNear / Reading\nConstant Wear"
+  },
+  {
+   "fieldname": "glasses_prescribed",
+   "fieldtype": "Check",
+   "label": "Glasses Prescribed"
+  },
+  {
+   "fieldname": "section_9",
+   "fieldtype": "Section Break",
+   "label": "Intraocular Pressure"
+  },
+  {
+   "fieldname": "iop_od",
+   "fieldtype": "Float",
+   "label": "IOP OD (mmHg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iop_os",
+   "fieldtype": "Float",
+   "label": "IOP OS (mmHg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iop_method",
+   "fieldtype": "Select",
+   "label": "IOP Method",
+   "options": "\nGoldmann Applanation\nNon-Contact (Air Puff)\nRebound (iCare)\nDigital",
+   "default": "Non-Contact (Air Puff)"
+  },
+  {
+   "fieldname": "section_12",
+   "fieldtype": "Section Break",
+   "label": "Slit Lamp"
+  },
+  {
+   "fieldname": "lids_od",
+   "fieldtype": "Data",
+   "label": "Lids / Adnexa OD"
+  },
+  {
+   "fieldname": "conjunctiva_od",
+   "fieldtype": "Data",
+   "label": "Conjunctiva OD"
+  },
+  {
+   "fieldname": "cornea_od",
+   "fieldtype": "Data",
+   "label": "Cornea OD"
+  },
+  {
+   "fieldname": "anterior_chamber_od",
+   "fieldtype": "Data",
+   "label": "Anterior Chamber OD"
+  },
+  {
+   "fieldname": "iris_od",
+   "fieldtype": "Data",
+   "label": "Iris / Pupil OD"
+  },
+  {
+   "fieldname": "lens_od",
+   "fieldtype": "Data",
+   "label": "Crystalline Lens OD"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lids_os",
+   "fieldtype": "Data",
+   "label": "Lids / Adnexa OS"
+  },
+  {
+   "fieldname": "conjunctiva_os",
+   "fieldtype": "Data",
+   "label": "Conjunctiva OS"
+  },
+  {
+   "fieldname": "cornea_os",
+   "fieldtype": "Data",
+   "label": "Cornea OS"
+  },
+  {
+   "fieldname": "anterior_chamber_os",
+   "fieldtype": "Data",
+   "label": "Anterior Chamber OS"
+  },
+  {
+   "fieldname": "iris_os",
+   "fieldtype": "Data",
+   "label": "Iris / Pupil OS"
+  },
+  {
+   "fieldname": "lens_os",
+   "fieldtype": "Data",
+   "label": "Crystalline Lens OS"
+  },
+  {
+   "fieldname": "section_14",
+   "fieldtype": "Section Break",
+   "label": "Fundus"
+  },
+  {
+   "fieldname": "fundus_od",
+   "fieldtype": "Small Text",
+   "label": "Fundus OD"
+  },
+  {
+   "fieldname": "cup_disc_od",
+   "fieldtype": "Float",
+   "label": "C/D Ratio OD",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fundus_os",
+   "fieldtype": "Small Text",
+   "label": "Fundus OS"
+  },
+  {
+   "fieldname": "cup_disc_os",
+   "fieldtype": "Float",
+   "label": "C/D Ratio OS",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_16",
+   "fieldtype": "Section Break",
+   "label": "Diagnosis and Plan"
+  },
+  {
+   "fieldname": "diagnosis",
+   "fieldtype": "Small Text",
+   "label": "Diagnosis"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Small Text",
+   "label": "Plan"
+  },
+  {
+   "fieldname": "section_18",
+   "fieldtype": "Section Break",
+   "label": "Previous Examinations",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "history_html",
+   "fieldtype": "HTML",
+   "label": "Previous Examinations"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Eye Examination",
+ "owner": "Administrator",
+ "sort_field": "exam_date",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Physician"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:EYE-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "patient_name",
+ "search_fields": "patient_name"
+}
