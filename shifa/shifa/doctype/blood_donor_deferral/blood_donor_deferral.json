@@ -1,0 +1,62 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "deferral_date",
+  "reason",
+  "deferred_until",
+  "permanent",
+  "blood_donation"
+ ],
+ "fields": [
+  {
+   "fieldname": "deferral_date",
+   "fieldtype": "Date",
+   "label": "Deferral Date",
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Data",
+   "label": "Deferral Reason",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "deferred_until",
+   "fieldtype": "Date",
+   "label": "Deferred Until",
+   "in_list_view": 1,
+   "description": "Leave empty with Permanent ticked for a permanent deferral"
+  },
+  {
+   "fieldname": "permanent",
+   "fieldtype": "Check",
+   "label": "Permanent Deferral",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "blood_donation",
+   "fieldtype": "Link",
+   "label": "Blood Donation",
+   "options": "Blood Donation",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Blood Donor Deferral",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

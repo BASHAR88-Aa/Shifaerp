@@ -1,0 +1,239 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "donor_name",
+  "gender",
+  "date_of_birth",
+  "blood_group",
+  "column_break_1",
+  "donor_type",
+  "patient",
+  "mobile_no",
+  "national_id",
+  "section_break_2",
+  "eligible",
+  "not_eligible_reason",
+  "donation_count",
+  "last_donation_date",
+  "next_eligible_date",
+  "column_break_3",
+  "permanently_deferred",
+  "deferred_until",
+  "deferral_reason",
+  "section_break_4",
+  "deferrals"
+ ],
+ "fields": [
+  {
+   "fieldname": "donor_name",
+   "fieldtype": "Data",
+   "label": "Donor Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Link",
+   "label": "Gender",
+   "options": "Gender",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Select",
+   "label": "Blood Group",
+   "options": "\nA Positive\nA Negative\nAB Positive\nAB Negative\nB Positive\nB Negative\nO Positive\nO Negative",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "donor_type",
+   "fieldtype": "Select",
+   "label": "Donor Type",
+   "options": "Voluntary\nFamily / Replacement\nAutologous",
+   "default": "Voluntary",
+   "reqd": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient File",
+   "options": "Patient",
+   "description": "If the donor has a file at the hospital"
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile No",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "national_id",
+   "fieldtype": "Data",
+   "label": "National ID"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Eligibility"
+  },
+  {
+   "fieldname": "eligible",
+   "fieldtype": "Check",
+   "label": "Can Donate Now",
+   "is_virtual": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "not_eligible_reason",
+   "fieldtype": "Data",
+   "label": "Why Not Eligible",
+   "is_virtual": 1,
+   "read_only": 1,
+   "depends_on": "eval:!doc.eligible && !doc.__islocal"
+  },
+  {
+   "fieldname": "donation_count",
+   "fieldtype": "Int",
+   "label": "Donation Count",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_donation_date",
+   "fieldtype": "Date",
+   "label": "Last Donation Date",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "next_eligible_date",
+   "fieldtype": "Date",
+   "label": "Next Eligible Date",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "description": "3 months after the last donation for men, 4 months for women"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "permanently_deferred",
+   "fieldtype": "Check",
+   "label": "Permanently Deferred",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "deferred_until",
+   "fieldtype": "Date",
+   "label": "Deferred Until",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "deferral_reason",
+   "fieldtype": "Data",
+   "label": "Deferral Reason",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Deferrals"
+  },
+  {
+   "fieldname": "deferrals",
+   "fieldtype": "Table",
+   "label": "Deferrals",
+   "options": "Blood Donor Deferral"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Blood Donation",
+   "link_fieldname": "donor",
+   "group": "Donations"
+  }
+ ],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Blood Donor",
+ "owner": "Administrator",
+ "sort_field": "donor_name",
+ "sort_order": "ASC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Laboratory User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:DNR-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "donor_name",
+ "search_fields": "donor_name,blood_group,mobile_no",
+ "show_title_field_in_link": 1
+}

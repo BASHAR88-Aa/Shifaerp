@@ -27,6 +27,19 @@
   "min_rest_hours",
   "emergency_section",
   "emergency_item",
+  "support_section",
+  "blood_whole_item",
+  "blood_prbc_item",
+  "blood_ffp_item",
+  "blood_platelets_item",
+  "blood_cryo_item",
+  "crossmatch_item",
+  "column_break_support",
+  "companion_meal_item",
+  "ambulance_bls_item",
+  "ambulance_als_item",
+  "ambulance_transport_item",
+  "ambulance_km_item",
   "billing_section",
   "outpatient_pay_first",
   "clearance_before_discharge",
@@ -175,6 +188,87 @@
    "options": "Item"
   },
   {
+   "fieldname": "support_section",
+   "fieldtype": "Section Break",
+   "label": "Support Services",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "blood_whole_item",
+   "fieldtype": "Link",
+   "label": "Whole Blood Unit Item",
+   "options": "Item",
+   "description": "Billed for each issued unit of this component. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "blood_prbc_item",
+   "fieldtype": "Link",
+   "label": "Packed Red Cells Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "blood_ffp_item",
+   "fieldtype": "Link",
+   "label": "Fresh Frozen Plasma Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "blood_platelets_item",
+   "fieldtype": "Link",
+   "label": "Platelets Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "blood_cryo_item",
+   "fieldtype": "Link",
+   "label": "Cryoprecipitate Unit Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "crossmatch_item",
+   "fieldtype": "Link",
+   "label": "Crossmatch Test Item",
+   "options": "Item",
+   "description": "Billed for each crossmatched unit. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "column_break_support",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "companion_meal_item",
+   "fieldtype": "Link",
+   "label": "Companion Meal Item",
+   "options": "Item",
+   "description": "Billed on the admission for each delivered companion meal. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "ambulance_bls_item",
+   "fieldtype": "Link",
+   "label": "BLS Ambulance Trip Item",
+   "options": "Item",
+   "description": "The base fee of a completed trip, by the ambulance's type. Its price comes from the standard selling price list."
+  },
+  {
+   "fieldname": "ambulance_als_item",
+   "fieldtype": "Link",
+   "label": "ALS Ambulance Trip Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "ambulance_transport_item",
+   "fieldtype": "Link",
+   "label": "Patient Transport Trip Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "ambulance_km_item",
+   "fieldtype": "Link",
+   "label": "Ambulance Distance Item (per km)",
+   "options": "Item",
+   "description": "Billed per kilometre driven (odometer at the end less at the start). Its price comes from the standard selling price list."
+  },
+  {
    "fieldname": "billing_section",
    "fieldtype": "Section Break",
    "label": "Billing"
@@ -265,7 +359,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-17 18:00:00.000000",
+ "modified": "2026-12-18 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

@@ -1,0 +1,262 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "blood_group",
+  "component",
+  "volume",
+  "source",
+  "blood_donation",
+  "external_unit_no",
+  "column_break_1",
+  "status",
+  "collection_date",
+  "expiry_date",
+  "days_to_expiry",
+  "discard_reason",
+  "company",
+  "section_break_2",
+  "blood_request",
+  "patient",
+  "patient_name",
+  "issued_on",
+  "column_break_3",
+  "transfusion_start",
+  "transfusion_end",
+  "reaction",
+  "reaction_notes",
+  "invoiced"
+ ],
+ "fields": [
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Select",
+   "label": "Blood Group",
+   "options": "\nA Positive\nA Negative\nAB Positive\nAB Negative\nB Positive\nB Negative\nO Positive\nO Negative",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "component",
+   "fieldtype": "Select",
+   "label": "Component",
+   "options": "Whole Blood\nPacked Red Cells\nFresh Frozen Plasma\nPlatelets\nCryoprecipitate",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Int",
+   "label": "Volume (ml)"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Hospital Donation\nNational Blood Transfusion Centre",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "blood_donation",
+   "fieldtype": "Link",
+   "label": "Blood Donation",
+   "options": "Blood Donation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_unit_no",
+   "fieldtype": "Data",
+   "label": "Centre Unit No.",
+   "depends_on": "eval:!doc.blood_donation",
+   "description": "The bag number of the National Blood Transfusion Centre"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Unit Status",
+   "options": "Quarantine\nAvailable\nReserved\nIssued Out\nTransfused\nExpired\nDiscarded",
+   "default": "Available",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "collection_date",
+   "fieldtype": "Date",
+   "label": "Collection Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "in_list_view": 1,
+   "description": "From the collection date and the component's shelf life: whole blood 35 days, packed red cells 42, platelets 5, plasma and cryoprecipitate 365"
+  },
+  {
+   "fieldname": "days_to_expiry",
+   "fieldtype": "Int",
+   "label": "Days To Expiry",
+   "is_virtual": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "discard_reason",
+   "fieldtype": "Data",
+   "label": "Discard Reason",
+   "depends_on": "eval:['Discarded','Expired'].includes(doc.status)"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Transfusion"
+  },
+  {
+   "fieldname": "blood_request",
+   "fieldtype": "Link",
+   "label": "Reserved For",
+   "options": "Blood Request",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Patient",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "fetch_from": "patient.patient_name",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Datetime",
+   "label": "Issued On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transfusion_start",
+   "fieldtype": "Datetime",
+   "label": "Transfusion Start",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "transfusion_end",
+   "fieldtype": "Datetime",
+   "label": "Transfusion End",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reaction",
+   "fieldtype": "Select",
+   "label": "Transfusion Reaction",
+   "options": "\nNo Reaction\nFebrile\nAllergic\nHaemolytic\nTRALI / Respiratory\nOther",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reaction_notes",
+   "fieldtype": "Small Text",
+   "label": "Reaction Notes",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "invoiced",
+   "fieldtype": "Check",
+   "label": "Invoiced",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Blood Unit",
+ "owner": "Administrator",
+ "sort_field": "expiry_date",
+ "sort_order": "ASC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Healthcare Administrator"
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Laboratory User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Nursing User"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:BU{YY}{######}",
+ "naming_rule": "Expression",
+ "search_fields": "blood_group,component,status"
+}

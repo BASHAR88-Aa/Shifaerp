@@ -1,0 +1,25 @@
+{
+ "add_total_row": 1,
+ "creation": "2026-12-18 09:00:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "letter_head": "",
+ "modified": "2026-12-18 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Blood Stock",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Blood Unit",
+ "report_name": "Blood Stock",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "Laboratory User"},
+  {"role": "Nursing User"},
+  {"role": "Physician"},
+  {"role": "Healthcare Administrator"},
+  {"role": "System Manager"}
+ ]
+}
