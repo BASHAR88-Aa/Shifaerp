@@ -60,9 +60,17 @@ def open_lab_tests(sample):
 
 
 def open_observations(sample):
+	"""Observations waiting on a sample: Marley links them through the sample's rows (one per
+	ordered Observation Template, with its service request)."""
+	orders = frappe.get_all(
+		"Observation Sample Collection", filters={"parenttype": "Sample Collection", "parent": sample}, pluck="service_request"
+	)
+	orders = [o for o in orders if o]
+	if not orders:
+		return []
 	return frappe.get_all(
 		"Observation",
-		filters={"reference_doctype": "Sample Collection", "reference_docname": sample, "docstatus": 0},
+		filters={"service_request": ("in", orders), "docstatus": 0, "has_component": 0},
 		fields=["name", "observation_template"],
 	)
 
@@ -112,7 +120,10 @@ def import_results(analyzer, sample, results):
 		elif mapping.observation_template:
 			for obs in observations:
 				if obs.observation_template == mapping.observation_template:
-					frappe.db.set_value("Observation", obs.name, {"result": value, "note": comment})
+					doc = frappe.get_doc("Observation", obs.name)
+					doc.update({"result": value, "note": comment})
+					doc.flags.ignore_permissions = True
+					doc.save()
 					touched.append(obs.name)
 					done = True
 					break

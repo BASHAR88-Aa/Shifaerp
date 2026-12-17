@@ -14,6 +14,12 @@ class ShifaSettings(Document):
 			frappe.throw(_("Base Currency and Foreign Currency must be different"))
 		if self.exchange_rate is not None and flt(self.exchange_rate) < 0:
 			frappe.throw(_("Exchange rate cannot be negative"))
+		if self.get("dicom_uid_root"):
+			from shifa.connect.hl7 import valid_uid_root
+
+			self.dicom_uid_root = self.dicom_uid_root.strip().rstrip(".")
+			if not valid_uid_root(self.dicom_uid_root):
+				frappe.throw(_("The DICOM UID root must be numbers separated by dots (no leading zeros), 40 characters at most."))
 
 	def on_update(self):
 		before = self.get_doc_before_save()

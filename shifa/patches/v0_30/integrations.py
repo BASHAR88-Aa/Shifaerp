@@ -16,6 +16,7 @@ DOCTYPES = (
 	"lab_analyzer_mapping",
 	"lab_analyzer",
 	"lab_analyzer_message",
+	"imaging_modality",
 )
 
 

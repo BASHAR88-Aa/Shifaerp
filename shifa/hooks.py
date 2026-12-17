@@ -39,6 +39,8 @@ doctype_js = {
 	"Patient Encounter": "public/js/patient_encounter.js",
 	"Medication Request": "public/js/medication_request.js",
 	"Therapy Plan": "public/js/therapy_plan.js",
+	"Service Request": "public/js/service_request.js",
+	"Observation": "public/js/observation.js",
 }
 
 page_js = {"setup-wizard": "public/js/setup_wizard.js"}
@@ -153,7 +155,12 @@ doc_events = {
 		"before_insert": "shifa.laboratory.orders.refuse_unpaid",
 	},
 	"Service Request": {
-		"on_submit": "shifa.laboratory.orders.make_lab_test_for_order",
+		"before_insert": "shifa.connect.pacs.assign_study_ids",
+		"on_submit": [
+			"shifa.laboratory.orders.make_lab_test_for_order",
+			"shifa.connect.pacs.order_submitted",
+		],
+		"on_cancel": "shifa.connect.pacs.order_cancelled",
 	},
 	"Inpatient Record": {
 		"validate": [
@@ -196,7 +203,11 @@ scheduler_events = {
 	# WhatsApp queue every five minutes; pending online payments asked from the provider every ten.
 	"cron": {
 		"*/5 * * * *": ["shifa.connect.whatsapp.send_queue"],
-		"*/10 * * * *": ["shifa.connect.payments.check_pending"],
+		"*/10 * * * *": [
+			"shifa.connect.payments.check_pending",
+			"shifa.connect.pacs.sync_from_pacs",
+			"shifa.connect.pacs.resend_failed_orders",
+		],
 	},
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }

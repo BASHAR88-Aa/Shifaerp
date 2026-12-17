@@ -26,6 +26,8 @@ def columns():
 		{"fieldname": "stage", "label": _("Stage"), "fieldtype": "Data", "width": 130},
 		{"fieldname": "waiting_hours", "label": _("Waiting Hours"), "fieldtype": "Float", "precision": 1, "width": 110},
 		{"fieldname": "service_request", "label": _("Service Request"), "fieldtype": "Link", "options": "Service Request", "width": 130},
+		{"fieldname": "accession", "label": _("Accession Number"), "fieldtype": "Data", "width": 110},
+		{"fieldname": "imaging_status", "label": _("Imaging Status"), "fieldtype": "Data", "width": 120},
 		{"fieldname": "observation", "label": _("Observation"), "fieldtype": "Link", "options": "Observation", "width": 140},
 	]
 
@@ -97,6 +99,22 @@ def get_rows(filters):
 				service_request=req.name,
 			)
 		)
+
+	# The PACS side of each order (shifa.connect.pacs): its accession number and where the images are.
+	if frappe.get_meta("Service Request").has_field("shifa_accession_number"):
+		pacs = {
+			r.name: r
+			for r in frappe.get_all(
+				"Service Request",
+				filters={"name": ("in", [r.service_request for r in rows if r.get("service_request")] or [""])},
+				fields=["name", "shifa_accession_number", "shifa_imaging_status"],
+			)
+		}
+		for row in rows:
+			order = pacs.get(row.get("service_request"))
+			if order:
+				row.accession = order.shifa_accession_number
+				row.imaging_status = _(order.shifa_imaging_status) if order.shifa_imaging_status else None
 
 	# Emergency first, then inpatients, then the longest wait.
 	priority = {_("Emergency"): 0, _("Inpatient"): 1, _("Outpatient"): 2}
