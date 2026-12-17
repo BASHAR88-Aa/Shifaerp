@@ -285,3 +285,34 @@ shifa.add_document_buttons = function (frm, values) {
 		}
 	}
 };
+
+// A deposit (سلفة) in dinars or dollars: on an admission, or for a clinic patient without one. The
+// same dialog pays an advance back (title "Refund to Patient").
+shifa.collect_deposit = function (method, args, on_done, title) {
+	const dialog = new frappe.ui.Dialog({
+		title: title || __("Collect Deposit"),
+		fields: [
+			{
+				fieldname: "mode_of_payment",
+				fieldtype: "Link",
+				options: "Mode of Payment",
+				label: __("Mode of Payment"),
+				default: "Cash",
+				reqd: 1,
+				description: __("Choose the dollar cash box to take dollars; they are converted at today's rate."),
+			},
+			{ fieldname: "amount", fieldtype: "Float", label: __("Amount (in the cash box currency)"), reqd: 1 },
+			{ fieldname: "reference_no", fieldtype: "Data", label: __("Receipt No.") },
+		],
+		primary_action_label: title ? __("Pay") : __("Collect"),
+		primary_action(values) {
+			frappe.call(method, { ...args, ...values }).then((r) => {
+				dialog.hide();
+				const done = title ? __("Payment {0} recorded", [r.message]) : __("Deposit {0} recorded", [r.message]);
+				frappe.show_alert({ message: done, indicator: "green" });
+				if (on_done) on_done(r.message);
+			});
+		},
+	});
+	dialog.show();
+};

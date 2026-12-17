@@ -17,39 +17,30 @@ frappe.ui.form.on("Inpatient Record", {
 			__("Billing")
 		);
 		if (!["Discharged", "Cancelled"].includes(frm.doc.status)) {
-			frm.add_custom_button(__("Collect Deposit"), () => collect_deposit(frm), __("Billing"));
+			frm.add_custom_button(
+				__("Collect Deposit"),
+				() => shifa.collect_deposit("shifa.inpatient.deposit.collect_deposit", { inpatient_record: frm.doc.name }),
+				__("Billing")
+			);
 			frm.add_custom_button(__("Surgery Package"), () => open_package(frm), __("Billing"));
 		}
+		add_icu_buttons(frm);
 	},
 });
 
-function collect_deposit(frm) {
-	const dialog = new frappe.ui.Dialog({
-		title: __("Collect Deposit"),
-		fields: [
-			{
-				fieldname: "mode_of_payment",
-				fieldtype: "Link",
-				options: "Mode of Payment",
-				label: __("Mode of Payment"),
-				default: "Cash",
-				reqd: 1,
-				description: __("Choose the dollar cash box to take dollars; they are converted at today's rate."),
-			},
-			{ fieldname: "amount", fieldtype: "Float", label: __("Amount (in the cash box currency)"), reqd: 1 },
-			{ fieldname: "reference_no", fieldtype: "Data", label: __("Receipt No.") },
-		],
-		primary_action_label: __("Collect"),
-		primary_action(values) {
-			frappe
-				.call("shifa.inpatient.deposit.collect_deposit", { inpatient_record: frm.doc.name, ...values })
-				.then((r) => {
-					dialog.hide();
-					frappe.show_alert({ message: __("Deposit {0} recorded", [r.message]), indicator: "green" });
-				});
-		},
-	});
-	dialog.show();
+// The hourly flowsheet and the daily SOFA score of an ICU patient.
+function add_icu_buttons(frm) {
+	if (!["Admitted", "Discharge Scheduled"].includes(frm.doc.status) || !frappe.model.can_read("ICU Flowsheet")) return;
+	const group = __("Intensive Care");
+	const values = { inpatient_record: frm.doc.name };
+	if (frappe.model.can_create("ICU Flowsheet")) {
+		frm.add_custom_button(__("New Flowsheet Reading"), () => frappe.new_doc("ICU Flowsheet", values), group);
+	}
+	frm.add_custom_button(__("ICU Flowsheet"), () => frappe.set_route("List", "ICU Flowsheet", values), group);
+	if (frappe.model.can_create("SOFA Score")) {
+		frm.add_custom_button(__("SOFA Score"), () => frappe.new_doc("SOFA Score", values), group);
+	}
+	frm.add_custom_button(__("ICU Board"), () => frappe.set_route("query-report", "ICU Board"), group);
 }
 
 // The admission's package if it has one; otherwise the patient's quoted one, linked to this

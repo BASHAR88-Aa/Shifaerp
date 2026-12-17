@@ -15,6 +15,7 @@
   "inpatient_section",
   "bed_day_rule",
   "bed_cleaning",
+  "ventilator_item",
   "hr_section",
   "employee_social_security_rate",
   "employer_social_security_rate",
@@ -25,7 +26,8 @@
   "emergency_item",
   "billing_section",
   "outpatient_pay_first",
-  "clearance_before_discharge"
+  "clearance_before_discharge",
+  "require_cashier_shift"
  ],
  "fields": [
   {
@@ -99,6 +101,13 @@
    "description": "A bed a patient leaves shows \"Cleaning\" and is not offered for admission until a nurse marks it ready (Bed Occupancy report)."
   },
   {
+   "description": "Billed once for each day an ICU patient is on invasive mechanical ventilation (ICU Flowsheet). Its price comes from the standard selling price list.",
+   "fieldname": "ventilator_item",
+   "fieldtype": "Link",
+   "label": "Ventilator Day Item",
+   "options": "Item"
+  },
+  {
    "fieldname": "hr_section",
    "fieldtype": "Section Break",
    "label": "Payroll"
@@ -165,11 +174,18 @@
    "fieldtype": "Check",
    "label": "Clearance Before Discharge",
    "description": "An inpatient is discharged, and an emergency patient sent home, only once their account is settled. A manager can let a patient leave with a balance by ticking \"Leave With Balance\" on the record."
+  },
+  {
+   "default": "0",
+   "fieldname": "require_cashier_shift",
+   "fieldtype": "Check",
+   "label": "Require an Open Cashier Shift",
+   "description": "A patient's cash payment or refund is accepted only from a user who has opened a cashier shift. Every payment is linked to the open shift of the user who makes it, whether or not this is ticked."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-15 18:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Shifa",
  "name": "Shifa Settings",

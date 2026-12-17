@@ -10,6 +10,26 @@ frappe.ui.form.on("Patient", {
 		frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.name)).addClass("btn-primary");
 		frm.add_custom_button(__("Today's Visit"), () => frappe.set_route("patient-visit", frm.doc.name));
 		shifa.add_document_buttons(frm, { patient: frm.doc.name });
+		if (frappe.model.can_create("Payment Entry")) {
+			// a deposit without an admission: the patient's next invoices use it
+			frm.add_custom_button(
+				__("Collect Deposit"),
+				() => shifa.collect_deposit("shifa.inpatient.deposit.collect_patient_deposit", { patient: frm.doc.name }),
+				__("Billing")
+			);
+			// what is left of a deposit after the final bill
+			frm.add_custom_button(
+				__("Refund to Patient"),
+				() =>
+					shifa.collect_deposit(
+						"shifa.accounts.payments.refund_payment",
+						{ patient: frm.doc.name, company: frappe.defaults.get_user_default("Company") },
+						null,
+						__("Refund to Patient")
+					),
+				__("Billing")
+			);
+		}
 		if (!frappe.model.can_write("Patient")) return;
 		const label = frm.doc.user_id ? __("Reset Portal Password") : __("Give Portal Access");
 		frm.add_custom_button(label, () => shifa_portal_access(frm), __("Actions"));

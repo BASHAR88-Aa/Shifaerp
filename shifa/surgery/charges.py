@@ -132,13 +132,19 @@ def unbilled_charges_of_admission(inpatient_record):
 def get_healthcare_services_to_invoice(
 	patient: str, customer: str, company: str, link_customer: bool | int | float | str = False
 ) -> list[dict]:
-	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges and the
-	patient's surgery packages."""
+	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges, the ICU
+	ventilator days and the patient's surgery packages."""
 	from healthcare.healthcare.utils import get_healthcare_services_to_invoice as healthcare_services
 
+	from shifa.inpatient.icu import unbilled_ventilator_days
 	from shifa.surgery.packages import apply_packages
 
-	return apply_packages(patient, healthcare_services(patient, customer, company, link_customer) + unbilled_charges(patient, company))
+	return apply_packages(
+		patient,
+		healthcare_services(patient, customer, company, link_customer)
+		+ unbilled_charges(patient, company)
+		+ unbilled_ventilator_days(patient, company),
+	)
 
 
 def refuse_discharge_with_unbilled_charges(doc, method=None):
@@ -157,5 +163,13 @@ def refuse_discharge_with_unbilled_charges(doc, method=None):
 	if unbilled:
 		frappe.throw(
 			_("The operation charges are not billed yet: {0}").format(", ".join(sorted({row.item_code for row in unbilled}))),
+			title=_("Unbilled Services"),
+		)
+	from shifa.inpatient.icu import unbilled_ventilator_days_of_admission
+
+	vent_days = unbilled_ventilator_days_of_admission(doc.name)
+	if vent_days:
+		frappe.throw(
+			_("{0} ventilator day(s) are not billed yet").format(len(vent_days)),
 			title=_("Unbilled Services"),
 		)

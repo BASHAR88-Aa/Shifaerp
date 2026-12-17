@@ -54,6 +54,7 @@ jinja = {
 		"shifa.barcode.shifa_sample_label",
 		"shifa.barcode.shifa_barcode",
 		"shifa.laboratory.flags.result_flag",
+		"shifa.accounts.shifts.shifa_shift_payments",
 	]
 }
 
@@ -103,6 +104,10 @@ doc_events = {
 	},
 	"Inpatient Medication Order": {
 		"validate": "shifa.pharmacy.safety.check_medication_order",
+	},
+	"Payment Entry": {
+		"validate": "shifa.accounts.shifts.link_to_shift",
+		"before_cancel": "shifa.accounts.shifts.refuse_cancel_in_closed_shift",
 	},
 	"Lab Test Template": {
 		"before_validate": "shifa.laboratory.orders.default_template_sample",

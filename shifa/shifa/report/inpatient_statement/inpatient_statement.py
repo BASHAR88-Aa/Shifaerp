@@ -1,6 +1,8 @@
-"""Running account for one admission: bed days, invoices and deposits, and what is still due.
+"""Running account for one admission: bed days, ICU ventilator days, invoices and deposits, and
+what is still due.
 
-Balance due = bed days not yet invoiced + unpaid invoices - deposits not yet set against an invoice.
+Balance due = bed and ventilator days not yet invoiced + unpaid invoices - deposits not yet set
+against an invoice.
 """
 
 import frappe
@@ -16,14 +18,15 @@ def execute(filters=None):
 		return get_columns(), [], None, None, []
 	record = frappe.get_doc("Inpatient Record", filters.inpatient_record)
 	beds = bed_rows(record)
+	ventilator = ventilator_rows(record)
 	invoices = invoice_rows(record)
 	deposits = deposit_rows(record)
 	return (
 		get_columns(),
-		beds + invoices + deposits,
+		beds + ventilator + invoices + deposits,
 		patient_header(record),
 		None,
-		get_summary(beds, invoices, deposits),
+		get_summary(beds, invoices, deposits, ventilator),
 	)
 
 
@@ -120,6 +123,39 @@ def bed_rows(record):
 	return rows
 
 
+def ventilator_rows(record):
+	"""Days on the ventilator (ICU Flowsheet), billed per day with the Ventilator Day item."""
+	from shifa.inpatient.icu import ventilator_item
+	from shifa.surgery.charges import selling_rate
+
+	item = ventilator_item()
+	days = frappe.get_all(
+		"ICU Ventilator Day",
+		filters={"inpatient_record": record.name},
+		fields=["ventilation_date", "invoiced"],
+		order_by="ventilation_date asc",
+	)
+	if not item or not days:
+		return []
+	rate = selling_rate(item)
+	billed = sum(1 for d in days if d.invoiced)
+	owed = len(days) - billed
+	return [
+		frappe._dict(
+			section=_("Ventilator"),
+			description=frappe.db.get_value("Item", item, "item_name") or item,
+			reference_doctype="Item",
+			reference=item,
+			date=days[0].ventilation_date,
+			qty=len(days),
+			rate=rate,
+			amount=len(days) * rate,
+			outstanding=owed * rate,
+			status=_("Invoiced") if not owed else (_("Not Invoiced") if not billed else _("Partly Invoiced")),
+		)
+	]
+
+
 def invoiced_days(occupancy):
 	"""Bed days already on submitted invoices for this occupancy."""
 	rows = frappe.get_all(
@@ -175,14 +211,21 @@ def deposit_rows(record):
 	]
 
 
-def get_summary(beds, invoices, deposits):
+def get_summary(beds, invoices, deposits, ventilator=()):
 	unbilled_beds = sum(r.outstanding for r in beds)
+	unbilled_ventilator = sum(r.outstanding for r in ventilator)
 	invoiced = sum(r.amount for r in invoices)
 	unpaid_invoices = sum(r.outstanding for r in invoices)
 	free_deposits = -sum(r.outstanding for r in deposits)
-	balance = unbilled_beds + unpaid_invoices - free_deposits
+	balance = unbilled_beds + unbilled_ventilator + unpaid_invoices - free_deposits
+	ventilator_summary = (
+		[{"label": _("Ventilator Days Not Invoiced"), "value": unbilled_ventilator, "datatype": "Currency"}]
+		if unbilled_ventilator
+		else []
+	)
 	return [
 		{"label": _("Bed Days Not Invoiced"), "value": unbilled_beds, "datatype": "Currency"},
+		*ventilator_summary,
 		{"label": _("Invoiced"), "value": invoiced, "datatype": "Currency"},
 		{"label": _("Deposits Received"), "value": -sum(r.amount for r in deposits), "datatype": "Currency"},
 		{

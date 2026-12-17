@@ -6,6 +6,7 @@ from shifa.laboratory.orders import setup_lab_orders
 from shifa.overrides.patient_encounter import setup_encounter_fields
 from shifa.portal import setup_portal
 from shifa.setup.arabic import setup_arabic_lists
+from shifa.setup.cashier import setup_cashier
 from shifa.setup.clearance import setup_bed_cleaning, setup_clearance
 from shifa.setup.clinical_documents import setup_clinical_documents
 from shifa.setup.clinical_lists import setup_clinical_lists
@@ -13,6 +14,7 @@ from shifa.setup.drug_safety import setup_drug_safety
 from shifa.setup.emergency import setup_emergency
 from shifa.setup.forms import setup_default_views, setup_form_layout, setup_patient_links
 from shifa.setup.hr import setup_hr
+from shifa.setup.icu import setup_icu
 from shifa.setup.inpatient import setup_inpatient
 from shifa.setup.laboratory import setup_laboratory
 from shifa.setup.letter_head import setup_letter_head
@@ -61,6 +63,8 @@ def after_install():
 	setup_bed_cleaning()
 	setup_drug_safety()
 	setup_clinical_documents()
+	setup_cashier()
+	setup_icu()
 	use_system_chromium()
 	frappe.db.commit()
 
@@ -88,6 +92,7 @@ def after_setup_wizard(args=None):
 	setup_surgery()
 	setup_clearance()
 	setup_bed_cleaning()
+	setup_icu()
 
 
 def use_arabic():
