@@ -65,6 +65,17 @@ def barcode_svg(value, height=24):
 	return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
 
+def qr_svg(value, scale=4):
+	"""A QR code as an SVG data URI, with pyqrcode (Frappe's own dependency for two-factor login)."""
+	from io import BytesIO
+
+	from pyqrcode import create
+
+	stream = BytesIO()
+	create(str(value), error="M").svg(stream, scale=scale, background="#fff", module_color="#000", xmldecl=False)
+	return "data:image/svg+xml;base64," + base64.b64encode(stream.getvalue()).decode()
+
+
 def age_text(dob, on=None):
 	"""Age as staff say it: years for adults and children, months for babies, days for newborns."""
 	if not dob:

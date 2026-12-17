@@ -1,0 +1,46 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Online Payment") }}{% endblock %}
+
+{% block page_content %}
+<style>
+  .shifa-pay { direction: rtl; text-align: right; max-width: 480px; margin: 1.5rem auto; border: 1px solid var(--border-color, #e5e7eb); border-radius: 12px; padding: 1.5rem; }
+  .shifa-pay h1 { font-size: 1.3rem; margin-bottom: .25rem; }
+  .shifa-pay .muted { color: var(--text-muted, #6b7280); }
+  .shifa-pay .amount { font-size: 2rem; font-weight: 700; margin: 1rem 0; }
+  .shifa-pay .row-line { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid var(--border-color, #e5e7eb); }
+  .shifa-pay .ok { color: #15803d; font-weight: 600; font-size: 1.1rem; margin-top: 1rem; }
+  .shifa-pay .err { color: #b91c1c; margin-top: 1rem; }
+  .shifa-pay form { margin-top: .75rem; }
+  .shifa-pay .btn { width: 100%; padding: .75rem; font-size: 1.05rem; }
+</style>
+
+<div class="shifa-pay">
+  <h1>{{ data.hospital }}</h1>
+  <div class="muted">{{ _("Online Payment") }}</div>
+  <div class="amount">{{ frappe.utils.fmt_money(data.amount, 0, "IQD") }}</div>
+  <div class="row-line"><span>{{ _("Patient") }}</span><strong>{{ data.patient_name or "" }}</strong></div>
+  <div class="row-line"><span>{{ _("Invoice") }}</span><span>{{ data.invoice }}</span></div>
+
+  {% if data.status == "Paid" %}
+    <div class="ok">{{ _("Payment received. Thank you.") }}</div>
+    <div class="muted">{{ _("Reference") }}: {{ data.reference }}</div>
+  {% elif data.status == "Cancelled" %}
+    <div class="err">{{ _("This payment link is no longer valid.") }}</div>
+  {% else %}
+    {% if data.status in ("Failed", "Expired") %}<div class="err">{{ _("The previous attempt was not completed. You can try again.") }}</div>{% endif %}
+    {% if data.status == "Pending" %}<div class="muted" style="margin-top:1rem">{{ _("If you have already paid, the payment will show here in a few minutes.") }}</div>{% endif %}
+    {% if failed_start %}<div class="err">{{ _("The payment could not be started. Please try again later or pay at the hospital cashier.") }}</div>{% endif %}
+    {% for provider in data.providers %}
+    <form method="post" action="/api/method/shifa.connect.payments.start_payment">
+      <input type="hidden" name="ref" value="{{ data.ref }}">
+      <input type="hidden" name="provider" value="{{ provider }}">
+      <input type="hidden" name="csrf_token" value="{{ frappe.session.csrf_token or '' }}">
+      <button type="submit" class="btn btn-primary">{{ _("Pay with {0}").format(_(provider)) }}</button>
+    </form>
+    {% else %}
+    <div class="err">{{ _("Online payment is not available yet. Please pay at the hospital cashier.") }}</div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

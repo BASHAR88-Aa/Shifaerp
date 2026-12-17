@@ -5,6 +5,9 @@ frappe.ui.form.on("Sales Invoice", {
 		add_all_requests_button(frm);
 		if (frm.doc.docstatus !== 1 || !frm.doc.patient || frm.doc.outstanding_amount <= 0 || frm.doc.is_return) return;
 		frm.add_custom_button(__("Receive Payment (IQD / USD)"), () => receive_payment_dialog(frm));
+		if (frappe.model.can_create("Online Payment Transaction")) {
+			frm.add_custom_button(__("Payment Link"), () => payment_link_dialog(frm));
+		}
 	},
 });
 
@@ -253,4 +256,38 @@ function pick_all_requests(frm) {
 			});
 			dialog.show();
 		});
+}
+
+// A link and QR code the patient opens on their phone to pay what is left on the bill by ZainCash
+// or Qi Card. The amount is fixed on the server from the invoice.
+function payment_link_dialog(frm) {
+	frappe.call({ method: "shifa.connect.payments.create_payment_link", args: { sales_invoice: frm.doc.name }, freeze: true }).then(({ message }) => {
+		const providers = (message.providers || []).map((p) => __(p)).join(" / ") || __("None enabled yet (Shifa Settings > External Connections)");
+		const url = frappe.utils.escape_html(message.url);
+		const dialog = new frappe.ui.Dialog({
+			title: __("Payment Link"),
+			fields: [
+				{
+					fieldtype: "HTML",
+					fieldname: "link",
+					options: `<div style="text-align:center">
+						<img src="${message.qr}" style="width:220px;height:220px" alt="QR">
+						<div style="font-size:1.4em;font-weight:600;margin:.5em 0">${format_currency(message.amount, "IQD", 0)}</div>
+						<div class="text-muted small">${__("Pay by")}: ${frappe.utils.escape_html(providers)}</div>
+						<input class="form-control" style="direction:ltr;margin-top:.75em" readonly value="${url}">
+					</div>`,
+				},
+			],
+			primary_action_label: __("Copy Link"),
+			primary_action() {
+				frappe.utils.copy_to_clipboard(message.url);
+			},
+			secondary_action_label: __("Open"),
+			secondary_action() {
+				frappe.set_route("Form", "Online Payment Transaction", message.name);
+				dialog.hide();
+			},
+		});
+		dialog.show();
+	});
 }
