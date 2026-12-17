@@ -14655,3 +14655,6 @@ msgstr "طالب"
 
 msgid "Social Protection / Low Income"
 msgstr "رعاية اجتماعية / دخل محدود"
+
+msgid "Appointment Day"
+msgstr "يوم الموعد"

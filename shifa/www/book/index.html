@@ -37,7 +37,7 @@
     <section>
       <label for="department">{{ _("Department") }}</label>
       <select id="department" class="form-control">
-        <option value="">{{ _("All") }}</option>
+        <option value="">{{ _("All Departments") }}</option>
         {% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
       </select>
     </section>
@@ -52,7 +52,7 @@
       </select>
     </section>
     <section id="days-section" hidden>
-      <label>{{ _("Day") }}</label>
+      <label>{{ _("Appointment Day") }}</label>
       <div class="choices" id="days"></div>
       <div class="muted" id="no-days" hidden>{{ _("No free times in the coming days. Please call the hospital.") }}</div>
     </section>
