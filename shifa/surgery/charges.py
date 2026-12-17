@@ -133,17 +133,19 @@ def get_healthcare_services_to_invoice(
 	patient: str, customer: str, company: str, link_customer: bool | int | float | str = False
 ) -> list[dict]:
 	"""Healthcare's "Get Items From > Healthcare Services", with the operation charges, the ICU
-	ventilator days and the patient's surgery packages."""
+	ventilator days, the vaccines given and the patient's surgery packages."""
 	from healthcare.healthcare.utils import get_healthcare_services_to_invoice as healthcare_services
 
 	from shifa.inpatient.icu import unbilled_ventilator_days
+	from shifa.specialty.vaccination import unbilled_vaccinations
 	from shifa.surgery.packages import apply_packages
 
 	return apply_packages(
 		patient,
 		healthcare_services(patient, customer, company, link_customer)
 		+ unbilled_charges(patient, company)
-		+ unbilled_ventilator_days(patient, company),
+		+ unbilled_ventilator_days(patient, company)
+		+ unbilled_vaccinations(patient, company),
 	)
 
 

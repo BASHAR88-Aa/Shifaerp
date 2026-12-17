@@ -1,0 +1,175 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "visit_date",
+  "gestational_age",
+  "ga_weeks",
+  "weight",
+  "systolic_bp",
+  "diastolic_bp",
+  "fundal_height",
+  "fetal_heart_rate",
+  "column_break_a",
+  "fetal_movement",
+  "presentation",
+  "urine_protein",
+  "oedema",
+  "haemoglobin",
+  "encounter",
+  "section_notes",
+  "ultrasound",
+  "notes",
+  "alert"
+ ],
+ "fields": [
+  {
+   "fieldname": "visit_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "gestational_age",
+   "fieldtype": "Data",
+   "label": "GA (w+d)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "ga_weeks",
+   "fieldtype": "Int",
+   "label": "GA (weeks)",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "precision": "1",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "systolic_bp",
+   "fieldtype": "Int",
+   "label": "Systolic BP",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "diastolic_bp",
+   "fieldtype": "Int",
+   "label": "Diastolic BP",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "fundal_height",
+   "fieldtype": "Float",
+   "label": "Fundal Height (cm)",
+   "precision": "1",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "fetal_heart_rate",
+   "fieldtype": "Int",
+   "label": "Fetal Heart Rate (bpm)",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fetal_movement",
+   "fieldtype": "Check",
+   "label": "Fetal Movements Felt"
+  },
+  {
+   "fieldname": "presentation",
+   "fieldtype": "Select",
+   "label": "Presentation",
+   "options": "Not Determined\nCephalic\nBreech\nTransverse",
+   "default": "Not Determined"
+  },
+  {
+   "fieldname": "urine_protein",
+   "fieldtype": "Select",
+   "label": "Urine Protein",
+   "options": "\nNegative\nTrace\n+\n++\n+++",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "oedema",
+   "fieldtype": "Select",
+   "label": "Oedema",
+   "options": "None\nMild\nSevere",
+   "default": "None"
+  },
+  {
+   "fieldname": "haemoglobin",
+   "fieldtype": "Float",
+   "label": "Hb (g/dL)",
+   "precision": "1",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "encounter",
+   "fieldtype": "Link",
+   "label": "Patient Encounter",
+   "options": "Patient Encounter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "ultrasound",
+   "fieldtype": "Small Text",
+   "label": "Ultrasound"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "alert",
+   "fieldtype": "Data",
+   "label": "Alert",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Antenatal Visit",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

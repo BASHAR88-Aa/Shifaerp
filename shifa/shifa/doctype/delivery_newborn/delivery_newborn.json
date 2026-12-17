@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sex",
+  "baby_name",
+  "birth_weight",
+  "length_cm",
+  "head_circumference",
+  "apgar_1",
+  "apgar_5",
+  "column_break_a",
+  "outcome",
+  "nicu",
+  "low_birth_weight",
+  "low_apgar",
+  "baby_patient"
+ ],
+ "fields": [
+  {
+   "fieldname": "sex",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "Male\nFemale",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "baby_name",
+   "fieldtype": "Data",
+   "label": "Baby Name",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "birth_weight",
+   "fieldtype": "Int",
+   "label": "Birth Weight (g)",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "length_cm",
+   "fieldtype": "Float",
+   "label": "Length (cm)",
+   "precision": "1",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "head_circumference",
+   "fieldtype": "Float",
+   "label": "Head Circumference (cm)",
+   "precision": "1",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "apgar_1",
+   "fieldtype": "Int",
+   "label": "APGAR 1 min",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "apgar_5",
+   "fieldtype": "Int",
+   "label": "APGAR 5 min",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "label": "Outcome",
+   "options": "Live Birth\nStillbirth",
+   "default": "Live Birth",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "nicu",
+   "fieldtype": "Check",
+   "label": "Admitted to NICU"
+  },
+  {
+   "fieldname": "low_birth_weight",
+   "fieldtype": "Check",
+   "label": "Low Birth Weight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "low_apgar",
+   "fieldtype": "Check",
+   "label": "Low APGAR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "baby_patient",
+   "fieldtype": "Link",
+   "label": "Baby File",
+   "options": "Patient",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Delivery Newborn",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

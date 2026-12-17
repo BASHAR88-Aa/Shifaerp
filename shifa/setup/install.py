@@ -24,6 +24,7 @@ from shifa.setup.patient_fields import setup_patient_fields
 from shifa.setup.pdf import use_system_chromium
 from shifa.setup.pharmacy import setup_pharmacy
 from shifa.setup.radiology import setup_radiology
+from shifa.setup.specialty import setup_specialty_clinics
 from shifa.setup.roster import setup_roster
 from shifa.setup.staff import setup_staff_profiles
 from shifa.setup.stores import setup_hospital_stores
@@ -69,6 +70,7 @@ def after_install():
 	setup_cashier()
 	setup_icu()
 	setup_doctor_bills()
+	setup_specialty_clinics()
 	use_system_chromium()
 	frappe.db.commit()
 
@@ -99,6 +101,7 @@ def after_setup_wizard(args=None):
 	setup_bed_cleaning()
 	setup_icu()
 	setup_doctor_bills()
+	setup_specialty_clinics()
 
 
 def use_arabic():

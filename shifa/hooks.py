@@ -106,6 +106,9 @@ doc_events = {
 		],
 		"on_submit": "shifa.overrides.patient_encounter.on_submit",
 	},
+	"Vital Signs": {
+		"on_submit": "shifa.specialty.pediatrics.growth_from_vital_signs",
+	},
 	"Inpatient Medication Order": {
 		"validate": "shifa.pharmacy.safety.check_medication_order",
 	},
@@ -160,6 +163,10 @@ doc_events = {
 }
 
 scheduler_events = {
+	"daily": [
+		"shifa.specialty.vaccination.mark_overdue",
+		"shifa.specialty.obstetrics.post_term_alerts",
+	],
 	"monthly": ["shifa.setup.hr.ensure_holiday_lists"],
 }
 

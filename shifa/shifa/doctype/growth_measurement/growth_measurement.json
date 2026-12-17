@@ -1,0 +1,251 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "patient_name",
+  "sex",
+  "dob",
+  "column_break_a",
+  "measurement_date",
+  "age_months",
+  "encounter",
+  "vital_signs",
+  "section_measurements",
+  "weight",
+  "height",
+  "column_break_m",
+  "head_circumference",
+  "bmi",
+  "section_who",
+  "wfa_z",
+  "lhfa_z",
+  "hcfa_z",
+  "column_break_z",
+  "has_zscores",
+  "is_abnormal",
+  "assessment",
+  "section_chart",
+  "growth_chart"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "fetch_from": "patient.patient_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sex",
+   "fieldtype": "Data",
+   "label": "Gender",
+   "fetch_from": "patient.sex",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dob",
+   "fieldtype": "Date",
+   "label": "Date of Birth",
+   "fetch_from": "patient.dob",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "measurement_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "age_months",
+   "fieldtype": "Float",
+   "label": "Age (months)",
+   "precision": "1",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "encounter",
+   "fieldtype": "Link",
+   "label": "Patient Encounter",
+   "options": "Patient Encounter"
+  },
+  {
+   "fieldname": "vital_signs",
+   "fieldtype": "Link",
+   "label": "Vital Signs",
+   "options": "Vital Signs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_measurements",
+   "fieldtype": "Section Break",
+   "label": "Measurements"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "precision": "2",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Float",
+   "label": "Length / Height (cm)",
+   "precision": "1",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_m",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "head_circumference",
+   "fieldtype": "Float",
+   "label": "Head Circumference (cm)",
+   "precision": "1",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "bmi",
+   "fieldtype": "Float",
+   "label": "BMI",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_who",
+   "fieldtype": "Section Break",
+   "label": "WHO Z-scores"
+  },
+  {
+   "fieldname": "wfa_z",
+   "fieldtype": "Float",
+   "label": "Weight-for-Age Z",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lhfa_z",
+   "fieldtype": "Float",
+   "label": "Height-for-Age Z",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hcfa_z",
+   "fieldtype": "Float",
+   "label": "Head Circumference Z",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_z",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "has_zscores",
+   "fieldtype": "Check",
+   "label": "Has Z-scores",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "is_abnormal",
+   "fieldtype": "Check",
+   "label": "Growth Problem",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "assessment",
+   "fieldtype": "Data",
+   "label": "Assessment",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_chart",
+   "fieldtype": "Section Break",
+   "label": "Growth Chart",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "growth_chart",
+   "fieldtype": "HTML",
+   "label": "Growth Chart"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Growth Measurement",
+ "owner": "Administrator",
+ "sort_field": "measurement_date",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "write": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "format:GM-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "patient_name",
+ "search_fields": "patient_name"
+}
