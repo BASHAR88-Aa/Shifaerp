@@ -1,6 +1,6 @@
 {
  "creation": "2026-12-03 21:00:00.000000",
- "modified": "2026-12-17 00:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -20,7 +20,7 @@
  "parent_page": "",
  "sequence_id": 7.0,
  "type": "Workspace",
- "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admissions Board\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inpatients\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bed Occupancy\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inpatient Statement\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Nursing Tasks\", \"col\": 4}}, {\"id\": \"sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Forms\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-inpatients_now\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inpatients Now\", \"col\": 3}}, {\"id\": \"card-bed_occupancy\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bed Occupancy\", \"col\": 3}}, {\"id\": \"card-admissions_scheduled\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Admissions Scheduled\", \"col\": 3}}, {\"id\": \"card-discharges_scheduled\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Discharges Scheduled\", \"col\": 3}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Inpatients Now\", \"col\": 12}}]",
+ "content": "[{\"id\": \"hdr-actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick Actions</span>\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admissions Board\", \"col\": 4}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inpatients\", \"col\": 4}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bed Occupancy\", \"col\": 4}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inpatient Statement\", \"col\": 4}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Nursing Tasks\", \"col\": 4}}, {\"id\": \"sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Forms\", \"col\": 4}}, {\"id\": \"sc-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ICU Board\", \"col\": 4}}, {\"id\": \"hdr-today\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Today</span>\", \"col\": 12}}, {\"id\": \"card-inpatients_now\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inpatients Now\", \"col\": 3}}, {\"id\": \"card-bed_occupancy\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bed Occupancy\", \"col\": 3}}, {\"id\": \"card-admissions_scheduled\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Admissions Scheduled\", \"col\": 3}}, {\"id\": \"card-discharges_scheduled\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Discharges Scheduled\", \"col\": 3}}, {\"id\": \"ql-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Inpatients Now\", \"col\": 12}}]",
  "charts": [],
  "custom_blocks": [],
  "links": [],
@@ -110,6 +110,15 @@
    "kanban_board": "",
    "color": "Grey",
    "icon": "signature"
+  },
+  {
+   "label": "ICU Board",
+   "type": "Report",
+   "link_to": "ICU Board",
+   "doc_view": "",
+   "kanban_board": "",
+   "color": "Red",
+   "icon": "heart-pulse"
   }
  ],
  "quick_lists": [

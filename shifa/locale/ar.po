@@ -9364,3 +9364,537 @@ msgstr "الموافقات"
 
 msgid "Consent Forms"
 msgstr "استمارات الموافقة"
+
+msgid "Cashier Shift"
+msgstr "وردية الصندوق"
+
+msgid "Cashier Name"
+msgstr "اسم أمين الصندوق"
+
+msgid "Opened At"
+msgstr "وقت الفتح"
+
+msgid "Closed At"
+msgstr "وقت الإغلاق"
+
+msgid "Dinar Cash"
+msgstr "النقد بالدينار"
+
+msgid "Opening Cash (IQD)"
+msgstr "النقد الافتتاحي (دينار)"
+
+msgid "The dinars in the drawer when the shift starts."
+msgstr "الدنانير الموجودة في الصندوق عند بدء الوردية."
+
+msgid "Cash Received (IQD)"
+msgstr "النقد المستلم (دينار)"
+
+msgid "Cash Paid Out (IQD)"
+msgstr "النقد المدفوع (دينار)"
+
+msgid "Expected Cash (IQD)"
+msgstr "النقد المتوقع (دينار)"
+
+msgid "Opening cash + cash received - cash paid out."
+msgstr "النقد الافتتاحي + النقد المستلم - النقد المدفوع."
+
+msgid "Counted Cash (IQD)"
+msgstr "النقد المعدود (دينار)"
+
+msgid "Difference (IQD)"
+msgstr "الفرق (دينار)"
+
+msgid "Counted - expected: below zero is a shortage, above zero a surplus."
+msgstr "المعدود - المتوقع: بالسالب عجز، وبالموجب زيادة."
+
+msgid "Dollar Cash"
+msgstr "النقد بالدولار"
+
+msgid "Opening Cash (USD)"
+msgstr "النقد الافتتاحي (دولار)"
+
+msgid "The dollars in the drawer when the shift starts."
+msgstr "الدولارات الموجودة في الصندوق عند بدء الوردية."
+
+msgid "Cash Received (USD)"
+msgstr "النقد المستلم (دولار)"
+
+msgid "Cash Paid Out (USD)"
+msgstr "النقد المدفوع (دولار)"
+
+msgid "Expected Cash (USD)"
+msgstr "النقد المتوقع (دولار)"
+
+msgid "Counted Cash (USD)"
+msgstr "النقد المعدود (دولار)"
+
+msgid "Difference (USD)"
+msgstr "الفرق (دولار)"
+
+msgid "Totals by Mode of Payment"
+msgstr "المجاميع حسب طريقة الدفع"
+
+msgid "Totals"
+msgstr "المجاميع"
+
+msgid "Payments"
+msgstr "المدفوعات"
+
+msgid "Cashier Shift Total"
+msgstr "مجموع وردية الصندوق"
+
+msgid "Currency"
+msgstr "العملة"
+
+msgid "Cash"
+msgstr "نقد"
+
+msgid "Paid Out"
+msgstr "المدفوع"
+
+msgid "Net"
+msgstr "الصافي"
+
+msgid "ICU Flowsheet"
+msgstr "جدول متابعة العناية المركزة"
+
+msgid "Critical"
+msgstr "حرجة"
+
+msgid "Critical Values"
+msgstr "القيم الحرجة"
+
+msgid "Haemodynamics"
+msgstr "الدورة الدموية"
+
+msgid "MAP"
+msgstr "MAP"
+
+msgid "(systolic + 2 × diastolic) / 3"
+msgstr "(الانقباضي + 2 × الانبساطي) / 3"
+
+msgid "HR"
+msgstr "النبض"
+
+msgid "Rhythm"
+msgstr "النظم"
+
+msgid "Sinus"
+msgstr "جيبي"
+
+msgid "Atrial Fibrillation"
+msgstr "رجفان أذيني"
+
+msgid "SVT"
+msgstr "تسرع فوق بطيني"
+
+msgid "VT"
+msgstr "تسرع بطيني"
+
+msgid "Bradycardia"
+msgstr "بطء القلب"
+
+msgid "Paced"
+msgstr "منظم ضربات"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "CVP (cmH2O)"
+msgstr "الضغط الوريدي المركزي (سم ماء)"
+
+msgid "Temp (°C)"
+msgstr "الحرارة (°م)"
+
+msgid "Respiration"
+msgstr "التنفس"
+
+msgid "RR"
+msgstr "معدل التنفس"
+
+msgid "SpO2 (%)"
+msgstr "تشبع الأوكسجين (%)"
+
+msgid "Oxygen / Ventilation"
+msgstr "الأوكسجين / التنفس"
+
+msgid "Room Air"
+msgstr "هواء الغرفة"
+
+msgid "Nasal Cannula"
+msgstr "قنية أنفية"
+
+msgid "Face Mask"
+msgstr "قناع وجه"
+
+msgid "High-Flow Nasal Cannula"
+msgstr "قنية أنفية عالية التدفق"
+
+msgid "Non-Invasive (CPAP/BiPAP)"
+msgstr "غير غازي (CPAP/BiPAP)"
+
+msgid "Invasive Mechanical Ventilation"
+msgstr "تنفس اصطناعي غازي"
+
+msgid "Vent Mode"
+msgstr "نمط التنفس"
+
+msgid "A/C Volume"
+msgstr "A/C حجم"
+
+msgid "A/C Pressure"
+msgstr "A/C ضغط"
+
+msgid "SIMV"
+msgstr "SIMV"
+
+msgid "Pressure Support"
+msgstr "دعم بالضغط"
+
+msgid "CPAP"
+msgstr "CPAP"
+
+msgid "BiPAP"
+msgstr "BiPAP"
+
+msgid "PRVC"
+msgstr "PRVC"
+
+msgid "FiO2 (%)"
+msgstr "FiO2 (%)"
+
+msgid "O2 Flow (L/min)"
+msgstr "تدفق الأوكسجين (لتر/دقيقة)"
+
+msgid "PEEP"
+msgstr "PEEP"
+
+msgid "Vt (ml)"
+msgstr "الحجم المدّي (مل)"
+
+msgid "Set Rate"
+msgstr "المعدل المضبوط"
+
+msgid "GCS E"
+msgstr "GCS العين"
+
+msgid "GCS V"
+msgstr "GCS الكلام"
+
+msgid "Use 1 (T) for intubated patients."
+msgstr "استخدم 1 (T) للمرضى المنبَّبين."
+
+msgid "GCS M"
+msgstr "GCS الحركة"
+
+msgid "GCS"
+msgstr "GCS"
+
+msgid "RASS"
+msgstr "RASS"
+
+msgid "Pupils"
+msgstr "الحدقات"
+
+msgid "e.g. 3 mm equal, reactive"
+msgstr "مثلاً 3 ملم متساوية ومتفاعلة"
+
+msgid "Fluids and Infusions"
+msgstr "السوائل والمغذيات"
+
+msgid "Glucose (mg/dL)"
+msgstr "السكر (ملغم/دسل)"
+
+msgid "Intake (ml)"
+msgstr "السوائل الداخلة (مل)"
+
+msgid "Urine (ml)"
+msgstr "الإدرار (مل)"
+
+msgid "Drains (ml)"
+msgstr "المصارف (مل)"
+
+msgid "Infusions"
+msgstr "المغذيات المستمرة"
+
+msgid "Running infusions and rates, e.g. Noradrenaline 0.1 mcg/kg/min"
+msgstr "المغذيات الجارية ومعدلاتها، مثلاً نورأدرينالين 0.1 مكغم/كغم/دقيقة"
+
+msgid "Note"
+msgstr "الملاحظات"
+
+msgid "SOFA Score"
+msgstr "درجة SOFA"
+
+msgid "Assessed By"
+msgstr "قيّمه"
+
+msgid "SOFA"
+msgstr "SOFA"
+
+msgid "PaO2 (mmHg)"
+msgstr "PaO2 (ملم زئبق)"
+
+msgid "On Mechanical Ventilation"
+msgstr "على جهاز التنفس"
+
+msgid "PaO2/FiO2"
+msgstr "PaO2/FiO2"
+
+msgid "Cardiovascular"
+msgstr "القلب والأوعية"
+
+msgid "MAP (mmHg)"
+msgstr "MAP (ملم زئبق)"
+
+msgid "Vasopressors"
+msgstr "رافعات الضغط"
+
+msgid "No vasopressors"
+msgstr "بدون رافعات ضغط"
+
+msgid "Dopamine ≤ 5 or any Dobutamine"
+msgstr "دوبامين ≤ 5 أو أي جرعة دوبيوتامين"
+
+msgid "Dopamine > 5 or Adrenaline/Noradrenaline ≤ 0.1"
+msgstr "دوبامين > 5 أو أدرينالين/نورأدرينالين ≤ 0.1"
+
+msgid "Dopamine > 15 or Adrenaline/Noradrenaline > 0.1"
+msgstr "دوبامين > 15 أو أدرينالين/نورأدرينالين > 0.1"
+
+msgid "Coagulation / Liver"
+msgstr "التخثر / الكبد"
+
+msgid "Platelets (×10³/µL)"
+msgstr "الصفيحات (×10³/مكل)"
+
+msgid "Coagulation"
+msgstr "التخثر"
+
+msgid "Bilirubin (mg/dL)"
+msgstr "البيليروبين (ملغم/دسل)"
+
+msgid "Liver"
+msgstr "الكبد"
+
+msgid "CNS / Renal"
+msgstr "العصبي / الكلوي"
+
+msgid "CNS"
+msgstr "الجهاز العصبي"
+
+msgid "Creatinine (mg/dL)"
+msgstr "الكرياتينين (ملغم/دسل)"
+
+msgid "Urine Output 24h (ml)"
+msgstr "الإدرار خلال 24 ساعة (مل)"
+
+msgid "Renal"
+msgstr "الكلى"
+
+msgid "ICU Ventilator Day"
+msgstr "يوم تنفس اصطناعي"
+
+msgid "One row per calendar day a patient is on invasive mechanical ventilation, made from the ICU Flowsheet; billed once each."
+msgstr "سطر لكل يوم يكون فيه المريض على جهاز التنفس الاصطناعي الغازي، يُنشأ من جدول متابعة العناية المركزة ويُحاسَب مرة واحدة."
+
+msgid "Ventilator Day Item"
+msgstr "بند يوم جهاز التنفس"
+
+msgid "Billed once for each day an ICU patient is on invasive mechanical ventilation (ICU Flowsheet). Its price comes from the standard selling price list."
+msgstr "يُحاسَب مرة عن كل يوم يكون فيه مريض العناية على جهاز التنفس الاصطناعي الغازي (حسب جدول متابعة العناية المركزة). سعره من قائمة أسعار البيع القياسية."
+
+msgid "Require an Open Cashier Shift"
+msgstr "اشتراط فتح وردية صندوق"
+
+msgid "A patient's cash payment or refund is accepted only from a user who has opened a cashier shift. Every payment is linked to the open shift of the user who makes it, whether or not this is ticked."
+msgstr "لا تُقبل دفعة أو إرجاع نقدي لمريض إلا من مستخدم فتح وردية صندوق. كل دفعة تُربط بالوردية المفتوحة للمستخدم الذي سجّلها، سواء أُشِّر هذا الخيار أم لا."
+
+msgid "ICU Board"
+msgstr "لوحة العناية المركزة"
+
+msgid "Cashier Shifts"
+msgstr "ورديات الصندوق"
+
+msgid "Intensive Care"
+msgstr "العناية المركزة"
+
+msgid "Beds of this type are on the ICU Board and keep an ICU flowsheet (ICU, CCU, NICU...)"
+msgstr "أسرّة هذا النوع تظهر في لوحة العناية المركزة ويُسجَّل لها جدول متابعة العناية (عناية مركزة، عناية قلبية، خدج...)"
+
+msgid "The open shift of the user who made this payment"
+msgstr "الوردية المفتوحة للمستخدم الذي سجّل هذه الدفعة"
+
+msgid "Open your cashier shift before receiving or refunding cash (Cashier > Cashier Shift)."
+msgstr "افتح وردية الصندوق قبل استلام أو إرجاع النقد (الصندوق > وردية الصندوق)."
+
+msgid "No Open Cashier Shift"
+msgstr "لا توجد وردية صندوق مفتوحة"
+
+msgid "This payment belongs to the closed cashier shift {0}. Only an accounts manager can cancel it."
+msgstr "هذه الدفعة تابعة لوردية الصندوق المغلقة {0}. لا يلغيها إلا مدير الحسابات."
+
+msgid "Shift Closed"
+msgstr "الوردية مغلقة"
+
+msgid "The patient has only {0} paid in advance"
+msgstr "المريض دفع مقدماً {0} فقط"
+
+msgid "Refund to {0}"
+msgstr "إرجاع مبلغ إلى {0}"
+
+msgid "ICU critical values for {0}: {1}"
+msgstr "قيم حرجة في العناية المركزة للمريض {0}: {1}"
+
+msgid "Patient {0} not found"
+msgstr "المريض {0} غير موجود"
+
+msgid "Deposit for {0}"
+msgstr "سلفة من {0}"
+
+msgid "Opening cash cannot be negative"
+msgstr "النقد الافتتاحي لا يكون بالسالب"
+
+msgid "{0} already has an open cashier shift: {1}"
+msgstr "لدى {0} وردية صندوق مفتوحة بالفعل: {1}"
+
+msgid "Shift Already Open"
+msgstr "الوردية مفتوحة بالفعل"
+
+msgid "This cashier shift is closed: only its notes can be changed."
+msgstr "وردية الصندوق هذه مغلقة: تُعدَّل ملاحظاتها فقط."
+
+msgid "Cashier shift {0} is already closed."
+msgstr "وردية الصندوق {0} مغلقة بالفعل."
+
+msgid "Only the cashier of this shift or an accounts manager can close it."
+msgstr "لا يغلق هذه الوردية إلا أمين صندوقها أو مدير الحسابات."
+
+msgid "Counted cash cannot be negative"
+msgstr "النقد المعدود لا يكون بالسالب"
+
+msgid "Shift closed with a cash difference of {0} / {1}."
+msgstr "أُغلقت الوردية بفرق نقدي قدره {0} / {1}."
+
+msgid "Close Shift"
+msgstr "إغلاق الوردية"
+
+msgid "Print Closing Report"
+msgstr "طباعة تقرير الإغلاق"
+
+msgid "Count the cash in the drawer. Expected now: {0} and {1}."
+msgstr "اعدّ النقد الموجود في الصندوق. المتوقع الآن: {0} و {1}."
+
+msgid "Close this cashier shift? Its payments are then counted and can no longer be cancelled by the cashier."
+msgstr "إغلاق وردية الصندوق؟ بعدها تُحتسب دفعاتها ولا يستطيع أمين الصندوق إلغاءها."
+
+msgid "My Shift"
+msgstr "ورديتي"
+
+msgid "ICU readings are recorded only for an admitted patient ({0} is {1})"
+msgstr "قراءات العناية المركزة تُسجَّل لمريض راقد فقط ({0} حالته {1})"
+
+msgid "The diastolic pressure must be lower than the systolic"
+msgstr "يجب أن يكون الضغط الانبساطي أقل من الانقباضي"
+
+msgid "FiO2 must be between 21 and 100 %"
+msgstr "يجب أن تكون FiO2 بين 21 و 100 %"
+
+msgid "SpO2 cannot be above 100 %"
+msgstr "تشبع الأوكسجين لا يتجاوز 100 %"
+
+msgid "Critical values: {0}"
+msgstr "قيم حرجة: {0}"
+
+msgid "{0} is already counted as a ventilator day ({1})"
+msgstr "يوم {0} محسوب بالفعل كيوم تنفس اصطناعي ({1})"
+
+msgid "An invoiced ventilator day cannot be deleted"
+msgstr "لا يُحذف يوم تنفس اصطناعي تمت فوترته"
+
+msgid "Last Reading"
+msgstr "آخر قراءة"
+
+msgid "BP"
+msgstr "الضغط"
+
+msgid "Ventilator Days"
+msgstr "أيام التنفس الاصطناعي"
+
+msgid "Last SOFA"
+msgstr "آخر SOFA"
+
+msgid "On Ventilator"
+msgstr "على السونار"
+
+msgid "ICU Patients"
+msgstr "مرضى العناية المركزة"
+
+msgid "New Flowsheet Reading"
+msgstr "قراءة جديدة"
+
+msgid "Reference Type"
+msgstr "نوع المرجع"
+
+msgid "Ventilator"
+msgstr "جهاز التنفس"
+
+msgid "Ventilator Days Not Invoiced"
+msgstr "أيام تنفس اصطناعي غير مفوترة"
+
+msgid "{0} ventilator day(s) are not billed yet"
+msgstr "{0} يوم تنفس اصطناعي لم تُحاسَب بعد"
+
+msgid "Refund to Patient"
+msgstr "إرجاع مبلغ للمريض"
+
+msgid "Actions"
+msgstr "إجراءات"
+
+msgid "New {0}"
+msgstr "{0} جديد"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Pay"
+msgstr "دفع"
+
+msgid "Shift still open: figures are not final"
+msgstr "الوردية ما زالت مفتوحة: الأرقام غير نهائية"
+
+msgid "Cashier Shift Closing Report"
+msgstr "تقرير إغلاق وردية الصندوق"
+
+msgid "Cash in the Drawer"
+msgstr "النقد في الصندوق"
+
+msgid "Opening Cash"
+msgstr "النقد الافتتاحي"
+
+msgid "Cash Paid Out"
+msgstr "النقد المدفوع"
+
+msgid "Expected Cash"
+msgstr "النقد المتوقع"
+
+msgid "Counted Cash"
+msgstr "النقد المعدود"
+
+msgid "Difference"
+msgstr "الفرق"
+
+msgid "No payments in this shift"
+msgstr "لا توجد دفعات في هذه الوردية"
+
+msgid "Received From / Paid To"
+msgstr "المستلم منه / المدفوع له"
+
+msgid "Receipt"
+msgstr "قبض"
+
+msgid "Refund"
+msgstr "إرجاع"
+
+msgid "Received by (accounts)"
+msgstr "المستلم (الحسابات)"
