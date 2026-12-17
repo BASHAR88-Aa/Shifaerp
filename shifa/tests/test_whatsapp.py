@@ -106,7 +106,7 @@ class TestWhatsApp(IntegrationTestCase):
 		[msg] = messages(appointment.name)
 		self.assertEqual(msg.event, whatsapp.APPOINTMENT_BOOKED)
 		self.assertEqual(msg.mobile, "9647701234567")
-		self.assertEqual(msg.status, "Queued")
+		self.assertEqual(msg.status, "Waiting to Send")
 		self.assertIn(patient.patient_name, msg.body)
 		self.assertIn(appointment.name, msg.body)
 		self.assertIn(self.practitioner.practitioner_name, msg.body)

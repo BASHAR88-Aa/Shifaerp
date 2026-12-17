@@ -25,7 +25,7 @@
   {
    "fieldname": "event",
    "fieldtype": "Select",
-   "label": "Sent On",
+   "label": "Occasion",
    "options": "Appointment Booked\nAppointment Reminder\nLab Results Ready\nDischarge\nVaccination Due\nVideo Visit Link\nCustom",
    "default": "Custom",
    "reqd": 1,

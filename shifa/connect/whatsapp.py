@@ -114,7 +114,7 @@ def queue(event, patient, values, reference_doctype=None, reference_name=None, m
 			"template_params": json.dumps([str(values.get(key) or "") for key in PARAMS], ensure_ascii=False),
 			"reference_doctype": reference_doctype,
 			"reference_name": reference_name,
-			"status": "Queued",
+			"status": "Waiting to Send",
 		}
 	)
 	message.insert(ignore_permissions=True)
@@ -162,7 +162,7 @@ def in_test_mode(conf=None):
 def send(message_name):
 	"""Send one queued or failed message now. Errors are kept on the message, never raised."""
 	message = frappe.get_doc("WhatsApp Message", message_name)
-	if message.status not in ("Queued", "Failed"):
+	if message.status not in ("Waiting to Send", "Failed"):
 		return message.status
 	conf = settings()
 	if in_test_mode(conf):
@@ -188,7 +188,7 @@ def send(message_name):
 
 def send_queue():
 	"""Every five minutes: the queued messages, then the failed ones with retries left."""
-	names = frappe.get_all("WhatsApp Message", filters={"status": "Queued"}, pluck="name", order_by="creation asc", limit=200)
+	names = frappe.get_all("WhatsApp Message", filters={"status": "Waiting to Send"}, pluck="name", order_by="creation asc", limit=200)
 	names += frappe.get_all(
 		"WhatsApp Message",
 		filters={"status": "Failed", "attempts": ("<", MAX_ATTEMPTS)},
@@ -347,5 +347,5 @@ def send_now(name: str) -> str:
 def cancel(name: str) -> None:
 	doc = frappe.get_doc("WhatsApp Message", name)
 	doc.check_permission("write")
-	if doc.status in ("Queued", "Failed"):
+	if doc.status in ("Waiting to Send", "Failed"):
 		doc.db_set("status", "Cancelled")

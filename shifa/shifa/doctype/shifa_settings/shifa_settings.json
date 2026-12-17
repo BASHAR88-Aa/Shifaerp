@@ -409,7 +409,7 @@
   {
    "fieldname": "whatsapp_section",
    "fieldtype": "Section Break",
-   "label": "WhatsApp",
+   "label": "WhatsApp Messages",
    "description": "Messages to patients when an appointment is booked, before it, when lab results are ready, on discharge, before a vaccination and with the video visit link. While test mode is on, or before the access token is entered, the messages are kept in the WhatsApp Message list and nothing is sent."
   },
   {
@@ -474,7 +474,7 @@
    "fieldname": "online_payment_section",
    "fieldtype": "Section Break",
    "label": "Online Payments",
-   "description": "A Payment Link on a patient's invoice opens a page where the patient pays by ZainCash or Qi Card. Test (UAT) uses the providers' test servers; nothing is taken from a patient until Production is chosen with the hospital's own keys."
+   "description": "A Payment Link on a patient's invoice opens a page where the patient pays by ZainCash or Qi Card. Test (UAT) uses the providers' test servers; nothing is taken from a patient until Live is chosen with the hospital's own keys."
   },
   {
    "fieldname": "payment_public_url",
@@ -491,7 +491,7 @@
    "fieldname": "zaincash_mode",
    "fieldtype": "Select",
    "label": "ZainCash Mode",
-   "options": "Disabled\nTest (UAT)\nProduction",
+   "options": "Disabled\nTest (UAT)\nLive",
    "default": "Test (UAT)"
   },
   {
@@ -547,7 +547,7 @@
    "fieldname": "qicard_mode",
    "fieldtype": "Select",
    "label": "Qi Card Mode",
-   "options": "Disabled\nTest (UAT)\nProduction",
+   "options": "Disabled\nTest (UAT)\nLive",
    "default": "Test (UAT)"
   },
   {

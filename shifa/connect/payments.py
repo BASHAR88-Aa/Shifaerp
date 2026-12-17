@@ -39,7 +39,7 @@ PROVIDERS = (ZAINCASH, QICARD)
 PREFIX = {ZAINCASH: "zaincash", QICARD: "qicard"}
 UAT_URL = {ZAINCASH: "https://pg-api-uat.zaincash.iq", QICARD: "https://uat-sandbox-3ds-api.qi.iq/api/v1"}
 TIMEOUT = 30
-OPEN = ("Draft", "Pending")
+OPEN = ("Link Created", "Pending")
 DONE, PENDING, FAILED, EXPIRED = "Paid", "Pending", "Failed", "Expired"
 
 
@@ -141,7 +141,7 @@ class Gateway:
 	def base_url(self):
 		if self.get("api_url"):
 			return self.get("api_url").rstrip("/")
-		if self.mode == "Production":
+		if self.mode == "Live":
 			frappe.throw(_("Enter the production API URL of {0} in Shifa Settings.").format(_(self.provider)), GatewayError)
 		return UAT_URL[self.provider]
 
@@ -320,7 +320,7 @@ def create_payment_link(sales_invoice: str) -> dict:
 	):
 		if abs(flt(row.amount) - amount) < 0.01 and not txn_name:
 			txn_name = row.name
-		elif row.status == "Draft":
+		elif row.status == "Link Created":
 			frappe.db.set_value("Online Payment Transaction", row.name, "status", "Cancelled")
 	if not txn_name:
 		txn = frappe.get_doc(
@@ -332,7 +332,7 @@ def create_payment_link(sales_invoice: str) -> dict:
 				"company": invoice.company,
 				"amount": amount,
 				"currency": "IQD",
-				"status": "Draft",
+				"status": "Link Created",
 			}
 		).insert(ignore_permissions=True)
 	else:

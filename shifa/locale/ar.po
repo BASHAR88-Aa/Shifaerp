@@ -13411,3 +13411,515 @@ msgstr "الأدوات"
 
 msgid "Use before"
 msgstr "يُستخدم قبل"
+
+# External connections: WhatsApp, online payment (ZainCash, Qi Card), public booking and video visits.
+
+msgid "WhatsApp Template"
+msgstr "قالب واتساب"
+
+msgid "Occasion"
+msgstr "المناسبة"
+
+msgid "Lab Results Ready"
+msgstr "نتائج التحاليل جاهزة"
+
+msgid "Vaccination Due"
+msgstr "موعد التلقيح"
+
+msgid "Video Visit Link"
+msgstr "رابط الزيارة المرئية"
+
+msgid "Meta Template Name"
+msgstr "اسم القالب في Meta"
+
+msgid "The template's name as approved in Meta Business Manager. Its body parameters are sent in this order: patient, doctor, date, reference. Leave empty to send the text below."
+msgstr "اسم القالب كما وافقت عليه Meta في Business Manager. تُرسل متغيراته بهذا الترتيب: المريض، الطبيب، التاريخ، المرجع. اتركه فارغاً لإرسال النص أدناه."
+
+msgid "Meta Template Language"
+msgstr "لغة القالب في Meta"
+
+msgid "Message Text"
+msgstr "نص الرسالة"
+
+msgid "Placeholders: {patient} {doctor} {date} {reference} {hospital}"
+msgstr "المتغيرات: {patient} {doctor} {date} {reference} {hospital}"
+
+msgid "WhatsApp Message"
+msgstr "رسالة واتساب"
+
+msgid "WhatsApp Number"
+msgstr "رقم الواتساب"
+
+msgid "Message Status"
+msgstr "حالة الرسالة"
+
+msgid "Waiting to Send"
+msgstr "بانتظار الإرسال"
+
+msgid "Not Sent (Test Mode)"
+msgstr "لم تُرسل (وضع الاختبار)"
+
+msgid "Attempts"
+msgstr "المحاولات"
+
+msgid "Sent At"
+msgstr "وقت الإرسال"
+
+msgid "Provider Message ID"
+msgstr "رقم الرسالة لدى المزوّد"
+
+msgid "Template Parameters"
+msgstr "متغيرات القالب"
+
+msgid "Online Payment Transaction"
+msgstr "عملية دفع إلكتروني"
+
+msgid "Payment Status"
+msgstr "حالة الدفع"
+
+msgid "Link Created"
+msgstr "تم إنشاء الرابط"
+
+msgid "Payment Provider"
+msgstr "مزوّد الدفع"
+
+msgid "ZainCash"
+msgstr "زين كاش"
+
+msgid "Qi Card"
+msgstr "كي كارد"
+
+msgid "Paid On"
+msgstr "تاريخ الدفع"
+
+msgid "Provider References"
+msgstr "مراجع المزوّد"
+
+msgid "Provider Transaction ID"
+msgstr "رقم العملية لدى المزوّد"
+
+msgid "Our Reference to the Provider"
+msgstr "مرجعنا لدى المزوّد"
+
+msgid "Payment Link"
+msgstr "رابط الدفع"
+
+msgid "Checkout Page"
+msgstr "صفحة الدفع"
+
+msgid "Last Message"
+msgstr "آخر رسالة"
+
+msgid "Event Log"
+msgstr "سجل الأحداث"
+
+msgid "WhatsApp Reminder Sent"
+msgstr "أُرسل تذكير واتساب"
+
+msgid "External Connections"
+msgstr "الربط الخارجي"
+
+msgid "WhatsApp Messages"
+msgstr "رسائل واتساب"
+
+msgid "Messages to patients when an appointment is booked, before it, when lab results are ready, on discharge, before a vaccination and with the video visit link. While test mode is on, or before the access token is entered, the messages are kept in the WhatsApp Message list and nothing is sent."
+msgstr "رسائل للمرضى عند حجز الموعد وقبله، وعند جاهزية نتائج التحاليل، وعند الخروج، وقبل التلقيح، ومع رابط الزيارة المرئية. ما دام وضع الاختبار مفعّلاً، أو قبل إدخال رمز الوصول، تُحفظ الرسائل في قائمة رسائل واتساب ولا يُرسل شيء."
+
+msgid "Send WhatsApp Messages"
+msgstr "إرسال رسائل واتساب"
+
+msgid "WhatsApp Test Mode"
+msgstr "وضع اختبار واتساب"
+
+msgid "WhatsApp Provider"
+msgstr "مزوّد واتساب"
+
+msgid "Meta Cloud API"
+msgstr "Meta Cloud API"
+
+msgid "HTTP Gateway"
+msgstr "بوابة HTTP"
+
+msgid "WhatsApp API URL"
+msgstr "عنوان واجهة واتساب (API)"
+
+msgid "Meta: the Graph API address. Gateway: the full address that receives {\"to\": ..., \"body\": ...}."
+msgstr "Meta: عنوان Graph API. البوابة: العنوان الكامل الذي يستقبل {\"to\": ..., \"body\": ...}."
+
+msgid "WhatsApp Access Token"
+msgstr "رمز وصول واتساب"
+
+msgid "WhatsApp Phone Number ID"
+msgstr "معرّف رقم هاتف واتساب"
+
+msgid "Appointment Reminder (Hours Before)"
+msgstr "تذكير الموعد (ساعات قبله)"
+
+msgid "Vaccination Reminder (Days Before)"
+msgstr "تذكير التلقيح (أيام قبله)"
+
+msgid "Online Payments"
+msgstr "الدفع الإلكتروني"
+
+msgid "A Payment Link on a patient's invoice opens a page where the patient pays by ZainCash or Qi Card. Test (UAT) uses the providers' test servers; nothing is taken from a patient until Live is chosen with the hospital's own keys."
+msgstr "«رابط الدفع» على فاتورة المريض يفتح صفحة يدفع منها المريض بزين كاش أو كي كارد. وضع الاختبار (UAT) يستخدم خوادم الاختبار لدى المزوّدين؛ لا يُؤخذ أي مبلغ من مريض حتى يُختار «تشغيل فعلي» مع مفاتيح المستشفى."
+
+msgid "Public Hospital Address"
+msgstr "العنوان العام للمستشفى"
+
+msgid "The address patients and the payment providers reach this system on, for example https://his.hospital.iq. Empty: the site's own address."
+msgstr "العنوان الذي يصل منه المرضى ومزوّدو الدفع إلى النظام، مثلاً https://his.hospital.iq. إذا تُرك فارغاً يُستخدم عنوان الموقع نفسه."
+
+msgid "ZainCash Mode"
+msgstr "وضع زين كاش"
+
+msgid "Test (UAT)"
+msgstr "اختبار (UAT)"
+
+msgid "Live"
+msgstr "تشغيل فعلي"
+
+msgid "ZainCash API URL"
+msgstr "عنوان واجهة زين كاش (API)"
+
+msgid "Empty in test mode uses ZainCash's UAT server. The production address comes from ZainCash with the merchant account."
+msgstr "فارغ في وضع الاختبار يعني خادم UAT لدى زين كاش. عنوان التشغيل الفعلي تعطيه زين كاش مع حساب التاجر."
+
+msgid "ZainCash Client ID"
+msgstr "معرّف العميل (Client ID) لزين كاش"
+
+msgid "ZainCash Client Secret"
+msgstr "سر العميل (Client Secret) لزين كاش"
+
+msgid "ZainCash API Key (JWT Secret)"
+msgstr "مفتاح API لزين كاش (سر JWT)"
+
+msgid "ZainCash Service Type"
+msgstr "نوع الخدمة لدى زين كاش"
+
+msgid "ZainCash Checkout Language"
+msgstr "لغة صفحة دفع زين كاش"
+
+msgid "ar"
+msgstr "العربية"
+
+msgid "en"
+msgstr "الإنكليزية"
+
+msgid "ku"
+msgstr "الكردية"
+
+msgid "ZainCash Mode of Payment"
+msgstr "طريقة الدفع لزين كاش"
+
+msgid "Qi Card Mode"
+msgstr "وضع كي كارد"
+
+msgid "Qi Card API URL"
+msgstr "عنوان واجهة كي كارد (API)"
+
+msgid "Empty in test mode uses Qi Card's UAT 3DS server."
+msgstr "فارغ في وضع الاختبار يعني خادم UAT 3DS لدى كي كارد."
+
+msgid "Qi Card Username"
+msgstr "اسم المستخدم لكي كارد"
+
+msgid "Qi Card Password"
+msgstr "كلمة مرور كي كارد"
+
+msgid "Qi Card Terminal ID"
+msgstr "رقم الجهاز (Terminal ID) لكي كارد"
+
+msgid "Qi Card Webhook Public Key (PEM)"
+msgstr "المفتاح العام لإشعارات كي كارد (PEM)"
+
+msgid "Qi Card's key that signs its payment notices. Without it a notice is never trusted: the payment is checked with Qi Card instead."
+msgstr "مفتاح كي كارد الذي توقّع به إشعارات الدفع. بدونه لا يُوثق بأي إشعار: يُسأل كي كارد عن الدفعة بدلاً منه."
+
+msgid "Qi Card Checkout Language"
+msgstr "لغة صفحة دفع كي كارد"
+
+msgid "ar_IQ"
+msgstr "العربية"
+
+msgid "en_US"
+msgstr "الإنكليزية"
+
+msgid "Qi Card Mode of Payment"
+msgstr "طريقة الدفع لكي كارد"
+
+msgid "Online Booking"
+msgstr "الحجز الإلكتروني"
+
+msgid "The /book page: anyone books with their name and mobile, without an account."
+msgstr "صفحة ‎/book: أي شخص يحجز باسمه ورقم موبايله، بدون حساب."
+
+msgid "Public Booking Page"
+msgstr "صفحة الحجز العامة"
+
+msgid "Days Open for Booking"
+msgstr "أيام الحجز المفتوحة"
+
+msgid "Confirm Online Bookings at Once"
+msgstr "تأكيد الحجوزات الإلكترونية مباشرة"
+
+msgid "Upcoming Bookings per Mobile"
+msgstr "الحجوزات القادمة لكل موبايل"
+
+msgid "More online bookings from the same mobile are refused; 0 for no limit."
+msgstr "تُرفض الحجوزات الإلكترونية الزائدة من نفس الموبايل؛ 0 بدون حد."
+
+msgid "Patients Cancel up to (Hours Before)"
+msgstr "المريض يلغي حتى (ساعات قبل الموعد)"
+
+msgid "On My Health, a patient can cancel an appointment until this many hours before it."
+msgstr "من «ملفي الصحي» يستطيع المريض إلغاء موعده حتى هذا العدد من الساعات قبله."
+
+msgid "Video Visits"
+msgstr "الزيارات المرئية"
+
+msgid "Each confirmed video visit gets its own private room. meet.jit.si works at once; a Jitsi server of the hospital's own keeps the calls on its servers and is recommended."
+msgstr "كل زيارة مرئية مؤكدة تأخذ غرفة خاصة بها. meet.jit.si يعمل مباشرة؛ ويُنصح بخادم Jitsi خاص بالمستشفى حتى تبقى المكالمات على خوادمه."
+
+msgid "Video Server URL"
+msgstr "عنوان خادم الفيديو"
+
+msgid "Video Room Prefix"
+msgstr "بادئة غرفة الفيديو"
+
+msgid "Patients Join (Minutes Before)"
+msgstr "دخول المريض (دقائق قبل الموعد)"
+
+msgid "Video Visit"
+msgstr "زيارة مرئية"
+
+msgid "The patient sees the doctor by video from home; a private room link is made when the visit is confirmed."
+msgstr "يرى المريض الطبيب بالفيديو من البيت؛ يُنشأ رابط غرفة خاصة عند تأكيد الزيارة."
+
+msgid "Video Room Link"
+msgstr "رابط غرفة الفيديو"
+
+msgid "Call Started"
+msgstr "بدأت المكالمة"
+
+msgid "Booked Online"
+msgstr "محجوز إلكترونياً"
+
+msgid "Booking Token"
+msgstr "رمز الحجز"
+
+msgid "Offers Video Visits"
+msgstr "يقدّم زيارات مرئية"
+
+msgid "Patients can book a video visit with this doctor, also from the public booking page."
+msgstr "يستطيع المرضى حجز زيارة مرئية مع هذا الطبيب، ومن صفحة الحجز العامة أيضاً."
+
+msgid "{0} does not offer video visits."
+msgstr "{0} لا يقدّم زيارات مرئية."
+
+msgid "This appointment is not a video visit."
+msgstr "هذا الموعد ليس زيارة مرئية."
+
+msgid "This appointment is {0}."
+msgstr "هذا الموعد {0}."
+
+msgid "The video call has not started."
+msgstr "مكالمة الفيديو لم تبدأ."
+
+msgid "Unknown payment provider"
+msgstr "مزوّد دفع غير معروف"
+
+msgid "Enter the production API URL of {0} in Shifa Settings."
+msgstr "أدخل عنوان واجهة التشغيل الفعلي لـ {0} في إعدادات شفاء."
+
+msgid "Could not reach {0}: {1}"
+msgstr "تعذّر الاتصال بـ {0}: {1}"
+
+msgid "{0} error {1}: {2}"
+msgstr "خطأ من {0} ‏{1}: {2}"
+
+msgid "ZainCash authentication failed."
+msgstr "فشل التحقق من الهوية لدى زين كاش."
+
+msgid "{0} is not set up yet. Please pay at the hospital cashier."
+msgstr "{0} غير مُعدّ بعد. يرجى الدفع في صندوق المستشفى."
+
+msgid "Only a submitted invoice can be paid online."
+msgstr "الفاتورة المعتمدة فقط تُدفع إلكترونياً."
+
+msgid "Online payment links are for patient invoices."
+msgstr "روابط الدفع الإلكتروني لفواتير المرضى فقط."
+
+msgid "This invoice is already paid."
+msgstr "هذه الفاتورة مدفوعة."
+
+msgid "ZainCash and Qi Card take dinars only: the invoice must be in IQD."
+msgstr "زين كاش وكي كارد يقبلان الدينار فقط: يجب أن تكون الفاتورة بالدينار العراقي."
+
+msgid "This payment method is not available."
+msgstr "طريقة الدفع هذه غير متاحة."
+
+msgid "This payment is already completed."
+msgstr "هذه الدفعة مكتملة."
+
+msgid "This payment link is no longer valid."
+msgstr "رابط الدفع هذا لم يعد صالحاً."
+
+msgid "The payment provider did not return a checkout page."
+msgstr "مزوّد الدفع لم يُرجع صفحة الدفع."
+
+msgid "Checkout opened at {0} for {1}"
+msgstr "فُتحت صفحة الدفع لدى {0} بمبلغ {1}"
+
+msgid "Refused: {0} reported {1} for a payment of {2}"
+msgstr "مرفوض: {0} أبلغ عن {1} لدفعة قدرها {2}"
+
+msgid "The amount reported by the provider does not match."
+msgstr "المبلغ الذي أبلغ عنه المزوّد غير مطابق."
+
+msgid "Choose the {0} mode of payment in Shifa Settings."
+msgstr "اختر طريقة الدفع لـ {0} في إعدادات شفاء."
+
+msgid "Paid online by {0}, reference {1} ({2})"
+msgstr "دُفع إلكترونياً عبر {0}، المرجع {1} ({2})"
+
+msgid "Cancelled by {0}"
+msgstr "ألغاه {0}"
+
+msgid "Test mode: the message was not sent."
+msgstr "وضع الاختبار: لم تُرسل الرسالة."
+
+msgid "Online booking is not open."
+msgstr "الحجز الإلكتروني غير متاح."
+
+msgid "This doctor cannot be booked online."
+msgstr "لا يمكن حجز هذا الطبيب إلكترونياً."
+
+msgid "This doctor does not offer video visits."
+msgstr "هذا الطبيب لا يقدّم زيارات مرئية."
+
+msgid "Please write the patient's full name (at least two names)."
+msgstr "يرجى كتابة اسم المريض الكامل (اسمان على الأقل)."
+
+msgid "Please write a valid mobile number, for example 07701234567."
+msgstr "يرجى كتابة رقم موبايل صحيح، مثلاً 07701234567."
+
+msgid "Please choose the gender."
+msgstr "يرجى اختيار الجنس."
+
+msgid "This day is not open for booking."
+msgstr "هذا اليوم غير مفتوح للحجز."
+
+msgid "This time is no longer available. Please choose another one."
+msgstr "هذا الوقت لم يعد متاحاً. يرجى اختيار وقت آخر."
+
+msgid "This mobile number already has {0} upcoming bookings. Please call the hospital to book more."
+msgstr "رقم الموبايل هذا عنده {0} حجوزات قادمة. يرجى الاتصال بالمستشفى لحجز المزيد."
+
+msgid "This appointment can no longer be cancelled online. Please call the hospital."
+msgstr "لم يعد بالإمكان إلغاء هذا الموعد إلكترونياً. يرجى الاتصال بالمستشفى."
+
+msgid "Cancelled by the patient from My Health."
+msgstr "ألغاه المريض من «ملفي الصحي»."
+
+msgid "Online Payment"
+msgstr "الدفع الإلكتروني"
+
+msgid "Payment received. Thank you."
+msgstr "تم استلام الدفعة. شكراً لك."
+
+msgid "The previous attempt was not completed. You can try again."
+msgstr "المحاولة السابقة لم تكتمل. يمكنك المحاولة مرة أخرى."
+
+msgid "If you have already paid, the payment will show here in a few minutes."
+msgstr "إذا كنت قد دفعت، ستظهر الدفعة هنا خلال دقائق."
+
+msgid "The payment could not be started. Please try again later or pay at the hospital cashier."
+msgstr "تعذّر بدء الدفع. يرجى المحاولة لاحقاً أو الدفع في صندوق المستشفى."
+
+msgid "Pay with {0}"
+msgstr "ادفع عبر {0}"
+
+msgid "Online payment is not available yet. Please pay at the hospital cashier."
+msgstr "الدفع الإلكتروني غير متاح بعد. يرجى الدفع في صندوق المستشفى."
+
+msgid "Book an Appointment"
+msgstr "احجز موعداً"
+
+msgid "Your appointment is booked"
+msgstr "تم حجز موعدك"
+
+msgid "Booking reference"
+msgstr "رقم الحجز"
+
+msgid "The video call link is sent to your WhatsApp and shown on My Health."
+msgstr "رابط مكالمة الفيديو يُرسل إلى واتسابك ويظهر في «ملفي الصحي»."
+
+msgid "Please arrive 15 minutes early and bring your ID."
+msgstr "يرجى الحضور قبل الموعد بـ 15 دقيقة وإحضار هويتك."
+
+msgid "Video visit from home"
+msgstr "زيارة مرئية من البيت"
+
+msgid "Choose a doctor"
+msgstr "اختر الطبيب"
+
+msgid "No free times in the coming days. Please call the hospital."
+msgstr "لا توجد أوقات متاحة في الأيام القادمة. يرجى الاتصال بالمستشفى."
+
+msgid "Patient Full Name"
+msgstr "اسم المريض الكامل"
+
+msgid "Reason for the visit (optional)"
+msgstr "سبب الزيارة (اختياري)"
+
+msgid "Something went wrong. Please try again or call the hospital."
+msgstr "حدث خطأ. يرجى المحاولة مرة أخرى أو الاتصال بالمستشفى."
+
+msgid "First, father and grandfather names"
+msgstr "الاسم واسم الأب واسم الجد"
+
+msgid "Join Video Call"
+msgstr "دخول مكالمة الفيديو"
+
+msgid "Cancel Appointment"
+msgstr "إلغاء الموعد"
+
+msgid "Cancel this appointment?"
+msgstr "إلغاء هذا الموعد؟"
+
+msgid "The appointment could not be cancelled. Please call the hospital."
+msgstr "تعذّر إلغاء الموعد. يرجى الاتصال بالمستشفى."
+
+msgid "The video call opens a few minutes before the appointment time."
+msgstr "تُفتح مكالمة الفيديو قبل وقت الموعد ببضع دقائق."
+
+msgid "None enabled yet (Shifa Settings > External Connections)"
+msgstr "لا شيء مفعّل بعد (إعدادات شفاء ← الربط الخارجي)"
+
+msgid "Pay by"
+msgstr "الدفع عبر"
+
+msgid "Start Video Call"
+msgstr "بدء مكالمة الفيديو"
+
+msgid "End Video Call"
+msgstr "إنهاء مكالمة الفيديو"
+
+msgid "Cancel Message"
+msgstr "إلغاء الرسالة"
+
+msgid "Check Payment Status"
+msgstr "التحقق من حالة الدفع"
+
+msgid "Cancel Link"
+msgstr "إلغاء الرابط"
+
+msgid "The message text has a broken placeholder. Use {patient} {doctor} {date} {reference} {hospital}."
+msgstr "نص الرسالة فيه متغير غير صحيح. استخدم {patient} {doctor} {date} {reference} {hospital}."
+
+msgid "Online"
+msgstr "إلكتروني"
+
+msgid "Online Booking Page"
+msgstr "صفحة الحجز الإلكتروني"

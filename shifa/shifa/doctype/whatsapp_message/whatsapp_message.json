@@ -48,7 +48,7 @@
   {
    "fieldname": "event",
    "fieldtype": "Select",
-   "label": "Sent On",
+   "label": "Occasion",
    "options": "\nAppointment Booked\nAppointment Reminder\nLab Results Ready\nDischarge\nVaccination Due\nVideo Visit Link\nCustom",
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -67,8 +67,8 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Message Status",
-   "options": "Queued\nSent\nFailed\nCancelled\nNot Sent (Test Mode)",
-   "default": "Queued",
+   "options": "Waiting to Send\nSent\nFailed\nCancelled\nNot Sent (Test Mode)",
+   "default": "Waiting to Send",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
@@ -84,7 +84,7 @@
   {
    "fieldname": "sent_on",
    "fieldtype": "Datetime",
-   "label": "Sent On Date",
+   "label": "Sent At",
    "read_only": 1
   },
   {
