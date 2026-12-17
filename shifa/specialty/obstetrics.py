@@ -38,7 +38,7 @@ def naegele(lmp):
 
 
 def trimester(weeks):
-	return "First" if weeks < 14 else "Second" if weeks < 28 else "Third"
+	return "First Trimester" if weeks < 14 else "Second Trimester" if weeks < 28 else "Third Trimester"
 
 
 def visit_alerts(visit):

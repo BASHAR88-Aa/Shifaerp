@@ -82,7 +82,7 @@ class Pregnancy(Document):
 
 	@frappe.whitelist()
 	def set_status(self, status: str):
-		"""Miscarriage, Close and Reopen. "Delivered" is set by submitting the delivery."""
+		"""Miscarriage, Close and Reopen. "Gave Birth" is set by submitting the delivery."""
 		if status not in (ONGOING, *CLOSED_STATUSES):
 			frappe.throw(_("Invalid status"))
 		self.check_permission("write")

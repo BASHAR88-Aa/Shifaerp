@@ -101,7 +101,7 @@
   {
    "fieldname": "section_delivery",
    "fieldtype": "Section Break",
-   "label": "Delivery"
+   "label": "Labour and Delivery"
   },
   {
    "fieldname": "mode",
@@ -123,7 +123,7 @@
    "fieldname": "anaesthesia",
    "fieldtype": "Select",
    "label": "Anaesthesia",
-   "options": "None\nLocal\nEpidural\nSpinal\nGeneral",
+   "options": "None\nLocal Anaesthesia\nEpidural\nSpinal\nGeneral Anaesthesia",
    "default": "None"
   },
   {
@@ -148,8 +148,8 @@
    "fieldname": "placenta",
    "fieldtype": "Select",
    "label": "Placenta",
-   "options": "Complete\nIncomplete\nManual Removal",
-   "default": "Complete"
+   "options": "Complete and Intact\nIncomplete\nManual Removal",
+   "default": "Complete and Intact"
   },
   {
    "fieldname": "blood_loss_ml",

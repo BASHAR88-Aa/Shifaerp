@@ -38,7 +38,7 @@ class DeliveryRecord(Document):
 	def on_submit(self):
 		alive = len([b for b in self.newborns if b.outcome == "Live Birth"])
 		pregnancy = frappe.get_doc("Pregnancy", self.pregnancy)
-		pregnancy.status = "Delivered"
+		pregnancy.status = "Gave Birth"
 		pregnancy.para = cint(pregnancy.para) + 1
 		pregnancy.living_children = cint(pregnancy.living_children) + alive
 		pregnancy.flags.ignore_permissions = True
@@ -50,7 +50,7 @@ class DeliveryRecord(Document):
 		"""The pregnancy goes back to ongoing; the babies' files are kept (they may have visits)."""
 		alive = len([b for b in self.newborns if b.outcome == "Live Birth"])
 		pregnancy = frappe.get_doc("Pregnancy", self.pregnancy)
-		if pregnancy.status == "Delivered":
+		if pregnancy.status == "Gave Birth":
 			pregnancy.status = ONGOING
 			pregnancy.para = max(cint(pregnancy.para) - 1, 0)
 			pregnancy.living_children = max(cint(pregnancy.living_children) - alive, 0)

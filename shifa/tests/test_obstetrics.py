@@ -59,7 +59,7 @@ class TestObstetrics(IntegrationTestCase):
 		self.assertTrue(pregnancy.name.startswith("ANC-"))
 		self.assertEqual(getdate(pregnancy.edd), getdate(add_days(pregnancy.lmp, 280)))
 		self.assertEqual(pregnancy.gestational_age, "21+3")
-		self.assertEqual(pregnancy.trimester, frappe._("Second"))
+		self.assertEqual(pregnancy.trimester, frappe._("Second Trimester"))
 		self.assertEqual(pregnancy.rh_negative, 1)
 		self.assertEqual(pregnancy.risk_level, "Low Risk")
 		# one ongoing pregnancy per mother
@@ -129,7 +129,7 @@ class TestObstetrics(IntegrationTestCase):
 		self.assertEqual(child.shifa_mother_name, mother.patient_name)
 		self.assertEqual([(r.relation, r.patient) for r in child.patient_relation], [("Mother", mother.name)])
 		pregnancy.reload()
-		self.assertEqual(pregnancy.status, "Delivered")
+		self.assertEqual(pregnancy.status, "Gave Birth")
 		self.assertEqual(pregnancy.para, 1)
 		self.assertEqual(pregnancy.living_children, 1)
 		# 400 ml after a vaginal birth is not a haemorrhage, 500 is
@@ -187,7 +187,7 @@ class TestObstetrics(IntegrationTestCase):
 		pregnancy.set_status("Miscarriage")
 		self.assertEqual(pregnancy.gestational_age, "")
 		pregnancy.set_status("Ongoing")
-		self.assertRaises(frappe.ValidationError, pregnancy.set_status, "Delivered")
+		self.assertRaises(frappe.ValidationError, pregnancy.set_status, "Gave Birth")
 
 	def test_only_women(self):
 		man = frappe.get_doc({"doctype": "Patient", "first_name": f"رجل {frappe.generate_hash(length=4)}", "sex": "Male"}).insert(
@@ -206,4 +206,4 @@ class TestObstetrics(IntegrationTestCase):
 		).insert()
 		delivery.submit()
 		self.assertTrue(delivery.newborns[0].baby_patient)
-		self.assertEqual(frappe.db.get_value("Pregnancy", pregnancy.name, "status"), "Delivered")
+		self.assertEqual(frappe.db.get_value("Pregnancy", pregnancy.name, "status"), "Gave Birth")

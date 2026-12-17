@@ -18,7 +18,7 @@ frappe.ui.form.on("Pregnancy", {
 				frappe.confirm(__("Close this pregnancy as a miscarriage?"), () => set_status(frm, "Miscarriage"))
 			, __("Status"));
 			frm.add_custom_button(__("Close"), () => set_status(frm, "Closed"), __("Status"));
-		} else if (frm.doc.status !== "Delivered") {
+		} else if (frm.doc.status !== "Gave Birth") {
 			frm.add_custom_button(__("Reopen"), () => set_status(frm, "Ongoing"), __("Status"));
 		}
 		frm.add_custom_button(__("Deliveries"), () => frappe.set_route("List", "Delivery Record", { pregnancy: frm.doc.name }), __("View"));

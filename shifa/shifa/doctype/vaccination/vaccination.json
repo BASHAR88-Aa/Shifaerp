@@ -89,7 +89,7 @@
   {
    "fieldname": "due_date",
    "fieldtype": "Date",
-   "label": "Due Date",
+   "label": "Dose Due Date",
    "in_list_view": 1
   },
   {
@@ -163,7 +163,7 @@
   {
    "fieldname": "route",
    "fieldtype": "Select",
-   "label": "Route",
+   "label": "Route of Administration",
    "options": "\nOral\nIntramuscular\nSubcutaneous\nIntradermal\nIntranasal"
   },
   {

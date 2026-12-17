@@ -48,7 +48,7 @@
   {
    "fieldname": "route",
    "fieldtype": "Select",
-   "label": "Route",
+   "label": "Route of Administration",
    "options": "Oral\nIntramuscular\nSubcutaneous\nIntradermal\nIntranasal",
    "default": "Intramuscular"
   },
