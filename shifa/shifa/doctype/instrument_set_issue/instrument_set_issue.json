@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "issued_on",
+  "sterilization_cycle",
+  "issued_to",
+  "issue_reference",
+  "returned_on",
+  "returned_complete",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Datetime",
+   "label": "Issued On",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sterilization_cycle",
+   "fieldtype": "Link",
+   "label": "Sterilization Cycle",
+   "options": "Sterilization Cycle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issued_to",
+   "fieldtype": "Link",
+   "label": "Issued To",
+   "options": "Healthcare Service Unit",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issue_reference",
+   "fieldtype": "Data",
+   "label": "Issue Reference",
+   "in_list_view": 1,
+   "description": "Operation, patient or room"
+  },
+  {
+   "fieldname": "returned_on",
+   "fieldtype": "Datetime",
+   "label": "Returned On",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "returned_complete",
+   "fieldtype": "Check",
+   "label": "Returned Complete",
+   "default": "1"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Shifa",
+ "name": "Instrument Set Issue",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}
