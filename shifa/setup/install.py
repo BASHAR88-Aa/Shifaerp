@@ -3,6 +3,7 @@
 import frappe
 
 from shifa.accounts.doctor_bills import setup_doctor_bills
+from shifa.kurdish import setup_kurdish
 from shifa.laboratory.orders import setup_lab_orders
 from shifa.overrides.patient_encounter import setup_encounter_fields
 from shifa.portal import setup_portal
@@ -43,6 +44,7 @@ LANGUAGE = "ar"
 
 def after_install():
 	setup_currencies()
+	setup_kurdish()
 	apply_regional_defaults()
 	create_settings()
 	setup_patient_fields()

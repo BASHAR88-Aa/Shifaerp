@@ -132,7 +132,15 @@ def new_trip(emergency_record: str | None = None, inpatient_record: str | None =
 		record = frappe.db.get_value("Emergency Record", emergency_record, ["patient", "company", "chief_complaint"], as_dict=True)
 		trip_type, related = "Transfer to Another Facility", {}
 	else:
-		record = frappe.db.get_value("Inpatient Record", inpatient_record, ["patient", "company", "chief_complaint"], as_dict=True)
+		# An admission's complaints are a table (Healthcare's Complaint rows), not one field.
+		record = frappe.db.get_value("Inpatient Record", inpatient_record, ["patient", "company"], as_dict=True)
+		record.chief_complaint = ", ".join(
+			frappe.get_all(
+				"Patient Encounter Symptom",
+				filters={"parenttype": "Inpatient Record", "parent": inpatient_record, "parentfield": "chief_complaint"},
+				pluck="complaint",
+			)
+		)
 		trip_type, related = "Discharge Home", {"inpatient_record": inpatient_record}
 	return {
 		"trip_type": trip_type,

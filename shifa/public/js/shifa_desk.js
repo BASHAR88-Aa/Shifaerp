@@ -1,3 +1,9 @@
+// Central Kurdish (Sorani, "ckb") is written right to left, like Arabic; Frappe only knows ar, he, fa
+// and ps (see shifa/kurdish.py for the server side).
+if (frappe.utils) {
+	frappe.utils.is_rtl = (lang = null) => ["ar", "he", "fa", "ps", "ckb"].includes(lang || frappe.boot.lang);
+}
+
 // Desk touches for Shifa's department screens: workspace shortcuts show their icon in a tinted badge.
 $(document).on("app_ready", () => {
 	const factory = frappe.widget && frappe.widget.widget_factory;

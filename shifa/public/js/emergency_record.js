@@ -6,10 +6,48 @@ frappe.ui.form.on("Emergency Record", {
 		shifa.show_clearance(frm, ["Registered", "Triaged", "In Treatment", "Awaiting Disposition"]);
 		render_medicines(frm);
 		add_emergency_support_buttons(frm);
+		replace_disposition_button(frm);
 		if (frm.is_new() || !frm.doc.patient || ["Closed", "Cancelled"].includes(frm.doc.status)) return;
 		frm.add_custom_button(__("Print Wristband"), () => shifa.print_wristband(frm.doc.patient));
 	},
 });
+
+// Healthcare's Disposition dialog offers a fixed list: it misses "Referred to Clinic" and "Left
+// Against Medical Advice", and cannot ask where a transferred patient goes, which Shifa requires.
+function replace_disposition_button(frm) {
+	if (frm.is_new() || ["Closed", "Cancelled"].includes(frm.doc.status)) return;
+	const label = __("Disposition");
+	const group = __("Actions");
+	frm.remove_custom_button(label, group);
+	frm.add_custom_button(label, () => {
+		const options = (frappe.meta.get_docfield("Emergency Record", "disposition").options || "")
+			.split("\n")
+			.filter(Boolean)
+			.map((value) => ({ value, label: __(value) }));
+		frappe.prompt(
+			[
+				{ fieldname: "disposition", fieldtype: "Select", options, label: __("Disposition"), reqd: 1 },
+				{
+					fieldname: "transfer_facility",
+					fieldtype: "Data",
+					label: __("Transferred To"),
+					depends_on: "eval:doc.disposition=='Transferred'",
+					mandatory_depends_on: "eval:doc.disposition=='Transferred'",
+				},
+				{ fieldname: "notes", fieldtype: "Small Text", label: __("Notes") },
+			],
+			(values) =>
+				frappe
+					.call("shifa.emergency_room.triage.set_disposition", {
+						emergency_record: frm.doc.name,
+						...values,
+					})
+					.then(() => frm.reload_doc()),
+			__("Set Disposition"),
+			__("Save")
+		);
+	}, group);
+}
 
 // The ambulance trip that brought the patient, an ambulance for a transfer, and a blood request.
 function add_emergency_support_buttons(frm) {

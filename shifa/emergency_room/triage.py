@@ -196,3 +196,19 @@ def suggest(
 ) -> str | None:
 	"""The suggested ESI level while the nurse types the vital signs."""
 	return esi_label(suggest_esi_level(systolic_bp, pulse, respiratory_rate, spo2, gcs, pain_score, temperature))
+
+
+@frappe.whitelist()
+def set_disposition(
+	emergency_record: str, disposition: str, notes: str | None = None, transfer_facility: str | None = None
+) -> None:
+	"""Healthcare's Disposition action, with the values Shifa adds and the receiving facility of a
+	transfer, which Healthcare's own dialog cannot ask for."""
+	doc = frappe.get_doc("Emergency Record", emergency_record)
+	doc.check_permission("write")
+	options = frappe.get_meta("Emergency Record").get_field("disposition").options.split("\n")
+	if disposition not in [o for o in options if o]:
+		frappe.throw(_("Unknown disposition {0}").format(disposition))
+	if disposition == TRANSFERRED:
+		doc.shifa_transfer_facility = transfer_facility
+	doc.set_disposition(disposition, notes)

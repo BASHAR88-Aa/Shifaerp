@@ -2,7 +2,14 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_to_date, now_datetime
 
-from shifa.emergency_room.triage import LAMA, REFERRED, esi_label, suggest_esi_level, triage_level_for
+from shifa.emergency_room.triage import (
+	LAMA,
+	REFERRED,
+	esi_label,
+	set_disposition,
+	suggest_esi_level,
+	triage_level_for,
+)
 from shifa.setup.emergency import setup_emergency
 from shifa.shifa.report.emergency_times.emergency_times import execute as emergency_times
 from shifa.shifa.report.medico_legal_register.medico_legal_register import execute as medico_legal_register
@@ -113,3 +120,18 @@ class TestEmergencyTriage(IntegrationTestCase):
 
 		_c, rows, *_rest = emergency_times({"company": company()})
 		self.assertEqual({r.name: r for r in rows}[doc.name].to_doctor, 25)
+
+	def test_disposition_button_takes_shifa_values_and_the_receiving_facility(self):
+		# Healthcare's own dialog only offers five values and cannot ask where a transfer goes.
+		doc = record()
+		doc.db_set("invoiced", 1)
+		self.assertRaises(frappe.ValidationError, set_disposition, doc.name, "Transferred")
+		set_disposition(doc.name, "Transferred", "بحاجة قسطرة", "مستشفى اليرموك")
+		doc.reload()
+		self.assertEqual((doc.status, doc.disposition, doc.shifa_transfer_facility), ("Closed", "Transferred", "مستشفى اليرموك"))
+
+		doc = record()
+		doc.db_set("invoiced", 1)
+		set_disposition(doc.name, LAMA)
+		self.assertEqual(frappe.db.get_value("Emergency Record", doc.name, "disposition"), LAMA)
+		self.assertRaises(frappe.ValidationError, set_disposition, record().name, "Escaped")
